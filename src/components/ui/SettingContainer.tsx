@@ -14,6 +14,8 @@ interface SettingContainerProps {
   grow?: boolean;
 }
 
+/** One setting: its title (and description, inline or behind an info icon)
+ * with the control at the end of the row, or beneath it when stacked. */
 export const SettingContainer: React.FC<SettingContainerProps> = ({
   title,
   description,
@@ -25,89 +27,58 @@ export const SettingContainer: React.FC<SettingContainerProps> = ({
   tooltipPosition = "top",
   grow = false,
 }) => {
-  const info = (
-    <InfoTooltip
-      text={description}
-      placement={tooltipPosition === "bottom" ? "below" : "above"}
-    />
+  const dim = disabled ? "opacity-50" : "";
+
+  const label = (
+    <>
+      <div className="flex items-center gap-1.5">
+        <h3 className={`text-[14px] font-medium leading-5 text-text ${dim}`}>
+          {title}
+        </h3>
+        {descriptionMode === "tooltip" && (
+          <InfoTooltip
+            text={description}
+            placement={tooltipPosition === "bottom" ? "below" : "above"}
+          />
+        )}
+      </div>
+      {descriptionMode === "inline" && (
+        <p className={`mt-1 text-[13px] leading-[1.45] text-ink-2 ${dim}`}>
+          {description}
+        </p>
+      )}
+    </>
   );
 
-  const containerClasses = grouped
-    ? "px-4 p-2"
-    : "px-4 p-2 rounded-lg border border-line";
+  // A row in a SettingsGroup sits on the group's panel; on its own it
+  // brings a panel of its own.
+  const frame = grouped ? "" : "rounded-[14px] bg-wash/60 px-5";
 
   if (layout === "stacked") {
-    if (descriptionMode === "tooltip") {
-      return (
-        <div className={containerClasses}>
-          <div className="flex items-center gap-2 mb-2">
-            <h3
-              className={`text-sm font-medium ${disabled ? "opacity-50" : ""}`}
-            >
-              {title}
-            </h3>
-            {info}
-          </div>
-          <div className="w-full">{children}</div>
-        </div>
-      );
-    }
-
     return (
-      <div className={containerClasses}>
-        <div className="mb-2">
-          <h3 className={`text-sm font-medium ${disabled ? "opacity-50" : ""}`}>
-            {title}
-          </h3>
-          <p className={`text-sm ${disabled ? "opacity-50" : ""}`}>
-            {description}
-          </p>
-        </div>
-        <div className="w-full">{children}</div>
-      </div>
-    );
-  }
-
-  // Horizontal layout (default)
-  const horizontalContainerClasses = `${
-    grouped
-      ? "flex items-center justify-between min-h-12 px-4 p-2"
-      : "flex items-center justify-between min-h-12 px-4 p-2 rounded-lg border border-line"
-  }${grow ? " gap-4" : ""}`;
-  const titleClasses = grow ? "max-w-2/3 shrink-0" : "max-w-2/3";
-  const controlClasses = grow
-    ? "relative flex min-w-0 flex-1 justify-end"
-    : "relative";
-
-  if (descriptionMode === "tooltip") {
-    return (
-      <div className={horizontalContainerClasses}>
-        <div className={titleClasses}>
-          <div className="flex items-center gap-2">
-            <h3
-              className={`text-sm font-medium ${disabled ? "opacity-50" : ""}`}
-            >
-              {title}
-            </h3>
-            {info}
-          </div>
-        </div>
-        <div className={controlClasses}>{children}</div>
+      <div className={`py-4 ${frame}`}>
+        {label}
+        <div className="mt-3 w-full">{children}</div>
       </div>
     );
   }
 
   return (
-    <div className={horizontalContainerClasses}>
-      <div className={titleClasses}>
-        <h3 className={`text-sm font-medium ${disabled ? "opacity-50" : ""}`}>
-          {title}
-        </h3>
-        <p className={`text-sm ${disabled ? "opacity-50" : ""}`}>
-          {description}
-        </p>
+    <div
+      className={`flex min-h-[72px] items-center justify-between gap-6 py-3.5 ${frame}`}
+    >
+      <div className={grow ? "max-w-[55%] shrink-0" : "min-w-0 flex-1"}>
+        {label}
       </div>
-      <div className={controlClasses}>{children}</div>
+      <div
+        className={
+          grow
+            ? "relative flex min-w-0 flex-1 justify-end"
+            : "relative flex shrink-0 items-center"
+        }
+      >
+        {children}
+      </div>
     </div>
   );
 };

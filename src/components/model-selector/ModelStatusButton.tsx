@@ -1,6 +1,9 @@
 import React from "react";
+import { ChevronDown } from "lucide-react";
+import { Tag } from "@/components/shared/Tag";
+import { cn } from "@/lib/utils/cn";
 
-type ModelStatus =
+export type ModelStatus =
   | "ready"
   | "loading"
   | "downloading"
@@ -9,70 +12,89 @@ type ModelStatus =
   | "unloaded"
   | "none";
 
-interface ModelStatusButtonProps {
+const DOT: Record<ModelStatus, string> = {
+  ready: "bg-moss",
+  loading: "bg-warning animate-pulse motion-reduce:animate-none",
+  downloading: "bg-logo-primary animate-pulse motion-reduce:animate-none",
+  verifying: "bg-logo-primary animate-pulse motion-reduce:animate-none",
+  error: "bg-error",
+  unloaded: "bg-ink-3",
+  none: "bg-ink-3",
+};
+
+interface ModelStatusButtonProps
+  extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   status: ModelStatus;
-  displayText: string;
+  /** The model's friendly name; omitted when there's none to show. */
+  modelName?: string | null;
+  /** State beside the name: "Loading…", "42%". */
+  detail?: string | null;
   isDropdownOpen: boolean;
   /** Ready, and transcribing in the background. */
   busy?: boolean;
-  onClick: () => void;
-  className?: string;
+  /** Shown beside the name when the model sends audio to a provider. */
+  onlineLabel?: string | null;
 }
 
-const ModelStatusButton: React.FC<ModelStatusButtonProps> = ({
-  status,
-  displayText,
-  isDropdownOpen,
-  busy = false,
-  onClick,
-  className = "",
-}) => {
-  const getStatusColor = (status: ModelStatus): string => {
-    switch (status) {
-      case "ready":
-        return busy
-          ? "bg-moss animate-pulse motion-reduce:animate-none"
-          : "bg-moss";
-      case "loading":
-        return "bg-warning animate-pulse";
-      case "downloading":
-        return "bg-logo-primary animate-pulse";
-      case "verifying":
-        return "bg-background-ui animate-pulse";
-      case "error":
-        return "bg-error";
-      case "unloaded":
-        return "bg-ink-3";
-      case "none":
-        return "bg-error";
-      default:
-        return "bg-ink-3";
-    }
-  };
-
-  return (
+/** The footer's model chip: a status dot, the model's name and its state. */
+const ModelStatusButton = React.forwardRef<
+  HTMLButtonElement,
+  ModelStatusButtonProps
+>(
+  (
+    {
+      status,
+      modelName,
+      detail,
+      isDropdownOpen,
+      busy = false,
+      onlineLabel,
+      className,
+      ...rest
+    },
+    ref,
+  ) => (
     <button
-      onClick={onClick}
-      className={`flex items-center gap-2 hover:text-text transition-colors ${className}`}
-      title={`Model status: ${displayText}`}
+      ref={ref}
+      type="button"
+      aria-haspopup="menu"
+      aria-expanded={isDropdownOpen}
+      {...rest}
+      className={cn(
+        "flex h-6 min-w-0 cursor-pointer items-center gap-1.5 rounded-[8px] px-2 text-ink-2 transition-colors duration-100 hover:bg-wash hover:text-text focus:outline-none focus-visible:ring-1 focus-visible:ring-logo-primary",
+        isDropdownOpen && "bg-wash text-text",
+        className,
+      )}
     >
-      <div className={`w-2 h-2 rounded-full ${getStatusColor(status)}`} />
-      <span className="max-w-28 truncate">{displayText}</span>
-      <svg
-        className={`w-3 h-3 transition-transform ${isDropdownOpen ? "rotate-180" : ""}`}
-        fill="none"
-        stroke="currentColor"
-        viewBox="0 0 24 24"
-      >
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth={2}
-          d="M19 9l-7 7-7-7"
-        />
-      </svg>
+      <span
+        aria-hidden="true"
+        className={cn(
+          "size-1.5 shrink-0 rounded-full",
+          DOT[status],
+          status === "ready" &&
+            busy &&
+            "animate-pulse motion-reduce:animate-none",
+        )}
+      />
+      {modelName && (
+        <span className="max-w-44 truncate font-medium text-text">
+          {modelName}
+        </span>
+      )}
+      {onlineLabel && <Tag>{onlineLabel}</Tag>}
+      {detail && (
+        <span className="shrink-0 text-ink-3 tabular-nums">{detail}</span>
+      )}
+      <ChevronDown
+        aria-hidden="true"
+        className={cn(
+          "size-3 shrink-0 text-ink-3 transition-transform duration-150",
+          isDropdownOpen && "rotate-180",
+        )}
+      />
     </button>
-  );
-};
+  ),
+);
+ModelStatusButton.displayName = "ModelStatusButton";
 
 export default ModelStatusButton;

@@ -32,6 +32,8 @@ interface ModelTableRowProps {
   download?: RowDownload | null;
   /** Second line; takes precedence over download progress and description. */
   line?: React.ReactNode;
+  /** Beside the name, after its tags: "In use" (Models page). */
+  badge?: React.ReactNode;
   /** Delete/stop button (Models page). */
   slot?: React.ReactNode;
   /** Replaces the columns and slot (the delete confirmation). */
@@ -55,6 +57,7 @@ export const ModelTableRow: React.FC<ModelTableRowProps> = ({
   mark,
   download,
   line,
+  badge,
   slot,
   tail,
   onActivate,
@@ -173,6 +176,7 @@ export const ModelTableRow: React.FC<ModelTableRowProps> = ({
           {role && !tail && (
             <Tag {...vt?.("r")}>{t(`modelTable.roles.${ROLE_KEYS[role]}`)}</Tag>
           )}
+          {!tail && badge}
           {entry.kind === "custom" && <Tag>{t("modelSelector.custom")}</Tag>}
           {entry.kind === "legacy" && (
             <Tag>{t("onboarding.migration.oldFormat")}</Tag>

@@ -58,6 +58,7 @@ pub fn init_shortcuts(app: &AppHandle) {
             info!("Built-in keyboard shortcuts disabled; use CLI flags or signals");
         }
     }
+    crate::transforms::shortcuts::register_presets(app);
 }
 
 /// Whether the recording lifecycle currently wants the cancel shortcut.
@@ -300,6 +301,7 @@ pub fn suspend_all_shortcuts(app: &AppHandle) {
             );
         }
     }
+    crate::transforms::shortcuts::unregister_presets(app);
 }
 
 /// Re-register every binding from settings after shortcut recording ends.
@@ -311,13 +313,26 @@ pub fn resume_all_shortcuts(app: &AppHandle) {
         if id == "cancel" {
             continue;
         }
-        if id == "transcribe_with_post_process" && !settings.post_process_enabled {
+        if !is_binding_enabled(id, &settings) {
             continue;
         }
         if let Err(e) = register_shortcut(app, binding.clone()) {
             debug!("resume_all_shortcuts: could not register '{}': {}", id, e);
         }
     }
+    crate::transforms::shortcuts::register_presets(app);
+}
+
+/// Whether a binding should be registered: a feature that is off leaves its
+/// shortcut free for other apps.
+pub fn is_binding_enabled(id: &str, settings: &settings::AppSettings) -> bool {
+    if id == "transcribe_with_post_process" {
+        return settings.post_process_enabled;
+    }
+    if crate::transforms::shortcuts::is_transform_binding(id) {
+        return settings.transforms_enabled;
+    }
+    true
 }
 
 /// Temporarily unregister all bindings while the user is recording a
@@ -378,6 +393,7 @@ pub fn change_keyboard_implementation_setting(
 
     // Unregister all shortcuts from the current implementation
     unregister_all_shortcuts(&app, current_impl);
+    crate::transforms::shortcuts::unregister_presets(&app);
 
     // Update the setting
     let mut settings = settings::get_settings(&app);
@@ -393,6 +409,7 @@ pub fn change_keyboard_implementation_setting(
     // Initialize new implementation if needed (HandyKeys needs state)
     if new_impl == KeyboardImplementation::HandyKeys && initialize_handy_keys_with_rollback(&app)? {
         // Shortcuts already registered during init.
+        crate::transforms::shortcuts::register_presets(&app);
         crate::secure_input::reconcile_fallback(&app);
         return Ok(ImplementationChangeResult {
             success: true,
@@ -402,6 +419,7 @@ pub fn change_keyboard_implementation_setting(
 
     // Register all shortcuts with new implementation, resetting invalid ones
     let reset_bindings = register_all_shortcuts_for_implementation(&app, new_impl);
+    crate::transforms::shortcuts::register_presets(&app);
     crate::secure_input::reconcile_fallback(&app);
 
     // Emit event to notify frontend of the change
@@ -439,7 +457,7 @@ pub fn get_keyboard_implementation(app: AppHandle) -> String {
 // ============================================================================
 
 /// Validate a shortcut for a specific implementation
-fn validate_shortcut_for_implementation(
+pub(crate) fn validate_shortcut_for_implementation(
     raw: &str,
     implementation: KeyboardImplementation,
 ) -> Result<(), String> {
@@ -506,8 +524,8 @@ fn register_all_shortcuts_for_implementation(
             continue;
         }
 
-        // Skip post-processing shortcut when the feature is disabled
-        if id == "transcribe_with_post_process" && !current_settings.post_process_enabled {
+        // Skip shortcuts of features that are off
+        if !is_binding_enabled(id, &current_settings) {
             continue;
         }
 
@@ -908,6 +926,39 @@ pub fn change_whats_new_last_seen_version_setting(
         }),
     );
 
+    Ok(())
+}
+
+#[tauri::command]
+#[specta::specta]
+pub fn change_app_aware_style_setting(app: AppHandle, enabled: bool) -> Result<(), String> {
+    let mut settings = settings::get_settings(&app);
+    settings.app_aware_style = enabled;
+    settings::write_settings(&app, settings);
+    Ok(())
+}
+
+#[tauri::command]
+#[specta::specta]
+pub fn change_meeting_capture_system_audio_setting(
+    app: AppHandle,
+    enabled: bool,
+) -> Result<(), String> {
+    let mut settings = settings::get_settings(&app);
+    settings.meeting_capture_system_audio = enabled;
+    settings::write_settings(&app, settings);
+    Ok(())
+}
+
+#[tauri::command]
+#[specta::specta]
+pub fn change_meeting_noise_suppression_setting(
+    app: AppHandle,
+    enabled: bool,
+) -> Result<(), String> {
+    let mut settings = settings::get_settings(&app);
+    settings.meeting_noise_suppression = enabled;
+    settings::write_settings(&app, settings);
     Ok(())
 }
 
@@ -1400,6 +1451,24 @@ pub fn change_append_trailing_space_setting(app: AppHandle, enabled: bool) -> Re
 
 #[tauri::command]
 #[specta::specta]
+pub fn change_paste_when_focused_setting(app: AppHandle, enabled: bool) -> Result<(), String> {
+    let mut settings = settings::get_settings(&app);
+    settings.paste_when_focused = enabled;
+    settings::write_settings(&app, settings);
+    Ok(())
+}
+
+#[tauri::command]
+#[specta::specta]
+pub fn change_paste_wait_secs_setting(app: AppHandle, secs: u32) -> Result<(), String> {
+    let mut settings = settings::get_settings(&app);
+    settings.paste_wait_secs = secs.clamp(5, 600);
+    settings::write_settings(&app, settings);
+    Ok(())
+}
+
+#[tauri::command]
+#[specta::specta]
 pub fn change_lazy_stream_close_setting(app: AppHandle, enabled: bool) -> Result<(), String> {
     let mut settings = settings::get_settings(&app);
     settings.lazy_stream_close = enabled;
@@ -1494,6 +1563,16 @@ pub fn change_show_tray_icon_setting(app: AppHandle, enabled: bool) -> Result<()
     // Apply change immediately
     tray::set_tray_visibility(&app, enabled);
 
+    Ok(())
+}
+
+#[tauri::command]
+#[specta::specta]
+pub fn change_tray_show_meeting_timer_setting(app: AppHandle, enabled: bool) -> Result<(), String> {
+    let mut settings = settings::get_settings(&app);
+    settings.tray_show_meeting_timer = enabled;
+    settings::write_settings(&app, settings);
+    tray::refresh_tray_icon(&app);
     Ok(())
 }
 

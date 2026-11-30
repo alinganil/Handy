@@ -30,7 +30,8 @@ use log::{debug, error, info, trace, warn};
 use std::collections::HashMap;
 use std::path::PathBuf;
 use std::sync::{Arc, Mutex, MutexGuard};
-use std::time::Instant;
+use std::thread::Thread;
+use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 use tauri::image::Image;
 use tauri::menu::{CheckMenuItem, Menu, MenuItem, PredefinedMenuItem, Submenu};
 use tauri::tray::TrayIcon;
@@ -95,11 +96,31 @@ struct LanguageMenu {
 struct TrayDesired {
     icon_path: &'static str,
     menu: MenuInputs,
+    /// Text beside the icon: the meeting timer on macOS.
+    title: Option<String>,
 }
 
 struct TrayInner {
     /// Intent set by [`set_tray_state`].
     icon_state: TrayIconState,
+    /// A meeting is recording. It lights the icon but leaves the dictation
+    /// menu alone, since dictation still works during a meeting.
+    meeting: bool,
+    /// When the meeting started, in Unix seconds. Set when the meeting flag
+    /// flips, then corrected once from `MeetingManager` by the animation thread.
+    meeting_started_at: Option<i64>,
+    /// `meeting_started_at` came from `MeetingManager`.
+    meeting_start_resolved: bool,
+    /// What the mark is doing on top of the state's icon.
+    pose: Pose,
+    /// When `pose` gives way to the next one (or, at rest, the next blink).
+    pose_until: Instant,
+    /// Blinks left before the animation thread goes quiet.
+    blinks_left: u8,
+    /// The animation thread is running.
+    animating: bool,
+    /// The animation thread, to wake it early when the state changes.
+    animator: Option<Thread>,
     /// Latest computed snapshot, waiting to be (or just) applied.
     desired: Option<TrayDesired>,
     /// Icon the native tray currently shows. Only updated when `set_icon`
@@ -109,6 +130,8 @@ struct TrayInner {
     /// is derived from the same inputs and set best-effort alongside the menu;
     /// it is not tracked separately.
     applied_menu: Option<MenuInputs>,
+    /// Title the native tray currently shows. The tray starts without one.
+    applied_title: Option<Option<String>>,
     /// An apply is scheduled on the main thread.
     pending: bool,
     /// Decoded icons by resource path so the main thread never touches disk.
@@ -120,6 +143,162 @@ struct TrayInner {
     desired_seq: u64,
 }
 
+impl TrayInner {
+    /// The state the icon shows: a meeting looks like a recording.
+    fn shown_state(&self) -> TrayIconState {
+        if self.icon_state == TrayIconState::Idle && self.meeting {
+            TrayIconState::Recording
+        } else {
+            self.icon_state
+        }
+    }
+
+    /// Steps the animation if the current pose has run its time. Returns
+    /// whether the pose changed.
+    fn advance(&mut self, now: Instant) -> bool {
+        if now < self.pose_until {
+            return false;
+        }
+        let recording = self.shown_state() == TrayIconState::Recording;
+        let next = match self.pose {
+            // At rest the deadline is the next blink.
+            Pose::Rest if !recording => {
+                if self.blinks_left == 0 {
+                    return false;
+                }
+                self.blinks_left -= 1;
+                if self.shown_state() == TrayIconState::Idle {
+                    Pose::Blink(0)
+                } else {
+                    Pose::Rest
+                }
+            }
+            pose => pose.next(recording),
+        };
+        if matches!(self.pose, Pose::Sleep(_)) && next == Pose::Rest {
+            self.blinks_left = BLINKS_AFTER_RECORDING;
+        }
+        let changed = next != self.pose;
+        self.set_pose(next, now);
+        changed
+    }
+
+    fn set_pose(&mut self, pose: Pose, now: Instant) {
+        self.pose = pose;
+        self.pose_until = now + pose.hold();
+    }
+
+    /// When the animation thread should next wake, or `None` when there's
+    /// nothing left to animate and it can exit.
+    fn next_deadline(&self, now: Instant) -> Option<Instant> {
+        let pose = match self.pose {
+            Pose::Rest if self.blinks_left == 0 => None,
+            _ => Some(self.pose_until),
+        };
+        let timer = self
+            .meeting_started_at
+            .filter(|_| SHOWS_MEETING_TIMER)
+            .map(|started_at| now + until_next_second(started_at));
+        match (pose, timer) {
+            (Some(a), Some(b)) => Some(a.min(b)),
+            (a, b) => a.or(b),
+        }
+    }
+}
+
+/// What the mark is doing beyond its state's resting icon.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum Pose {
+    /// The state's own icon.
+    Rest,
+    /// Uncurling into a recording; a step of the wake frames.
+    Wake(usize),
+    /// The breathing loop; an index into `RECORDING_FRAMES`.
+    Breathe(usize),
+    /// Curling back after a recording; a step of the sleep frames.
+    Sleep(usize),
+    /// A dot blink at idle; a step of the blink frames.
+    Blink(usize),
+}
+
+impl Pose {
+    /// How long the pose holds. At rest it's the gap before the next blink.
+    fn hold(self) -> Duration {
+        match self {
+            Pose::Rest => blink_gap(),
+            Pose::Wake(_) => WAKE_STEP,
+            Pose::Breathe(_) => FRAME_INTERVAL,
+            Pose::Sleep(_) => SLEEP_STEP,
+            Pose::Blink(_) => BLINK_STEP,
+        }
+    }
+
+    /// The pose that follows this one.
+    fn next(self, recording: bool) -> Pose {
+        match (self, recording) {
+            (Pose::Wake(step), true) if step + 1 < WAKE_FRAMES => Pose::Wake(step + 1),
+            (Pose::Wake(_), true) => Pose::Breathe(0),
+            (Pose::Breathe(step), true) => Pose::Breathe((step + 1) % RECORDING_FRAMES.len()),
+            (_, true) => Pose::Wake(0),
+            (Pose::Sleep(step), false) if step + 1 < SLEEP_FRAMES => Pose::Sleep(step + 1),
+            (Pose::Blink(step), false) if step + 1 < BLINK_FRAMES => Pose::Blink(step + 1),
+            (Pose::Wake(_) | Pose::Breathe(_), false) => Pose::Sleep(0),
+            (_, false) => Pose::Rest,
+        }
+    }
+}
+
+/// Dot sizes the recording icon steps through, so it breathes.
+const RECORDING_FRAMES: [usize; 4] = [0, 1, 2, 1];
+const FRAME_INTERVAL: Duration = Duration::from_millis(350);
+/// Wake, sleep and blink frames, from `scripts/render-tray-frames.ts`.
+const WAKE_FRAMES: usize = 4;
+const SLEEP_FRAMES: usize = 4;
+const BLINK_FRAMES: usize = 2;
+const WAKE_STEP: Duration = Duration::from_millis(70);
+const SLEEP_STEP: Duration = Duration::from_millis(80);
+const BLINK_STEP: Duration = Duration::from_millis(70);
+/// Blinks after a recording ends, 20-40 s apart, before the thread exits.
+const BLINKS_AFTER_RECORDING: u8 = 2;
+const BLINK_GAP_MIN_MS: u64 = 20_000;
+const BLINK_GAP_SPREAD_MS: u64 = 20_000;
+/// `TrayIcon::set_title` puts text beside the icon only in the macOS menu bar.
+const SHOWS_MEETING_TIMER: bool = cfg!(target_os = "macos");
+
+/// A pseudo-random gap between blinks, so they don't feel mechanical.
+fn blink_gap() -> Duration {
+    let jitter = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map(|now| u64::from(now.subsec_nanos()) % BLINK_GAP_SPREAD_MS)
+        .unwrap_or(0);
+    Duration::from_millis(BLINK_GAP_MIN_MS + jitter)
+}
+
+fn unix_millis() -> i64 {
+    SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map(|now| now.as_millis() as i64)
+        .unwrap_or(0)
+}
+
+/// Time until the meeting timer next ticks over, plus a little slack so the
+/// thread wakes just after the boundary rather than just before it.
+fn until_next_second(started_at: i64) -> Duration {
+    let elapsed_ms = (unix_millis() - started_at * 1000).max(0);
+    Duration::from_millis((1000 - elapsed_ms % 1000) as u64 + 5)
+}
+
+/// `m:ss`, or `h:mm:ss` from an hour on.
+fn format_elapsed(secs: i64) -> String {
+    let secs = secs.max(0);
+    let (hours, minutes, seconds) = (secs / 3600, secs / 60 % 60, secs % 60);
+    if hours > 0 {
+        format!("{hours}:{minutes:02}:{seconds:02}")
+    } else {
+        format!("{minutes}:{seconds:02}")
+    }
+}
+
 /// Tauri managed state owning the tray's desired/applied snapshots.
 pub struct TrayState(Mutex<TrayInner>);
 
@@ -127,9 +306,18 @@ impl TrayState {
     pub fn new() -> Self {
         Self(Mutex::new(TrayInner {
             icon_state: TrayIconState::Idle,
+            meeting: false,
+            meeting_started_at: None,
+            meeting_start_resolved: false,
+            pose: Pose::Rest,
+            pose_until: Instant::now(),
+            blinks_left: 0,
+            animating: false,
+            animator: None,
             desired: None,
             applied_icon: None,
             applied_menu: None,
+            applied_title: Some(None),
             pending: false,
             icons: HashMap::new(),
             next_seq: 0,
@@ -218,7 +406,7 @@ pub fn get_icon_path(theme: AppTheme, state: TrayIconState, badge: bool) -> &'st
         return match theme {
             AppTheme::Dark => "resources/tray_idle_warning.png",
             AppTheme::Light => "resources/tray_idle_warning_dark.png",
-            AppTheme::Colored => "resources/handy_warning.png",
+            AppTheme::Colored => "resources/heed_warning.png",
         };
     }
     match (theme, state) {
@@ -230,8 +418,8 @@ pub fn get_icon_path(theme: AppTheme, state: TrayIconState, badge: bool) -> &'st
         (AppTheme::Light, TrayIconState::Idle) => "resources/tray_idle_dark.png",
         (AppTheme::Light, TrayIconState::Recording) => "resources/tray_recording_dark.png",
         (AppTheme::Light, TrayIconState::Transcribing) => "resources/tray_transcribing_dark.png",
-        // Colored theme uses pink icons (for Linux)
-        (AppTheme::Colored, TrayIconState::Idle) => "resources/handy.png",
+        // Colored theme uses the ink tile icons (for Linux)
+        (AppTheme::Colored, TrayIconState::Idle) => "resources/heed.png",
         (AppTheme::Colored, TrayIconState::Recording) => "resources/recording.png",
         (AppTheme::Colored, TrayIconState::Transcribing) => "resources/transcribing.png",
     }
@@ -240,6 +428,216 @@ pub fn get_icon_path(theme: AppTheme, state: TrayIconState, badge: bool) -> &'st
 /// Sets the recording state shown by the tray (icon + Cancel/model menu).
 pub fn set_tray_state(app: &AppHandle, state: TrayIconState) {
     sync_tray_with(app, |inner| inner.icon_state = state);
+}
+
+/// Shows a meeting recording in the tray icon, with a timer beside it.
+pub fn set_meeting_recording(app: &AppHandle, recording: bool) {
+    let flipped_at = unix_millis() / 1000;
+    sync_tray_with(app, |inner| {
+        if recording && !inner.meeting {
+            inner.meeting_started_at = Some(flipped_at);
+            inner.meeting_start_resolved = false;
+        } else if !recording {
+            inner.meeting_started_at = None;
+        }
+        inner.meeting = recording;
+    });
+}
+
+/// The icon for `pose` laid over the state's own icon.
+fn posed_icon_path(theme: AppTheme, shown: TrayIconState, pose: Pose, badge: bool) -> &'static str {
+    let recording = shown == TrayIconState::Recording;
+    match pose {
+        Pose::Wake(step) if recording => motion_icon_path(&theme, Motion::Wake, step),
+        Pose::Breathe(frame) if recording => recording_icon_path(&theme, frame),
+        Pose::Sleep(step) if !recording => motion_icon_path(&theme, Motion::Sleep, step),
+        Pose::Blink(step) if shown == TrayIconState::Idle && !badge => {
+            motion_icon_path(&theme, Motion::Blink, step)
+        }
+        _ if recording => recording_icon_path(&theme, 0),
+        _ => get_icon_path(theme, shown, badge),
+    }
+}
+
+#[derive(Clone, Copy, Debug)]
+enum Motion {
+    Wake,
+    Sleep,
+    Blink,
+}
+
+/// A wake, sleep or blink frame. Wake and sleep paths contain "recording", so
+/// they keep their color; blink frames are template images like the idle icon.
+fn motion_icon_path(theme: &AppTheme, motion: Motion, step: usize) -> &'static str {
+    const WAKE: [[&str; WAKE_FRAMES]; 3] = [
+        [
+            "resources/tray_recording_wake_1.png",
+            "resources/tray_recording_wake_2.png",
+            "resources/tray_recording_wake_3.png",
+            "resources/tray_recording_wake_4.png",
+        ],
+        [
+            "resources/tray_recording_wake_1_dark.png",
+            "resources/tray_recording_wake_2_dark.png",
+            "resources/tray_recording_wake_3_dark.png",
+            "resources/tray_recording_wake_4_dark.png",
+        ],
+        [
+            "resources/recording_wake_1.png",
+            "resources/recording_wake_2.png",
+            "resources/recording_wake_3.png",
+            "resources/recording_wake_4.png",
+        ],
+    ];
+    const SLEEP: [[&str; SLEEP_FRAMES]; 3] = [
+        [
+            "resources/tray_recording_sleep_1.png",
+            "resources/tray_recording_sleep_2.png",
+            "resources/tray_recording_sleep_3.png",
+            "resources/tray_recording_sleep_4.png",
+        ],
+        [
+            "resources/tray_recording_sleep_1_dark.png",
+            "resources/tray_recording_sleep_2_dark.png",
+            "resources/tray_recording_sleep_3_dark.png",
+            "resources/tray_recording_sleep_4_dark.png",
+        ],
+        [
+            "resources/recording_sleep_1.png",
+            "resources/recording_sleep_2.png",
+            "resources/recording_sleep_3.png",
+            "resources/recording_sleep_4.png",
+        ],
+    ];
+    const BLINK: [[&str; BLINK_FRAMES]; 3] = [
+        [
+            "resources/tray_idle_blink_1.png",
+            "resources/tray_idle_blink_2.png",
+        ],
+        [
+            "resources/tray_idle_blink_1_dark.png",
+            "resources/tray_idle_blink_2_dark.png",
+        ],
+        ["resources/heed_blink_1.png", "resources/heed_blink_2.png"],
+    ];
+    let row = match theme {
+        AppTheme::Dark => 0,
+        AppTheme::Light => 1,
+        AppTheme::Colored => 2,
+    };
+    let frames: &[&'static str] = match motion {
+        Motion::Wake => &WAKE[row],
+        Motion::Sleep => &SLEEP[row],
+        Motion::Blink => &BLINK[row],
+    };
+    frames[step.min(frames.len() - 1)]
+}
+
+/// The recording icon for `frame` of the breathing animation.
+fn recording_icon_path(theme: &AppTheme, frame: usize) -> &'static str {
+    match (theme, RECORDING_FRAMES[frame % RECORDING_FRAMES.len()]) {
+        (AppTheme::Dark, 0) => "resources/tray_recording.png",
+        (AppTheme::Dark, 1) => "resources/tray_recording_1.png",
+        (AppTheme::Dark, _) => "resources/tray_recording_2.png",
+        (AppTheme::Light, 0) => "resources/tray_recording_dark.png",
+        (AppTheme::Light, 1) => "resources/tray_recording_1_dark.png",
+        (AppTheme::Light, _) => "resources/tray_recording_2_dark.png",
+        (AppTheme::Colored, 0) => "resources/recording.png",
+        (AppTheme::Colored, 1) => "resources/recording_1.png",
+        (AppTheme::Colored, _) => "resources/recording_2.png",
+    }
+}
+
+/// Runs the tray animation: wake, breathing, sleep, the meeting timer and a
+/// couple of blinks afterwards. One thread at most, started on demand; it
+/// exits once nothing is left to animate, so an idle app has no thread.
+fn ensure_animation(app: &AppHandle) {
+    let Some(state) = app.try_state::<TrayState>() else {
+        return;
+    };
+    {
+        let mut inner = state.lock();
+        if inner.animating {
+            // It may be parked until a far-off blink; let it re-plan.
+            if let Some(thread) = &inner.animator {
+                thread.unpark();
+            }
+            return;
+        }
+        inner.animating = true;
+    }
+    let ticker = app.clone();
+    match std::thread::Builder::new()
+        .name("tray-animation".into())
+        .spawn(move || run_animation(&ticker))
+    {
+        Ok(handle) => {
+            let mut inner = state.lock();
+            if inner.animating {
+                inner.animator = Some(handle.thread().clone());
+            }
+        }
+        Err(err) => {
+            error!("Failed to start the tray animation: {err}");
+            state.lock().animating = false;
+        }
+    }
+}
+
+fn run_animation(app: &AppHandle) {
+    let Some(state) = app.try_state::<TrayState>() else {
+        return;
+    };
+    let mut timer_secs: Option<i64> = None;
+    loop {
+        let (deadline, resolve_start) = {
+            let mut inner = state.lock();
+            let Some(deadline) = inner.next_deadline(Instant::now()) else {
+                inner.animating = false;
+                inner.animator = None;
+                return;
+            };
+            let resolve = SHOWS_MEETING_TIMER && inner.meeting && !inner.meeting_start_resolved;
+            (deadline, resolve)
+        };
+        if resolve_start {
+            resolve_meeting_start(app);
+        }
+
+        // Woken early by `ensure_animation` when the state changes.
+        std::thread::park_timeout(deadline.saturating_duration_since(Instant::now()));
+
+        let (changed, started_at) = {
+            let mut inner = state.lock();
+            (inner.advance(Instant::now()), inner.meeting_started_at)
+        };
+        let secs = started_at.map(|started_at| unix_millis() / 1000 - started_at);
+        let ticked = secs != timer_secs;
+        timer_secs = secs;
+        if changed || (ticked && SHOWS_MEETING_TIMER) {
+            sync_tray(app);
+        }
+    }
+}
+
+/// Takes the meeting's own start time, so the timer matches the meeting view.
+/// Called from the animation thread: `MeetingManager` holds its lock while it
+/// flips the tray's meeting flag, so this must not run inside that call.
+fn resolve_meeting_start(app: &AppHandle) {
+    let started_at = app
+        .try_state::<Arc<crate::meetings::MeetingManager>>()
+        .and_then(|meetings| meetings.active_meeting())
+        .map(|meeting| meeting.started_at);
+    let Some(state) = app.try_state::<TrayState>() else {
+        return;
+    };
+    let mut inner = state.lock();
+    if inner.meeting {
+        inner.meeting_start_resolved = true;
+        if started_at.is_some() {
+            inner.meeting_started_at = started_at;
+        }
+    }
 }
 
 /// Whether a dictation is recording, transcribing or delivering. Every start,
@@ -286,11 +684,29 @@ fn sync_tray_with(app: &AppHandle, update: impl FnOnce(&mut TrayInner)) {
 
     // Record intent and claim a sequence number in one critical section, so
     // sequence order == the order in which state changes were requested.
-    let (seq, icon_state) = {
+    let (seq, icon_state, shown, pose, meeting_started_at, animate) = {
         let mut inner = state.lock();
+        let was_recording = inner.shown_state() == TrayIconState::Recording;
         update(&mut inner);
+        let recording = inner.shown_state() == TrayIconState::Recording;
+        if recording != was_recording {
+            let pose = if recording {
+                Pose::Wake(0)
+            } else {
+                Pose::Sleep(0)
+            };
+            inner.blinks_left = 0;
+            inner.set_pose(pose, Instant::now());
+        }
         inner.next_seq += 1;
-        (inner.next_seq, inner.icon_state)
+        (
+            inner.next_seq,
+            inner.icon_state,
+            inner.shown_state(),
+            inner.pose,
+            inner.meeting_started_at,
+            recording != was_recording || (inner.pose != Pose::Rest && !inner.animating),
+        )
     };
 
     // Tray not built yet (early secure-input monitor callbacks). The intent
@@ -299,7 +715,10 @@ fn sync_tray_with(app: &AppHandle, update: impl FnOnce(&mut TrayInner)) {
         return;
     }
 
-    let desired = compute_desired(app, icon_state);
+    let desired = compute_desired(app, icon_state, shown, pose, meeting_started_at);
+    if animate {
+        ensure_animation(app);
+    }
 
     // Decode the icon off the main thread, once per path, outside the lock.
     let needs_icon = !state.lock().icons.contains_key(desired.icon_path);
@@ -346,7 +765,13 @@ fn sync_tray_with(app: &AppHandle, update: impl FnOnce(&mut TrayInner)) {
     }
 }
 
-fn compute_desired(app: &AppHandle, icon_state: TrayIconState) -> TrayDesired {
+fn compute_desired(
+    app: &AppHandle,
+    icon_state: TrayIconState,
+    shown: TrayIconState,
+    pose: Pose,
+    meeting_started_at: Option<i64>,
+) -> TrayDesired {
     let settings = settings::get_settings(app);
     let theme = get_current_theme(app);
     let secure_input = crate::secure_input::tray_warning_active(app);
@@ -381,8 +806,13 @@ fn compute_desired(app: &AppHandle, icon_state: TrayIconState) -> TrayDesired {
             })
     };
 
+    let title = meeting_started_at
+        .filter(|_| SHOWS_MEETING_TIMER && settings.tray_show_meeting_timer)
+        .map(|started_at| format_elapsed(unix_millis() / 1000 - started_at));
+
     TrayDesired {
-        icon_path: get_icon_path(theme, icon_state, badge),
+        icon_path: posed_icon_path(theme, shown, pose, badge),
+        title,
         menu: MenuInputs {
             busy: icon_state.is_busy(),
             models_locked,
@@ -531,7 +961,7 @@ fn apply_on_main(app: &AppHandle) {
     };
 
     let started = Instant::now();
-    let (desired, icon, icon_changed, menu_changed) = {
+    let (desired, icon, icon_changed, menu_changed, title_changed) = {
         let mut inner = state.lock();
         inner.pending = false;
         let Some(desired) = inner.desired.clone() else {
@@ -539,12 +969,13 @@ fn apply_on_main(app: &AppHandle) {
         };
         let icon_changed = inner.applied_icon != Some(desired.icon_path);
         let menu_changed = inner.applied_menu.as_ref() != Some(&desired.menu);
-        if !icon_changed && !menu_changed {
+        let title_changed = inner.applied_title.as_ref() != Some(&desired.title);
+        if !icon_changed && !menu_changed && !title_changed {
             trace!("tray apply: nothing changed");
             return;
         }
         let icon = inner.icons.get(desired.icon_path).cloned();
-        (desired, icon, icon_changed, menu_changed)
+        (desired, icon, icon_changed, menu_changed, title_changed)
     };
 
     // Each part is recorded as applied only if its native call succeeded, so a
@@ -553,7 +984,11 @@ fn apply_on_main(app: &AppHandle) {
     let mut icon_ok = false;
     if icon_changed {
         match icon {
-            Some(image) => match tray.set_icon_with_as_template(Some(image), true) {
+            // Recording keeps its color (the dot); everything else follows
+            // the menu bar as a template image.
+            Some(image) => match tray
+                .set_icon_with_as_template(Some(image), !desired.icon_path.contains("recording"))
+            {
                 Ok(()) => icon_ok = true,
                 Err(err) => error!("Failed to update tray icon '{}': {err}", desired.icon_path),
             },
@@ -582,10 +1017,21 @@ fn apply_on_main(app: &AppHandle) {
         }
     }
 
+    let mut title_ok = false;
+    if title_changed {
+        match tray.set_title(desired.title.as_deref()) {
+            Ok(()) => title_ok = true,
+            Err(err) => error!("Failed to set tray title: {err}"),
+        }
+    }
+
     {
         let mut inner = state.lock();
         if icon_ok {
             inner.applied_icon = Some(desired.icon_path);
+        }
+        if title_ok {
+            inner.applied_title = Some(desired.title.clone());
         }
         if menu_ok {
             inner.applied_menu = Some(desired.menu.clone());
@@ -616,9 +1062,9 @@ pub fn tray_tooltip() -> String {
 
 fn version_label() -> String {
     if cfg!(debug_assertions) {
-        format!("Handy v{} (Dev)", env!("CARGO_PKG_VERSION"))
+        format!("Heed v{} (Dev)", env!("CARGO_PKG_VERSION"))
     } else {
-        format!("Handy v{}", env!("CARGO_PKG_VERSION"))
+        format!("Heed v{}", env!("CARGO_PKG_VERSION"))
     }
 }
 
@@ -689,6 +1135,13 @@ fn build_menu(app: &AppHandle, inputs: &MenuInputs) -> tauri::Result<(Menu<tauri
         true,
         None::<&str>,
     )?;
+    let paste_last_transcript_i = MenuItem::with_id(
+        app,
+        "paste_last_transcript",
+        &strings.paste_last_transcript,
+        true,
+        None::<&str>,
+    )?;
     let quit_i = MenuItem::with_id(app, "quit", &strings.quit, true, quit_accelerator)?;
     let separator = || PredefinedMenuItem::separator(app);
 
@@ -702,6 +1155,7 @@ fn build_menu(app: &AppHandle, inputs: &MenuInputs) -> tauri::Result<(Menu<tauri
                 &cancel_i,
                 &separator()?,
                 &copy_last_transcript_i,
+                &paste_last_transcript_i,
                 &separator()?,
                 &settings_i,
                 &check_updates_i,
@@ -741,6 +1195,7 @@ fn build_menu(app: &AppHandle, inputs: &MenuInputs) -> tauri::Result<(Menu<tauri
                 &version_i,
                 &separator()?,
                 &copy_last_transcript_i,
+                &paste_last_transcript_i,
                 &separator()?,
                 &model_submenu,
                 &unload_model_i,
@@ -751,9 +1206,10 @@ fn build_menu(app: &AppHandle, inputs: &MenuInputs) -> tauri::Result<(Menu<tauri
                 &quit_i,
             ],
         )?;
-        // Right below the model submenu: version, separator, copy, separator, model.
+        // Right below the model submenu: version, separator, copy, paste,
+        // separator, model.
         if let Some(language) = &inputs.language {
-            menu.insert(&language_submenu(app, &strings, language)?, 5)?;
+            menu.insert(&language_submenu(app, &strings, language)?, 6)?;
         }
         menu
     };
@@ -829,28 +1285,36 @@ pub fn recreate_tray_icon(app: &AppHandle) {
     }
 }
 
-pub fn copy_last_transcript(app: &AppHandle) {
+/// The latest dictation's text, post-processed if it was, unless it is empty.
+pub fn last_transcript(app: &AppHandle) -> Option<String> {
     let history_manager = app.state::<Arc<HistoryManager>>();
     let entry = match history_manager.get_latest_completed_entry() {
         Ok(Some(entry)) => entry,
         Ok(None) => {
-            warn!("No completed transcription history entries available for tray copy.");
-            return;
+            warn!("No completed transcription history entries available.");
+            return None;
         }
         Err(err) => {
             error!(
                 "Failed to fetch last completed transcription entry: {}",
                 err
             );
-            return;
+            return None;
         }
     };
 
     let text = last_transcript_text(&entry);
     if text.trim().is_empty() {
-        warn!("Last completed transcription is empty; skipping tray copy.");
-        return;
+        warn!("Last completed transcription is empty.");
+        return None;
     }
+    Some(text.to_string())
+}
+
+pub fn copy_last_transcript(app: &AppHandle) {
+    let Some(text) = last_transcript(app) else {
+        return;
+    };
 
     if let Err(err) = app.clipboard().write_text(text) {
         error!("Failed to copy last transcript to clipboard: {}", err);
@@ -863,12 +1327,15 @@ pub fn copy_last_transcript(app: &AppHandle) {
 #[cfg(test)]
 mod tests {
     use super::{
-        get_icon_path, language_menu, last_transcript_text, load_tray_icon, AppTheme, MenuInputs,
-        TrayDesired, TrayIconState,
+        format_elapsed, get_icon_path, language_menu, last_transcript_text, load_tray_icon,
+        motion_icon_path, posed_icon_path, recording_icon_path, AppTheme, MenuInputs, Motion, Pose,
+        TrayDesired, TrayIconState, TrayState, BLINKS_AFTER_RECORDING, BLINK_FRAMES,
+        RECORDING_FRAMES, SLEEP_FRAMES, WAKE_FRAMES,
     };
     use crate::managers::history::HistoryEntry;
     use crate::managers::model::{ModelInfo, ModelSource};
     use crate::settings::{get_default_settings, AppSettings};
+    use std::time::{Duration, Instant};
 
     fn codes(list: &str) -> Vec<String> {
         list.split_whitespace().map(String::from).collect()
@@ -974,6 +1441,8 @@ mod tests {
             source_name: None,
             language: None,
             language_source: None,
+            app_id: None,
+            app_name: None,
         }
     }
 
@@ -1023,10 +1492,12 @@ mod tests {
         let recording = TrayDesired {
             icon_path: "resources/tray_recording.png",
             menu: inputs(TrayIconState::Recording.is_busy()),
+            title: None,
         };
         let transcribing = TrayDesired {
             icon_path: "resources/tray_transcribing.png",
             menu: inputs(TrayIconState::Transcribing.is_busy()),
+            title: None,
         };
         assert_ne!(recording.icon_path, transcribing.icon_path);
         assert_eq!(recording.menu, transcribing.menu);
@@ -1047,6 +1518,147 @@ mod tests {
                 get_icon_path(theme, TrayIconState::Recording, false)
             );
         }
+    }
+
+    #[test]
+    fn every_recording_frame_exists() {
+        let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));
+        for theme in [AppTheme::Dark, AppTheme::Light, AppTheme::Colored] {
+            for frame in 0..RECORDING_FRAMES.len() {
+                let path = recording_icon_path(&theme, frame);
+                assert!(root.join(path).is_file(), "{path} is missing");
+            }
+        }
+    }
+
+    #[test]
+    fn every_motion_frame_exists_and_only_blinks_are_templates() {
+        let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));
+        for theme in [AppTheme::Dark, AppTheme::Light, AppTheme::Colored] {
+            for (motion, count) in [
+                (Motion::Wake, WAKE_FRAMES),
+                (Motion::Sleep, SLEEP_FRAMES),
+                (Motion::Blink, BLINK_FRAMES),
+            ] {
+                let mut seen = Vec::new();
+                for step in 0..count {
+                    let path = motion_icon_path(&theme, motion, step);
+                    assert!(root.join(path).is_file(), "{path} is missing");
+                    // The applier keeps colour for paths containing "recording".
+                    assert_eq!(
+                        path.contains("recording"),
+                        !matches!(motion, Motion::Blink),
+                        "{path}"
+                    );
+                    assert!(!seen.contains(&path), "{path} repeats");
+                    seen.push(path);
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn poses_map_to_their_state() {
+        let theme = || AppTheme::Dark;
+        let rec = TrayIconState::Recording;
+        let idle = TrayIconState::Idle;
+        assert_eq!(
+            posed_icon_path(theme(), rec, Pose::Wake(0), false),
+            "resources/tray_recording_wake_1.png"
+        );
+        assert_eq!(
+            posed_icon_path(theme(), rec, Pose::Breathe(2), false),
+            recording_icon_path(&theme(), 2)
+        );
+        assert_eq!(
+            posed_icon_path(theme(), idle, Pose::Sleep(3), true),
+            "resources/tray_recording_sleep_4.png"
+        );
+        // A blink never hides the warning badge.
+        assert_eq!(
+            posed_icon_path(theme(), idle, Pose::Blink(0), true),
+            get_icon_path(theme(), idle, true)
+        );
+        // A stale pose falls back to the state's own icon.
+        assert_eq!(
+            posed_icon_path(theme(), idle, Pose::Breathe(1), false),
+            get_icon_path(theme(), idle, false)
+        );
+        assert_eq!(
+            posed_icon_path(theme(), rec, Pose::Sleep(0), false),
+            recording_icon_path(&theme(), 0)
+        );
+    }
+
+    #[test]
+    fn wake_hands_over_to_breathing_and_sleep_to_blinks() {
+        let state = TrayState::new();
+        let mut inner = state.lock();
+        let mut now = Instant::now();
+        inner.icon_state = TrayIconState::Recording;
+        inner.set_pose(Pose::Wake(0), now);
+
+        let mut poses = Vec::new();
+        for _ in 0..WAKE_FRAMES + 1 {
+            now = inner.pose_until;
+            assert!(inner.advance(now));
+            poses.push(inner.pose);
+        }
+        assert_eq!(
+            poses,
+            [
+                Pose::Wake(1),
+                Pose::Wake(2),
+                Pose::Wake(3),
+                Pose::Breathe(0),
+                Pose::Breathe(1)
+            ]
+        );
+        // Not due yet: nothing moves.
+        assert!(!inner.advance(now));
+
+        inner.icon_state = TrayIconState::Idle;
+        inner.set_pose(Pose::Sleep(0), now);
+        for _ in 0..SLEEP_FRAMES {
+            now = inner.pose_until;
+            inner.advance(now);
+        }
+        assert_eq!(inner.pose, Pose::Rest);
+        assert_eq!(inner.blinks_left, BLINKS_AFTER_RECORDING);
+        let gap = inner.pose_until - now;
+        assert!(gap >= Duration::from_secs(20) && gap < Duration::from_secs(40));
+
+        // Each blink runs its frames, then rests until the next one.
+        for _ in 0..BLINKS_AFTER_RECORDING {
+            now = inner.pose_until;
+            assert!(inner.advance(now));
+            assert_eq!(inner.pose, Pose::Blink(0));
+            for _ in 0..BLINK_FRAMES {
+                now = inner.pose_until;
+                inner.advance(now);
+            }
+            assert_eq!(inner.pose, Pose::Rest);
+        }
+        // Then the thread has nothing left to do.
+        assert_eq!(inner.next_deadline(now), None);
+    }
+
+    #[test]
+    fn recording_mid_sleep_wakes_again() {
+        assert_eq!(Pose::Sleep(1).next(true), Pose::Wake(0));
+        assert_eq!(Pose::Breathe(3).next(false), Pose::Sleep(0));
+        assert_eq!(Pose::Blink(0).next(true), Pose::Wake(0));
+    }
+
+    #[test]
+    fn meeting_timer_format() {
+        assert_eq!(format_elapsed(0), "0:00");
+        assert_eq!(format_elapsed(9), "0:09");
+        assert_eq!(format_elapsed(605), "10:05");
+        assert_eq!(format_elapsed(3599), "59:59");
+        assert_eq!(format_elapsed(3600), "1:00:00");
+        assert_eq!(format_elapsed(36_061), "10:01:01");
+        assert_eq!(format_elapsed(-3), "0:00");
     }
 
     #[test]

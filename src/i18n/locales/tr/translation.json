@@ -3,6 +3,7 @@
     "settings": "Ayarlar...",
     "checkUpdates": "Güncellemeleri Kontrol Et...",
     "copyLastTranscript": "Son Transkripti Kopyala",
+    "pasteLastTranscript": "Son Transkripti Yapıştır",
     "unloadModel": "Modeli Boşalt",
     "model": "Model",
     "quit": "Çıkış",
@@ -14,18 +15,35 @@
   },
   "sidebar": {
     "general": "Genel",
+    "meetings": "Meetings",
+    "tasks": "Tasks",
     "models": "Modeller",
     "advanced": "Gelişmiş",
     "postProcessing": "Son İşlem",
     "history": "Geçmiş",
     "debug": "Hata Ayıklama",
-    "about": "Hakkında"
+    "about": "Hakkında",
+    "settingsGroup": "Settings",
+    "home": "Home",
+    "dictionary": "Dictionary",
+    "search": "Search",
+    "setup": {
+      "title": "Heed'i kurun",
+      "progress": "{{total}} adımdan {{done}} tamam",
+      "dictate": "Bir kez dikte edin",
+      "dictionary": "Bir kelime ekleyin",
+      "meeting": "Bir toplantı kaydedin",
+      "cleanup": "Yapay zekâ düzenlemesini kurun"
+    },
+    "snippets": "Kısayol metinler",
+    "style": "Üslup",
+    "transforms": "Dönüşümler"
   },
   "onboarding": {
     "customModelDescription": "Resmi olarak desteklenmiyor",
     "migration": {
       "title": "Modellerinizin güncellenmesi gerekiyor",
-      "description": "Handy artık daha yeni bir model türü kullanıyor. Transkripsiyona devam etmek için yeni sürümü indirin. Eski sürümler kaldırılacak.",
+      "description": "Heed artık daha yeni bir model türü kullanıyor. Transkripsiyona devam etmek için yeni sürümü indirin. Eski sürümler kaldırılacak.",
       "replaces": "{{name}} yerine geçer",
       "oldFormat": "Eski format",
       "failed": "İndirme başarısız oldu",
@@ -62,11 +80,11 @@
     "permissions": {
       "microphone": {
         "name": "Mikrofon",
-        "why": "Handy sizi duyabilsin diye. Ses bu bilgisayarda metne dönüştürülür, hiçbir yere yüklenmez."
+        "why": "Heed sizi duyabilsin diye. Ses bu bilgisayarda metne dönüştürülür, hiçbir yere yüklenmez."
       },
       "accessibility": {
         "name": "Erişilebilirlik",
-        "why": "Kısayolunuz her uygulamada çalışsın ve Handy metni imlecinizin bulunduğu yere yazabilsin diye."
+        "why": "Kısayolunuz her uygulamada çalışsın ve Heed metni imlecinizin bulunduğu yere yazabilsin diye."
       },
       "errors": {
         "checkFailed": "İzinler kontrol edilemedi. Lütfen tekrar deneyin.",
@@ -80,12 +98,12 @@
       "openSettings": "Ayarları aç",
       "allowed": "İzin verildi",
       "waiting": "Bekleniyor",
-      "turnOnMac": "Sistem Ayarları'nda Handy'yi açın, sonra buraya dönün.",
+      "turnOnMac": "Sistem Ayarları'nda Heed'yi açın, sonra buraya dönün.",
       "turnOnWindows": "Windows Ayarları'nda mikrofon erişimini açın, sonra buraya dönün.",
       "hintBoth": "Devam etmek için ikisine de izin verin",
       "hintMicrophone": "Devam etmek için mikrofona izin verin",
       "welcomeBack": "Tekrar hoş geldiniz. Kaldığınız yerden devam ediyoruz.",
-      "relaunch": "Bundan sonra kısayol yanıt vermiyor mu? <relaunch>Handy'yi yeniden başlatın</relaunch>, doğrudan buraya döneceksiniz."
+      "relaunch": "Bundan sonra kısayol yanıt vermiyor mu? <relaunch>Heed'yi yeniden başlatın</relaunch>, doğrudan buraya döneceksiniz."
     },
     "shell": {
       "back": "Geri",
@@ -96,11 +114,11 @@
       "title": "Yazmak yerine konuşun, her uygulamada",
       "subtitle": "Konuşacağınız dilleri seçin",
       "languagesLabel": "Diller",
-      "noMatch": "“{{query}}” ile eşleşen dil yok. Handy'nin modelleri yaklaşık 100 dili kapsıyor; daha fazlası ayarlarda.",
+      "noMatch": "“{{query}}” ile eşleşen dil yok. Heed'nin modelleri yaklaşık 100 dili kapsıyor; daha fazlası ayarlarda.",
       "appLanguage": "Uygulama dili",
       "menusIn": "Menüler <b>{{language}}</b> dilinde",
       "chinese": {
-        "question": "{{languages}} konuşuyorsunuz. Handy hangi karakterleri yazsın?",
+        "question": "{{languages}} konuşuyorsunuz. Heed hangi karakterleri yazsın?",
         "label": "Çince karakterler",
         "zh-Hans": "Basitleştirilmiş",
         "zh-Hant": "Tayvan",
@@ -170,7 +188,7 @@
     },
     "try": {
       "title": "Bir deneyin!",
-      "subtitle": "Handy köşede, size yol göstermek için hazır",
+      "subtitle": "Heed köşede, size yol göstermek için hazır",
       "noteLabel": "Not",
       "placeholder": "Yeni not",
       "hold": "<keys/> tuşlarını basılı tutun ve konuşun.",
@@ -198,14 +216,14 @@
     },
     "done": {
       "title": "Hazırsınız",
-      "subMac": "Handy artık menü çubuğunuzda. Konuşmak için herhangi bir uygulamada <keys/> tuşlarını basılı tutun veya dokunun.",
-      "subTray": "Handy artık sistem tepsinizde. Konuşmak için herhangi bir uygulamada <keys/> tuşlarını basılı tutun veya dokunun.",
+      "subMac": "Heed artık menü çubuğunuzda. Konuşmak için herhangi bir uygulamada <keys/> tuşlarını basılı tutun veya dokunun.",
+      "subTray": "Heed artık sistem tepsinizde. Konuşmak için herhangi bir uygulamada <keys/> tuşlarını basılı tutun veya dokunun.",
       "hint": "Bunları daha sonra Ayarlar'dan değiştirebilirsiniz",
       "highFiveLabel": "Çak bir beşlik",
-      "atLogin": "Oturum açtığımda Handy'yi başlat",
+      "atLogin": "Oturum açtığımda Heed'yi başlat",
       "finish": "Bitti",
       "panel": {
-        "name": "Handy",
+        "name": "Heed",
         "ready": "Hazır",
         "languages": "Diller",
         "model": "Konuşma modeli",
@@ -217,6 +235,24 @@
     "linux": {
       "tryIt": "Çalışmıyor mu? <guide>Linux kurulum rehberi</guide>",
       "done": "Diğer uygulamalarda çalışmıyor mu? <guide>Linux kurulum rehberi</guide>"
+    },
+    "intro": {
+      "title": "Haydi <em>Heed</em>'i kuralım",
+      "subtitle": "Birkaç dakika içinde, her uygulamada yazmak yerine konuşabilirsiniz. Sesiniz bu bilgisayarda kalır.",
+      "start": "Kur"
+    },
+    "goals": {
+      "title": "What will you use Heed for?",
+      "subtitle": "Pick any. Heed writes the way each one needs.",
+      "hint": "You can skip this.",
+      "skip": "Skip",
+      "options": {
+        "email": "Writing email",
+        "chat": "Messages and chat",
+        "notes": "Notes and documents",
+        "code": "Code and terminals",
+        "meetings": "Meeting notes"
+      }
     }
   },
   "modelTable": {
@@ -321,7 +357,26 @@
     "modelUnloaded": "Model Boşaltıldı",
     "noModelDownloadRequired": "Model Yok – İndirme Gerekli",
     "downloadSpeed": "{{speed}} MB/s",
-    "lockedWhileTranscribing": "Geçmiş'teki yazıya dökme bitince modeli değiştirebilirsiniz."
+    "lockedWhileTranscribing": "Geçmiş'teki yazıya dökme bitince modeli değiştirebilirsiniz.",
+    "title": "Konuşma modeli",
+    "downloaded": "İndirilenler",
+    "available": "Mevcut",
+    "inUse": "Kullanımda",
+    "use": "Kullan",
+    "noneDownloaded": "Henüz indirilmiş model yok",
+    "manage": "Modelleri yönet",
+    "downloadModel": "{{name}} indir",
+    "chooseModel": "Bir model seçin",
+    "languageCount": "Dil sayısı: {{n}}",
+    "hint": {
+      "fast": "Hızlı",
+      "balanced": "Dengeli",
+      "slower": "Daha yavaş",
+      "veryAccurate": "Çok doğru",
+      "accurate": "Doğru",
+      "lessAccurate": "Daha az doğru"
+    },
+    "online": "Çevrimiçi"
   },
   "settings": {
     "modelSettings": {
@@ -330,7 +385,7 @@
     "general": {
       "title": "Genel",
       "shortcut": {
-        "title": "Handy Kısayolları",
+        "title": "Heed Kısayolları",
         "description": "Sesle yazma kaydını başlatmak için klavye kısayollarını yapılandırın",
         "loading": "Kısayollar yükleniyor...",
         "none": "Kısayol yapılandırılmadı",
@@ -348,6 +403,10 @@
           "transcribe_with_post_process": {
             "name": "Son İşlem Kısayolu",
             "description": "İsteğe bağlı: Transkripsiyonunuza her zaman yapay zekâ ile son işlem uygulayan özel bir kısayol tuşu."
+          },
+          "paste_last_transcript": {
+            "name": "Son Transkripti Yapıştır",
+            "description": "Son transkriptinizi etkin uygulamaya yapıştırır."
           }
         },
         "errors": {
@@ -372,7 +431,7 @@
       },
       "preferredLanguages": {
         "title": "Tercih Edilen Diller",
-        "description": "Konuştuğunuz diller. Handy bunları model önermek için kullanır.",
+        "description": "Konuştuğunuz diller. Heed bunları model önermek için kullanır.",
         "noMatch": "“{{query}}” ile eşleşen dil yok",
         "weak": "Henüz hiçbir model {{languages}} dilini iyi tanımıyor."
       },
@@ -389,6 +448,10 @@
           "push_to_talk": "Kısayolu basılı tuttuğunuz sürece kaydeder",
           "toggle": "Kaydı başlatmak için kısayola dokunun, durdurmak için tekrar dokunun"
         }
+      },
+      "meetingTimer": {
+        "label": "Menü çubuğunda toplantı sayacı",
+        "description": "Bir toplantının ne kadar süredir kaydedildiğini menü çubuğu simgesinin yanında gösterir."
       }
     },
     "models": {
@@ -399,17 +462,17 @@
         "fits": "Dilleriniz için",
         "untested": "Test edilmemiş"
       },
-      "untestedNote": "Handy ile test edilmedi. Daha yavaş olabilir veya daha fazla hata yapabilir.",
+      "untestedNote": "Heed ile test edilmedi. Daha yavaş olabilir veya daha fazla hata yapabilir.",
       "untestedHidden_one": "{{count}} model daha yazdırma için ayarlanmamış. Bulmak için arama yapın.",
       "untestedHidden_other": "{{count}} model daha yazdırma için ayarlanmamış. Bulmak için arama yapın.",
-      "emptyYours": "Henüz model yok. Aşağıdan birini seçin: iner, sonra Handy onu kullanır.",
+      "emptyYours": "Henüz model yok. Aşağıdan birini seçin: iner, sonra Heed onu kullanır.",
       "showMore": "{{count}} tane daha göster",
       "showFewer": "Daha az göster",
       "download": "İndir ve kullan",
       "downloadingThenUse": "{{total}} içinden %{{percent}}, sonra geçilir",
       "loading": "Yükleniyor…",
       "deleteAsk": "{{name}} silinsin mi? {{size}} yer açılır.",
-      "deleteAskActive": "{{name}} silinsin mi? Başka bir model seçene kadar Handy transkripsiyon yapamaz.",
+      "deleteAskActive": "{{name}} silinsin mi? Başka bir model seçene kadar Heed transkripsiyon yapamaz.",
       "cancel": "İptal",
       "deleteModel": "{{name}} modelini sil",
       "cancelDownload": "{{name}} indirmesini durdur",
@@ -423,14 +486,54 @@
         "marks": "? henüz ölçülmedi. — o dili duymaz."
       },
       "retiredNotice": {
-        "title": "Eski modeller artık Handy ile çalışmıyor",
+        "title": "Eski modeller artık Heed ile çalışmıyor",
         "description": "Bilgisayarınızda {{size}} yer kaplıyorlar.",
         "delete": "Modelleri sil",
         "deleteFailed": "Bazı eski modeller silinemedi. Ayrıntılar için günlüğe bakın."
       },
       "rescan": {
         "label": "Yeniden Tara",
-        "tooltip": "Handy dışında modeller klasörüne veya Hugging Face önbelleğine eklenen modelleri yeniden tara"
+        "tooltip": "Heed dışında modeller klasörüne veya Hugging Face önbelleğine eklenen modelleri yeniden tara"
+      },
+      "online": {
+        "description": "Bir sağlayıcının konuşma modelini kendi API anahtarınızla kullanın. Ses seçtiğiniz sağlayıcıya yüklenir; yerel modeller bu bilgisayardan asla çıkmaz.",
+        "connected": "Bağlı",
+        "notConnected": "Bağlı değil",
+        "keyPlaceholder": "API anahtarını yapıştırın",
+        "keySaved": "Anahtar kaydedildi",
+        "save": "Kaydet",
+        "replace": "Değiştir",
+        "remove": "Kaldır",
+        "test": "Test et",
+        "testing": "Test ediliyor…",
+        "testOk": "Bağlantı çalışıyor",
+        "baseUrl": "Temel URL",
+        "modelName": "Model adı",
+        "keyOptional": "API anahtarı (isteğe bağlı)",
+        "customName": "Özel uç nokta",
+        "customDescription": "OpenAI uyumlu /audio/transcriptions uç noktası olan herhangi bir sunucu.",
+        "noVocabulary": "Özel kelimelerinizi kullanmaz",
+        "insecureStorage": "Çalışan bir sistem anahtarlığı yok, bu yüzden API anahtarları Heed'in veri klasörüne kaydediliyor. Orada saklamak için GNOME Keyring veya KWallet gibi bir anahtarlık başlatın.",
+        "meetingsLocal": "Toplantılar için yerel model kullan",
+        "meetingsLocalDescription": "Dikte çevrimiçi bir model kullansa bile toplantılar bu bilgisayarda yazıya dökülür.",
+        "saveFailed": "Anahtar kaydedilemedi",
+        "errors": {
+          "missing_key": "Kayıtlı API anahtarı yok.",
+          "invalid_key": "Sağlayıcı bu anahtarı reddetti.",
+          "forbidden": "Bu anahtarın konuşmayı metne çevirme izni yok.",
+          "rate_limited": "Çok fazla istek var veya hesabın kredisi bitti.",
+          "network": "Sağlayıcıya ulaşılamadı. Bağlantınızı kontrol edin.",
+          "not_configured": "Önce bir temel URL ve model adı belirleyin.",
+          "other": "Test başarısız oldu: {{detail}}"
+        },
+        "consent": {
+          "title": "Ses {{provider}} sağlayıcısına gönderilsin mi?",
+          "body": "{{model}} ile dikte, kayıtlarınızı yazıya dökülmesi için {{provider}} sağlayıcısına, onun gizlilik koşulları altında yükler. Yerel modeller hiçbir şey yüklemez.",
+          "meetingsLocal": "“{{setting}}” açık olduğu sürece toplantılar bu bilgisayarda kalır.",
+          "meetingsOnline": "“{{setting}}” kapalı olduğu için toplantılar da yüklenir.",
+          "confirm": "{{provider}} kullan",
+          "cancel": "Yerel kalsın"
+        }
       }
     },
     "languages": {
@@ -471,7 +574,8 @@
         "output": "Çıktı",
         "transcription": "Transkripsiyon",
         "history": "Geçmiş",
-        "experimental": "Deneysel"
+        "experimental": "Deneysel",
+        "mcp": "MCP Server"
       },
       "experimentalToggle": {
         "label": "Deneysel Özellikler",
@@ -500,11 +604,11 @@
       },
       "autostart": {
         "label": "Başlangıçta Çalıştır",
-        "description": "Bilgisayara giriş yaptığınızda Handy otomatik olarak başlatılır."
+        "description": "Bilgisayara giriş yaptığınızda Heed otomatik olarak başlatılır."
       },
       "showTrayIcon": {
         "label": "Tepsi Simgesini Göster",
-        "description": "Handy simgesini sistem tepsisinde göster."
+        "description": "Heed simgesini sistem tepsisinde göster."
       },
       "overlay": {
         "style": {
@@ -625,6 +729,49 @@
           "traditionalTw": "Geleneksel (Tayvan)",
           "traditionalHk": "Geleneksel (Hong Kong)"
         }
+      },
+      "mcp": {
+        "groupDescription": "Let AI agents like Claude Code, Claude Desktop or Cursor read your meetings, transcripts and tasks.",
+        "enable": {
+          "label": "MCP Server",
+          "description": "Serve your meetings, transcripts and tasks to AI agents over MCP. Every request needs the access token."
+        },
+        "status": {
+          "title": "Status",
+          "description": "Whether the server is listening, and where.",
+          "running": "Running at {{url}}",
+          "stopped": "Not running",
+          "error": "Couldn't start: {{error}}"
+        },
+        "port": {
+          "title": "Port",
+          "description": "The port the server listens on. Change it if another app already uses it."
+        },
+        "bindAll": {
+          "label": "Allow Other Devices",
+          "warning": "Anyone on your network with the token can read your meetings. Prefer Tailscale over an open network."
+        },
+        "token": {
+          "title": "Access Token",
+          "description": "Clients send this as a bearer token. Regenerating it disconnects every client until you update them.",
+          "show": "Show",
+          "hide": "Hide",
+          "regenerate": "Regenerate"
+        },
+        "connect": {
+          "title": "Connect a Client",
+          "description": "Add Heed to your AI agent with one of these.",
+          "claudeCode": "Claude Code",
+          "json": "JSON config (Claude Desktop, Cursor and others)"
+        },
+        "copy": "Copy",
+        "copied": "Copied",
+        "copyFailed": "Couldn't copy to the clipboard",
+        "updateFailed": "Couldn't update the MCP server"
+      },
+      "pasteWhenFocused": {
+        "label": "Metin Alanını Bekle",
+        "description": "Seçili metin alanı yoksa Heed yapıştırmadan önce bir alana tıklamanızı bekler. İptal etmek için Esc'ye basın."
       }
     },
     "postProcessing": {
@@ -688,6 +835,10 @@
         "cancel": "İptal",
         "selectToEdit": "Ayrıntılarını görüntülemek ve düzenlemek için yukarıdan bir prompt seçin.",
         "createFirst": "İlk son işlem promptunuzu oluşturmak için yukarıdaki “Yeni Prompt Oluştur” seçeneğine tıklayın."
+      },
+      "appAware": {
+        "label": "Match the app you're in",
+        "description": "Writes formally in email, casually in chat, and exactly in code editors and terminals. Only the app's name is used, never what's on screen."
       }
     },
     "history": {
@@ -741,7 +892,7 @@
       },
       "updateChecks": {
         "label": "Güncellemeleri Kontrol Et",
-        "description": "Handy için yeni sürümleri otomatik olarak kontrol eder",
+        "description": "Heed için yeni sürümleri otomatik olarak kontrol eder",
         "lockedDescription": "Sistem yapılandırması tarafından devre dışı bırakıldı (HANDY_DISABLE_UPDATER)"
       },
       "whatsNewPreview": {
@@ -847,7 +998,7 @@
       },
       "keyboardDiagnostic": {
         "title": "Klavye Tanılaması",
-        "description": "Klavye olaylarının Handy'ye ulaşıp ulaşmadığını denetler. Yalnızca olay sayıları kaydedilir — hangi tuşlara bastığınız asla kaydedilmez.",
+        "description": "Klavye olaylarının Heed'ye ulaşıp ulaşmadığını denetler. Yalnızca olay sayıları kaydedilir — hangi tuşlara bastığınız asla kaydedilmez.",
         "run": "10 sn'lik tanılamayı çalıştır",
         "running": "Dinleniyor… kısayolunuza birkaç kez basın (ör. Option+Space)",
         "secureInputLabel": "Secure Input",
@@ -861,43 +1012,40 @@
         "mouse": "Fare",
         "verdictBlocked": "Secure Input tuş olaylarını engelliyor — normal tuş içeren kısayollar bu sorun çözülene kadar çalışamaz.",
         "verdictSuspicious": "Değiştirici olayları geldi ancak hiç tuş olayı gelmedi — Secure Input devre dışı görünmesine rağmen bir şey tuşları bastırıyor. Lütfen bunu GitHub'da bildirin.",
-        "verdictOk": "Tuş olayları Handy'ye normal şekilde ulaşıyor.",
+        "verdictOk": "Tuş olayları Heed'ye normal şekilde ulaşıyor.",
         "verdictNoEvents": "Hiç olay yakalanmadı — test sırasında herhangi bir tuşa bastınız mı?",
         "failed": "Tanılama başarısız: {{error}}"
       }
     },
     "about": {
       "title": "Hakkında",
-      "version": {
-        "title": "Sürüm",
-        "description": "Handy'nin mevcut sürümü"
-      },
       "whatsNewUpdates": {
         "label": "Yenilikleri Göster",
-        "description": "Handy güncellemelerinden sonra sürüm notlarını göster"
+        "description": "Heed güncellemelerinden sonra sürüm notlarını göster"
       },
       "appDataDirectory": {
         "title": "Uygulama Veri Dizini",
-        "description": "Handy'nin verilerini sakladığı konum"
+        "description": "Heed'nin verilerini sakladığı konum"
       },
       "sourceCode": {
         "title": "Kaynak Kodu",
         "description": "Kaynak kodunu görüntüle ve katkıda bulun",
         "button": "GitHub'da Görüntüle"
       },
-      "supportDevelopment": {
-        "title": "Geliştirmeyi Destekle",
-        "description": "Handy'yi geliştirmeye devam etmemize yardımcı olun",
-        "button": "Bağış Yap"
+      "basedOn": {
+        "title": "Based on Handy",
+        "description": "Heed is built on Handy by CJ Pais, under the MIT license. Not affiliated with or endorsed by Handy.",
+        "button": "View Handy"
       },
       "acknowledgments": {
         "title": "Teşekkürler",
         "ggml": {
           "title": "ggml",
           "description": "Cihaz üzerinde makine öğrenmesi çıkarımı için yüksek performanslı tensör kütüphanesi",
-          "details": "Handy'nin yerel konuşmadan metne dönüştürme özelliği transcribe.cpp ve ggml üzerine kuruludur. Georgi Gerganov'a ve katkıda bulunanlara harika çalışmaları için teşekkür ederiz."
+          "details": "Heed'nin yerel konuşmadan metne dönüştürme özelliği transcribe.cpp ve ggml üzerine kuruludur. Georgi Gerganov'a ve katkıda bulunanlara harika çalışmaları için teşekkür ederiz."
         }
-      }
+      },
+      "versionLine": "Heed v{{version}}"
     }
   },
   "footer": {
@@ -913,10 +1061,11 @@
     "portableUpdateMessage": "Taşınabilir kurulumlar otomatik olarak güncellenemez. Aşağıdan sisteminize uygun yükleyiciyi indirin, çalıştırın ve aynı klasöre kurun — Data/ klasörünüz (ayarlar, modeller, kayıtlar) yerinde kalır.",
     "portableUpdateButton": "Yükleyiciyi indir",
     "portableUpdateBrowseMessage": "Taşınabilir kurulumlar otomatik olarak güncellenemez. Sisteminize uygun en son sürümü GitHub Releases’ten indirin ve aynı klasöre kurun — Data/ klasörünüz (ayarlar, modeller, kayıtlar) yerinde kalır.",
-    "portableUpdateBrowseButton": "GitHub Releases’i aç"
+    "portableUpdateBrowseButton": "GitHub Releases’i aç",
+    "version": "Heed v{{version}}"
   },
   "whatsNew": {
-    "title": "Handy v{{version}} yenilikleri"
+    "title": "Heed v{{version}} yenilikleri"
   },
   "common": {
     "playbackPosition": "Oynatma konumu",
@@ -927,7 +1076,9 @@
     "open": "Aç",
     "copy": "Kopyala",
     "clear": "Temizle",
-    "noOptionsFound": "Seçenek bulunamadı"
+    "noOptionsFound": "Seçenek bulunamadı",
+    "dismiss": "Kapat",
+    "undo": "Geri al"
   },
   "errors": {
     "loadDirectory": "Dizin yüklenirken hata oluştu: {{error}}",
@@ -943,7 +1094,7 @@
     "microphoneSilentTitle": "Mikrofon sessiz",
     "microphoneSilent": "Mikrofonunuz yalnızca sessizlik gönderdi. Sesinin kapalı olmadığını kontrol edin veya Ayarlar'dan başka bir mikrofon seçin.",
     "recordingFailedTitle": "Kayıt başlatılamadı",
-    "modelLoadFailed": "Handy bu modeli yükleyemedi. Yeniden deneyin veya başka bir model seçin.",
+    "modelLoadFailed": "Heed bu modeli yükleyemedi. Yeniden deneyin veya başka bir model seçin.",
     "modelLoadFailedTitle": "Model yüklenemedi",
     "noModelSelected": "Ayarlar > Modeller bölümünden bir model indirin veya seçin.",
     "noModelSelectedTitle": "Model seçilmedi",
@@ -951,13 +1102,31 @@
     "pasteFailedTitle": "Metin yapıştırılamadı",
     "pasteFailed": "Metin etkin uygulamaya yapıştırılamadı.",
     "pasteBlockedElevatedTitle": "Yapıştırma engellendi",
-    "pasteBlockedElevated": "Etkin uygulama yönetici olarak çalışıyor, bu yüzden Handy içine yapıştıramıyor. Metni Geçmiş'ten kopyalayabilirsiniz.",
+    "pasteBlockedElevated": "Etkin uygulama yönetici olarak çalışıyor, bu yüzden Heed içine yapıştıramıyor. Metni Geçmiş'ten kopyalayabilirsiniz.",
     "postProcessFailedTitle": "Son işlem olmadan yapıştırıldı",
     "postProcessFailed": "Son işlem tamamlanmadı, bu yüzden metin olduğu gibi yapıştırıldı.",
+    "pasteWaitExpiredTitle": "Kopyalandı: Metin Alanı Yok",
+    "pasteWaitExpired": "Seçili bir metin alanı yoktu, bu yüzden Heed transkripti panoya kopyaladı. İstediğiniz yere yapıştırın.",
     "filePostProcessFailedTitle": "Son işlem olmadan yazıya döküldü",
     "filePostProcessFailed": "Son işlem tamamlanmadı, bu yüzden metin olduğu gibi kaydedildi.",
     "fileTranscriptionFailedTitle": "Dosya transkripsiyonu başarısız oldu",
-    "transcriptionFailedTitle": "Transkripsiyon başarısız oldu"
+    "transcriptionFailedTitle": "Transkripsiyon başarısız oldu",
+    "systemAudioUnavailableTitle": "Arama Sesi Kaydedilmedi",
+    "systemAudioUnavailable": "Heed yalnızca mikrofonunuzu kaydediyor. Aramadaki diğer kişileri de eklemek için Gizlilik ve Güvenlik → Ekran ve Sistem Sesi Kaydı bölümünde Heed'e izin verin. macOS 14.2 veya üstü gerekir.",
+    "cloudKeyMissingTitle": "Çevrimiçi Model Bağlı Değil",
+    "cloudKeyMissing": "API anahtarını Ayarlar > Modeller bölümünden ekleyin veya yerel bir model seçin.",
+    "cloudKeyInvalidTitle": "Çevrimiçi Model Anahtarı Reddedildi",
+    "cloudKeyInvalid": "Sağlayıcı API anahtarını kabul etmedi. Ayarlar > Modeller bölümünden değiştirin.",
+    "cloudRateLimitedTitle": "Çevrimiçi Model İstekleri Sınırlıyor",
+    "cloudRateLimited": "Sağlayıcı istekleri sınırlıyor veya hesabın kredisi bitti. Biraz sonra yeniden deneyin veya yerel bir model seçin.",
+    "cloudUnreachableTitle": "Çevrimiçi Modele Ulaşılamıyor",
+    "cloudUnreachable": "İnternet bağlantınızı kontrol edin veya Ayarlar > Modeller bölümünden yerel bir model seçin.",
+    "transformNoProviderTitle": "Yapay Zekâ Sağlayıcısı Yok",
+    "transformNoProvider": "Dönüşümler, Son İşlem'deki yapay zekâ sağlayıcısını kullanır. Önce orada bir sağlayıcı ve model ekleyin.",
+    "transformNothingToEditTitle": "Düzenlenecek Bir Şey Yok",
+    "transformNothingToEdit": "Önce bir metin seçin ya da ne yazılmasını istediğinizi söyleyin.",
+    "transformFailedTitle": "Düzenleme Başarısız",
+    "transformFailed": "Yapay zekâ sağlayıcısı kullanılabilir bir metin döndürmedi, bu yüzden metniniz değişmedi."
   },
   "notices": {
     "errorOne": "{{n}} hata",
@@ -968,11 +1137,11 @@
   },
   "appLanguage": {
     "title": "Uygulama Dili",
-    "description": "Handy arayüzünün dilini değiştirin"
+    "description": "Heed arayüzünün dilini değiştirin"
   },
   "theme": {
     "title": "Uygulama Teması",
-    "description": "Handy'nin sistem temasını izlemesini ya da açık veya koyu kalmasını seçin",
+    "description": "Heed'nin sistem temasını izlemesini ya da açık veya koyu kalmasını seçin",
     "options": {
       "system": "Sistem",
       "light": "Açık",
@@ -982,7 +1151,10 @@
   "overlay": {
     "transcribing": "Transkribe ediliyor...",
     "processing": "İşleniyor...",
-    "loadingModel": "Model yükleniyor..."
+    "loadingModel": "Model yükleniyor...",
+    "editing": "Düzenle",
+    "rewriting": "Yeniden yazılıyor...",
+    "pasteWaiting": "Yapıştırmak için metin alanına tıklayın"
   },
   "secureInput": {
     "blockedWithCulprit_one": "{{name}} 1 kısayolu engelliyor olabilir",
@@ -994,5 +1166,453 @@
     "learnMore": "Bu nasıl düzeltilir",
     "recorderBlocked": "Şu anda kısayol kaydedilemiyor — macOS Secure Input tuş olaylarını engelliyor. Önce Secure Input uyarısını giderin.",
     "dismiss": "Kapat"
+  },
+  "meetings": {
+    "untitled": "Untitled meeting",
+    "start": "Start",
+    "stop": "Stop",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "openTasks_one": "{{count}} open task",
+    "openTasks_other": "{{count}} open tasks",
+    "startFailed": "Couldn't Start the Meeting",
+    "stopFailed": "Couldn't Save the Meeting",
+    "deleteFailed": "Couldn't Delete the Meeting",
+    "duration": {
+      "underMinute": "Under a minute",
+      "minutes": "{{count}} min",
+      "hours": "{{hours}} h {{minutes}} min"
+    },
+    "recorder": {
+      "description": "Transcribed on this computer. Your Post Process provider writes the notes.",
+      "titlePlaceholder": "Meeting name"
+    },
+    "empty": {
+      "title": "No meetings yet",
+      "description": "Start one when your next call begins."
+    },
+    "status": {
+      "recording": "Recording",
+      "transcribing": "Transcribing",
+      "transcribingPercent": "Transcribing {{percent}}%",
+      "summarizing": "Writing notes",
+      "ready": "Ready",
+      "failed": "Failed",
+      "joining": "Joining"
+    },
+    "detail": {
+      "back": "Meetings",
+      "copy": "Copy",
+      "regenerate": "Write notes again",
+      "delete": "Delete meeting",
+      "confirmDelete": "Click again to delete",
+      "retry": "Retry",
+      "failed": "Couldn't transcribe this recording. Retry, or pick another model.",
+      "notesFailed": "Couldn't write notes: {{error}}",
+      "noTranscript": "No transcript yet.",
+      "actionItems": "Action items",
+      "keyPoints": "Key points",
+      "decisions": "Decisions",
+      "tabs": {
+        "notes": "Notes",
+        "transcript": "Transcript",
+        "tasks": "Görevler"
+      },
+      "progress": {
+        "transcribing": "Transcribing the recording…",
+        "summarizing": "Writing notes…"
+      },
+      "errors": {
+        "interrupted": "The recording stopped when Heed quit",
+        "no_speech": "No speech was heard in this recording",
+        "bot_failed": "The bot couldn't join the meeting"
+      },
+      "noProvider": {
+        "title": "Choose a provider to get notes",
+        "description": "Turn on Post Process in Advanced, then pick a provider and model. A local model keeps everything on this computer."
+      },
+      "vocabulary": {
+        "title": "Words Heed heard",
+        "description": "Add names and terms to Custom Words so future transcripts spell them right.",
+        "add": "Add to Custom Words",
+        "addAll": "Add all",
+        "dismiss": "Dismiss",
+        "folded_one": "{{count}} sözlüğe eklendi",
+        "folded_other": "{{count}} sözlüğe eklendi",
+        "unfolded_one": "{{count}} kelime önerilere geri döndü",
+        "unfolded_other": "{{count}} kelime önerilere geri döndü",
+        "saveFailed": "Kelimeler eklenemedi"
+      },
+      "openCount_one": "{{count}} open",
+      "openCount_other": "{{count}} open",
+      "noNotes": "Bu toplantı için not yok."
+    },
+    "tasks": {
+      "title": "Tasks",
+      "openCount_one": "{{count}} open",
+      "openCount_other": "{{count}} open",
+      "add": "Add an action item",
+      "markDone": "Mark as done",
+      "markOpen": "Mark as not done",
+      "delete": "Delete task",
+      "empty": {
+        "open": {
+          "title": "Nothing open",
+          "description": "Action items from your meetings land here."
+        },
+        "done": {
+          "title": "Henüz tamamlanan bir şey yok",
+          "description": "İşaretlediğiniz görevler burada görünür."
+        }
+      },
+      "tabs": {
+        "open": "Açık",
+        "done": "Tamamlanan"
+      }
+    },
+    "title": "Meetings",
+    "mode": {
+      "mic": "This computer",
+      "bot": "Bot gönder",
+      "mac": "Bu Mac"
+    },
+    "bot": {
+      "linkPlaceholder": "Paste a Teams, Meet or Zoom link",
+      "send": "Send bot",
+      "description": "A bot named Heed joins the call and transcribes everyone, with names. Tell people it's there.",
+      "needsSetup": "Connect Vexa to send a bot to Teams, Meet or Zoom calls.",
+      "settings": "Meeting bot settings",
+      "setupTitle": "Meeting bot, powered by Vexa",
+      "privacyHosted": "Hosted Vexa transcribes calls on Vexa's servers. Self-host Vexa to keep calls on your own machines.",
+      "privacySelfHosted": "Calls are transcribed on your own Vexa server.",
+      "url": "Vexa address",
+      "key": "API key",
+      "keySaved": "Saved. Paste a new key to replace it.",
+      "getKey": "Get a key at vexa.ai",
+      "save": "Save",
+      "saveFailed": "Couldn't Save Bot Settings",
+      "sendFailed": "Couldn't Send the Bot",
+      "stop": "Stop bot",
+      "state": {
+        "joining": "The bot is joining. It may wait in the lobby until someone lets it in.",
+        "recording": "The bot is in the call and transcribing."
+      }
+    },
+    "count_one": "{{count}} toplantı",
+    "count_other": "{{count}} toplantı",
+    "hero": {
+      "title": "Toplantı notları, tamamen <em>gizli</em>",
+      "body": "Heed bu bilgisayarda kaydeder ve yazıya döker, ardından görüşmeyi notlara ve görevlere dönüştürür. Bot göndermediğiniz sürece sesiniz burada kalır."
+    },
+    "capture": {
+      "settings": "Kayıt ayarları",
+      "systemAudio": {
+        "label": "Arama sesini kaydet",
+        "description": "Mac'inizin çaldığı sesi de kaydeder; böylece kulaklık takarken aramadaki diğer kişiler de kayda girer. macOS bir kez izin ister."
+      },
+      "noiseSuppression": {
+        "label": "Arka plan gürültüsünü azalt",
+        "description": "Yazıya dökmeden önce mikrofondaki fan, klavye ve oda gürültüsünü süzer."
+      }
+    }
+  },
+  "home": {
+    "greeting": {
+      "morning": "Good morning",
+      "afternoon": "Good afternoon",
+      "evening": "Good evening",
+      "night": "Working late"
+    },
+    "stats": {
+      "wpm": "wpm",
+      "measuring": "Dictate a little more to measure",
+      "minutes_one": "{{count}} min",
+      "minutes_other": "{{count}} min",
+      "hours": "{{hours}} h {{minutes}} min"
+    },
+    "today": "Today",
+    "todayEmpty": "Nothing dictated yet today.",
+    "copy": "Copy",
+    "latestMeeting": "Latest meeting",
+    "tasks": "Tasks",
+    "openTasks_one": "{{count}} open",
+    "openTasks_other": "{{count}} open",
+    "hero": {
+      "title": "Konuşun, Heed <em>yazsın</em>.",
+      "body": "Kısayolunuzu her uygulamada kullanın. Her şey bu bilgisayarda kalır.",
+      "startMeeting": "Toplantı başlat"
+    },
+    "earlier": "Daha önce",
+    "earlierEmpty": "Daha önceki dikte yok.",
+    "emptyHint": "Dikteler yaptıkça burada görünür.",
+    "start": "Yeni toplantı",
+    "rail": {
+      "words": "toplam kelime",
+      "streak": "gün üst üste",
+      "saved": "Yazmaya göre {{time}} kazanıldı"
+    },
+    "activity": {
+      "title": "Etkinlik",
+      "label": "Son 20 haftada günlük dikte edilen kelimeler",
+      "cell": "{{date}} · Kelime: {{count}}",
+      "less": "Az",
+      "more": "Çok"
+    },
+    "card": {
+      "week": "Bu hafta",
+      "month": "Bu ay",
+      "all": "Tüm zamanlar",
+      "range": "Zaman aralığı",
+      "words": "kelime",
+      "since": "{{date}} tarihinden beri",
+      "serial": "No. {{id}}",
+      "serialTitle": "Kaydedilen dikteler"
+    },
+    "apps": {
+      "title": "Nerede dikte ediyorsunuz",
+      "empty": "Dikte ettiğiniz uygulamalar burada görünür.",
+      "words": "Kelime: {{count}}"
+    }
+  },
+  "dictionary": {
+    "title": "Sözlük",
+    "count_one": "{{count}} kelime",
+    "count_other": "{{count}} kelime",
+    "addNew": "Yeni ekle",
+    "addPlaceholder": "Bir ad, ürün ya da terim",
+    "addHint": "Eklemek için Enter, kapatmak için Esc",
+    "duplicate": "Zaten sözlüğünde",
+    "remove": "{{word}} kaldır",
+    "search": "Kelime ara",
+    "noMatches": "“{{query}}” ile eşleşen bir şey yok",
+    "sort": {
+      "alpha": "Sıralama: A'dan Z'ye",
+      "newest": "Sıralama: önce en yeni"
+    },
+    "tabs": {
+      "all": "Tümü",
+      "recent": "Son eklenenler"
+    },
+    "import": {
+      "action": "İçe aktar",
+      "added_one": "{{count}} kelime eklendi",
+      "added_other": "{{count}} kelime eklendi",
+      "none": "Bu dosyada yeni kelime yok",
+      "failed": "Dosya okunamadı"
+    },
+    "hero": {
+      "title": "Heed onu <em>senin</em> gibi yazar.",
+      "body": "Kullandığın adları, ürünleri ve terimleri ekle; Heed bunları dikte ve toplantı notlarında doğru yazsın.",
+      "action": "Kelime ekle",
+      "tryExample": "“{{word}}” ekle"
+    },
+    "empty": {
+      "title": "Henüz kelime yok",
+      "description": "Heed'in yanlış yazdığı adları ekle ya da bir liste içe aktar. Toplantılarından gelen kelimeler de burada görünür."
+    },
+    "chipHint": "Her kelimeden sonra virgül veya Enter",
+    "addCount": "{{count}} ekle",
+    "undone_one": "{{count}} kelime kaldırıldı",
+    "undone_other": "{{count}} kelime kaldırıldı"
+  },
+  "command": {
+    "label": "Go to",
+    "placeholder": "Search pages and meetings, or start a meeting",
+    "empty": "Nothing matches.",
+    "esc": "esc",
+    "startMeeting": "Start a meeting",
+    "groups": {
+      "actions": "Actions",
+      "pages": "Pages",
+      "meetings": "Meetings"
+    }
+  },
+  "snippets": {
+    "title": "Kısayol metinler",
+    "count_one": "{{count}} kısayol metin",
+    "count_other": "{{count}} kısayol metin",
+    "addNew": "Yeni ekle",
+    "trigger": "Tetikleyici ifade",
+    "triggerPlaceholder": "Söyleyeceğin ifade, örneğin “takvim bağlantım”",
+    "expansion": "Eklenecek metin",
+    "expansionPlaceholder": "Heed'in senin için yazacağı metin. Satır sonları ve bağlantılar korunur.",
+    "editorHint": "Tetikleyiciyi tek başına ya da cümlenin ortasında söyle",
+    "taken": "Bu tetikleyiciyi başka bir kısayol metin kullanıyor",
+    "save": "Kaydet",
+    "cancel": "İptal",
+    "edit": "{{trigger}} düzenle",
+    "remove": "{{trigger}} kaldır",
+    "removed": "“{{trigger}}” kaldırıldı",
+    "saveFailed": "Kısayol metin kaydedilemedi",
+    "search": "Kısayol metin ara",
+    "noMatches": "“{{query}}” ile eşleşen bir şey yok",
+    "quoted": "“{{text}}”",
+    "import": {
+      "action": "İçe aktar",
+      "added_one": "{{count}} kısayol metin eklendi",
+      "added_other": "{{count}} kısayol metin eklendi",
+      "none": "Bu dosyada yeni kısayol metin yok",
+      "invalid": "Bu dosya bir kısayol metin dışa aktarımı değil",
+      "failed": "Dosya okunamadı"
+    },
+    "export": {
+      "action": "Kısayol metinleri dışa aktar",
+      "done_one": "{{count}} kısayol metin dışa aktarıldı",
+      "done_other": "{{count}} kısayol metin dışa aktarıldı",
+      "failed": "Kısayol metinler dışa aktarılamadı"
+    },
+    "hero": {
+      "title": "Bir kez söyle. Gerisini Heed <em>yazar</em>.",
+      "body": "Sık yazdığın metinleri kaydet, sonra herhangi bir uygulamada tetikleyicisini söyleyerek ekle.",
+      "action": "Kısayol metin ekle",
+      "tryExample": "“{{trigger}}” ekle",
+      "examples": {
+        "link": {
+          "trigger": "takvim bağlantım",
+          "expansion": "https://cal.com/adin"
+        },
+        "standup": {
+          "trigger": "günlük toplantı notları",
+          "expansion": "Dün: … Bugün: … Engeller: yok"
+        },
+        "address": {
+          "trigger": "ofis adresi",
+          "expansion": "Liman Sokak No: 4, Kat 2"
+        }
+      }
+    },
+    "empty": {
+      "title": "Henüz kısayol metin yok",
+      "description": "Sık yazdığın metinleri ekle; bir bağlantı, bir adres ya da bir kapanış cümlesi gibi."
+    }
+  },
+  "style": {
+    "title": "Üslup",
+    "tabs": {
+      "personal": "Kişisel mesajlar",
+      "work": "İş mesajları",
+      "email": "E-posta",
+      "other": "Diğer"
+    },
+    "apps": {
+      "personal": "Messages, WhatsApp, Telegram, Signal ve diğer sohbet uygulamaları için.",
+      "work": "Slack, Teams, Discord, Linear ve Zoom için.",
+      "email": "Mail, Outlook, Superhuman, Spark ve diğer e-posta uygulamaları için.",
+      "other": "Notlar, belgeler, tarayıcılar ve geri kalan her şey için. Kod düzenleyicilerde sözlerin her zaman aynen korunur."
+    },
+    "presets": {
+      "formal": {
+        "title": "Resmi",
+        "hint": "Büyük harfler ve tam noktalama"
+      },
+      "casual": {
+        "title": "Gündelik",
+        "hint": "Büyük harfler, daha hafif noktalama"
+      },
+      "veryCasual": {
+        "title": "Çok gündelik",
+        "hint": "Küçük harfler, en az noktalama"
+      },
+      "custom": {
+        "title": "Özel",
+        "hint": "Üslubu kendi sözlerinle anlat"
+      }
+    },
+    "samples": {
+      "personal": "Selam, cuma akşamı yemeğe müsait misin? Nehrin yakınında yeni bir yer buldum.",
+      "work": "Merhaba ekip, değerlendirme perşembeye kaydı. Notları sonrasında paylaşacağım.",
+      "email": "Merhaba Dana, taslağı gönderdiğin için teşekkürler. Bugün okuyup cumaya kadar dönüş yapacağım.",
+      "other": "Lansman perşembeye kaydı, bu yüzden değerlendirme artık çarşamba günü."
+    },
+    "customPlaceholder": "Örneğin: İngiliz yazımı kullan, kısa tut, ünlem işareti kullanma.",
+    "customEmpty": "Sen bir şey yazana kadar Heed sözlerini olduğu gibi bırakır.",
+    "hero": {
+      "title": "Her uygulamanın <em>beklediği</em> gibi yaz.",
+      "body": "Mesajlarda, iş sohbetinde ve e-postada ne kadar gündelik görüneceğini seç. Heed sen dikte ederken buna uyar."
+    },
+    "off": "Uygulamaya göre yazım kapalı olduğu için üsluplar kapalı.",
+    "turnOn": "Aç",
+    "withoutCleanup": "Yapay zekâ düzenlemesi açıkken Heed metni üsluba göre yeniden yazar. Kapalıyken Gündelik son noktayı kaldırır, Çok gündelik ayrıca ilk kelimeyi küçük harfle yazar."
+  },
+  "transforms": {
+    "title": "Dönüşümler",
+    "on": "Açık",
+    "off": "Kapalı",
+    "toggle": "Dönüşümleri aç veya kapat",
+    "hero": {
+      "title": "Herhangi bir metni sadece <em>söyleyerek</em> yeniden yazın",
+      "body": "Herhangi bir uygulamada metin seçin, düzenleme kısayolunu basılı tutun ve neyin değişeceğini söyleyin. Kayıtlı dönüşümler kendi tuşlarıyla çalışır, konuşmaya gerek yok.",
+      "action": "Aç",
+      "example1": "“Bunu daha sıcak yap”",
+      "example2": "“Bunu listeye çevir”"
+    },
+    "noProvider": "Dönüşümler, Son İşlem'de ayarlanan yapay zekâ sağlayıcısını kullanır. Önce orada bir sağlayıcı ve model ekleyin.",
+    "noProviderAction": "Sağlayıcıyı ayarla",
+    "command": {
+      "title": "Sesle düzenle",
+      "description": "Basılı tutun ve seçili metinde neyin değişeceğini söyleyin. Hiçbir şey seçili değilse Heed istediğinizi yazar ve yapıştırır."
+    },
+    "autoApply": {
+      "title": "Dikteden sonra otomatik uygula",
+      "description": "Temizlemeden sonra her diktede bir dönüşüm çalıştırır. Sonuç söylediğinizden çok uzaklaşırsa kendi sözleriniz korunur.",
+      "placeholder": "Bir dönüşüm seçin"
+    },
+    "showChange": {
+      "title": "Son değişikliği göster",
+      "description": "Son dönüşümün neyi değiştirdiğini kelime kelime görün.",
+      "view": "Göster"
+    },
+    "mine": "Dönüşümlerim",
+    "reset": "Varsayılanlara dön",
+    "resetConfirm": "Sıfırlamak için tekrar tıklayın",
+    "hint": "Son dönüşümün neyi değiştirdiğini görmek için <keys/> tuşlarına basın.",
+    "shortcut": {
+      "add": "Kısayol ekle",
+      "remove": "Kısayolu kaldır",
+      "pressKeys": "Tuşlara basın"
+    },
+    "card": {
+      "edit": "{{name}} düzenle",
+      "delete": "{{name}} sil",
+      "shortcut": "{{name}} kısayolu"
+    },
+    "create": {
+      "title": "Kendinizinkini oluşturun",
+      "description": "Bir prompta ad ve kısayol verin."
+    },
+    "editor": {
+      "newTitle": "Yeni dönüşüm",
+      "editTitle": "Dönüşümü düzenle",
+      "description": "Seçili metnin nasıl değişeceğini anlatın. Heed bunu seçiminizle birlikte yapay zekâ sağlayıcınıza gönderir.",
+      "name": "Ad",
+      "namePlaceholder": "Samimi yanıt",
+      "prompt": "Prompt",
+      "promptPlaceholder": "Bunu kısa ve sıcak bir yanıt olarak yeniden yaz. Tüm bilgileri koru.",
+      "shortcut": "Kısayol",
+      "save": "Kaydet",
+      "cancel": "İptal"
+    },
+    "presets": {
+      "polish": {
+        "name": "Cilala",
+        "description": "Daha net ve kısa; anlam ve üslup aynı kalır."
+      },
+      "prompt_engineer": {
+        "name": "Prompt mühendisi",
+        "description": "Kaba notları bir yapay zekâ modeli için net bir prompta dönüştürür."
+      }
+    },
+    "change": {
+      "title": "Son değişiklik",
+      "spoken": "Şunu söylediniz: “{{instruction}}”",
+      "close": "Kapat",
+      "undoHint": "Geri almak için orijinali kopyalayın ve değişikliğin üzerine yapıştırın.",
+      "copyOriginal": "Orijinali kopyala",
+      "copied": "Orijinal kopyalandı. Geri almak için değişikliğin üzerine yapıştırın.",
+      "empty": "Henüz değişiklik yok. Bir dönüşüm çalıştırın, neyi değiştirdiği burada görünür."
+    },
+    "errors": {
+      "generic": "Dönüşümler güncellenemedi: {{error}}"
+    }
   }
 }

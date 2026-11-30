@@ -6,14 +6,19 @@ import {
   spaceDoesNotClick,
 } from "@/lib/utils/keyboard";
 import { prefersReducedMotion } from "@/lib/utils/motion";
-import { Button } from "../../ui/Button";
+import { InkButton } from "../../ui/Surface";
 import { TextLink } from "../../ui/TextLink";
 import { CapturedKeys, captureHintKey, Keycaps } from "../../shared/Keycaps";
 import { Mascot } from "../../shared/Mascot";
 import TrayIcon from "../../icons/TrayIcon";
 import { DesktopBar } from "../DesktopBar";
 import { WindowBar } from "../WindowBar";
-import { OnboardingShell, ScreenSub, ScreenTitle } from "../OnboardingShell";
+import {
+  OnboardingShell,
+  ScreenSub,
+  ScreenTitle,
+  StepButton,
+} from "../OnboardingShell";
 import { LinuxGuide } from "../LinuxGuide";
 import { TrayPanel } from "../TrayPanel";
 import { useOnboardingStore } from "../onboardingStore";
@@ -465,9 +470,7 @@ export const TryIt: React.FC<TryItProps> = ({
         id: "ask",
         line: t("onboarding.try.giveFive"),
         sub: (
-          <Button
-            variant="primary"
-            size="md"
+          <InkButton
             className="try-five"
             // The cursor stays in the note.
             onMouseDown={(ev) => ev.preventDefault()}
@@ -476,7 +479,7 @@ export const TryIt: React.FC<TryItProps> = ({
           >
             <TrayIcon state="idle" size={16} />
             {t("onboarding.try.highFive")}
-          </Button>
+          </InkButton>
         ),
         mood: "ready",
       };
@@ -503,17 +506,11 @@ export const TryIt: React.FC<TryItProps> = ({
     ""
   );
   const primary = after ? (
-    <Button variant="primary" size="lg" onClick={onDone}>
-      {t("onboarding.done.finish")}
-    </Button>
+    <StepButton onClick={onDone}>{t("onboarding.done.finish")}</StepButton>
   ) : stage !== "try" || !e.todo ? null : (
-    <Button
-      variant="outline"
-      size="lg"
-      onClick={() => start(anyDone ? "five" : "skip")}
-    >
+    <StepButton quiet onClick={() => start(anyDone ? "five" : "skip")}>
       {t(anyDone ? "onboarding.try.finish" : "onboarding.try.skip")}
-    </Button>
+    </StepButton>
   );
 
   const isMac = os === "macos";

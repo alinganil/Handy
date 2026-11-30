@@ -47,7 +47,7 @@ fn with_enigo<T: Send + 'static>(
         .map_err(|_| "Main thread dropped the input request".to_string())?
 }
 
-fn write_text_to_clipboard(app_handle: &AppHandle, text: &str) -> Result<(), String> {
+pub(crate) fn write_text_to_clipboard(app_handle: &AppHandle, text: &str) -> Result<(), String> {
     #[cfg(target_os = "linux")]
     if is_wayland() && is_wl_copy_available() {
         info!("Using wl-copy for clipboard write on Wayland");
@@ -58,6 +58,18 @@ fn write_text_to_clipboard(app_handle: &AppHandle, text: &str) -> Result<(), Str
         .clipboard()
         .write_text(text)
         .map_err(|e| format!("Failed to write to clipboard: {}", e))
+}
+
+/// Sends the copy keystroke to the focused app. Call from a worker thread.
+pub(crate) fn send_copy_keystroke(app_handle: &AppHandle) -> Result<(), String> {
+    with_enigo(app_handle, input::send_copy_ctrl_c)
+}
+
+/// Runs `f` while no paste is in flight, so a selection probe and a paste
+/// never overwrite each other's clipboard. Call from a worker thread.
+pub(crate) fn with_paste_lock<T>(f: impl FnOnce() -> T) -> T {
+    let _paste = PASTE_LOCK.lock().unwrap_or_else(PoisonError::into_inner);
+    f()
 }
 
 fn finish_clipboard_paste(
@@ -887,7 +899,7 @@ pub enum PasteOutcome {
 }
 
 /// Whether `paste_method` works by sending keystrokes to the focused window.
-fn sends_keys(paste_method: PasteMethod) -> bool {
+pub(crate) fn sends_keys(paste_method: PasteMethod) -> bool {
     match paste_method {
         PasteMethod::Direct
         | PasteMethod::CtrlV

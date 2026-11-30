@@ -54,7 +54,7 @@ export const LanguageChip: React.FC<LanguageChipProps> = ({
   );
   if (variant === "soft") {
     const soft =
-      "inline-flex h-[26px] shrink-0 items-center gap-1 whitespace-nowrap rounded-md bg-wash text-xs font-medium text-text";
+      "inline-flex h-[26px] shrink-0 items-center gap-1 whitespace-nowrap rounded-md bg-line/60 text-xs font-medium text-text";
     if (locked) return <span className={`${soft} px-2.5`}>{name}</span>;
     return (
       <button

@@ -22,7 +22,8 @@ interface HandyKeysEvent {
 
 /**
  * Records a new binding via handy-keys events, or this window's key events
- * with all bindings suspended. `inert` records without saving;
+ * with all bindings suspended. `inert` records without saving; `save`
+ * replaces the default save (a transform's shortcut isn't in `bindings`);
  * `escapeCancels` makes Escape exit instead of recording.
  */
 export const useShortcutCapture = (
@@ -32,7 +33,13 @@ export const useShortcutCapture = (
     onDone,
     inert = false,
     escapeCancels = false,
-  }: { onDone?: () => void; inert?: boolean; escapeCancels?: boolean } = {},
+    save,
+  }: {
+    onDone?: () => void;
+    inert?: boolean;
+    escapeCancels?: boolean;
+    save?: (binding: string) => Promise<void>;
+  } = {},
 ) => {
   const { t } = useTranslation();
   const { getSetting, updateBinding } = useSettings();
@@ -42,6 +49,8 @@ export const useShortcutCapture = (
   const [partial, setPartial] = useState("");
   const onDoneRef = useRef(onDone);
   onDoneRef.current = onDone;
+  const saveRef = useRef(save);
+  saveRef.current = save;
 
   // What the capture holds in the backend, released on end or unmount.
   const held = useRef<"handyKeys" | "bindings" | null>(null);
@@ -70,7 +79,8 @@ export const useShortcutCapture = (
   const commit = useCallback(
     async (binding: string) => {
       try {
-        if (!inert) await updateBinding(bindingId, binding);
+        if (saveRef.current) await saveRef.current(binding);
+        else if (!inert) await updateBinding(bindingId, binding);
       } catch (error) {
         console.error("Failed to change binding:", error);
         notify({

@@ -1,7 +1,5 @@
 import React, { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Button } from "../../ui/Button";
-import { Radio } from "../../ui/Radio";
 import { GradeChip } from "../../shared/GradeChip";
 import { Tooltip } from "../../ui/Tooltip";
 import { ProgressLine } from "../../shared/ProgressLine";
@@ -32,7 +30,14 @@ import {
   ROLE_KEYS as PICK_ROLE_KEYS,
 } from "../../shared/modelTable/ModelTableRow";
 import { formatModelSize } from "@/lib/utils/format";
-import { OnboardingShell, ScreenHeader, ScreenMain } from "../OnboardingShell";
+import {
+  ChoiceMark,
+  OnboardingShell,
+  ScreenHeader,
+  ScreenMain,
+  StepButton,
+  choiceCard,
+} from "../OnboardingShell";
 import { useOnboardingStore } from "../onboardingStore";
 import { useDownloadWords } from "../DownloadStatus";
 import { languageName } from "@/lib/constants/languages";
@@ -260,11 +265,11 @@ export const Model: React.FC<ModelProps> = ({
 
   const mark = (id: string, on: boolean) => (
     <span {...vt(id, "m")}>
-      <Radio checked={on} />
+      <ChoiceMark on={on} />
     </span>
   );
 
-  const roleBase = "shrink-0 font-[650] uppercase tracking-[0.04em]";
+  const roleBase = "shrink-0 font-semibold";
   const sizeClass =
     "ms-auto min-w-[50px] text-end text-label text-ink-3 tabular-nums";
 
@@ -279,11 +284,11 @@ export const Model: React.FC<ModelProps> = ({
         role="radio"
         aria-checked="true"
         tabIndex={0}
-        className="flex w-full min-w-0 flex-col items-stretch rounded-panel border-[1.5px] border-plum-pick bg-background px-5 py-4 text-start text-small text-text [view-transition-class:mf-row_mf-box]"
+        className={`flex w-full min-w-0 flex-col items-stretch px-5 py-4 text-start text-small text-text [view-transition-class:mf-row_mf-box] ${choiceCard(true)}`}
       >
         <span className="flex min-w-0 items-center gap-[10px] whitespace-nowrap">
           {mark(id, true)}
-          <b {...vt(id, "r")} className={`${roleBase} text-[16px] text-text`}>
+          <b {...vt(id, "r")} className={`${roleBase} text-[15px] text-text`}>
             {t(`modelTable.roles.${ROLE_KEYS[role]}`)}
           </b>
           {capabilityTags(row.model)}
@@ -294,7 +299,7 @@ export const Model: React.FC<ModelProps> = ({
         <span className="flex flex-col items-start">
           <span
             {...vt(id, "n")}
-            className="mt-[4px] font-display text-name font-[650] leading-[1.2] tracking-[-0.01em] text-ink-2"
+            className="mt-[4px] text-[14px] font-medium leading-[1.3] text-ink-2"
           >
             {row.model.name}
           </span>
@@ -382,7 +387,7 @@ export const Model: React.FC<ModelProps> = ({
         {...vt(id)}
         data-vt-row=""
         onClick={() => choose(id, true)}
-        className={`relative grid w-full min-w-0 cursor-pointer grid-cols-[18px_minmax(0,1fr)_auto] items-center gap-x-[10px] rounded-card border-[1.5px] border-line bg-background px-5 text-start text-small leading-[1.5] text-text hover:border-ink-3 hover:bg-wash [view-transition-class:mf-row_mf-box] ${line ? "pt-[8px] pb-[15px]" : "py-[8px]"}`}
+        className={`relative grid w-full min-w-0 cursor-pointer grid-cols-[20px_minmax(0,1fr)_auto] items-center gap-x-[10px] px-5 text-start text-small leading-[1.5] text-text [view-transition-class:mf-row_mf-box] ${choiceCard(false)} ${line ? "pt-[8px] pb-[15px]" : "py-[8px]"}`}
       >
         {mark(id, false)}
         <span className="flex min-w-0 flex-col items-start">
@@ -429,7 +434,7 @@ export const Model: React.FC<ModelProps> = ({
         {...vt(id)}
         data-vt-row=""
         onClick={() => choose(id, true)}
-        className={`relative flex w-full min-w-0 cursor-pointer items-center gap-[10px] whitespace-nowrap rounded-card border-[1.5px] border-line bg-background px-5 text-start text-small text-text hover:border-ink-3 hover:bg-wash [view-transition-class:mf-row_mf-box] ${line ? "pt-[8px] pb-[15px]" : "py-[8px]"}`}
+        className={`relative flex w-full min-w-0 cursor-pointer items-center gap-[10px] whitespace-nowrap px-5 text-start text-small text-text [view-transition-class:mf-row_mf-box] ${choiceCard(false)} ${line ? "pt-[8px] pb-[15px]" : "py-[8px]"}`}
       >
         {mark(id, false)}
         <b {...vt(id, "r")} className={`${roleBase} text-label text-text`}>
@@ -484,7 +489,7 @@ export const Model: React.FC<ModelProps> = ({
       ? { name: loading.name, percent: words.percent(loadingState) }
       : null;
   const primary = (
-    <Button variant="primary" size="lg" onClick={() => onChoose(selectedId)}>
+    <StepButton onClick={() => onChoose(selectedId)}>
       {continuing
         ? t("onboarding.shell.continue")
         : t(
@@ -493,7 +498,7 @@ export const Model: React.FC<ModelProps> = ({
               : "onboarding.model.download",
             { size: sizeOf(selected) },
           )}
-    </Button>
+    </StepButton>
   );
   const hint = switching ? (
     <div className="text-start leading-[1.35]">
@@ -552,7 +557,7 @@ export const Model: React.FC<ModelProps> = ({
           <button
             type="button"
             onClick={() => open()}
-            className="mt-[8px] flex h-[38px] flex-none cursor-pointer items-center gap-[8px] self-stretch rounded-card border-[1.5px] border-dashed border-line-strong px-[20px] text-start text-small font-semibold text-ink-2 hover:border-solid hover:bg-wash hover:text-text"
+            className="mt-[8px] flex h-[38px] flex-none cursor-pointer items-center gap-[8px] self-stretch rounded-card border border-dashed border-line-strong px-[20px] text-start text-small font-medium text-ink-2 transition-colors hover:border-solid hover:bg-wash hover:text-text"
           >
             {t("onboarding.model.showAll", { count: models.offered.length })}
             <Chevron />
@@ -587,7 +592,7 @@ export const Model: React.FC<ModelProps> = ({
         key={id}
         entry={entry}
         selected={on}
-        mark={<Radio checked={on} />}
+        mark={<ChoiceMark on={on} />}
         download={
           lineFor(id)
             ? {

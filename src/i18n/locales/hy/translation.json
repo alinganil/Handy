@@ -3,6 +3,7 @@
     "settings": "Կարգավորումներ…",
     "checkUpdates": "Ստուգել թարմացումները…",
     "copyLastTranscript": "Պատճենել վերջին տառադարձումը",
+    "pasteLastTranscript": "Տեղադրել վերջին տառադարձումը",
     "unloadModel": "Բեռնաթափել մոդելը",
     "model": "Մոդել",
     "quit": "Ելք",
@@ -14,18 +15,35 @@
   },
   "sidebar": {
     "general": "Ընդհանուր",
+    "meetings": "Meetings",
+    "tasks": "Tasks",
     "models": "Մոդելներ",
     "advanced": "Լրացուցիչ",
     "postProcessing": "Հետմշակում",
     "history": "Պատմություն",
     "debug": "Վրիպազերծում",
-    "about": "Ծրագրի մասին"
+    "about": "Ծրագրի մասին",
+    "settingsGroup": "Settings",
+    "home": "Home",
+    "dictionary": "Dictionary",
+    "search": "Search",
+    "setup": {
+      "title": "Կարգավորել Heed-ը",
+      "progress": "{{done}}/{{total}} արված է",
+      "dictate": "Թելադրեք մեկ անգամ",
+      "dictionary": "Ավելացրեք բառ",
+      "meeting": "Ձայնագրեք հանդիպում",
+      "cleanup": "Կարգավորել AI մաքրումը"
+    },
+    "snippets": "Հատվածներ",
+    "style": "Ոճ",
+    "transforms": "Փոխակերպումներ"
   },
   "onboarding": {
     "customModelDescription": "Պաշտոնապես չի աջակցվում",
     "migration": {
       "title": "Ձեր մոդելները թարմացման կարիք ունեն",
-      "description": "Handy-ն այժմ օգտագործում է ավելի նոր տեսակի մոդելներ։ Տառադարձումը շարունակելու համար ներբեռնեք նոր տարբերակը։ Հին տարբերակները կջնջվեն։",
+      "description": "Heed-ն այժմ օգտագործում է ավելի նոր տեսակի մոդելներ։ Տառադարձումը շարունակելու համար ներբեռնեք նոր տարբերակը։ Հին տարբերակները կջնջվեն։",
       "replaces": "Փոխարինում է {{name}}-ին",
       "oldFormat": "Հին ձևաչափ",
       "failed": "Ներբեռնումը ձախողվեց",
@@ -62,11 +80,11 @@
     "permissions": {
       "microphone": {
         "name": "Խոսափող",
-        "why": "Որպեսզի Handy-ն կարողանա լսել ձեզ։ Ձայնը տեքստի է վերածվում հենց այս համակարգչում և երբեք չի վերբեռնվում։"
+        "why": "Որպեսզի Heed-ն կարողանա լսել ձեզ։ Ձայնը տեքստի է վերածվում հենց այս համակարգչում և երբեք չի վերբեռնվում։"
       },
       "accessibility": {
         "name": "Մատչելիություն",
-        "why": "Որպեսզի ձեր դյուրանցումն աշխատի բոլոր հավելվածներում, և Handy-ն կարողանա տեքստը մուտքագրել այնտեղ, որտեղ կուրսորն է։"
+        "why": "Որպեսզի ձեր դյուրանցումն աշխատի բոլոր հավելվածներում, և Heed-ն կարողանա տեքստը մուտքագրել այնտեղ, որտեղ կուրսորն է։"
       },
       "errors": {
         "checkFailed": "Չհաջողվեց ստուգել թույլտվությունները։ Խնդրում ենք կրկին փորձել։",
@@ -80,12 +98,12 @@
       "openSettings": "Բացել կարգավորումները",
       "allowed": "Թույլատրված է",
       "waiting": "Սպասում է",
-      "turnOnMac": "Միացրեք Handy-ն Համակարգի կարգավորումներում, ապա վերադարձեք այստեղ։",
+      "turnOnMac": "Միացրեք Heed-ն Համակարգի կարգավորումներում, ապա վերադարձեք այստեղ։",
       "turnOnWindows": "Միացրեք խոսափողից օգտվելու թույլտվությունը Windows-ի Կարգավորումներում, ապա վերադարձեք այստեղ։",
       "hintBoth": "Տվեք երկու թույլտվությունն էլ՝ շարունակելու համար",
       "hintMicrophone": "Թույլ տվեք օգտագործել խոսափողը՝ շարունակելու համար",
       "welcomeBack": "Բարի վերադարձ։ Շարունակում ենք այնտեղից, որտեղ կանգ էիք առել։",
-      "relaunch": "Դրանից հետո դյուրանցումը չի՞ արձագանքում։ <relaunch>Վերագործարկեք Handy-ն</relaunch>, և կվերադառնաք հենց այստեղ։"
+      "relaunch": "Դրանից հետո դյուրանցումը չի՞ արձագանքում։ <relaunch>Վերագործարկեք Heed-ն</relaunch>, և կվերադառնաք հենց այստեղ։"
     },
     "shell": {
       "back": "Հետ",
@@ -96,11 +114,11 @@
       "title": "Խոսեք մուտքագրելու փոխարեն՝ ցանկացած հավելվածում",
       "subtitle": "Ընտրեք լեզուները, որոնցով թելադրելու եք",
       "languagesLabel": "Լեզուներ",
-      "noMatch": "«{{query}}»-ին համապատասխանող լեզու չկա։ Handy-ի մոդելներն ընդգրկում են մոտ 100 լեզու․ մյուսները Կարգավորումներում են։",
+      "noMatch": "«{{query}}»-ին համապատասխանող լեզու չկա։ Heed-ի մոդելներն ընդգրկում են մոտ 100 լեզու․ մյուսները Կարգավորումներում են։",
       "appLanguage": "Հավելվածի լեզու",
       "menusIn": "Ընտրացանկերը՝ <b>{{language}}</b>",
       "chinese": {
-        "question": "Դուք խոսում եք {{languages}}։ Ո՞ր հիերոգլիֆներով պետք է գրի Handy-ն։",
+        "question": "Դուք խոսում եք {{languages}}։ Ո՞ր հիերոգլիֆներով պետք է գրի Heed-ն։",
         "label": "Չինական հիերոգլիֆներ",
         "zh-Hans": "Պարզեցված",
         "zh-Hant": "Թայվան",
@@ -170,7 +188,7 @@
     },
     "try": {
       "title": "Փորձե՜ք",
-      "subtitle": "Handy-ն անկյունում է՝ ձեզ ուղեկցելու համար",
+      "subtitle": "Heed-ն անկյունում է՝ ձեզ ուղեկցելու համար",
       "noteLabel": "Նշում",
       "placeholder": "Նոր նշում",
       "hold": "Սեղմած պահեք <keys/> և խոսեք։",
@@ -198,14 +216,14 @@
     },
     "done": {
       "title": "Ամեն ինչ պատրաստ է",
-      "subMac": "Handy-ն այժմ ձեր ընտրացանկի գոտում է։ Խոսելու համար ցանկացած հավելվածում սեղմած պահեք կամ սեղմեք <keys/>։",
-      "subTray": "Handy-ն այժմ ձեր համակարգային վահանակում է։ Խոսելու համար ցանկացած հավելվածում սեղմած պահեք կամ սեղմեք <keys/>։",
+      "subMac": "Heed-ն այժմ ձեր ընտրացանկի գոտում է։ Խոսելու համար ցանկացած հավելվածում սեղմած պահեք կամ սեղմեք <keys/>։",
+      "subTray": "Heed-ն այժմ ձեր համակարգային վահանակում է։ Խոսելու համար ցանկացած հավելվածում սեղմած պահեք կամ սեղմեք <keys/>։",
       "hint": "Սրանք կարող եք հետագայում փոխել Կարգավորումներում",
       "highFiveLabel": "Տվեք հինգ",
-      "atLogin": "Գործարկել Handy-ն մուտք գործելիս",
+      "atLogin": "Գործարկել Heed-ն մուտք գործելիս",
       "finish": "Պատրաստ է",
       "panel": {
-        "name": "Handy",
+        "name": "Heed",
         "ready": "Պատրաստ է",
         "languages": "Լեզուներ",
         "model": "Խոսքի մոդել",
@@ -217,6 +235,24 @@
     "linux": {
       "tryIt": "Չի՞ աշխատում։ <guide>Linux-ի կարգավորման ուղեցույց</guide>",
       "done": "Այլ հավելվածներում չի՞ աշխատում։ <guide>Linux-ի կարգավորման ուղեցույց</guide>"
+    },
+    "intro": {
+      "title": "Եկեք կարգավորենք <em>Heed</em>-ը",
+      "subtitle": "Մի քանի րոպե, և ցանկացած հավելվածում կկարողանաք խոսել՝ մուտքագրելու փոխարեն։ Ձեր ձայնը մնում է այս համակարգչում։",
+      "start": "Կարգավորել"
+    },
+    "goals": {
+      "title": "What will you use Heed for?",
+      "subtitle": "Pick any. Heed writes the way each one needs.",
+      "hint": "You can skip this.",
+      "skip": "Skip",
+      "options": {
+        "email": "Writing email",
+        "chat": "Messages and chat",
+        "notes": "Notes and documents",
+        "code": "Code and terminals",
+        "meetings": "Meeting notes"
+      }
     }
   },
   "modelTable": {
@@ -321,7 +357,26 @@
     "modelUnloaded": "Մոդելը բեռնաթափված է",
     "noModelDownloadRequired": "Մոդել չկա — անհրաժեշտ է ներբեռնում",
     "downloadSpeed": "{{speed}} MB/s",
-    "lockedWhileTranscribing": "Մոդելը կարող եք փոխել, երբ Պատմությունում տառադարձումն ավարտվի։"
+    "lockedWhileTranscribing": "Մոդելը կարող եք փոխել, երբ Պատմությունում տառադարձումն ավարտվի։",
+    "title": "Խոսքի մոդել",
+    "downloaded": "Ներբեռնված",
+    "available": "Հասանելի",
+    "inUse": "Օգտագործվում է",
+    "use": "Օգտագործել",
+    "noneDownloaded": "Դեռ ներբեռնված մոդելներ չկան",
+    "manage": "Կառավարել մոդելները",
+    "downloadModel": "Ներբեռնել {{name}}",
+    "chooseModel": "Ընտրեք մոդել",
+    "languageCount": "Լեզուներ՝ {{n}}",
+    "hint": {
+      "fast": "Արագ",
+      "balanced": "Հավասարակշռված",
+      "slower": "Ավելի դանդաղ",
+      "veryAccurate": "Շատ ճշգրիտ",
+      "accurate": "Ճշգրիտ",
+      "lessAccurate": "Պակաս ճշգրիտ"
+    },
+    "online": "Առցանց"
   },
   "settings": {
     "modelSettings": {
@@ -330,7 +385,7 @@
     "general": {
       "title": "Ընդհանուր",
       "shortcut": {
-        "title": "Handy-ի դյուրանցումներ",
+        "title": "Heed-ի դյուրանցումներ",
         "description": "Կարգավորեք ստեղնային դյուրանցումները՝ խոսքից տեքստ ձայնագրումը սկսելու համար",
         "loading": "Բեռնվում են դյուրանցումները…",
         "none": "Դյուրանցումներ սահմանված չեն",
@@ -348,6 +403,10 @@
           "transcribe_with_post_process": {
             "name": "Հետմշակման արագ ստեղն",
             "description": "Ընտրովի՝ առանձին արագ ստեղն, որը միշտ կատարում է ձեր տառադարձման ԱԲ հետմշակումը։"
+          },
+          "paste_last_transcript": {
+            "name": "Տեղադրել վերջին տառադարձումը",
+            "description": "Տեղադրում է վերջին տառադարձումը ակտիվ հավելվածում։"
           }
         },
         "errors": {
@@ -372,7 +431,7 @@
       },
       "preferredLanguages": {
         "title": "Նախընտրելի լեզուներ",
-        "description": "Լեզուները, որոնցով խոսում եք։ Handy-ն դրանք օգտագործում է մոդելներ առաջարկելու համար։",
+        "description": "Լեզուները, որոնցով խոսում եք։ Heed-ն դրանք օգտագործում է մոդելներ առաջարկելու համար։",
         "noMatch": "«{{query}}»-ին համապատասխանող լեզու չկա",
         "weak": "Դեռևս ոչ մի մոդել լավ չի ճանաչում {{languages}}։"
       },
@@ -389,6 +448,10 @@
           "push_to_talk": "Ձայնագրում է, քանի դեռ սեղմած եք պահում դյուրանցումը",
           "toggle": "Սեղմեք դյուրանցումը՝ ձայնագրումը սկսելու, և կրկին սեղմեք՝ դադարեցնելու համար"
         }
+      },
+      "meetingTimer": {
+        "label": "Հանդիպման ժամաչափը մենյուի տողում",
+        "description": "Մենյուի տողի պատկերակի կողքին ցույց է տալիս, թե որքան ժամանակ է ձայնագրվում հանդիպումը։"
       }
     },
     "models": {
@@ -399,17 +462,17 @@
         "fits": "Ձեր լեզուների համար",
         "untested": "Չփորձարկված"
       },
-      "untestedNote": "Handy-ի հետ չեն փորձարկվել։ Կարող են ավելի դանդաղ լինել կամ ավելի շատ սխալներ թույլ տալ։",
+      "untestedNote": "Heed-ի հետ չեն փորձարկվել։ Կարող են ավելի դանդաղ լինել կամ ավելի շատ սխալներ թույլ տալ։",
       "untestedHidden_one": "Եվս {{count}} մոդել հարմարեցված չէ թելադրման համար։ Որոնեք՝ այն գտնելու համար։",
       "untestedHidden_other": "Եվս {{count}} մոդել հարմարեցված չէ թելադրման համար։ Որոնեք՝ դրանցից մեկը գտնելու համար։",
-      "emptyYours": "Մոդելներ դեռ չկան։ Ստորև ընտրեք մեկը՝ կներբեռնվի, և Handy-ն կօգտագործի այն։",
+      "emptyYours": "Մոդելներ դեռ չկան։ Ստորև ընտրեք մեկը՝ կներբեռնվի, և Heed-ն կօգտագործի այն։",
       "showMore": "Ցույց տալ ևս {{count}}",
       "showFewer": "Ցույց տալ ավելի քիչ",
       "download": "Ներբեռնել և օգտագործել",
       "downloadingThenUse": "{{percent}}%՝ {{total}}-ից, ապա կանցնի դրան",
       "loading": "Բեռնվում է…",
       "deleteAsk": "Ջնջե՞լ {{name}}-ը։ Կազատվի {{size}}։",
-      "deleteAskActive": "Ջնջե՞լ {{name}}-ը։ Handy-ն չի կարողանա տառադարձել, մինչև մեկ այլ մոդել չընտրեք։",
+      "deleteAskActive": "Ջնջե՞լ {{name}}-ը։ Heed-ն չի կարողանա տառադարձել, մինչև մեկ այլ մոդել չընտրեք։",
       "cancel": "Չեղարկել",
       "deleteModel": "Ջնջել {{name}}-ը",
       "cancelDownload": "Դադարեցնել {{name}}-ի ներբեռնումը",
@@ -423,14 +486,54 @@
         "marks": "«?» — դեռ չի չափվել։ «—» — չի հասկանում այդ լեզուն։"
       },
       "retiredNotice": {
-        "title": "Հին մոդելներն այլևս չեն աշխատում Handy-ի հետ",
+        "title": "Հին մոդելներն այլևս չեն աշխատում Heed-ի հետ",
         "description": "Դրանք ձեր համակարգչում զբաղեցնում են {{size}}։",
         "delete": "Ջնջել մոդելները",
         "deleteFailed": "Որոշ հին մոդելներ չհաջողվեց ջնջել։ Մանրամասների համար ստուգեք մատյանը։"
       },
       "rescan": {
         "label": "Կրկին սկանավորել",
-        "tooltip": "Կրկին սկանավորել՝ Handy-ից դուրս մոդելների պանակում կամ Hugging Face-ի քեշում ավելացված մոդելները գտնելու համար"
+        "tooltip": "Կրկին սկանավորել՝ Heed-ից դուրս մոդելների պանակում կամ Hugging Face-ի քեշում ավելացված մոդելները գտնելու համար"
+      },
+      "online": {
+        "description": "Օգտագործեք մատակարարի խոսքի մոդելը ձեր սեփական API բանալիով։ Ձայնը վերբեռնվում է ձեր ընտրած մատակարարին, իսկ տեղային մոդելները երբեք չեն լքում այս համակարգիչը։",
+        "connected": "Միացված է",
+        "notConnected": "Միացված չէ",
+        "keyPlaceholder": "Տեղադրեք API բանալին",
+        "keySaved": "Բանալին պահպանված է",
+        "save": "Պահպանել",
+        "replace": "Փոխարինել",
+        "remove": "Հեռացնել",
+        "test": "Ստուգել",
+        "testing": "Ստուգվում է…",
+        "testOk": "Կապն աշխատում է",
+        "baseUrl": "Հիմնական URL",
+        "modelName": "Մոդելի անունը",
+        "keyOptional": "API բանալի (ըստ ցանկության)",
+        "customName": "Անհատական վերջնակետ",
+        "customDescription": "Ցանկացած սերվեր՝ OpenAI-համատեղելի /audio/transcriptions վերջնակետով։",
+        "noVocabulary": "Չի օգտագործում ձեր անհատական բառերը",
+        "insecureStorage": "Համակարգային բանալիների պահոց չի աշխատում, ուստի API բանալիները պահվում են Heed-ի տվյալների թղթապանակում։ Գործարկեք պահոց, օրինակ՝ GNOME Keyring կամ KWallet, որպեսզի դրանք պահվեն այնտեղ։",
+        "meetingsLocal": "Տեղային մոդել հանդիպումների համար",
+        "meetingsLocalDescription": "Հանդիպումները սղագրվում են այս համակարգչում, նույնիսկ երբ թելադրությունն օգտագործում է առցանց մոդել։",
+        "saveFailed": "Չհաջողվեց պահպանել բանալին",
+        "errors": {
+          "missing_key": "API բանալի պահպանված չէ։",
+          "invalid_key": "Մատակարարը մերժեց այս բանալին։",
+          "forbidden": "Այս բանալին իրավունք չունի օգտագործելու խոսքից տեքստ փոխակերպումը։",
+          "rate_limited": "Չափազանց շատ հարցումներ, կամ հաշվի վարկը սպառվել է։",
+          "network": "Մատակարարը հասանելի չէ։ Ստուգեք կապը։",
+          "not_configured": "Նախ նշեք հիմնական URL-ը և մոդելի անունը։",
+          "other": "Ստուգումը ձախողվեց՝ {{detail}}"
+        },
+        "consent": {
+          "title": "Ուղարկե՞լ ձայնը {{provider}}-ին",
+          "body": "{{model}}-ով թելադրելիս ձեր ձայնագրությունները վերբեռնվում են {{provider}}՝ սղագրության համար, նրա գաղտնիության պայմաններով։ Տեղային մոդելները երբեք ոչինչ չեն վերբեռնում։",
+          "meetingsLocal": "Հանդիպումները մնում են այս համակարգչում, քանի դեռ «{{setting}}» միացված է։",
+          "meetingsOnline": "Հանդիպումները նույնպես վերբեռնվում են, քանի որ «{{setting}}» անջատված է։",
+          "confirm": "Օգտագործել {{provider}}",
+          "cancel": "Մնալ տեղային"
+        }
       }
     },
     "languages": {
@@ -471,7 +574,8 @@
         "output": "Արդյունք",
         "transcription": "Տառադարձում",
         "history": "Պատմություն",
-        "experimental": "Փորձարարական"
+        "experimental": "Փորձարարական",
+        "mcp": "MCP Server"
       },
       "experimentalToggle": {
         "label": "Փորձարարական հնարավորություններ",
@@ -500,11 +604,11 @@
       },
       "autostart": {
         "label": "Գործարկել համակարգի հետ",
-        "description": "Ավտոմատ գործարկել Handy-ն համակարգիչ մուտք գործելիս։"
+        "description": "Ավտոմատ գործարկել Heed-ն համակարգիչ մուտք գործելիս։"
       },
       "showTrayIcon": {
         "label": "Ցուցադրել համակարգային վահանակի պատկերակը",
-        "description": "Ցուցադրել Handy-ի պատկերակը համակարգային վահանակում։"
+        "description": "Ցուցադրել Heed-ի պատկերակը համակարգային վահանակում։"
       },
       "overlay": {
         "style": {
@@ -625,6 +729,49 @@
           "traditionalTw": "Ավանդական (Թայվան)",
           "traditionalHk": "Ավանդական (Հոնկոնգ)"
         }
+      },
+      "mcp": {
+        "groupDescription": "Let AI agents like Claude Code, Claude Desktop or Cursor read your meetings, transcripts and tasks.",
+        "enable": {
+          "label": "MCP Server",
+          "description": "Serve your meetings, transcripts and tasks to AI agents over MCP. Every request needs the access token."
+        },
+        "status": {
+          "title": "Status",
+          "description": "Whether the server is listening, and where.",
+          "running": "Running at {{url}}",
+          "stopped": "Not running",
+          "error": "Couldn't start: {{error}}"
+        },
+        "port": {
+          "title": "Port",
+          "description": "The port the server listens on. Change it if another app already uses it."
+        },
+        "bindAll": {
+          "label": "Allow Other Devices",
+          "warning": "Anyone on your network with the token can read your meetings. Prefer Tailscale over an open network."
+        },
+        "token": {
+          "title": "Access Token",
+          "description": "Clients send this as a bearer token. Regenerating it disconnects every client until you update them.",
+          "show": "Show",
+          "hide": "Hide",
+          "regenerate": "Regenerate"
+        },
+        "connect": {
+          "title": "Connect a Client",
+          "description": "Add Heed to your AI agent with one of these.",
+          "claudeCode": "Claude Code",
+          "json": "JSON config (Claude Desktop, Cursor and others)"
+        },
+        "copy": "Copy",
+        "copied": "Copied",
+        "copyFailed": "Couldn't copy to the clipboard",
+        "updateFailed": "Couldn't update the MCP server"
+      },
+      "pasteWhenFocused": {
+        "label": "Սպասել տեքստային դաշտի",
+        "description": "Երբ ոչ մի տեքստային դաշտ ընտրված չէ, Heed-ը սպասում է, մինչև սեղմեք որևէ մեկի վրա։ Չեղարկելու համար սեղմեք Esc։"
       }
     },
     "postProcessing": {
@@ -688,6 +835,10 @@
         "cancel": "Չեղարկել",
         "selectToEdit": "Վերևում ընտրեք հրահանգ՝ դրա մանրամասները դիտելու և խմբագրելու համար։",
         "createFirst": "Վերևում սեղմեք «Ստեղծել նոր հրահանգ»՝ հետմշակման ձեր առաջին հրահանգը ստեղծելու համար։"
+      },
+      "appAware": {
+        "label": "Match the app you're in",
+        "description": "Writes formally in email, casually in chat, and exactly in code editors and terminals. Only the app's name is used, never what's on screen."
       }
     },
     "history": {
@@ -741,7 +892,7 @@
       },
       "updateChecks": {
         "label": "Ստուգել թարմացումները",
-        "description": "Ավտոմատ ստուգել Handy-ի նոր տարբերակների առկայությունը",
+        "description": "Ավտոմատ ստուգել Heed-ի նոր տարբերակների առկայությունը",
         "lockedDescription": "Անջատված է համակարգի կարգավորմամբ (HANDY_DISABLE_UPDATER)"
       },
       "whatsNewPreview": {
@@ -847,7 +998,7 @@
       },
       "keyboardDiagnostic": {
         "title": "Ստեղնաշարի ախտորոշում",
-        "description": "Ստուգում է՝ արդյոք ստեղնաշարի իրադարձությունները հասնում են Handy-ին։ Գրանցվում է միայն իրադարձությունների քանակը, և երբեք չի գրանցվում, թե որ ստեղներն եք սեղմում։",
+        "description": "Ստուգում է՝ արդյոք ստեղնաշարի իրադարձությունները հասնում են Heed-ին։ Գրանցվում է միայն իրադարձությունների քանակը, և երբեք չի գրանցվում, թե որ ստեղներն եք սեղմում։",
         "run": "Գործարկել 10 վայրկյանանոց ախտորոշում",
         "running": "Լսում է… մի քանի անգամ սեղմեք ձեր դյուրանցումը (օր․՝ Option+Space)",
         "secureInputLabel": "Secure Input",
@@ -861,43 +1012,40 @@
         "mouse": "Մկնիկ",
         "verdictBlocked": "Secure Input-ն արգելափակում է ստեղների իրադարձությունները — ստեղնային դյուրանցումները չեն կարող աշխատել, մինչև խնդիրը չլուծվի։",
         "verdictSuspicious": "Փոփոխիչ ստեղների իրադարձությունները հասել են, բայց ստեղների իրադարձություններ չկան — ինչ-որ բան արգելափակում է ստեղները, թեև Secure Input-ը հաղորդում է, որ անջատված է։ Խնդրում ենք հայտնել այս մասին GitHub-ում։",
-        "verdictOk": "Ստեղների իրադարձությունները բնականոն կերպով հասնում են Handy-ին։",
+        "verdictOk": "Ստեղների իրադարձությունները բնականոն կերպով հասնում են Heed-ին։",
         "verdictNoEvents": "Ոչ մի իրադարձություն չի գրանցվել — թեստի ընթացքում ստեղներ սեղմե՞լ եք։",
         "failed": "Ախտորոշումը ձախողվեց՝ {{error}}"
       }
     },
     "about": {
       "title": "Ծրագրի մասին",
-      "version": {
-        "title": "Տարբերակ",
-        "description": "Handy-ի ընթացիկ տարբերակը"
-      },
       "whatsNewUpdates": {
         "label": "Ցուցադրել նորույթները",
-        "description": "Ցուցադրել թողարկման նշումները Handy-ի թարմացումից հետո"
+        "description": "Ցուցադրել թողարկման նշումները Heed-ի թարմացումից հետո"
       },
       "appDataDirectory": {
         "title": "Հավելվածի տվյալների պանակ",
-        "description": "Վայրը, որտեղ Handy-ն պահում է իր տվյալները"
+        "description": "Վայրը, որտեղ Heed-ն պահում է իր տվյալները"
       },
       "sourceCode": {
         "title": "Ելակետային կոդ",
         "description": "Դիտել ելակետային կոդը և մասնակցել մշակմանը",
         "button": "Դիտել GitHub-ում"
       },
-      "supportDevelopment": {
-        "title": "Աջակցել մշակմանը",
-        "description": "Օգնեք մեզ շարունակել Handy-ի մշակումը",
-        "button": "Նվիրաբերել"
+      "basedOn": {
+        "title": "Based on Handy",
+        "description": "Heed is built on Handy by CJ Pais, under the MIT license. Not affiliated with or endorsed by Handy.",
+        "button": "View Handy"
       },
       "acknowledgments": {
         "title": "Շնորհակալություններ",
         "ggml": {
           "title": "ggml",
           "description": "Բարձր արտադրողականությամբ թենզորային գրադարան՝ սարքի վրա մեքենայական ուսուցման արտածման համար",
-          "details": "Handy-ի տեղային խոսքից տեքստ փոխակերպումը կառուցված է transcribe.cpp-ի և ggml-ի վրա։ Շնորհակալություն Գեորգի Գերգանովին և մշակման մասնակիցներին՝ հրաշալի աշխատանքի համար։"
+          "details": "Heed-ի տեղային խոսքից տեքստ փոխակերպումը կառուցված է transcribe.cpp-ի և ggml-ի վրա։ Շնորհակալություն Գեորգի Գերգանովին և մշակման մասնակիցներին՝ հրաշալի աշխատանքի համար։"
         }
-      }
+      },
+      "versionLine": "Heed v{{version}}"
     }
   },
   "footer": {
@@ -913,10 +1061,11 @@
     "portableUpdateMessage": "Դյուրակիր տեղադրումները հնարավոր չէ ավտոմատ թարմացնել։ Ստորև ներբեռնեք ձեր համակարգի տեղադրիչը, գործարկեք այն և տեղադրեք նույն պանակում — ձեր Data/ պանակը (կարգավորումներ, մոդելներ, ձայնագրություններ) կմնա իր տեղում։",
     "portableUpdateButton": "Ներբեռնել տեղադրիչը",
     "portableUpdateBrowseMessage": "Դյուրակիր տեղադրումները հնարավոր չէ ավտոմատ թարմացնել։ Ներբեռնեք ձեր համակարգի վերջին տարբերակը GitHub-ի թողարկումներից և տեղադրեք նույն պանակում — ձեր Data/ պանակը (կարգավորումներ, մոդելներ, ձայնագրություններ) կմնա իր տեղում։",
-    "portableUpdateBrowseButton": "Բացել GitHub-ի թողարկումները"
+    "portableUpdateBrowseButton": "Բացել GitHub-ի թողարկումները",
+    "version": "Heed v{{version}}"
   },
   "whatsNew": {
-    "title": "Նորույթներ Handy v{{version}}-ում"
+    "title": "Նորույթներ Heed v{{version}}-ում"
   },
   "common": {
     "playbackPosition": "Նվագարկման դիրք",
@@ -927,7 +1076,9 @@
     "open": "Բացել",
     "copy": "Պատճենել",
     "clear": "Մաքրել",
-    "noOptionsFound": "Տարբերակներ չեն գտնվել"
+    "noOptionsFound": "Տարբերակներ չեն գտնվել",
+    "dismiss": "Փակել",
+    "undo": "Հետարկել"
   },
   "errors": {
     "loadDirectory": "Պանակի բեռնման սխալ՝ {{error}}",
@@ -943,7 +1094,7 @@
     "microphoneSilentTitle": "Խոսափողը լուռ է",
     "microphoneSilent": "Ձեր խոսափողից միայն լռություն է ստացվել։ Ստուգեք, որ այն անձայնացված չէ, կամ Կարգավորումներում ընտրեք այլ խոսափող։",
     "recordingFailedTitle": "Ձայնագրումը չսկսվեց",
-    "modelLoadFailed": "Handy-ն չկարողացավ բեռնել այս մոդելը։ Կրկին փորձեք կամ ընտրեք այլ մոդել։",
+    "modelLoadFailed": "Heed-ն չկարողացավ բեռնել այս մոդելը։ Կրկին փորձեք կամ ընտրեք այլ մոդել։",
     "modelLoadFailedTitle": "Մոդելը չբեռնվեց",
     "noModelSelected": "Ներբեռնեք կամ ընտրեք մոդել Կարգավորումներ > Մոդելներ բաժնում։",
     "noModelSelectedTitle": "Մոդել ընտրված չէ",
@@ -951,13 +1102,31 @@
     "pasteFailedTitle": "Տեքստը չտեղադրվեց",
     "pasteFailed": "Տեքստը չհաջողվեց տեղադրել ակտիվ հավելվածում։",
     "pasteBlockedElevatedTitle": "Չի տեղադրվում ադմին հավելվածում",
-    "pasteBlockedElevated": "Ակտիվ հավելվածն աշխատում է ադմինիստրատորի իրավունքներով, ուստի Handy-ն չի կարող տեքստ տեղադրել դրանում։ Կարող եք պատճենել տառադարձումը Պատմությունից։",
+    "pasteBlockedElevated": "Ակտիվ հավելվածն աշխատում է ադմինիստրատորի իրավունքներով, ուստի Heed-ն չի կարող տեքստ տեղադրել դրանում։ Կարող եք պատճենել տառադարձումը Պատմությունից։",
     "postProcessFailedTitle": "Տեղադրվեց առանց հետմշակման",
     "postProcessFailed": "Հետմշակումը չավարտվեց, ուստի տառադարձումը տեղադրվեց ինչպես կա։",
+    "pasteWaitExpiredTitle": "Պատճենվեց․ տեքստային դաշտ չկա",
+    "pasteWaitExpired": "Ոչ մի տեքստային դաշտ ընտրված չէր, ուստի Heed-ը տառադարձումը պատճենեց սեղմատախտակին։ Տեղադրեք այն, որտեղ պետք է։",
     "filePostProcessFailedTitle": "Տառադարձվեց առանց հետմշակման",
     "filePostProcessFailed": "Հետմշակումը չավարտվեց, ուստի տառադարձումը պահպանվեց ինչպես կա։",
     "fileTranscriptionFailedTitle": "Ֆայլի տառադարձումը ձախողվեց",
-    "transcriptionFailedTitle": "Տառադարձումը ձախողվեց"
+    "transcriptionFailedTitle": "Տառադարձումը ձախողվեց",
+    "systemAudioUnavailableTitle": "Զանգի ձայնը չի ձայնագրվել",
+    "systemAudioUnavailable": "Heed-ը ձայնագրում է միայն ձեր խոսափողը։ Զանգի մյուս մասնակիցներին ներառելու համար թույլատրեք Heed-ը Գաղտնիություն և անվտանգություն → Էկրանի և համակարգի ձայնի ձայնագրում բաժնում։ Պահանջվում է macOS 14.2 կամ ավելի նոր։",
+    "cloudKeyMissingTitle": "Առցանց մոդելը միացված չէ",
+    "cloudKeyMissing": "Ավելացրեք դրա API բանալին Կարգավորումներ > Մոդելներ բաժնում կամ ընտրեք տեղային մոդել։",
+    "cloudKeyInvalidTitle": "Առցանց մոդելի բանալին մերժվեց",
+    "cloudKeyInvalid": "Մատակարարը չընդունեց API բանալին։ Փոխարինեք այն Կարգավորումներ > Մոդելներ բաժնում։",
+    "cloudRateLimitedTitle": "Առցանց մոդելը սահմանափակում է հարցումները",
+    "cloudRateLimited": "Մատակարարը սահմանափակում է հարցումները, կամ հաշվի վարկը սպառվել է։ Փորձեք կրկին շուտով կամ ընտրեք տեղային մոդել։",
+    "cloudUnreachableTitle": "Առցանց մոդելը հասանելի չէ",
+    "cloudUnreachable": "Ստուգեք ինտերնետ կապը կամ ընտրեք տեղային մոդել Կարգավորումներ > Մոդելներ բաժնում։",
+    "transformNoProviderTitle": "AI մատակարար չկա",
+    "transformNoProvider": "Փոխակերպումներն օգտագործում են Հետմշակման մեջ կարգավորված AI մատակարարը։ Նախ այնտեղ ավելացրեք մատակարար և մոդել։",
+    "transformNothingToEditTitle": "Խմբագրելու բան չկա",
+    "transformNothingToEdit": "Նախ ընտրեք տեքստ կամ ասեք, թե ինչ գրել։",
+    "transformFailedTitle": "Խմբագրումը ձախողվեց",
+    "transformFailed": "AI մատակարարը պիտանի տարբերակ չվերադարձրեց, ուստի ձեր տեքստը չփոխվեց։"
   },
   "notices": {
     "errorOne": "{{n}} սխալ",
@@ -968,11 +1137,11 @@
   },
   "appLanguage": {
     "title": "Հավելվածի լեզու",
-    "description": "Փոխել Handy-ի միջերեսի լեզուն"
+    "description": "Փոխել Heed-ի միջերեսի լեզուն"
   },
   "theme": {
     "title": "Հավելվածի թեմա",
-    "description": "Ընտրեք՝ Handy-ն հետևի համակարգի թեմային, թե մնա բաց կամ մուգ",
+    "description": "Ընտրեք՝ Heed-ն հետևի համակարգի թեմային, թե մնա բաց կամ մուգ",
     "options": {
       "system": "Համակարգային",
       "light": "Բաց",
@@ -982,7 +1151,10 @@
   "overlay": {
     "transcribing": "Տառադարձվում է…",
     "processing": "Մշակվում է…",
-    "loadingModel": "Բեռնվում է մոդելը…"
+    "loadingModel": "Բեռնվում է մոդելը…",
+    "editing": "Խմբ.",
+    "rewriting": "Վերաշարադրվում է…",
+    "pasteWaiting": "Սեղմեք տեքստային դաշտի վրա"
   },
   "secureInput": {
     "blockedWithCulprit_one": "{{name}}-ը կարող է արգելափակել 1 դյուրանցում",
@@ -994,5 +1166,453 @@
     "learnMore": "Ինչպես ուղղել",
     "recorderBlocked": "Այս պահին հնարավոր չէ գրանցել դյուրանցումներ — macOS-ի Secure Input-ն արգելափակում է ստեղների իրադարձությունները։ Նախ լուծեք Secure Input-ի խնդիրը։",
     "dismiss": "Փակել"
+  },
+  "meetings": {
+    "untitled": "Untitled meeting",
+    "start": "Start",
+    "stop": "Stop",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "openTasks_one": "{{count}} open task",
+    "openTasks_other": "{{count}} open tasks",
+    "startFailed": "Couldn't Start the Meeting",
+    "stopFailed": "Couldn't Save the Meeting",
+    "deleteFailed": "Couldn't Delete the Meeting",
+    "duration": {
+      "underMinute": "Under a minute",
+      "minutes": "{{count}} min",
+      "hours": "{{hours}} h {{minutes}} min"
+    },
+    "recorder": {
+      "description": "Transcribed on this computer. Your Post Process provider writes the notes.",
+      "titlePlaceholder": "Meeting name"
+    },
+    "empty": {
+      "title": "No meetings yet",
+      "description": "Start one when your next call begins."
+    },
+    "status": {
+      "recording": "Recording",
+      "transcribing": "Transcribing",
+      "transcribingPercent": "Transcribing {{percent}}%",
+      "summarizing": "Writing notes",
+      "ready": "Ready",
+      "failed": "Failed",
+      "joining": "Joining"
+    },
+    "detail": {
+      "back": "Meetings",
+      "copy": "Copy",
+      "regenerate": "Write notes again",
+      "delete": "Delete meeting",
+      "confirmDelete": "Click again to delete",
+      "retry": "Retry",
+      "failed": "Couldn't transcribe this recording. Retry, or pick another model.",
+      "notesFailed": "Couldn't write notes: {{error}}",
+      "noTranscript": "No transcript yet.",
+      "actionItems": "Action items",
+      "keyPoints": "Key points",
+      "decisions": "Decisions",
+      "tabs": {
+        "notes": "Notes",
+        "transcript": "Transcript",
+        "tasks": "Առաջադրանքներ"
+      },
+      "progress": {
+        "transcribing": "Transcribing the recording…",
+        "summarizing": "Writing notes…"
+      },
+      "errors": {
+        "interrupted": "The recording stopped when Heed quit",
+        "no_speech": "No speech was heard in this recording",
+        "bot_failed": "The bot couldn't join the meeting"
+      },
+      "noProvider": {
+        "title": "Choose a provider to get notes",
+        "description": "Turn on Post Process in Advanced, then pick a provider and model. A local model keeps everything on this computer."
+      },
+      "vocabulary": {
+        "title": "Words Heed heard",
+        "description": "Add names and terms to Custom Words so future transcripts spell them right.",
+        "add": "Add to Custom Words",
+        "addAll": "Add all",
+        "dismiss": "Dismiss",
+        "folded_one": "Ավելացվել է բառարանին՝ {{count}}",
+        "folded_other": "Ավելացվել է բառարանին՝ {{count}}",
+        "unfolded_one": "Վերադարձել է առաջարկներին՝ {{count}}",
+        "unfolded_other": "Վերադարձել է առաջարկներին՝ {{count}}",
+        "saveFailed": "Չհաջողվեց ավելացնել բառերը"
+      },
+      "openCount_one": "{{count}} open",
+      "openCount_other": "{{count}} open",
+      "noNotes": "Այս հանդիպման համար նշումներ չկան։"
+    },
+    "tasks": {
+      "title": "Tasks",
+      "openCount_one": "{{count}} open",
+      "openCount_other": "{{count}} open",
+      "add": "Add an action item",
+      "markDone": "Mark as done",
+      "markOpen": "Mark as not done",
+      "delete": "Delete task",
+      "empty": {
+        "open": {
+          "title": "Nothing open",
+          "description": "Action items from your meetings land here."
+        },
+        "done": {
+          "title": "Դեռ ոչինչ կատարված չէ",
+          "description": "Նշված առաջադրանքները կհայտնվեն այստեղ։"
+        }
+      },
+      "tabs": {
+        "open": "Բաց",
+        "done": "Կատարված"
+      }
+    },
+    "title": "Meetings",
+    "mode": {
+      "mic": "This computer",
+      "bot": "Ուղարկել բոտ",
+      "mac": "Այս Mac-ը"
+    },
+    "bot": {
+      "linkPlaceholder": "Paste a Teams, Meet or Zoom link",
+      "send": "Send bot",
+      "description": "A bot named Heed joins the call and transcribes everyone, with names. Tell people it's there.",
+      "needsSetup": "Connect Vexa to send a bot to Teams, Meet or Zoom calls.",
+      "settings": "Meeting bot settings",
+      "setupTitle": "Meeting bot, powered by Vexa",
+      "privacyHosted": "Hosted Vexa transcribes calls on Vexa's servers. Self-host Vexa to keep calls on your own machines.",
+      "privacySelfHosted": "Calls are transcribed on your own Vexa server.",
+      "url": "Vexa address",
+      "key": "API key",
+      "keySaved": "Saved. Paste a new key to replace it.",
+      "getKey": "Get a key at vexa.ai",
+      "save": "Save",
+      "saveFailed": "Couldn't Save Bot Settings",
+      "sendFailed": "Couldn't Send the Bot",
+      "stop": "Stop bot",
+      "state": {
+        "joining": "The bot is joining. It may wait in the lobby until someone lets it in.",
+        "recording": "The bot is in the call and transcribing."
+      }
+    },
+    "count_one": "{{count}} հանդիպում",
+    "count_other": "{{count}} հանդիպում",
+    "hero": {
+      "title": "Հանդիպման նշումներ՝ <em>գաղտնի</em>",
+      "body": "Heed-ը ձայնագրում և տեքստի է վերածում այս համակարգչում, ապա զանգը դարձնում նշումների ու առաջադրանքների։ Ձայնը մնում է այստեղ, եթե բոտ չուղարկեք։"
+    },
+    "capture": {
+      "settings": "Ձայնագրման կարգավորումներ",
+      "systemAudio": {
+        "label": "Ձայնագրել զանգի ձայնը",
+        "description": "Ձայնագրում է նաև այն, ինչ նվագարկում է ձեր Mac-ը, որպեսզի ականջակալներով էլ զանգի մյուս մասնակիցները ներառվեն։ macOS-ը մեկ անգամ թույլտվություն կխնդրի։"
+      },
+      "noiseSuppression": {
+        "label": "Նվազեցնել ֆոնային աղմուկը",
+        "description": "Տառադարձելուց առաջ խոսափողից հեռացնում է օդափոխիչների, տպելու և սենյակի աղմուկը։"
+      }
+    }
+  },
+  "home": {
+    "greeting": {
+      "morning": "Good morning",
+      "afternoon": "Good afternoon",
+      "evening": "Good evening",
+      "night": "Working late"
+    },
+    "stats": {
+      "wpm": "wpm",
+      "measuring": "Dictate a little more to measure",
+      "minutes_one": "{{count}} min",
+      "minutes_other": "{{count}} min",
+      "hours": "{{hours}} h {{minutes}} min"
+    },
+    "today": "Today",
+    "todayEmpty": "Nothing dictated yet today.",
+    "copy": "Copy",
+    "latestMeeting": "Latest meeting",
+    "tasks": "Tasks",
+    "openTasks_one": "{{count}} open",
+    "openTasks_other": "{{count}} open",
+    "hero": {
+      "title": "Խոսեք, և Heed-ը <em>գրում</em> է։",
+      "body": "Օգտագործեք ձեր դյուրանցումը ցանկացած հավելվածում։ Ամեն ինչ մնում է այս համակարգչում։",
+      "startMeeting": "Սկսել հանդիպում"
+    },
+    "earlier": "Ավելի վաղ",
+    "earlierEmpty": "Ավելի վաղ թելադրություններ չկան։",
+    "emptyHint": "Թելադրությունները հայտնվում են այստեղ, երբ դրանք անում եք։",
+    "start": "Նոր հանդիպում",
+    "rail": {
+      "words": "բառ ընդհանուր",
+      "streak": "օր անընդմեջ",
+      "saved": "{{time}} խնայված՝ համեմատած տպելու հետ"
+    },
+    "activity": {
+      "title": "Ակտիվություն",
+      "label": "Օրական թելադրված բառերը վերջին 20 շաբաթում",
+      "cell": "{{date}} · Բառեր՝ {{count}}",
+      "less": "Քիչ",
+      "more": "Շատ"
+    },
+    "card": {
+      "week": "Այս շաբաթ",
+      "month": "Այս ամիս",
+      "all": "Ամբողջ ժամանակ",
+      "range": "Ժամանակահատված",
+      "words": "բառ",
+      "since": "{{date}}-ից",
+      "serial": "№ {{id}}",
+      "serialTitle": "Գրանցված թելադրություններ"
+    },
+    "apps": {
+      "title": "Որտեղ եք թելադրում",
+      "empty": "Այստեղ կերևան այն հավելվածները, որոնցում թելադրում եք։",
+      "words": "Բառեր՝ {{count}}"
+    }
+  },
+  "dictionary": {
+    "title": "Բառարան",
+    "count_one": "{{count}} բառ",
+    "count_other": "{{count}} բառ",
+    "addNew": "Ավելացնել",
+    "addPlaceholder": "Անուն, ապրանք կամ տերմին",
+    "addHint": "Enter՝ ավելացնելու, Esc՝ փակելու համար",
+    "duplicate": "Արդեն բառարանում է",
+    "remove": "Հեռացնել {{word}}",
+    "search": "Որոնել բառեր",
+    "noMatches": "«{{query}}»-ին ոչինչ չի համապատասխանում",
+    "sort": {
+      "alpha": "Դասավորություն՝ Ա-ից Ֆ",
+      "newest": "Դասավորություն՝ նորերը սկզբում"
+    },
+    "tabs": {
+      "all": "Բոլորը",
+      "recent": "Վերջերս ավելացված"
+    },
+    "import": {
+      "action": "Ներմուծել",
+      "added_one": "Ավելացվեց {{count}} բառ",
+      "added_other": "Ավելացվեց {{count}} բառ",
+      "none": "Այդ ֆայլում նոր բառեր չկան",
+      "failed": "Չհաջողվեց կարդալ ֆայլը"
+    },
+    "hero": {
+      "title": "Heed-ը գրում է <em>ձեր</em> ձևով։",
+      "body": "Ավելացրեք ձեր օգտագործած անունները, ապրանքներն ու տերմինները, և Heed-ը դրանք ճիշտ կգրի թելադրության և հանդիպումների նշումներում։",
+      "action": "Ավելացնել բառ",
+      "tryExample": "Ավելացնել «{{word}}»"
+    },
+    "empty": {
+      "title": "Դեռ բառեր չկան",
+      "description": "Ավելացրեք անուններ, որոնք Heed-ը սխալ է գրում, կամ ներմուծեք ցանկ։ Ձեր հանդիպումների բառերն էլ այստեղ են հայտնվում։"
+    },
+    "chipHint": "Ստորակետ կամ Enter յուրաքանչյուր բառից հետո",
+    "addCount": "Ավելացնել {{count}}",
+    "undone_one": "Հեռացված բառեր՝ {{count}}",
+    "undone_other": "Հեռացված բառեր՝ {{count}}"
+  },
+  "command": {
+    "label": "Go to",
+    "placeholder": "Search pages and meetings, or start a meeting",
+    "empty": "Nothing matches.",
+    "esc": "esc",
+    "startMeeting": "Start a meeting",
+    "groups": {
+      "actions": "Actions",
+      "pages": "Pages",
+      "meetings": "Meetings"
+    }
+  },
+  "snippets": {
+    "title": "Հատվածներ",
+    "count_one": "{{count}} հատված",
+    "count_other": "{{count}} հատված",
+    "addNew": "Ավելացնել",
+    "trigger": "Գործարկող արտահայտություն",
+    "triggerPlaceholder": "Այն, ինչ կասեք, օրինակ՝ «իմ օրացույցի հղումը»",
+    "expansion": "Տեղադրվող տեքստ",
+    "expansionPlaceholder": "Տեքստը, որը Heed-ը մուտքագրում է ձեր փոխարեն։ Տողադարձերն ու հղումները պահպանվում են։",
+    "editorHint": "Ասեք գործարկող արտահայտությունը առանձին կամ նախադասության մեջտեղում",
+    "taken": "Այս արտահայտությունն արդեն օգտագործվում է մեկ այլ հատվածում",
+    "save": "Պահել",
+    "cancel": "Չեղարկել",
+    "edit": "Խմբագրել {{trigger}}",
+    "remove": "Հեռացնել {{trigger}}",
+    "removed": "«{{trigger}}»-ը հեռացվեց",
+    "saveFailed": "Չհաջողվեց պահել հատվածը",
+    "search": "Որոնել հատվածներ",
+    "noMatches": "«{{query}}»-ին ոչինչ չի համապատասխանում",
+    "quoted": "«{{text}}»",
+    "import": {
+      "action": "Ներմուծել",
+      "added_one": "Ավելացվեց {{count}} հատված",
+      "added_other": "Ավելացվեց {{count}} հատված",
+      "none": "Այդ ֆայլում նոր հատվածներ չկան",
+      "invalid": "Այդ ֆայլը հատվածների արտահանում չէ",
+      "failed": "Չհաջողվեց կարդալ ֆայլը"
+    },
+    "export": {
+      "action": "Արտահանել հատվածները",
+      "done_one": "Արտահանվեց {{count}} հատված",
+      "done_other": "Արտահանվեց {{count}} հատված",
+      "failed": "Չհաջողվեց արտահանել հատվածները"
+    },
+    "hero": {
+      "title": "Ասեք մեկ անգամ։ Մնացածը Heed-ը <em>կմուտքագրի</em>։",
+      "body": "Պահեք այն տեքստը, որը հաճախ եք մուտքագրում, ապա ցանկացած հավելվածում ասեք դրա գործարկող արտահայտությունը՝ այն տեղադրելու համար։",
+      "action": "Ավելացնել հատված",
+      "tryExample": "Ավելացնել «{{trigger}}»",
+      "examples": {
+        "link": {
+          "trigger": "իմ օրացույցի հղումը",
+          "expansion": "https://cal.com/your-name"
+        },
+        "standup": {
+          "trigger": "ստենդափի նշումներ",
+          "expansion": "Երեկ՝ … Այսօր՝ … Խոչընդոտներ՝ չկան"
+        },
+        "address": {
+          "trigger": "գրասենյակի հասցեն",
+          "expansion": "Նավահանգստի փողոց 4, 2-րդ հարկ"
+        }
+      }
+    },
+    "empty": {
+      "title": "Դեռ հատվածներ չկան",
+      "description": "Ավելացրեք տեքստ, որը հաճախ եք մուտքագրում, օրինակ՝ հղում, հասցե կամ ավարտական բառեր։"
+    }
+  },
+  "style": {
+    "title": "Ոճ",
+    "tabs": {
+      "personal": "Անձնական հաղորդագրություններ",
+      "work": "Աշխատանքային հաղորդագրություններ",
+      "email": "Էլ. փոստ",
+      "other": "Այլ"
+    },
+    "apps": {
+      "personal": "Messages, WhatsApp, Telegram, Signal և այլ զրուցարանների համար։",
+      "work": "Slack, Teams, Discord, Linear և Zoom հավելվածների համար։",
+      "email": "Mail, Outlook, Superhuman, Spark և այլ էլ. փոստի հավելվածների համար։",
+      "other": "Նշումների, փաստաթղթերի, դիտարկիչների և մնացած ամեն ինչի համար։ Կոդի խմբագրիչները միշտ պահպանում են ձեր բառերը ճշգրիտ։"
+    },
+    "presets": {
+      "formal": {
+        "title": "Պաշտոնական",
+        "hint": "Մեծատառեր և լրիվ կետադրություն"
+      },
+      "casual": {
+        "title": "Անկաշկանդ",
+        "hint": "Մեծատառեր, ավելի թեթև կետադրություն"
+      },
+      "veryCasual": {
+        "title": "Շատ անկաշկանդ",
+        "hint": "Փոքրատառեր, նվազագույն կետադրություն"
+      },
+      "custom": {
+        "title": "Անհատական",
+        "hint": "Նկարագրեք ոճը ձեր բառերով"
+      }
+    },
+    "samples": {
+      "personal": "Բարև, ուրբաթ օրը ազա՞տ ես ընթրիքի համար։ Գետի մոտ նոր տեղ եմ գտել։",
+      "work": "Բարև, թիմ, քննարկումը տեղափոխվեց հինգշաբթի։ Նշումները հետո կկիսվեմ։",
+      "email": "Բարև Ձեզ, Դանա, շնորհակալություն սևագիրն ուղարկելու համար։ Այսօր կկարդամ և մինչև ուրբաթ կպատասխանեմ։",
+      "other": "Թողարկումը տեղափոխվեց հինգշաբթի, ուստի քննարկումն այժմ չորեքշաբթի է։"
+    },
+    "customPlaceholder": "Օրինակ՝ բրիտանական ուղղագրություն, կարճ, առանց բացականչական նշանների։",
+    "customEmpty": "Քանի դեռ ոչինչ չեք գրել, Heed-ը ձեր բառերը թողնում է անփոփոխ։",
+    "hero": {
+      "title": "Գրեք այնպես, ինչպես <em>սպասում</em> է յուրաքանչյուր հավելված։",
+      "body": "Ընտրեք, թե որքան անկաշկանդ հնչեք հաղորդագրություններում, աշխատանքային զրույցում և էլ. փոստում։ Heed-ը հարմարվում է թելադրելիս։"
+    },
+    "off": "Ոճերն անջատված են, քանի որ հավելվածին հարմարեցված գրությունն անջատված է։",
+    "turnOn": "Միացնել",
+    "withoutCleanup": "Երբ AI մաքրումը միացված է, Heed-ը վերաշարադրում է տեքստը ըստ ոճի։ Առանց դրա՝ Անկաշկանդը հեռացնում է վերջին վերջակետը, իսկ Շատ անկաշկանդը նաև առաջին բառը գրում է փոքրատառով։"
+  },
+  "transforms": {
+    "title": "Փոխակերպումներ",
+    "on": "Միաց.",
+    "off": "Անջ.",
+    "toggle": "Միացնել կամ անջատել փոխակերպումները",
+    "hero": {
+      "title": "Վերաշարադրեք ցանկացած տեքստ՝ պարզապես <em>ասելով</em>",
+      "body": "Ընտրեք տեքստ ցանկացած հավելվածում, սեղմած պահեք խմբագրման դյուրանցումը և ասեք, թե ինչ փոխել։ Պահված փոխակերպումներն աշխատում են իրենց ստեղներով՝ առանց խոսելու։",
+      "action": "Միացնել",
+      "example1": "«Ավելի ջերմ դարձրու»",
+      "example2": "«Ցուցակի վերածիր»"
+    },
+    "noProvider": "Փոխակերպումներն օգտագործում են Հետմշակման մեջ կարգավորված AI մատակարարը։ Նախ այնտեղ ավելացրեք մատակարար և մոդել։",
+    "noProviderAction": "Կարգավորել մատակարարը",
+    "command": {
+      "title": "Խմբագրում ձայնով",
+      "description": "Սեղմած պահեք և ասեք, թե ինչ փոխել ընտրված տեքստում։ Եթե ոչինչ ընտրված չէ, Heed-ը կգրի ձեր խնդրածը և կտեղադրի։"
+    },
+    "autoApply": {
+      "title": "Կիրառել թելադրումից հետո",
+      "description": "Մաքրումից հետո յուրաքանչյուր թելադրման վրա գործարկում է փոխակերպում։ Եթե արդյունքը շատ է հեռանում ասածից, պահվում են ձեր բառերը։",
+      "placeholder": "Ընտրեք փոխակերպում"
+    },
+    "showChange": {
+      "title": "Ցույց տալ վերջին փոփոխությունը",
+      "description": "Բառ առ բառ տեսեք, թե ինչ փոխեց վերջին փոխակերպումը։",
+      "view": "Դիտել"
+    },
+    "mine": "Իմ փոխակերպումները",
+    "reset": "Վերականգնել լռելյայնը",
+    "resetConfirm": "Սեղմեք կրկին՝ վերականգնելու համար",
+    "hint": "Սեղմեք <keys/>՝ տեսնելու, թե ինչ փոխեց վերջին փոխակերպումը։",
+    "shortcut": {
+      "add": "Ավելացնել դյուրանցում",
+      "remove": "Հեռացնել դյուրանցումը",
+      "pressKeys": "Սեղմեք ստեղները"
+    },
+    "card": {
+      "edit": "Խմբագրել {{name}}",
+      "delete": "Ջնջել {{name}}",
+      "shortcut": "{{name}}-ի դյուրանցումը"
+    },
+    "create": {
+      "title": "Ստեղծել ձերը",
+      "description": "Տվեք պրոմպտին անուն և դյուրանցում։"
+    },
+    "editor": {
+      "newTitle": "Նոր փոխակերպում",
+      "editTitle": "Խմբագրել փոխակերպումը",
+      "description": "Նկարագրեք, թե ինչպես պետք է փոխվի ընտրված տեքստը։ Heed-ը դա ձեր ընտրության հետ ուղարկում է ձեր AI մատակարարին։",
+      "name": "Անուն",
+      "namePlaceholder": "Ջերմ պատասխան",
+      "prompt": "Պրոմպտ",
+      "promptPlaceholder": "Վերաշարադրիր սա որպես կարճ, ջերմ պատասխան։ Պահպանիր բոլոր փաստերը։",
+      "shortcut": "Դյուրանցում",
+      "save": "Պահել",
+      "cancel": "Չեղարկել"
+    },
+    "presets": {
+      "polish": {
+        "name": "Հղկել",
+        "description": "Ավելի պարզ և հակիրճ՝ նույն իմաստով և նույն ոճով։"
+      },
+      "prompt_engineer": {
+        "name": "Պրոմպտ ինժեներ",
+        "description": "Կոպիտ նշումները վերածում է AI մոդելի համար հստակ պրոմպտի։"
+      }
+    },
+    "change": {
+      "title": "Վերջին փոփոխությունը",
+      "spoken": "Դուք ասացիք՝ «{{instruction}}»",
+      "close": "Փակել",
+      "undoHint": "Պատճենեք բնօրինակը և տեղադրեք այն փոփոխության վրա՝ այն հետարկելու համար։",
+      "copyOriginal": "Պատճենել բնօրինակը",
+      "copied": "Բնօրինակը պատճենվեց։ Տեղադրեք այն փոփոխության վրա՝ հետարկելու համար։",
+      "empty": "Դեռ փոփոխություններ չկան։ Գործարկեք փոխակերպում, և այստեղ կերևա, թե ինչ է այն փոխել։"
+    },
+    "errors": {
+      "generic": "Չհաջողվեց թարմացնել փոխակերպումները՝ {{error}}"
+    }
   }
 }

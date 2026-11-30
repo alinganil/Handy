@@ -3,6 +3,7 @@
     "settings": "הגדרות...",
     "checkUpdates": "בדוק עדכונים...",
     "copyLastTranscript": "העתק את התמלול האחרון",
+    "pasteLastTranscript": "הדבק את התמלול האחרון",
     "unloadModel": "פרוק מודל",
     "model": "מודל",
     "quit": "יציאה",
@@ -14,18 +15,35 @@
   },
   "sidebar": {
     "general": "כללי",
+    "meetings": "Meetings",
+    "tasks": "Tasks",
     "models": "מודלים",
     "advanced": "מתקדם",
     "postProcessing": "עיבוד משלים",
     "history": "היסטוריה",
     "debug": "ניפוי שגיאות",
-    "about": "אודות"
+    "about": "אודות",
+    "settingsGroup": "Settings",
+    "home": "Home",
+    "dictionary": "Dictionary",
+    "search": "Search",
+    "setup": {
+      "title": "הגדרת Heed",
+      "progress": "{{done}} מתוך {{total}} הושלמו",
+      "dictate": "הכתיבו פעם אחת",
+      "dictionary": "הוסיפו מילה",
+      "meeting": "הקליטו פגישה",
+      "cleanup": "הגדירו ניקוי בבינה מלאכותית"
+    },
+    "snippets": "קטעים",
+    "style": "סגנון",
+    "transforms": "המרות"
   },
   "onboarding": {
     "customModelDescription": "לא נתמך באופן רשמי",
     "migration": {
       "title": "המודלים שלך צריכים עדכון",
-      "description": "Handy משתמש כעת בסוג חדש יותר של מודלים. יש להוריד את הגרסה החדשה כדי להמשיך לתמלל. גרסאות ישנות יוסרו.",
+      "description": "Heed משתמש כעת בסוג חדש יותר של מודלים. יש להוריד את הגרסה החדשה כדי להמשיך לתמלל. גרסאות ישנות יוסרו.",
       "replaces": "מחליף את {{name}}",
       "oldFormat": "פורמט ישן",
       "failed": "ההורדה נכשלה",
@@ -62,11 +80,11 @@
     "permissions": {
       "microphone": {
         "name": "מיקרופון",
-        "why": "כדי ש-Handy ישמע אותך. השמע הופך לטקסט במחשב הזה ולא מועלה לשום מקום."
+        "why": "כדי ש-Heed ישמע אותך. השמע הופך לטקסט במחשב הזה ולא מועלה לשום מקום."
       },
       "accessibility": {
         "name": "נגישות",
-        "why": "כדי שקיצור המקשים שלך יעבוד בכל אפליקציה, ו-Handy יוכל להקליד את הטקסט איפה שהסמן נמצא."
+        "why": "כדי שקיצור המקשים שלך יעבוד בכל אפליקציה, ו-Heed יוכל להקליד את הטקסט איפה שהסמן נמצא."
       },
       "errors": {
         "checkFailed": "בדיקת ההרשאות נכשלה. נסה שוב.",
@@ -80,12 +98,12 @@
       "openSettings": "פתח הגדרות",
       "allowed": "מאושר",
       "waiting": "ממתין",
-      "turnOnMac": "הפעל את Handy בהגדרות המערכת ואז חזור לכאן.",
+      "turnOnMac": "הפעל את Heed בהגדרות המערכת ואז חזור לכאן.",
       "turnOnWindows": "הפעל גישה למיקרופון ב-הגדרות Windows ואז חזור לכאן.",
       "hintBoth": "אשר את שתיהן כדי להמשיך",
       "hintMicrophone": "אשר את המיקרופון כדי להמשיך",
       "welcomeBack": "ברוך שובך. ממשיכים מהמקום שבו עצרת.",
-      "relaunch": "קיצור המקשים לא מגיב אחרי זה? <relaunch>הפעל מחדש את Handy</relaunch> ותחזור בדיוק לכאן."
+      "relaunch": "קיצור המקשים לא מגיב אחרי זה? <relaunch>הפעל מחדש את Heed</relaunch> ותחזור בדיוק לכאן."
     },
     "shell": {
       "back": "חזרה",
@@ -96,11 +114,11 @@
       "title": "דבר במקום להקליד, בכל אפליקציה",
       "subtitle": "בחר את השפות שבהן תכתיב",
       "languagesLabel": "שפות",
-      "noMatch": "אין שפה שתואמת ל„{{query}}”. המודלים של Handy מכסים כ-100 שפות; עוד שפות זמינות בהגדרות.",
+      "noMatch": "אין שפה שתואמת ל„{{query}}”. המודלים של Heed מכסים כ-100 שפות; עוד שפות זמינות בהגדרות.",
       "appLanguage": "שפת האפליקציה",
       "menusIn": "תפריטים ב<b>{{language}}</b>",
       "chinese": {
-        "question": "אתה מדבר {{languages}}. באילו תווים Handy צריך לכתוב?",
+        "question": "אתה מדבר {{languages}}. באילו תווים Heed צריך לכתוב?",
         "label": "תווים סיניים",
         "zh-Hans": "מפושטת",
         "zh-Hant": "טייוואן",
@@ -170,7 +188,7 @@
     },
     "try": {
       "title": "בוא ננסה!",
-      "subtitle": "Handy בפינה, ילווה אותך בדרך",
+      "subtitle": "Heed בפינה, ילווה אותך בדרך",
       "noteLabel": "פתק",
       "placeholder": "פתק חדש",
       "hold": "החזק את <keys/> ודבר.",
@@ -198,14 +216,14 @@
     },
     "done": {
       "title": "הכול מוכן",
-      "subMac": "Handy נמצא עכשיו בשורת התפריטים. החזק או הקש על <keys/> בכל אפליקציה כדי לדבר.",
-      "subTray": "Handy נמצא עכשיו במגש המערכת. החזק או הקש על <keys/> בכל אפליקציה כדי לדבר.",
+      "subMac": "Heed נמצא עכשיו בשורת התפריטים. החזק או הקש על <keys/> בכל אפליקציה כדי לדבר.",
+      "subTray": "Heed נמצא עכשיו במגש המערכת. החזק או הקש על <keys/> בכל אפליקציה כדי לדבר.",
       "hint": "אפשר לשנות את אלה אחר כך בהגדרות",
       "highFiveLabel": "כיף",
-      "atLogin": "הפעל את Handy כשאני נכנס למערכת",
+      "atLogin": "הפעל את Heed כשאני נכנס למערכת",
       "finish": "סיום",
       "panel": {
-        "name": "Handy",
+        "name": "Heed",
         "ready": "מוכן",
         "languages": "שפות",
         "model": "מודל דיבור",
@@ -217,6 +235,24 @@
     "linux": {
       "tryIt": "לא עובד? <guide>מדריך ההתקנה ללינוקס</guide>",
       "done": "לא עובד באפליקציות אחרות? <guide>מדריך ההתקנה ללינוקס</guide>"
+    },
+    "intro": {
+      "title": "בואו נגדיר את <em>Heed</em>",
+      "subtitle": "כמה דקות, ותוכלו לדבר במקום להקליד בכל אפליקציה. הקול שלכם נשאר במחשב הזה.",
+      "start": "הגדרה"
+    },
+    "goals": {
+      "title": "What will you use Heed for?",
+      "subtitle": "Pick any. Heed writes the way each one needs.",
+      "hint": "You can skip this.",
+      "skip": "Skip",
+      "options": {
+        "email": "Writing email",
+        "chat": "Messages and chat",
+        "notes": "Notes and documents",
+        "code": "Code and terminals",
+        "meetings": "Meeting notes"
+      }
     }
   },
   "modelTable": {
@@ -321,7 +357,26 @@
     "modelUnloaded": "המודל נפרק",
     "noModelDownloadRequired": "אין מודל, נדרשת הורדה",
     "downloadSpeed": "{{speed}} MB/s",
-    "lockedWhileTranscribing": "אפשר יהיה להחליף מודל אחרי שהתמלול בהיסטוריה יסתיים."
+    "lockedWhileTranscribing": "אפשר יהיה להחליף מודל אחרי שהתמלול בהיסטוריה יסתיים.",
+    "title": "מודל דיבור",
+    "downloaded": "הורדו",
+    "available": "זמינים",
+    "inUse": "בשימוש",
+    "use": "שימוש",
+    "noneDownloaded": "עדיין לא הורדו מודלים",
+    "manage": "ניהול מודלים",
+    "downloadModel": "הורדת {{name}}",
+    "chooseModel": "בחירת מודל",
+    "languageCount": "שפות: {{n}}",
+    "hint": {
+      "fast": "מהיר",
+      "balanced": "מאוזן",
+      "slower": "איטי יותר",
+      "veryAccurate": "מדויק מאוד",
+      "accurate": "מדויק",
+      "lessAccurate": "פחות מדויק"
+    },
+    "online": "מקוון"
   },
   "settings": {
     "modelSettings": {
@@ -330,7 +385,7 @@
     "general": {
       "title": "כללי",
       "shortcut": {
-        "title": "קיצורי מקשים של Handy",
+        "title": "קיצורי מקשים של Heed",
         "description": "הגדר קיצורי מקשים כדי להפעיל הקלטה ותמלול דיבור",
         "loading": "טוען קיצורי מקשים...",
         "none": "לא הוגדרו קיצורי מקשים",
@@ -348,6 +403,10 @@
           "transcribe_with_post_process": {
             "name": "קיצור לעיבוד משלים",
             "description": "אופציונלי: קיצור מקשים ייעודי שתמיד מפעיל עיבוד AI על התמלול."
+          },
+          "paste_last_transcript": {
+            "name": "הדבק את התמלול האחרון",
+            "description": "מדביק את התמלול האחרון באפליקציה הפעילה."
           }
         },
         "errors": {
@@ -372,7 +431,7 @@
       },
       "preferredLanguages": {
         "title": "שפות מועדפות",
-        "description": "השפות שאתה מדבר. Handy משתמש בהן כדי להמליץ על מודלים.",
+        "description": "השפות שאתה מדבר. Heed משתמש בהן כדי להמליץ על מודלים.",
         "noMatch": "אין שפה שתואמת ל„{{query}}”",
         "weak": "עדיין אין מודל שמזהה היטב את {{languages}}."
       },
@@ -389,6 +448,10 @@
           "push_to_talk": "מקליט כל עוד קיצור הדרך לחוץ",
           "toggle": "הקישו על קיצור הדרך כדי להתחיל להקליט, והקישו שוב כדי לעצור"
         }
+      },
+      "meetingTimer": {
+        "label": "טיימר פגישה בשורת התפריטים",
+        "description": "מציג ליד הסמל בשורת התפריטים כמה זמן הפגישה מוקלטת."
       }
     },
     "models": {
@@ -399,17 +462,17 @@
         "fits": "עבור השפות שלך",
         "untested": "לא נבדקו"
       },
-      "untestedNote": "לא נבדקו עם Handy. ייתכן שהם איטיים יותר או שיעשו יותר טעויות.",
+      "untestedNote": "לא נבדקו עם Heed. ייתכן שהם איטיים יותר או שיעשו יותר טעויות.",
       "untestedHidden_one": "עוד מודל {{count}} לא מותאם להכתבה. חפש כדי למצוא אותו.",
       "untestedHidden_other": "עוד {{count}} מודלים לא מותאמים להכתבה. חפש כדי למצוא אותם.",
-      "emptyYours": "עדיין אין מודלים. בחר אחד למטה: הוא יורד, ואז Handy משתמש בו.",
+      "emptyYours": "עדיין אין מודלים. בחר אחד למטה: הוא יורד, ואז Heed משתמש בו.",
       "showMore": "הצג עוד {{count}}",
       "showFewer": "הצג פחות",
       "download": "הורד והשתמש",
       "downloadingThenUse": "{{percent}}% מתוך {{total}}, ואז עובר אליו",
       "loading": "טוען…",
       "deleteAsk": "למחוק את {{name}}? זה ישחרר {{size}}.",
-      "deleteAskActive": "למחוק את {{name}}? Handy לא יוכל לתמלל עד שתבחר מודל אחר.",
+      "deleteAskActive": "למחוק את {{name}}? Heed לא יוכל לתמלל עד שתבחר מודל אחר.",
       "cancel": "ביטול",
       "deleteModel": "מחק את {{name}}",
       "cancelDownload": "הפסק להוריד את {{name}}",
@@ -423,14 +486,54 @@
         "marks": "? עדיין לא נמדד. — לא שומע את השפה הזו."
       },
       "retiredNotice": {
-        "title": "מודלים ישנים כבר לא עובדים עם Handy",
+        "title": "מודלים ישנים כבר לא עובדים עם Heed",
         "description": "הם תופסים {{size}} במחשב שלך.",
         "delete": "מחיקת מודלים",
         "deleteFailed": "לא ניתן היה למחוק חלק מהמודלים הישנים. פרטים נוספים ביומן."
       },
       "rescan": {
         "label": "סריקה מחדש",
-        "tooltip": "סריקה מחדש לאיתור מודלים שנוספו לתיקיית המודלים או למטמון של Hugging Face מחוץ ל-Handy"
+        "tooltip": "סריקה מחדש לאיתור מודלים שנוספו לתיקיית המודלים או למטמון של Hugging Face מחוץ ל-Heed"
+      },
+      "online": {
+        "description": "השתמשו במודל דיבור של ספק עם מפתח API משלכם. השמע מועלה לספק שתבחרו; מודלים מקומיים לעולם לא יוצאים מהמחשב הזה.",
+        "connected": "מחובר",
+        "notConnected": "לא מחובר",
+        "keyPlaceholder": "הדביקו מפתח API",
+        "keySaved": "המפתח נשמר",
+        "save": "שמירה",
+        "replace": "החלפה",
+        "remove": "הסרה",
+        "test": "בדיקה",
+        "testing": "בודק…",
+        "testOk": "החיבור עובד",
+        "baseUrl": "כתובת URL בסיסית",
+        "modelName": "שם המודל",
+        "keyOptional": "מפתח API (אופציונלי)",
+        "customName": "נקודת קצה מותאמת אישית",
+        "customDescription": "כל שרת עם נקודת קצה ‎/audio/transcriptions‎ התואמת ל-OpenAI.",
+        "noVocabulary": "לא משתמש במילים המותאמות שלכם",
+        "insecureStorage": "אין מחזיק מפתחות מערכת פעיל, ולכן מפתחות ה-API נשמרים בתיקיית הנתונים של Heed. הפעילו מחזיק מפתחות כמו GNOME Keyring או KWallet כדי לשמור אותם שם.",
+        "meetingsLocal": "מודל מקומי לפגישות",
+        "meetingsLocalDescription": "פגישות מתומללות במחשב הזה, גם כשההכתבה משתמשת במודל מקוון.",
+        "saveFailed": "לא ניתן לשמור את המפתח",
+        "errors": {
+          "missing_key": "לא נשמר מפתח API.",
+          "invalid_key": "הספק דחה את המפתח הזה.",
+          "forbidden": "למפתח הזה אין הרשאה להמרת דיבור לטקסט.",
+          "rate_limited": "יותר מדי בקשות, או שנגמר הקרדיט בחשבון.",
+          "network": "אין גישה לספק. בדקו את החיבור.",
+          "not_configured": "הגדירו קודם כתובת URL בסיסית ושם מודל.",
+          "other": "הבדיקה נכשלה: {{detail}}"
+        },
+        "consent": {
+          "title": "לשלוח שמע אל {{provider}}?",
+          "body": "הכתבה עם {{model}} מעלה את ההקלטות שלכם אל {{provider}} לתמלול, בכפוף לתנאי הפרטיות שלו. מודלים מקומיים לעולם לא מעלים דבר.",
+          "meetingsLocal": "פגישות נשארות במחשב הזה כל עוד „{{setting}}” מופעל.",
+          "meetingsOnline": "גם פגישות מועלות, כי „{{setting}}” כבוי.",
+          "confirm": "שימוש ב-{{provider}}",
+          "cancel": "להישאר מקומי"
+        }
       }
     },
     "languages": {
@@ -471,7 +574,8 @@
         "output": "פלט",
         "transcription": "תמלול",
         "history": "היסטוריה",
-        "experimental": "ניסיוני"
+        "experimental": "ניסיוני",
+        "mcp": "MCP Server"
       },
       "experimentalToggle": {
         "label": "תכונות ניסיוניות",
@@ -500,11 +604,11 @@
       },
       "autostart": {
         "label": "הפעל עם עליית המערכת",
-        "description": "הפעל את Handy אוטומטית כשאתה מתחבר למחשב."
+        "description": "הפעל את Heed אוטומטית כשאתה מתחבר למחשב."
       },
       "showTrayIcon": {
         "label": "הצג אייקון במגש",
-        "description": "הצג את האייקון של Handy במגש המערכת."
+        "description": "הצג את האייקון של Heed במגש המערכת."
       },
       "overlay": {
         "style": {
@@ -625,6 +729,49 @@
           "traditionalTw": "מסורתית (טייוואן)",
           "traditionalHk": "מסורתית (הונג קונג)"
         }
+      },
+      "mcp": {
+        "groupDescription": "Let AI agents like Claude Code, Claude Desktop or Cursor read your meetings, transcripts and tasks.",
+        "enable": {
+          "label": "MCP Server",
+          "description": "Serve your meetings, transcripts and tasks to AI agents over MCP. Every request needs the access token."
+        },
+        "status": {
+          "title": "Status",
+          "description": "Whether the server is listening, and where.",
+          "running": "Running at {{url}}",
+          "stopped": "Not running",
+          "error": "Couldn't start: {{error}}"
+        },
+        "port": {
+          "title": "Port",
+          "description": "The port the server listens on. Change it if another app already uses it."
+        },
+        "bindAll": {
+          "label": "Allow Other Devices",
+          "warning": "Anyone on your network with the token can read your meetings. Prefer Tailscale over an open network."
+        },
+        "token": {
+          "title": "Access Token",
+          "description": "Clients send this as a bearer token. Regenerating it disconnects every client until you update them.",
+          "show": "Show",
+          "hide": "Hide",
+          "regenerate": "Regenerate"
+        },
+        "connect": {
+          "title": "Connect a Client",
+          "description": "Add Heed to your AI agent with one of these.",
+          "claudeCode": "Claude Code",
+          "json": "JSON config (Claude Desktop, Cursor and others)"
+        },
+        "copy": "Copy",
+        "copied": "Copied",
+        "copyFailed": "Couldn't copy to the clipboard",
+        "updateFailed": "Couldn't update the MCP server"
+      },
+      "pasteWhenFocused": {
+        "label": "המתן לשדה טקסט",
+        "description": "כשאין שדה טקסט בפוקוס, Heed ממתין שתלחץ על אחד לפני ההדבקה. לחץ Esc לביטול."
       }
     },
     "postProcessing": {
@@ -688,6 +835,10 @@
         "cancel": "ביטול",
         "selectToEdit": "בחר פרומפט למעלה כדי לצפות בפרטים שלו ולערוך אותם.",
         "createFirst": "לחץ על 'צור פרומפט חדש' למעלה כדי ליצור את פרומפט העיבוד הראשון שלך."
+      },
+      "appAware": {
+        "label": "Match the app you're in",
+        "description": "Writes formally in email, casually in chat, and exactly in code editors and terminals. Only the app's name is used, never what's on screen."
       }
     },
     "history": {
@@ -741,7 +892,7 @@
       },
       "updateChecks": {
         "label": "בדוק עדכונים",
-        "description": "בדוק אוטומטית אם קיימות גרסאות חדשות של Handy",
+        "description": "בדוק אוטומטית אם קיימות גרסאות חדשות של Heed",
         "lockedDescription": "מושבת על ידי תצורת המערכת (HANDY_DISABLE_UPDATER)"
       },
       "whatsNewPreview": {
@@ -847,7 +998,7 @@
       },
       "keyboardDiagnostic": {
         "title": "אבחון מקלדת",
-        "description": "בודק אם אירועי מקלדת מגיעים ל-Handy. נרשם רק מספר האירועים — לעולם לא אילו מקשים הקשת.",
+        "description": "בודק אם אירועי מקלדת מגיעים ל-Heed. נרשם רק מספר האירועים — לעולם לא אילו מקשים הקשת.",
         "run": "הרצת אבחון של 10 שניות",
         "running": "מאזין… הקש על קיצור המקשים שלך כמה פעמים (למשל Option+Space)",
         "secureInputLabel": "Secure Input",
@@ -861,43 +1012,40 @@
         "mouse": "עכבר",
         "verdictBlocked": "Secure Input חוסם אירועי מקשים — קיצורים הכוללים מקש רגיל לא יוכלו לפעול עד שהבעיה תיפתר.",
         "verdictSuspicious": "הגיעו אירועים של מקשי החלפה אך לא אירועי מקשים — משהו מדכא מקשים למרות ש-Secure Input מדווח כמושבת. אנא דווח על כך ב-GitHub.",
-        "verdictOk": "אירועי מקשים מגיעים ל-Handy כרגיל.",
+        "verdictOk": "אירועי מקשים מגיעים ל-Heed כרגיל.",
         "verdictNoEvents": "לא נקלטו אירועים — האם הקשת על מקשים במהלך הבדיקה?",
         "failed": "האבחון נכשל: {{error}}"
       }
     },
     "about": {
       "title": "אודות",
-      "version": {
-        "title": "גרסה",
-        "description": "הגרסה הנוכחית של Handy"
-      },
       "whatsNewUpdates": {
         "label": "הצג מה חדש",
-        "description": "הצג הערות גרסה לאחר עדכוני Handy"
+        "description": "הצג הערות גרסה לאחר עדכוני Heed"
       },
       "appDataDirectory": {
         "title": "תיקיית נתוני אפליקציה",
-        "description": "המיקום שבו Handy שומר את הנתונים שלו"
+        "description": "המיקום שבו Heed שומר את הנתונים שלו"
       },
       "sourceCode": {
         "title": "קוד מקור",
         "description": "צפה בקוד המקור ותרום",
         "button": "צפה ב-GitHub"
       },
-      "supportDevelopment": {
-        "title": "תמיכה בפיתוח",
-        "description": "עזור לנו להמשיך לבנות את Handy",
-        "button": "תרומה"
+      "basedOn": {
+        "title": "Based on Handy",
+        "description": "Heed is built on Handy by CJ Pais, under the MIT license. Not affiliated with or endorsed by Handy.",
+        "button": "View Handy"
       },
       "acknowledgments": {
         "title": "תודות",
         "ggml": {
           "title": "ggml",
           "description": "הסקה מהירה לביצועים גבוהים עבור מודל זיהוי הדיבור Whisper של OpenAI",
-          "details": "Handy משתמש ב-ggml לתמלול מהיר ומקומי. תודה לעבודה המדהימה של Georgi Gerganov וכל התורמים."
+          "details": "Heed משתמש ב-ggml לתמלול מהיר ומקומי. תודה לעבודה המדהימה של Georgi Gerganov וכל התורמים."
         }
-      }
+      },
+      "versionLine": "Heed v{{version}}"
     }
   },
   "footer": {
@@ -913,10 +1061,11 @@
     "portableUpdateMessage": "התקנות ניידות אינן מתעדכנות אוטומטית. הורד למטה את המתקין המתאים למערכת שלך, הפעל אותו והתקן לאותה תיקייה — תיקיית Data/ (הגדרות, מודלים, הקלטות) נשמרת במקומה.",
     "portableUpdateButton": "הורדת המתקין",
     "portableUpdateBrowseMessage": "התקנות ניידות אינן מתעדכנות אוטומטית. הורד את הגרסה האחרונה המתאימה למערכת שלך מ-GitHub Releases והתקן אותה לאותה תיקייה — תיקיית Data/ (הגדרות, מודלים, הקלטות) נשמרת במקומה.",
-    "portableUpdateBrowseButton": "פתח את GitHub Releases"
+    "portableUpdateBrowseButton": "פתח את GitHub Releases",
+    "version": "Heed v{{version}}"
   },
   "whatsNew": {
-    "title": "חדש ב-Handy v{{version}}"
+    "title": "חדש ב-Heed v{{version}}"
   },
   "common": {
     "playbackPosition": "מיקום ההשמעה",
@@ -927,7 +1076,9 @@
     "open": "פתח",
     "copy": "העתק",
     "clear": "נקה",
-    "noOptionsFound": "לא נמצאו אפשרויות"
+    "noOptionsFound": "לא נמצאו אפשרויות",
+    "dismiss": "התעלם",
+    "undo": "ביטול"
   },
   "errors": {
     "loadDirectory": "שגיאה בטעינת תיקייה: {{error}}",
@@ -943,7 +1094,7 @@
     "microphoneSilentTitle": "המיקרופון שקט",
     "microphoneSilent": "המיקרופון שלח רק שקט. ודאו שהוא לא מושתק, או בחרו מיקרופון אחר בהגדרות.",
     "recordingFailedTitle": "הפעלת ההקלטה נכשלה",
-    "modelLoadFailed": "Handy לא הצליח לטעון את המודל הזה. נסו שוב או בחרו מודל אחר.",
+    "modelLoadFailed": "Heed לא הצליח לטעון את המודל הזה. נסו שוב או בחרו מודל אחר.",
     "modelLoadFailedTitle": "טעינת המודל נכשלה",
     "noModelSelected": "הורידו או בחרו מודל בהגדרות > מודלים.",
     "noModelSelectedTitle": "לא נבחר מודל",
@@ -951,13 +1102,31 @@
     "pasteFailedTitle": "ההדבקה נכשלה",
     "pasteFailed": "לא ניתן היה להדביק את הטקסט ביישום הפעיל.",
     "pasteBlockedElevatedTitle": "לא ניתן להדביק ביישומי מנהל",
-    "pasteBlockedElevated": "היישום הפעיל רץ כמנהל מערכת, ולכן Handy לא יכול להדביק בו. אפשר להעתיק את התמלול מההיסטוריה.",
+    "pasteBlockedElevated": "היישום הפעיל רץ כמנהל מערכת, ולכן Heed לא יכול להדביק בו. אפשר להעתיק את התמלול מההיסטוריה.",
     "postProcessFailedTitle": "הודבק ללא עיבוד משלים",
     "postProcessFailed": "העיבוד המשלים לא הסתיים, ולכן התמלול הודבק כפי שהוא.",
+    "pasteWaitExpiredTitle": "הועתק: לא נמצא שדה טקסט",
+    "pasteWaitExpired": "לא היה שדה טקסט בפוקוס, ולכן Heed העתיק את התמלול ללוח. הדבק אותו היכן שצריך.",
     "filePostProcessFailedTitle": "תומלל ללא עיבוד משלים",
     "filePostProcessFailed": "העיבוד המשלים לא הסתיים, ולכן התמלול נשמר כפי שהוא.",
     "fileTranscriptionFailedTitle": "תמלול הקובץ נכשל",
-    "transcriptionFailedTitle": "התמלול נכשל"
+    "transcriptionFailedTitle": "התמלול נכשל",
+    "systemAudioUnavailableTitle": "שמע השיחה לא הוקלט",
+    "systemAudioUnavailable": "Heed מקליט רק את המיקרופון שלך. כדי לכלול את המשתתפים האחרים, אפשר/י את Heed בפרטיות ואבטחה ← הקלטת מסך ושמע מערכת. נדרש macOS 14.2 ואילך.",
+    "cloudKeyMissingTitle": "המודל המקוון לא מחובר",
+    "cloudKeyMissing": "הוסיפו את מפתח ה-API שלו בהגדרות > מודלים, או בחרו מודל מקומי.",
+    "cloudKeyInvalidTitle": "מפתח המודל המקוון נדחה",
+    "cloudKeyInvalid": "הספק לא קיבל את מפתח ה-API. החליפו אותו בהגדרות > מודלים.",
+    "cloudRateLimitedTitle": "המודל המקוון מגביל בקשות",
+    "cloudRateLimited": "הספק מגביל בקשות או שנגמר הקרדיט בחשבון. נסו שוב בעוד רגע, או בחרו מודל מקומי.",
+    "cloudUnreachableTitle": "אין גישה למודל המקוון",
+    "cloudUnreachable": "בדקו את החיבור לאינטרנט, או בחרו מודל מקומי בהגדרות > מודלים.",
+    "transformNoProviderTitle": "אין ספק AI מוגדר",
+    "transformNoProvider": "ההמרות משתמשות בספק ה-AI מהגדרות העיבוד המשלים. הוסיפו שם קודם ספק ומודל.",
+    "transformNothingToEditTitle": "אין מה לערוך",
+    "transformNothingToEdit": "סמנו קודם טקסט, או אמרו מה לכתוב.",
+    "transformFailedTitle": "העריכה נכשלה",
+    "transformFailed": "ספק ה-AI לא החזיר ניסוח שמיש, ולכן הטקסט שלכם לא השתנה."
   },
   "notices": {
     "errorOne": "{{n}} שגיאה",
@@ -968,11 +1137,11 @@
   },
   "appLanguage": {
     "title": "שפת האפליקציה",
-    "description": "שנה את שפת הממשק של Handy"
+    "description": "שנה את שפת הממשק של Heed"
   },
   "theme": {
     "title": "ערכת נושא של האפליקציה",
-    "description": "בחר אם Handy יעקוב אחר ערכת הנושא של המערכת או יישאר בהיר או כהה",
+    "description": "בחר אם Heed יעקוב אחר ערכת הנושא של המערכת או יישאר בהיר או כהה",
     "options": {
       "system": "מערכת",
       "light": "בהיר",
@@ -982,7 +1151,10 @@
   "overlay": {
     "transcribing": "מתמלל...",
     "processing": "מעבד...",
-    "loadingModel": "טוען מודל..."
+    "loadingModel": "טוען מודל...",
+    "editing": "עריכה",
+    "rewriting": "כותב מחדש...",
+    "pasteWaiting": "לחץ על שדה טקסט להדבקה"
   },
   "secureInput": {
     "blockedWithCulprit_one": "ייתכן ש-{{name}} חוסם קיצור דרך אחד",
@@ -994,5 +1166,453 @@
     "learnMore": "איך לתקן את זה",
     "recorderBlocked": "לא ניתן להקליט קיצורים כרגע — Secure Input של macOS חוסם אירועי מקשים. פתור תחילה את אזהרת Secure Input.",
     "dismiss": "התעלם"
+  },
+  "meetings": {
+    "untitled": "Untitled meeting",
+    "start": "Start",
+    "stop": "Stop",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "openTasks_one": "{{count}} open task",
+    "openTasks_other": "{{count}} open tasks",
+    "startFailed": "Couldn't Start the Meeting",
+    "stopFailed": "Couldn't Save the Meeting",
+    "deleteFailed": "Couldn't Delete the Meeting",
+    "duration": {
+      "underMinute": "Under a minute",
+      "minutes": "{{count}} min",
+      "hours": "{{hours}} h {{minutes}} min"
+    },
+    "recorder": {
+      "description": "Transcribed on this computer. Your Post Process provider writes the notes.",
+      "titlePlaceholder": "Meeting name"
+    },
+    "empty": {
+      "title": "No meetings yet",
+      "description": "Start one when your next call begins."
+    },
+    "status": {
+      "recording": "Recording",
+      "transcribing": "Transcribing",
+      "transcribingPercent": "Transcribing {{percent}}%",
+      "summarizing": "Writing notes",
+      "ready": "Ready",
+      "failed": "Failed",
+      "joining": "Joining"
+    },
+    "detail": {
+      "back": "Meetings",
+      "copy": "Copy",
+      "regenerate": "Write notes again",
+      "delete": "Delete meeting",
+      "confirmDelete": "Click again to delete",
+      "retry": "Retry",
+      "failed": "Couldn't transcribe this recording. Retry, or pick another model.",
+      "notesFailed": "Couldn't write notes: {{error}}",
+      "noTranscript": "No transcript yet.",
+      "actionItems": "Action items",
+      "keyPoints": "Key points",
+      "decisions": "Decisions",
+      "tabs": {
+        "notes": "Notes",
+        "transcript": "Transcript",
+        "tasks": "משימות"
+      },
+      "progress": {
+        "transcribing": "Transcribing the recording…",
+        "summarizing": "Writing notes…"
+      },
+      "errors": {
+        "interrupted": "The recording stopped when Heed quit",
+        "no_speech": "No speech was heard in this recording",
+        "bot_failed": "The bot couldn't join the meeting"
+      },
+      "noProvider": {
+        "title": "Choose a provider to get notes",
+        "description": "Turn on Post Process in Advanced, then pick a provider and model. A local model keeps everything on this computer."
+      },
+      "vocabulary": {
+        "title": "Words Heed heard",
+        "description": "Add names and terms to Custom Words so future transcripts spell them right.",
+        "add": "Add to Custom Words",
+        "addAll": "Add all",
+        "dismiss": "Dismiss",
+        "folded_one": "נוספו למילון: {{count}}",
+        "folded_other": "נוספו למילון: {{count}}",
+        "unfolded_one": "חזרו להצעות: {{count}}",
+        "unfolded_other": "חזרו להצעות: {{count}}",
+        "saveFailed": "לא ניתן להוסיף את המילים"
+      },
+      "openCount_one": "{{count}} open",
+      "openCount_other": "{{count}} open",
+      "noNotes": "אין סיכום לפגישה הזו."
+    },
+    "tasks": {
+      "title": "Tasks",
+      "openCount_one": "{{count}} open",
+      "openCount_other": "{{count}} open",
+      "add": "Add an action item",
+      "markDone": "Mark as done",
+      "markOpen": "Mark as not done",
+      "delete": "Delete task",
+      "empty": {
+        "open": {
+          "title": "Nothing open",
+          "description": "Action items from your meetings land here."
+        },
+        "done": {
+          "title": "עדיין לא בוצע דבר",
+          "description": "משימות שתסמנו יופיעו כאן."
+        }
+      },
+      "tabs": {
+        "open": "פתוחות",
+        "done": "בוצעו"
+      }
+    },
+    "title": "Meetings",
+    "mode": {
+      "mic": "This computer",
+      "bot": "שליחת בוט",
+      "mac": "ה-Mac הזה"
+    },
+    "bot": {
+      "linkPlaceholder": "Paste a Teams, Meet or Zoom link",
+      "send": "Send bot",
+      "description": "A bot named Heed joins the call and transcribes everyone, with names. Tell people it's there.",
+      "needsSetup": "Connect Vexa to send a bot to Teams, Meet or Zoom calls.",
+      "settings": "Meeting bot settings",
+      "setupTitle": "Meeting bot, powered by Vexa",
+      "privacyHosted": "Hosted Vexa transcribes calls on Vexa's servers. Self-host Vexa to keep calls on your own machines.",
+      "privacySelfHosted": "Calls are transcribed on your own Vexa server.",
+      "url": "Vexa address",
+      "key": "API key",
+      "keySaved": "Saved. Paste a new key to replace it.",
+      "getKey": "Get a key at vexa.ai",
+      "save": "Save",
+      "saveFailed": "Couldn't Save Bot Settings",
+      "sendFailed": "Couldn't Send the Bot",
+      "stop": "Stop bot",
+      "state": {
+        "joining": "The bot is joining. It may wait in the lobby until someone lets it in.",
+        "recording": "The bot is in the call and transcribing."
+      }
+    },
+    "count_one": "פגישה אחת",
+    "count_other": "{{count}} פגישות",
+    "hero": {
+      "title": "סיכומי פגישות, <em>פרטיים</em>",
+      "body": "Heed מקליט ומתמלל במחשב הזה, ואז הופך את השיחה לסיכום ולמשימות. השמע נשאר כאן אלא אם תשלחו בוט."
+    },
+    "capture": {
+      "settings": "הגדרות הקלטה",
+      "systemAudio": {
+        "label": "הקלטת שמע השיחה",
+        "description": "מקליט גם את מה שה-Mac מנגן, כך שהמשתתפים האחרים ייכללו גם כשמרכיבים אוזניות. macOS יבקש הרשאה פעם אחת."
+      },
+      "noiseSuppression": {
+        "label": "הפחתת רעשי רקע",
+        "description": "מסנן מאווררים, הקלדה ורעשי חדר מהמיקרופון לפני התמלול."
+      }
+    }
+  },
+  "home": {
+    "greeting": {
+      "morning": "Good morning",
+      "afternoon": "Good afternoon",
+      "evening": "Good evening",
+      "night": "Working late"
+    },
+    "stats": {
+      "wpm": "wpm",
+      "measuring": "Dictate a little more to measure",
+      "minutes_one": "{{count}} min",
+      "minutes_other": "{{count}} min",
+      "hours": "{{hours}} h {{minutes}} min"
+    },
+    "today": "Today",
+    "todayEmpty": "Nothing dictated yet today.",
+    "copy": "Copy",
+    "latestMeeting": "Latest meeting",
+    "tasks": "Tasks",
+    "openTasks_one": "{{count}} open",
+    "openTasks_other": "{{count}} open",
+    "hero": {
+      "title": "דברו, ו-Heed <em>מקליד</em>.",
+      "body": "השתמשו בקיצור בכל אפליקציה. הכול נשאר במחשב הזה.",
+      "startMeeting": "התחלת פגישה"
+    },
+    "earlier": "קודם",
+    "earlierEmpty": "אין הכתבות קודמות.",
+    "emptyHint": "ההכתבות מופיעות כאן תוך כדי.",
+    "start": "פגישה חדשה",
+    "rail": {
+      "words": "מילים בסך הכול",
+      "streak": "ימים ברצף",
+      "saved": "נחסכו {{time}} לעומת הקלדה"
+    },
+    "activity": {
+      "title": "פעילות",
+      "label": "מילים שהוכתבו ביום ב-20 השבועות האחרונים",
+      "cell": "{{date}} · מילים: {{count}}",
+      "less": "פחות",
+      "more": "יותר"
+    },
+    "card": {
+      "week": "השבוע",
+      "month": "החודש",
+      "all": "כל הזמנים",
+      "range": "טווח זמן",
+      "words": "מילים",
+      "since": "מאז {{date}}",
+      "serial": "מס׳ {{id}}",
+      "serialTitle": "הכתבות שנרשמו"
+    },
+    "apps": {
+      "title": "איפה אתה מכתיב",
+      "empty": "האפליקציות שאתה מכתיב בהן יופיעו כאן.",
+      "words": "מילים: {{count}}"
+    }
+  },
+  "dictionary": {
+    "title": "מילון",
+    "count_one": "מילה אחת",
+    "count_other": "{{count}} מילים",
+    "addNew": "הוספה",
+    "addPlaceholder": "שם, מוצר או מונח",
+    "addHint": "Enter להוספה, Esc לסגירה",
+    "duplicate": "כבר במילון שלך",
+    "remove": "הסרת {{word}}",
+    "search": "חיפוש מילים",
+    "noMatches": "אין התאמות ל„{{query}}”",
+    "sort": {
+      "alpha": "מיון: א׳ עד ת׳",
+      "newest": "מיון: החדשות קודם"
+    },
+    "tabs": {
+      "all": "הכול",
+      "recent": "נוספו לאחרונה"
+    },
+    "import": {
+      "action": "ייבוא",
+      "added_one": "נוספה מילה אחת",
+      "added_other": "נוספו {{count}} מילים",
+      "none": "אין מילים חדשות בקובץ הזה",
+      "failed": "לא ניתן לקרוא את הקובץ"
+    },
+    "hero": {
+      "title": "Heed כותב את זה <em>בדרך</em> שלך.",
+      "body": "הוסיפו שמות, מוצרים ומונחים שאתם משתמשים בהם, ו־Heed יכתוב אותם נכון בהכתבה ובסיכומי פגישות.",
+      "action": "הוספת מילה",
+      "tryExample": "הוספת „{{word}}”"
+    },
+    "empty": {
+      "title": "אין מילים עדיין",
+      "description": "הוסיפו שמות ש־Heed כותב לא נכון, או ייבאו רשימה. גם מילים מהפגישות שלכם מופיעות כאן."
+    },
+    "chipHint": "פסיק או Enter אחרי כל מילה",
+    "addCount": "הוספת {{count}}",
+    "undone_one": "הוסרו מילים: {{count}}",
+    "undone_other": "הוסרו מילים: {{count}}"
+  },
+  "command": {
+    "label": "Go to",
+    "placeholder": "Search pages and meetings, or start a meeting",
+    "empty": "Nothing matches.",
+    "esc": "esc",
+    "startMeeting": "Start a meeting",
+    "groups": {
+      "actions": "Actions",
+      "pages": "Pages",
+      "meetings": "Meetings"
+    }
+  },
+  "snippets": {
+    "title": "קטעים",
+    "count_one": "קטעים: {{count}}",
+    "count_other": "קטעים: {{count}}",
+    "addNew": "הוספה",
+    "trigger": "ביטוי הפעלה",
+    "triggerPlaceholder": "מה שתגידו, למשל „הקישור ליומן שלי”",
+    "expansion": "טקסט להוספה",
+    "expansionPlaceholder": "הטקסט ש־Heed מקליד בשבילכם. מעברי שורה וקישורים נשמרים.",
+    "editorHint": "אפשר לומר את ביטוי ההפעלה לבד או באמצע משפט",
+    "taken": "קטע אחר כבר משתמש בביטוי הזה",
+    "save": "שמירה",
+    "cancel": "ביטול",
+    "edit": "עריכת {{trigger}}",
+    "remove": "הסרת {{trigger}}",
+    "removed": "„{{trigger}}” הוסר",
+    "saveFailed": "לא ניתן לשמור את הקטע",
+    "search": "חיפוש קטעים",
+    "noMatches": "אין התאמות ל„{{query}}”",
+    "quoted": "„{{text}}”",
+    "import": {
+      "action": "ייבוא",
+      "added_one": "נוספו קטעים: {{count}}",
+      "added_other": "נוספו קטעים: {{count}}",
+      "none": "אין קטעים חדשים בקובץ הזה",
+      "invalid": "הקובץ הזה אינו ייצוא של קטעים",
+      "failed": "לא ניתן לקרוא את הקובץ"
+    },
+    "export": {
+      "action": "ייצוא קטעים",
+      "done_one": "יוצאו קטעים: {{count}}",
+      "done_other": "יוצאו קטעים: {{count}}",
+      "failed": "לא ניתן לייצא את הקטעים"
+    },
+    "hero": {
+      "title": "אומרים פעם אחת. Heed <em>מקליד</em> את השאר.",
+      "body": "שמרו טקסט שאתם מקלידים לעיתים קרובות, ואז אמרו את ביטוי ההפעלה בכל אפליקציה כדי להוסיף אותו.",
+      "action": "הוספת קטע",
+      "tryExample": "הוספת „{{trigger}}”",
+      "examples": {
+        "link": {
+          "trigger": "הקישור ליומן שלי",
+          "expansion": "https://cal.com/your-name"
+        },
+        "standup": {
+          "trigger": "סיכום סטנדאפ",
+          "expansion": "אתמול: … היום: … חסמים: אין"
+        },
+        "address": {
+          "trigger": "כתובת המשרד",
+          "expansion": "רחוב הנמל 4, קומה 2"
+        }
+      }
+    },
+    "empty": {
+      "title": "אין קטעים עדיין",
+      "description": "הוסיפו טקסט שאתם מקלידים לעיתים קרובות, כמו קישור, כתובת או חתימה."
+    }
+  },
+  "style": {
+    "title": "סגנון",
+    "tabs": {
+      "personal": "הודעות אישיות",
+      "work": "הודעות עבודה",
+      "email": "אימייל",
+      "other": "אחר"
+    },
+    "apps": {
+      "personal": "ל־Messages, WhatsApp, Telegram, Signal ואפליקציות צ׳אט אחרות.",
+      "work": "ל־Slack, Teams, Discord, Linear ו־Zoom.",
+      "email": "ל־Mail, Outlook, Superhuman, Spark ואפליקציות אימייל אחרות.",
+      "other": "לפתקים, מסמכים, דפדפנים וכל השאר. בעורכי קוד המילים שלכם תמיד נשמרות בדיוק."
+    },
+    "presets": {
+      "formal": {
+        "title": "רשמי",
+        "hint": "אותיות רישיות ופיסוק מלא"
+      },
+      "casual": {
+        "title": "יומיומי",
+        "hint": "אותיות רישיות, פיסוק קל יותר"
+      },
+      "veryCasual": {
+        "title": "יומיומי מאוד",
+        "hint": "אותיות קטנות, פיסוק מינימלי"
+      },
+      "custom": {
+        "title": "מותאם אישית",
+        "hint": "תארו את הסגנון במילים שלכם"
+      }
+    },
+    "samples": {
+      "personal": "היי, אתה פנוי לארוחת ערב ביום שישי? מצאתי מקום חדש ליד הנהר.",
+      "work": "היי צוות, הסקירה עברה ליום חמישי. אשתף את הסיכום אחר כך.",
+      "email": "שלום דנה, תודה ששלחת את הטיוטה. אקרא אותה היום ואחזור אלייך עד יום שישי.",
+      "other": "ההשקה עברה ליום חמישי, ולכן הסקירה תהיה עכשיו ביום רביעי."
+    },
+    "customPlaceholder": "לדוגמה: איות בריטי, לקצר, בלי סימני קריאה.",
+    "customEmpty": "עד שתכתבו משהו, Heed משאיר את המילים שלכם כמו שהן.",
+    "hero": {
+      "title": "כותבים כמו שכל אפליקציה <em>מצפה</em>.",
+      "body": "בחרו כמה יומיומי הטקסט יהיה בהודעות, בצ׳אט העבודה ובאימייל. Heed מתאים את עצמו בזמן ההכתבה."
+    },
+    "off": "הסגנונות כבויים כי כתיבה מותאמת לאפליקציה כבויה.",
+    "turnOn": "הפעלה",
+    "withoutCleanup": "כשניקוי בבינה מלאכותית פעיל, Heed משכתב את הטקסט לפי הסגנון. בלעדיו, יומיומי מסיר את הנקודה בסוף, ויומיומי מאוד גם מתחיל באות קטנה."
+  },
+  "transforms": {
+    "title": "המרות",
+    "on": "פועל",
+    "off": "כבוי",
+    "toggle": "הפעלה או כיבוי של ההמרות",
+    "hero": {
+      "title": "כתבו מחדש כל טקסט, פשוט <em>אמרו</em> זאת",
+      "body": "סמנו טקסט בכל אפליקציה, החזיקו את קיצור העריכה ואמרו מה לשנות. המרות שמורות פועלות במקשים משלהן, בלי לדבר.",
+      "action": "הפעלה",
+      "example1": "„תכתוב את זה בחביבות”",
+      "example2": "„תהפוך את זה לרשימה”"
+    },
+    "noProvider": "ההמרות משתמשות בספק ה-AI שהוגדר בעיבוד המשלים. הוסיפו שם קודם ספק ומודל.",
+    "noProviderAction": "הגדרת ספק",
+    "command": {
+      "title": "עריכה בקול",
+      "description": "החזיקו ואמרו מה לשנות בטקסט המסומן. אם לא סומן דבר, Heed כותב את מה שביקשתם ומדביק אותו."
+    },
+    "autoApply": {
+      "title": "החלה אוטומטית אחרי הכתבה",
+      "description": "מריץ המרה על כל הכתבה, אחרי הניקוי. אם התוצאה רחוקה מדי ממה שאמרתם, המילים שלכם נשמרות.",
+      "placeholder": "בחרו המרה"
+    },
+    "showChange": {
+      "title": "הצגת השינוי האחרון",
+      "description": "ראו מילה במילה מה ההמרה האחרונה שינתה.",
+      "view": "הצגה"
+    },
+    "mine": "ההמרות שלי",
+    "reset": "איפוס לברירת המחדל",
+    "resetConfirm": "לחצו שוב לאיפוס",
+    "hint": "הקישו <keys/> כדי לראות מה ההמרה האחרונה שינתה.",
+    "shortcut": {
+      "add": "הוספת קיצור",
+      "remove": "הסרת קיצור",
+      "pressKeys": "הקישו מקשים"
+    },
+    "card": {
+      "edit": "עריכת {{name}}",
+      "delete": "מחיקת {{name}}",
+      "shortcut": "קיצור עבור {{name}}"
+    },
+    "create": {
+      "title": "יצירת המרה משלכם",
+      "description": "תנו לפרומפט שם וקיצור מקשים."
+    },
+    "editor": {
+      "newTitle": "המרה חדשה",
+      "editTitle": "עריכת המרה",
+      "description": "תארו איך הטקסט המסומן צריך להשתנות. Heed שולח את זה יחד עם הסימון לספק ה-AI שלכם.",
+      "name": "שם",
+      "namePlaceholder": "תשובה חביבה",
+      "prompt": "פרומפט",
+      "promptPlaceholder": "כתוב את זה מחדש כתשובה קצרה וחמה. שמור על כל העובדות.",
+      "shortcut": "קיצור מקשים",
+      "save": "שמירה",
+      "cancel": "ביטול"
+    },
+    "presets": {
+      "polish": {
+        "name": "ליטוש",
+        "description": "ברור ותמציתי יותר, עם אותה משמעות ואותו קול."
+      },
+      "prompt_engineer": {
+        "name": "מהנדס פרומפטים",
+        "description": "הופך רשימות גולמיות לפרומפט ברור למודל AI."
+      }
+    },
+    "change": {
+      "title": "השינוי האחרון",
+      "spoken": "אמרתם: „{{instruction}}”",
+      "close": "סגירה",
+      "undoHint": "העתיקו את המקור והדביקו אותו מעל השינוי כדי לבטל אותו.",
+      "copyOriginal": "העתקת המקור",
+      "copied": "המקור הועתק. הדביקו אותו מעל השינוי כדי לבטל אותו.",
+      "empty": "עדיין אין שינויים. הריצו המרה ומה שהיא שינתה יופיע כאן."
+    },
+    "errors": {
+      "generic": "לא ניתן לעדכן את ההמרות: {{error}}"
+    }
   }
 }

@@ -20,6 +20,7 @@ import { ApiKeyField } from "../PostProcessingSettingsApi/ApiKeyField";
 import { ModelSelect } from "../PostProcessingSettingsApi/ModelSelect";
 import { usePostProcessProviderState } from "../PostProcessingSettingsApi/usePostProcessProviderState";
 import { ShortcutInput } from "../ShortcutInput";
+import { AppAwareStyle } from "../AppAwareStyle";
 import { useSettings } from "../../../hooks/useSettings";
 
 const PostProcessingSettingsApiComponent: React.FC = () => {
@@ -35,7 +36,7 @@ const PostProcessingSettingsApiComponent: React.FC = () => {
         layout="horizontal"
         grouped={true}
       >
-        <div className="flex items-center gap-2">
+        <div className="flex w-[220px] items-center">
           <ProviderSelect
             options={state.providerOptions}
             value={state.selectedProviderId}
@@ -46,7 +47,7 @@ const PostProcessingSettingsApiComponent: React.FC = () => {
 
       {state.isAppleProvider ? (
         state.appleIntelligenceUnavailable ? (
-          <Alert variant="error" contained>
+          <Alert variant="error" className="my-3 rounded-[10px]">
             {t("settings.postProcessing.api.appleIntelligence.unavailable")}
           </Alert>
         ) : null
@@ -91,24 +92,21 @@ const PostProcessingSettingsApiComponent: React.FC = () => {
               title={t("settings.postProcessing.api.baseUrl.title")}
               description={t("settings.postProcessing.api.baseUrl.description")}
               descriptionMode="tooltip"
-              layout="horizontal"
+              layout="stacked"
               grouped={true}
             >
-              <div className="flex items-center gap-2">
-                <BaseUrlField
-                  value={state.baseUrl}
-                  onBlur={state.handleBaseUrlChange}
-                  placeholder={
-                    state.apiFormat === "anthropic"
-                      ? t(
-                          "settings.postProcessing.api.baseUrl.placeholderAnthropic",
-                        )
-                      : t("settings.postProcessing.api.baseUrl.placeholder")
-                  }
-                  disabled={state.isBaseUrlUpdating}
-                  className="min-w-[380px]"
-                />
-              </div>
+              <BaseUrlField
+                value={state.baseUrl}
+                onBlur={state.handleBaseUrlChange}
+                placeholder={
+                  state.apiFormat === "anthropic"
+                    ? t(
+                        "settings.postProcessing.api.baseUrl.placeholderAnthropic",
+                      )
+                    : t("settings.postProcessing.api.baseUrl.placeholder")
+                }
+                disabled={state.isBaseUrlUpdating}
+              />
             </SettingContainer>
           )}
 
@@ -116,20 +114,15 @@ const PostProcessingSettingsApiComponent: React.FC = () => {
             title={t("settings.postProcessing.api.apiKey.title")}
             description={t("settings.postProcessing.api.apiKey.description")}
             descriptionMode="tooltip"
-            layout="horizontal"
+            layout="stacked"
             grouped={true}
           >
-            <div className="flex items-center gap-2">
-              <ApiKeyField
-                value={state.apiKey}
-                onBlur={state.handleApiKeyChange}
-                placeholder={t(
-                  "settings.postProcessing.api.apiKey.placeholder",
-                )}
-                disabled={state.isApiKeyUpdating}
-                className="min-w-[320px]"
-              />
-            </div>
+            <ApiKeyField
+              value={state.apiKey}
+              onBlur={state.handleApiKeyChange}
+              placeholder={t("settings.postProcessing.api.apiKey.placeholder")}
+              disabled={state.isApiKeyUpdating}
+            />
           </SettingContainer>
         </>
       )}
@@ -162,13 +155,13 @@ const PostProcessingSettingsApiComponent: React.FC = () => {
               onSelect={state.handleModelSelect}
               onCreate={state.handleModelCreate}
               onBlur={() => {}}
-              className="flex-1 min-w-[380px]"
+              className="min-w-0 flex-1"
             />
             <ResetButton
               onClick={state.handleRefreshModels}
               disabled={state.isFetchingModels}
               ariaLabel={t("settings.postProcessing.api.model.refreshModels")}
-              className="flex h-10 w-10 items-center justify-center"
+              className="flex size-9 shrink-0 items-center justify-center rounded-[10px]"
             >
               <RefreshCcw
                 className={`h-4 w-4 ${state.isFetchingModels ? "animate-spin" : ""}`}
@@ -316,7 +309,7 @@ const PostProcessingSettingsPromptsComponent: React.FC = () => {
           />
           <Button
             onClick={handleStartCreate}
-            variant="primary"
+            variant="secondary"
             size="md"
             disabled={isCreating}
             className="shrink-0"
@@ -327,8 +320,8 @@ const PostProcessingSettingsPromptsComponent: React.FC = () => {
 
         {!isCreating && hasPrompts && selectedPrompt && (
           <div className="space-y-3">
-            <div className="space-y-2 flex flex-col">
-              <label className="text-sm font-semibold">
+            <div className="flex flex-col gap-1.5">
+              <label className="text-[13px] font-medium text-ink-2">
                 {t("settings.postProcessing.prompts.promptLabel")}
               </label>
               <Input
@@ -342,8 +335,8 @@ const PostProcessingSettingsPromptsComponent: React.FC = () => {
               />
             </div>
 
-            <div className="space-y-2 flex flex-col">
-              <label className="text-sm font-semibold">
+            <div className="flex flex-col gap-1.5">
+              <label className="text-[13px] font-medium text-ink-2">
                 {t("settings.postProcessing.prompts.promptInstructions")}
               </label>
               <Textarea
@@ -383,7 +376,7 @@ const PostProcessingSettingsPromptsComponent: React.FC = () => {
         )}
 
         {!isCreating && !selectedPrompt && (
-          <div className="p-3 bg-wash rounded-md border border-line">
+          <div className="rounded-[10px] border border-line bg-background p-3">
             <p className="text-sm text-ink-3">
               {hasPrompts
                 ? t("settings.postProcessing.prompts.selectToEdit")
@@ -394,8 +387,8 @@ const PostProcessingSettingsPromptsComponent: React.FC = () => {
 
         {isCreating && (
           <div className="space-y-3">
-            <div className="space-y-2 block flex flex-col">
-              <label className="text-sm font-semibold text-text">
+            <div className="flex flex-col gap-1.5">
+              <label className="text-[13px] font-medium text-ink-2">
                 {t("settings.postProcessing.prompts.promptLabel")}
               </label>
               <Input
@@ -409,8 +402,8 @@ const PostProcessingSettingsPromptsComponent: React.FC = () => {
               />
             </div>
 
-            <div className="space-y-2 flex flex-col">
-              <label className="text-sm font-semibold">
+            <div className="flex flex-col gap-1.5">
+              <label className="text-[13px] font-medium text-ink-2">
                 {t("settings.postProcessing.prompts.promptInstructions")}
               </label>
               <Textarea
@@ -466,7 +459,7 @@ export const PostProcessingSettings: React.FC = () => {
   const { t } = useTranslation();
 
   return (
-    <div className="max-w-3xl w-full mx-auto space-y-6">
+    <div className="w-full space-y-8">
       <SettingsGroup title={t("settings.postProcessing.hotkey.title")}>
         <ShortcutInput
           shortcutId="transcribe_with_post_process"
@@ -481,6 +474,7 @@ export const PostProcessingSettings: React.FC = () => {
 
       <SettingsGroup title={t("settings.postProcessing.prompts.title")}>
         <PostProcessingSettingsPrompts />
+        <AppAwareStyle descriptionMode="inline" grouped={true} />
       </SettingsGroup>
     </div>
   );

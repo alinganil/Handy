@@ -3,6 +3,7 @@
     "settings": "設定…",
     "checkUpdates": "アップデートを確認…",
     "copyLastTranscript": "最新の文字起こしをコピー",
+    "pasteLastTranscript": "最新の文字起こしを貼り付け",
     "unloadModel": "モデルをアンロード",
     "model": "モデル",
     "quit": "終了",
@@ -14,18 +15,35 @@
   },
   "sidebar": {
     "general": "一般",
+    "meetings": "Meetings",
+    "tasks": "Tasks",
     "models": "モデル",
     "advanced": "詳細設定",
     "postProcessing": "後処理",
     "history": "履歴",
     "debug": "デバッグ",
-    "about": "概要"
+    "about": "概要",
+    "settingsGroup": "Settings",
+    "home": "Home",
+    "dictionary": "Dictionary",
+    "search": "Search",
+    "setup": {
+      "title": "Heed をセットアップ",
+      "progress": "{{total}} 件中 {{done}} 件完了",
+      "dictate": "一度音声入力する",
+      "dictionary": "単語を追加する",
+      "meeting": "ミーティングを録音する",
+      "cleanup": "AI 整形を設定する"
+    },
+    "snippets": "スニペット",
+    "style": "スタイル",
+    "transforms": "トランスフォーム"
   },
   "onboarding": {
     "customModelDescription": "公式サポート対象外",
     "migration": {
       "title": "モデルの更新が必要です",
-      "description": "Handy は新しい種類のモデルを使用するようになりました。文字起こしを続けるには、新しいバージョンをダウンロードしてください。古いバージョンは削除されます。",
+      "description": "Heed は新しい種類のモデルを使用するようになりました。文字起こしを続けるには、新しいバージョンをダウンロードしてください。古いバージョンは削除されます。",
       "replaces": "{{name}} の後継",
       "oldFormat": "旧形式",
       "failed": "ダウンロードに失敗しました",
@@ -62,11 +80,11 @@
     "permissions": {
       "microphone": {
         "name": "マイク",
-        "why": "Handy があなたの声を聞くために必要です。音声はこのコンピューター上でテキストに変換され、アップロードされることはありません。"
+        "why": "Heed があなたの声を聞くために必要です。音声はこのコンピューター上でテキストに変換され、アップロードされることはありません。"
       },
       "accessibility": {
         "name": "アクセシビリティ",
-        "why": "どのアプリでもショートカットが使え、Handy がカーソル位置にテキストを入力できるようにします。"
+        "why": "どのアプリでもショートカットが使え、Heed がカーソル位置にテキストを入力できるようにします。"
       },
       "errors": {
         "checkFailed": "権限の確認に失敗しました。もう一度お試しください。",
@@ -80,12 +98,12 @@
       "openSettings": "設定を開く",
       "allowed": "許可済み",
       "waiting": "待機中",
-      "turnOnMac": "システム設定で Handy をオンにして、ここに戻ってください。",
+      "turnOnMac": "システム設定で Heed をオンにして、ここに戻ってください。",
       "turnOnWindows": "Windows の設定でマイクへのアクセスをオンにして、ここに戻ってください。",
       "hintBoth": "続けるには両方を許可してください",
       "hintMicrophone": "続けるにはマイクを許可してください",
       "welcomeBack": "おかえりなさい。前回の続きから始めます。",
-      "relaunch": "このあとショートカットが反応しない場合は、<relaunch>Handy を再起動</relaunch>してください。この画面にすぐ戻れます。"
+      "relaunch": "このあとショートカットが反応しない場合は、<relaunch>Heed を再起動</relaunch>してください。この画面にすぐ戻れます。"
     },
     "shell": {
       "back": "戻る",
@@ -96,11 +114,11 @@
       "title": "どのアプリでも、入力のかわりに話すだけ",
       "subtitle": "音声入力で使う言語を選んでください",
       "languagesLabel": "言語",
-      "noMatch": "「{{query}}」に一致する言語はありません。Handy のモデルは約100言語に対応しており、ほかの言語は設定から選べます。",
+      "noMatch": "「{{query}}」に一致する言語はありません。Heed のモデルは約100言語に対応しており、ほかの言語は設定から選べます。",
       "appLanguage": "アプリの言語",
       "menusIn": "メニューは<b>{{language}}</b>で表示",
       "chinese": {
-        "question": "{{languages}}を話しますね。Handy にはどの文字で書かせますか?",
+        "question": "{{languages}}を話しますね。Heed にはどの文字で書かせますか?",
         "label": "中国語の文字",
         "zh-Hans": "簡体字",
         "zh-Hant": "台湾",
@@ -170,7 +188,7 @@
     },
     "try": {
       "title": "さっそく試してみよう!",
-      "subtitle": "画面の隅から Handy が案内します",
+      "subtitle": "画面の隅から Heed が案内します",
       "noteLabel": "メモ",
       "placeholder": "新規メモ",
       "hold": "<keys/> を押したまま話してください。",
@@ -198,14 +216,14 @@
     },
     "done": {
       "title": "準備完了です",
-      "subMac": "Handy はメニューバーにいます。どのアプリでも <keys/> を押したまま、またはタップして話してください。",
-      "subTray": "Handy はシステムトレイにいます。どのアプリでも <keys/> を押したまま、またはタップして話してください。",
+      "subMac": "Heed はメニューバーにいます。どのアプリでも <keys/> を押したまま、またはタップして話してください。",
+      "subTray": "Heed はシステムトレイにいます。どのアプリでも <keys/> を押したまま、またはタップして話してください。",
       "hint": "これらは後から設定で変更できます",
       "highFiveLabel": "ハイタッチ",
-      "atLogin": "ログイン時に Handy を起動する",
+      "atLogin": "ログイン時に Heed を起動する",
       "finish": "完了",
       "panel": {
-        "name": "Handy",
+        "name": "Heed",
         "ready": "準備完了",
         "languages": "言語",
         "model": "音声モデル",
@@ -217,6 +235,24 @@
     "linux": {
       "tryIt": "うまくいかない場合は <guide>Linux セットアップガイド</guide>",
       "done": "ほかのアプリで動かない場合は <guide>Linux セットアップガイド</guide>"
+    },
+    "intro": {
+      "title": "<em>Heed</em> を設定しましょう",
+      "subtitle": "数分で、どのアプリでもタイプする代わりに話せるようになります。音声はこのコンピュータから出ません。",
+      "start": "設定する"
+    },
+    "goals": {
+      "title": "What will you use Heed for?",
+      "subtitle": "Pick any. Heed writes the way each one needs.",
+      "hint": "You can skip this.",
+      "skip": "Skip",
+      "options": {
+        "email": "Writing email",
+        "chat": "Messages and chat",
+        "notes": "Notes and documents",
+        "code": "Code and terminals",
+        "meetings": "Meeting notes"
+      }
     }
   },
   "modelTable": {
@@ -321,7 +357,26 @@
     "modelUnloaded": "モデルがアンロードされました",
     "noModelDownloadRequired": "モデルなし - ダウンロードが必要",
     "downloadSpeed": "{{speed}} MB/s",
-    "lockedWhileTranscribing": "履歴の文字起こしが終わるとモデルを変更できます。"
+    "lockedWhileTranscribing": "履歴の文字起こしが終わるとモデルを変更できます。",
+    "title": "音声モデル",
+    "downloaded": "ダウンロード済み",
+    "available": "利用可能",
+    "inUse": "使用中",
+    "use": "使用",
+    "noneDownloaded": "まだモデルがダウンロードされていません",
+    "manage": "モデルを管理",
+    "downloadModel": "{{name}} をダウンロード",
+    "chooseModel": "モデルを選択",
+    "languageCount": "{{n}} 言語",
+    "hint": {
+      "fast": "高速",
+      "balanced": "バランス",
+      "slower": "低速",
+      "veryAccurate": "非常に正確",
+      "accurate": "正確",
+      "lessAccurate": "精度低め"
+    },
+    "online": "オンライン"
   },
   "settings": {
     "modelSettings": {
@@ -330,7 +385,7 @@
     "general": {
       "title": "一般",
       "shortcut": {
-        "title": "Handy ショートカット",
+        "title": "Heed ショートカット",
         "description": "音声録音を開始するキーボードショートカットを設定",
         "loading": "ショートカットを読み込み中…",
         "none": "ショートカットが設定されていません",
@@ -348,6 +403,10 @@
           "transcribe_with_post_process": {
             "name": "後処理のショートカット",
             "description": "文字起こしに常に AI 後処理を適用するキーボードショートカット。 (任意)"
+          },
+          "paste_last_transcript": {
+            "name": "最新の文字起こしを貼り付け",
+            "description": "最新の文字起こしを使用中のアプリに貼り付けます。"
           }
         },
         "errors": {
@@ -372,7 +431,7 @@
       },
       "preferredLanguages": {
         "title": "使用する言語",
-        "description": "あなたが話す言語です。Handy はこれをもとにモデルをおすすめします。",
+        "description": "あなたが話す言語です。Heed はこれをもとにモデルをおすすめします。",
         "noMatch": "「{{query}}」に一致する言語はありません",
         "weak": "{{languages}}をうまく認識できるモデルはまだありません。"
       },
@@ -389,6 +448,10 @@
           "push_to_talk": "ショートカットを押している間だけ録音します",
           "toggle": "ショートカットをタップすると録音を開始し、もう一度タップすると停止します"
         }
+      },
+      "meetingTimer": {
+        "label": "メニューバーにミーティングタイマー",
+        "description": "ミーティングの録音時間をメニューバーのアイコンの横に表示します。"
       }
     },
     "models": {
@@ -399,17 +462,17 @@
         "fits": "選んだ言語向け",
         "untested": "未テスト"
       },
-      "untestedNote": "Handy ではテストされていません。速度が遅かったり、間違いが多かったりする可能性があります。",
+      "untestedNote": "Heed ではテストされていません。速度が遅かったり、間違いが多かったりする可能性があります。",
       "untestedHidden_one": "音声入力向けに調整されていないモデルがあと {{count}} 個あります。検索で見つけられます。",
       "untestedHidden_other": "音声入力向けに調整されていないモデルがあと {{count}} 個あります。検索で見つけられます。",
-      "emptyYours": "モデルはまだありません。下から選ぶとダウンロードされ、Handy が使用します。",
+      "emptyYours": "モデルはまだありません。下から選ぶとダウンロードされ、Heed が使用します。",
       "showMore": "さらに {{count}} 個を表示",
       "showFewer": "表示を減らす",
       "download": "ダウンロードして使用",
       "downloadingThenUse": "{{total}} のうち {{percent}}%、完了後に切り替え",
       "loading": "読み込み中…",
       "deleteAsk": "{{name}} を削除しますか? {{size}} の空き容量が増えます。",
-      "deleteAskActive": "{{name}} を削除しますか? ほかのモデルを選ぶまで、Handy は文字起こしできません。",
+      "deleteAskActive": "{{name}} を削除しますか? ほかのモデルを選ぶまで、Heed は文字起こしできません。",
       "cancel": "キャンセル",
       "deleteModel": "{{name}} を削除",
       "cancelDownload": "{{name}} のダウンロードを中止",
@@ -423,14 +486,54 @@
         "marks": "? はまだ測定されていません。— はその言語を聞き取れません。"
       },
       "retiredNotice": {
-        "title": "古いモデルは Handy で使用できなくなりました",
+        "title": "古いモデルは Heed で使用できなくなりました",
         "description": "コンピューター上で {{size}} を使用しています。",
         "delete": "モデルを削除",
         "deleteFailed": "一部の古いモデルを削除できませんでした。詳細はログを確認してください。"
       },
       "rescan": {
         "label": "再スキャン",
-        "tooltip": "Handy を使わずに models フォルダーまたは Hugging Face キャッシュに追加されたモデルを再スキャンします"
+        "tooltip": "Heed を使わずに models フォルダーまたは Hugging Face キャッシュに追加されたモデルを再スキャンします"
+      },
+      "online": {
+        "description": "自分の API キーで、プロバイダーの音声モデルを使います。音声は選んだプロバイダーにアップロードされます。ローカルモデルはこのコンピューターの外に出ることはありません。",
+        "connected": "接続済み",
+        "notConnected": "未接続",
+        "keyPlaceholder": "API キーを貼り付け",
+        "keySaved": "キーを保存しました",
+        "save": "保存",
+        "replace": "置き換え",
+        "remove": "削除",
+        "test": "テスト",
+        "testing": "テスト中…",
+        "testOk": "接続は正常です",
+        "baseUrl": "ベース URL",
+        "modelName": "モデル名",
+        "keyOptional": "API キー（任意）",
+        "customName": "カスタムエンドポイント",
+        "customDescription": "OpenAI 互換の /audio/transcriptions エンドポイントを持つ任意のサーバー。",
+        "noVocabulary": "カスタム単語は使われません",
+        "insecureStorage": "システムのキーチェーンが動作していないため、API キーは Heed のデータフォルダーに保存されます。GNOME Keyring や KWallet などのキーリングを起動すると、そちらに保存されます。",
+        "meetingsLocal": "会議にはローカルモデルを使う",
+        "meetingsLocalDescription": "音声入力がオンラインモデルを使っていても、会議はこのコンピューター上で文字起こしされます。",
+        "saveFailed": "キーを保存できませんでした",
+        "errors": {
+          "missing_key": "API キーが保存されていません。",
+          "invalid_key": "プロバイダーがこのキーを拒否しました。",
+          "forbidden": "このキーには音声認識を使う権限がありません。",
+          "rate_limited": "リクエストが多すぎるか、アカウントのクレジットが不足しています。",
+          "network": "プロバイダーに接続できません。接続を確認してください。",
+          "not_configured": "先にベース URL とモデル名を設定してください。",
+          "other": "テストに失敗しました: {{detail}}"
+        },
+        "consent": {
+          "title": "{{provider}} に音声を送信しますか？",
+          "body": "{{model}} で音声入力すると、録音は文字起こしのために {{provider}} にアップロードされ、同社のプライバシー規約が適用されます。ローカルモデルは何もアップロードしません。",
+          "meetingsLocal": "「{{setting}}」がオンの間、会議はこのコンピューターに残ります。",
+          "meetingsOnline": "「{{setting}}」がオフのため、会議もアップロードされます。",
+          "confirm": "{{provider}} を使う",
+          "cancel": "ローカルのままにする"
+        }
       }
     },
     "languages": {
@@ -471,7 +574,8 @@
         "output": "出力",
         "transcription": "文字起こし",
         "history": "履歴",
-        "experimental": "実験的"
+        "experimental": "実験的",
+        "mcp": "MCP Server"
       },
       "experimentalToggle": {
         "label": "実験的な機能",
@@ -500,11 +604,11 @@
       },
       "autostart": {
         "label": "起動時に実行",
-        "description": "コンピューターにログインしたときに Handy を自動的に起動。"
+        "description": "コンピューターにログインしたときに Heed を自動的に起動。"
       },
       "showTrayIcon": {
         "label": "トレイアイコンを表示",
-        "description": "システムトレイに Handy のアイコンを表示します。"
+        "description": "システムトレイに Heed のアイコンを表示します。"
       },
       "overlay": {
         "style": {
@@ -625,6 +729,49 @@
           "traditionalTw": "繁体字 (台湾)",
           "traditionalHk": "繁体字 (香港)"
         }
+      },
+      "mcp": {
+        "groupDescription": "Let AI agents like Claude Code, Claude Desktop or Cursor read your meetings, transcripts and tasks.",
+        "enable": {
+          "label": "MCP Server",
+          "description": "Serve your meetings, transcripts and tasks to AI agents over MCP. Every request needs the access token."
+        },
+        "status": {
+          "title": "Status",
+          "description": "Whether the server is listening, and where.",
+          "running": "Running at {{url}}",
+          "stopped": "Not running",
+          "error": "Couldn't start: {{error}}"
+        },
+        "port": {
+          "title": "Port",
+          "description": "The port the server listens on. Change it if another app already uses it."
+        },
+        "bindAll": {
+          "label": "Allow Other Devices",
+          "warning": "Anyone on your network with the token can read your meetings. Prefer Tailscale over an open network."
+        },
+        "token": {
+          "title": "Access Token",
+          "description": "Clients send this as a bearer token. Regenerating it disconnects every client until you update them.",
+          "show": "Show",
+          "hide": "Hide",
+          "regenerate": "Regenerate"
+        },
+        "connect": {
+          "title": "Connect a Client",
+          "description": "Add Heed to your AI agent with one of these.",
+          "claudeCode": "Claude Code",
+          "json": "JSON config (Claude Desktop, Cursor and others)"
+        },
+        "copy": "Copy",
+        "copied": "Copied",
+        "copyFailed": "Couldn't copy to the clipboard",
+        "updateFailed": "Couldn't update the MCP server"
+      },
+      "pasteWhenFocused": {
+        "label": "入力欄を待つ",
+        "description": "入力欄が選択されていないときは、クリックされるまで貼り付けを待ちます。Esc でキャンセルします。"
       }
     },
     "postProcessing": {
@@ -688,6 +835,10 @@
         "cancel": "キャンセル",
         "selectToEdit": "上からプロンプトを選択して、詳細を表示・編集します。",
         "createFirst": "上の「新しいプロンプトを作成」をクリックして、最初の後処理プロンプトを作成してください。"
+      },
+      "appAware": {
+        "label": "Match the app you're in",
+        "description": "Writes formally in email, casually in chat, and exactly in code editors and terminals. Only the app's name is used, never what's on screen."
       }
     },
     "history": {
@@ -741,7 +892,7 @@
       },
       "updateChecks": {
         "label": "アップデートを確認",
-        "description": "Handy の新しいバージョンを自動的にチェック",
+        "description": "Heed の新しいバージョンを自動的にチェック",
         "lockedDescription": "システム設定により無効化されています (HANDY_DISABLE_UPDATER)"
       },
       "whatsNewPreview": {
@@ -847,7 +998,7 @@
       },
       "keyboardDiagnostic": {
         "title": "キーボード診断",
-        "description": "キーボードイベントが Handy に届いているかを確認します。記録されるのはイベント数のみで、押したキーの内容は記録されません。",
+        "description": "キーボードイベントが Heed に届いているかを確認します。記録されるのはイベント数のみで、押したキーの内容は記録されません。",
         "run": "10 秒間の診断を実行",
         "running": "待機中… ショートカットを数回押してください (例: Option+Space)",
         "secureInputLabel": "Secure Input",
@@ -861,43 +1012,40 @@
         "mouse": "マウス",
         "verdictBlocked": "Secure Input がキーイベントをブロックしています。解消されるまで、通常キーを含むショートカットは動作しません。",
         "verdictSuspicious": "修飾キーのイベントは届いていますが、キーイベントは届いていません。Secure Input は無効と報告されているのに、何かがキーを抑制しています。GitHub で報告してください。",
-        "verdictOk": "キーイベントは Handy に正常に届いています。",
+        "verdictOk": "キーイベントは Heed に正常に届いています。",
         "verdictNoEvents": "イベントを検出できませんでした。テスト中にキーを押しましたか？",
         "failed": "診断に失敗しました: {{error}}"
       }
     },
     "about": {
       "title": "概要",
-      "version": {
-        "title": "バージョン",
-        "description": "Handy の現在のバージョン"
-      },
       "whatsNewUpdates": {
         "label": "新機能を表示",
-        "description": "Handy のアップデート後にリリースノートを表示"
+        "description": "Heed のアップデート後にリリースノートを表示"
       },
       "appDataDirectory": {
         "title": "アプリデータディレクトリ",
-        "description": "Handy がデータを保存する場所"
+        "description": "Heed がデータを保存する場所"
       },
       "sourceCode": {
         "title": "ソースコード",
         "description": "ソースコードを見て貢献する",
         "button": "GitHub で見る"
       },
-      "supportDevelopment": {
-        "title": "開発を支援",
-        "description": "Handy の開発を支援してください",
-        "button": "寄付する"
+      "basedOn": {
+        "title": "Based on Handy",
+        "description": "Heed is built on Handy by CJ Pais, under the MIT license. Not affiliated with or endorsed by Handy.",
+        "button": "View Handy"
       },
       "acknowledgments": {
         "title": "謝辞",
         "ggml": {
           "title": "ggml",
           "description": "オンデバイス機械学習推論のための高性能テンソルライブラリ",
-          "details": "Handy のローカルの音声からテキストへの文字起こしは transcribe.cpp と ggml を基盤としています。Georgi Gerganov 氏と貢献者の皆様の素晴らしい仕事に感謝します。"
+          "details": "Heed のローカルの音声からテキストへの文字起こしは transcribe.cpp と ggml を基盤としています。Georgi Gerganov 氏と貢献者の皆様の素晴らしい仕事に感謝します。"
         }
-      }
+      },
+      "versionLine": "Heed v{{version}}"
     }
   },
   "footer": {
@@ -913,10 +1061,11 @@
     "portableUpdateMessage": "ポータブル版は自動的に更新できません。下のボタンからお使いのシステム向けのインストーラーをダウンロードし、実行して同じフォルダーにインストールしてください。Data フォルダー(設定、モデル、録音)はそのまま残ります。",
     "portableUpdateButton": "インストーラーをダウンロード",
     "portableUpdateBrowseMessage": "ポータブル版は自動的に更新できません。GitHub Releases からお使いのシステム向けの最新版をダウンロードし、同じフォルダーにインストールしてください。Data フォルダー(設定、モデル、録音)はそのまま残ります。",
-    "portableUpdateBrowseButton": "GitHub Releases を開く"
+    "portableUpdateBrowseButton": "GitHub Releases を開く",
+    "version": "Heed v{{version}}"
   },
   "whatsNew": {
-    "title": "Handy v{{version}} の新機能"
+    "title": "Heed v{{version}} の新機能"
   },
   "common": {
     "playbackPosition": "再生位置",
@@ -927,7 +1076,9 @@
     "open": "開く",
     "copy": "コピー",
     "clear": "クリア",
-    "noOptionsFound": "オプションが見つかりません"
+    "noOptionsFound": "オプションが見つかりません",
+    "dismiss": "閉じる",
+    "undo": "元に戻す"
   },
   "errors": {
     "loadDirectory": "ディレクトリの読み込みエラー: {{error}}",
@@ -951,13 +1102,31 @@
     "pasteFailedTitle": "テキストの貼り付けに失敗しました",
     "pasteFailed": "アクティブなアプリにテキストを貼り付けられませんでした。",
     "pasteBlockedElevatedTitle": "管理者アプリに貼り付けできません",
-    "pasteBlockedElevated": "アクティブなアプリが管理者として実行されているため、Handy は貼り付けできません。文字起こしは履歴からコピーできます。",
+    "pasteBlockedElevated": "アクティブなアプリが管理者として実行されているため、Heed は貼り付けできません。文字起こしは履歴からコピーできます。",
     "postProcessFailedTitle": "後処理なしで貼り付けました",
     "postProcessFailed": "後処理が完了しなかったため、文字起こしをそのまま貼り付けました。",
+    "pasteWaitExpiredTitle": "コピー済み：入力欄なし",
+    "pasteWaitExpired": "入力欄が選択されていなかったため、文字起こしをクリップボードにコピーしました。必要な場所に貼り付けてください。",
     "filePostProcessFailedTitle": "後処理なしで文字起こししました",
     "filePostProcessFailed": "後処理が完了しなかったため、文字起こしをそのまま保存しました。",
     "fileTranscriptionFailedTitle": "ファイルの文字起こしに失敗しました",
-    "transcriptionFailedTitle": "文字起こしに失敗しました"
+    "transcriptionFailedTitle": "文字起こしに失敗しました",
+    "systemAudioUnavailableTitle": "通話の音声を録音できません",
+    "systemAudioUnavailable": "Heed はマイクだけを録音しています。通話相手の声も含めるには、「プライバシーとセキュリティ」→「画面とシステムオーディオ録音」で Heed を許可してください。macOS 14.2 以降が必要です。",
+    "cloudKeyMissingTitle": "オンラインモデルが未接続です",
+    "cloudKeyMissing": "設定 > モデルで API キーを追加するか、ローカルモデルを選んでください。",
+    "cloudKeyInvalidTitle": "オンラインモデルのキーが拒否されました",
+    "cloudKeyInvalid": "プロバイダーが API キーを受け付けませんでした。設定 > モデルでキーを置き換えてください。",
+    "cloudRateLimitedTitle": "オンラインモデルのリクエストが制限されています",
+    "cloudRateLimited": "プロバイダーがリクエストを制限しているか、アカウントのクレジットが不足しています。少し待ってから再試行するか、ローカルモデルを選んでください。",
+    "cloudUnreachableTitle": "オンラインモデルに接続できません",
+    "cloudUnreachable": "インターネット接続を確認するか、設定 > モデルでローカルモデルを選んでください。",
+    "transformNoProviderTitle": "AIプロバイダー未設定",
+    "transformNoProvider": "トランスフォームは後処理で設定したAIプロバイダーを使います。先にそこでプロバイダーとモデルを追加してください。",
+    "transformNothingToEditTitle": "編集する内容がありません",
+    "transformNothingToEdit": "先にテキストを選択するか、書いてほしい内容を話してください。",
+    "transformFailedTitle": "編集に失敗しました",
+    "transformFailed": "AIプロバイダーから使える書き換えが返らなかったため、テキストは変更されていません。"
   },
   "notices": {
     "errorOne": "エラー {{n}} 件",
@@ -968,11 +1137,11 @@
   },
   "appLanguage": {
     "title": "アプリの言語",
-    "description": "Handy インターフェースの言語を変更"
+    "description": "Heed インターフェースの言語を変更"
   },
   "theme": {
     "title": "アプリのテーマ",
-    "description": "Handy をシステムのテーマに合わせるか、ライトまたはダークで固定するかを選択します",
+    "description": "Heed をシステムのテーマに合わせるか、ライトまたはダークで固定するかを選択します",
     "options": {
       "system": "システム",
       "light": "ライト",
@@ -982,7 +1151,10 @@
   "overlay": {
     "transcribing": "文字起こし中…",
     "processing": "処理中…",
-    "loadingModel": "モデルを読み込み中…"
+    "loadingModel": "モデルを読み込み中…",
+    "editing": "編集",
+    "rewriting": "書き換え中…",
+    "pasteWaiting": "入力欄をクリックして貼り付け"
   },
   "secureInput": {
     "blockedWithCulprit_one": "{{name}} が1個のショートカットをブロックしている可能性があります",
@@ -994,5 +1166,453 @@
     "learnMore": "解決方法",
     "recorderBlocked": "現在ショートカットを記録できません。macOS の Secure Input がキーイベントをブロックしています。先に Secure Input の警告を解消してください。",
     "dismiss": "閉じる"
+  },
+  "meetings": {
+    "untitled": "Untitled meeting",
+    "start": "Start",
+    "stop": "Stop",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "openTasks_one": "{{count}} open task",
+    "openTasks_other": "{{count}} open tasks",
+    "startFailed": "Couldn't Start the Meeting",
+    "stopFailed": "Couldn't Save the Meeting",
+    "deleteFailed": "Couldn't Delete the Meeting",
+    "duration": {
+      "underMinute": "Under a minute",
+      "minutes": "{{count}} min",
+      "hours": "{{hours}} h {{minutes}} min"
+    },
+    "recorder": {
+      "description": "Transcribed on this computer. Your Post Process provider writes the notes.",
+      "titlePlaceholder": "Meeting name"
+    },
+    "empty": {
+      "title": "No meetings yet",
+      "description": "Start one when your next call begins."
+    },
+    "status": {
+      "recording": "Recording",
+      "transcribing": "Transcribing",
+      "transcribingPercent": "Transcribing {{percent}}%",
+      "summarizing": "Writing notes",
+      "ready": "Ready",
+      "failed": "Failed",
+      "joining": "Joining"
+    },
+    "detail": {
+      "back": "Meetings",
+      "copy": "Copy",
+      "regenerate": "Write notes again",
+      "delete": "Delete meeting",
+      "confirmDelete": "Click again to delete",
+      "retry": "Retry",
+      "failed": "Couldn't transcribe this recording. Retry, or pick another model.",
+      "notesFailed": "Couldn't write notes: {{error}}",
+      "noTranscript": "No transcript yet.",
+      "actionItems": "Action items",
+      "keyPoints": "Key points",
+      "decisions": "Decisions",
+      "tabs": {
+        "notes": "Notes",
+        "transcript": "Transcript",
+        "tasks": "タスク"
+      },
+      "progress": {
+        "transcribing": "Transcribing the recording…",
+        "summarizing": "Writing notes…"
+      },
+      "errors": {
+        "interrupted": "The recording stopped when Heed quit",
+        "no_speech": "No speech was heard in this recording",
+        "bot_failed": "The bot couldn't join the meeting"
+      },
+      "noProvider": {
+        "title": "Choose a provider to get notes",
+        "description": "Turn on Post Process in Advanced, then pick a provider and model. A local model keeps everything on this computer."
+      },
+      "vocabulary": {
+        "title": "Words Heed heard",
+        "description": "Add names and terms to Custom Words so future transcripts spell them right.",
+        "add": "Add to Custom Words",
+        "addAll": "Add all",
+        "dismiss": "Dismiss",
+        "folded_one": "{{count}} 語を辞書に追加",
+        "folded_other": "{{count}} 語を辞書に追加",
+        "unfolded_one": "{{count}} 語を候補に戻しました",
+        "unfolded_other": "{{count}} 語を候補に戻しました",
+        "saveFailed": "単語を追加できませんでした"
+      },
+      "openCount_one": "{{count}} open",
+      "openCount_other": "{{count}} open",
+      "noNotes": "この会議のメモはありません。"
+    },
+    "tasks": {
+      "title": "Tasks",
+      "openCount_one": "{{count}} open",
+      "openCount_other": "{{count}} open",
+      "add": "Add an action item",
+      "markDone": "Mark as done",
+      "markOpen": "Mark as not done",
+      "delete": "Delete task",
+      "empty": {
+        "open": {
+          "title": "Nothing open",
+          "description": "Action items from your meetings land here."
+        },
+        "done": {
+          "title": "完了したタスクはまだありません",
+          "description": "チェックしたタスクがここに表示されます。"
+        }
+      },
+      "tabs": {
+        "open": "未完了",
+        "done": "完了"
+      }
+    },
+    "title": "Meetings",
+    "mode": {
+      "mic": "This computer",
+      "bot": "ボットを送る",
+      "mac": "この Mac"
+    },
+    "bot": {
+      "linkPlaceholder": "Paste a Teams, Meet or Zoom link",
+      "send": "Send bot",
+      "description": "A bot named Heed joins the call and transcribes everyone, with names. Tell people it's there.",
+      "needsSetup": "Connect Vexa to send a bot to Teams, Meet or Zoom calls.",
+      "settings": "Meeting bot settings",
+      "setupTitle": "Meeting bot, powered by Vexa",
+      "privacyHosted": "Hosted Vexa transcribes calls on Vexa's servers. Self-host Vexa to keep calls on your own machines.",
+      "privacySelfHosted": "Calls are transcribed on your own Vexa server.",
+      "url": "Vexa address",
+      "key": "API key",
+      "keySaved": "Saved. Paste a new key to replace it.",
+      "getKey": "Get a key at vexa.ai",
+      "save": "Save",
+      "saveFailed": "Couldn't Save Bot Settings",
+      "sendFailed": "Couldn't Send the Bot",
+      "stop": "Stop bot",
+      "state": {
+        "joining": "The bot is joining. It may wait in the lobby until someone lets it in.",
+        "recording": "The bot is in the call and transcribing."
+      }
+    },
+    "count_one": "{{count}} 件の会議",
+    "count_other": "{{count}} 件の会議",
+    "hero": {
+      "title": "会議メモを<em>プライベート</em>に",
+      "body": "Heed はこのコンピューターで録音・文字起こしし、通話をメモとタスクにまとめます。ボットを送らない限り、音声はここから出ません。"
+    },
+    "capture": {
+      "settings": "録音の設定",
+      "systemAudio": {
+        "label": "通話の音声を録音",
+        "description": "Mac で再生される音声も録音するので、ヘッドフォン使用時も通話相手の声が含まれます。macOS が一度だけ許可を求めます。"
+      },
+      "noiseSuppression": {
+        "label": "背景ノイズを低減",
+        "description": "文字起こしの前に、ファンやタイピング、部屋の雑音をマイク音声から取り除きます。"
+      }
+    }
+  },
+  "home": {
+    "greeting": {
+      "morning": "Good morning",
+      "afternoon": "Good afternoon",
+      "evening": "Good evening",
+      "night": "Working late"
+    },
+    "stats": {
+      "wpm": "wpm",
+      "measuring": "Dictate a little more to measure",
+      "minutes_one": "{{count}} min",
+      "minutes_other": "{{count}} min",
+      "hours": "{{hours}} h {{minutes}} min"
+    },
+    "today": "Today",
+    "todayEmpty": "Nothing dictated yet today.",
+    "copy": "Copy",
+    "latestMeeting": "Latest meeting",
+    "tasks": "Tasks",
+    "openTasks_one": "{{count}} open",
+    "openTasks_other": "{{count}} open",
+    "hero": {
+      "title": "話すと、Heed が<em>書きます</em>。",
+      "body": "どのアプリでもショートカットを使えます。すべてこのコンピュータ内に保存されます。",
+      "startMeeting": "ミーティングを開始"
+    },
+    "earlier": "以前",
+    "earlierEmpty": "以前の音声入力はありません。",
+    "emptyHint": "音声入力するとここに表示されます。",
+    "start": "新しいミーティング",
+    "rail": {
+      "words": "語（合計）",
+      "streak": "日連続",
+      "saved": "入力と比べて {{time}} 短縮"
+    },
+    "activity": {
+      "title": "アクティビティ",
+      "label": "過去 20 週間の 1 日あたりの音声入力語数",
+      "cell": "{{date}} · 語数: {{count}}",
+      "less": "少",
+      "more": "多"
+    },
+    "card": {
+      "week": "今週",
+      "month": "今月",
+      "all": "全期間",
+      "range": "期間",
+      "words": "語",
+      "since": "{{date}}から",
+      "serial": "No. {{id}}",
+      "serialTitle": "記録された音声入力の回数"
+    },
+    "apps": {
+      "title": "音声入力したアプリ",
+      "empty": "音声入力したアプリがここに表示されます。",
+      "words": "単語数: {{count}}"
+    }
+  },
+  "dictionary": {
+    "title": "辞書",
+    "count_one": "{{count}} 語",
+    "count_other": "{{count}} 語",
+    "addNew": "新規追加",
+    "addPlaceholder": "名前、製品名、用語",
+    "addHint": "Enter で追加、Esc で閉じる",
+    "duplicate": "すでに辞書にあります",
+    "remove": "{{word}} を削除",
+    "search": "単語を検索",
+    "noMatches": "「{{query}}」に一致する単語はありません",
+    "sort": {
+      "alpha": "並び順: A〜Z",
+      "newest": "並び順: 新しい順"
+    },
+    "tabs": {
+      "all": "すべて",
+      "recent": "最近追加"
+    },
+    "import": {
+      "action": "インポート",
+      "added_one": "{{count}} 語を追加しました",
+      "added_other": "{{count}} 語を追加しました",
+      "none": "このファイルに新しい単語はありません",
+      "failed": "ファイルを読み込めませんでした"
+    },
+    "hero": {
+      "title": "Heed は<em>あなた</em>の書き方で綴ります。",
+      "body": "よく使う名前、製品名、専門用語を追加すると、音声入力でも会議メモでも正しく綴ります。",
+      "action": "単語を追加",
+      "tryExample": "「{{word}}」を追加"
+    },
+    "empty": {
+      "title": "まだ単語がありません",
+      "description": "Heed が間違える名前を追加するか、リストをインポートしてください。会議で拾った単語もここに表示されます。"
+    },
+    "chipHint": "単語ごとにカンマか Enter",
+    "addCount": "{{count}} 件を追加",
+    "undone_one": "{{count}} 語を削除しました",
+    "undone_other": "{{count}} 語を削除しました"
+  },
+  "command": {
+    "label": "Go to",
+    "placeholder": "Search pages and meetings, or start a meeting",
+    "empty": "Nothing matches.",
+    "esc": "esc",
+    "startMeeting": "Start a meeting",
+    "groups": {
+      "actions": "Actions",
+      "pages": "Pages",
+      "meetings": "Meetings"
+    }
+  },
+  "snippets": {
+    "title": "スニペット",
+    "count_one": "{{count}} 件のスニペット",
+    "count_other": "{{count}} 件のスニペット",
+    "addNew": "新規追加",
+    "trigger": "トリガーフレーズ",
+    "triggerPlaceholder": "話す言葉（例:「カレンダーのリンク」）",
+    "expansion": "挿入するテキスト",
+    "expansionPlaceholder": "Heed が代わりに入力するテキスト。改行とリンクはそのまま残ります。",
+    "editorHint": "トリガーは単独でも文の途中でも話せます",
+    "taken": "このトリガーは別のスニペットで使われています",
+    "save": "保存",
+    "cancel": "キャンセル",
+    "edit": "{{trigger}} を編集",
+    "remove": "{{trigger}} を削除",
+    "removed": "「{{trigger}}」を削除しました",
+    "saveFailed": "スニペットを保存できませんでした",
+    "search": "スニペットを検索",
+    "noMatches": "「{{query}}」に一致するものはありません",
+    "quoted": "「{{text}}」",
+    "import": {
+      "action": "インポート",
+      "added_one": "{{count}} 件のスニペットを追加しました",
+      "added_other": "{{count}} 件のスニペットを追加しました",
+      "none": "このファイルに新しいスニペットはありません",
+      "invalid": "このファイルはスニペットのエクスポートではありません",
+      "failed": "ファイルを読み込めませんでした"
+    },
+    "export": {
+      "action": "スニペットをエクスポート",
+      "done_one": "{{count}} 件のスニペットをエクスポートしました",
+      "done_other": "{{count}} 件のスニペットをエクスポートしました",
+      "failed": "スニペットをエクスポートできませんでした"
+    },
+    "hero": {
+      "title": "一度言えば、残りは Heed が<em>入力</em>します。",
+      "body": "よく入力するテキストを保存しておけば、どのアプリでもトリガーを話すだけで挿入できます。",
+      "action": "スニペットを追加",
+      "tryExample": "「{{trigger}}」を追加",
+      "examples": {
+        "link": {
+          "trigger": "カレンダーのリンク",
+          "expansion": "https://cal.com/your-name"
+        },
+        "standup": {
+          "trigger": "朝会メモ",
+          "expansion": "昨日: … 今日: … 課題: なし"
+        },
+        "address": {
+          "trigger": "オフィスの住所",
+          "expansion": "東京都中央区湊 4-2 2階"
+        }
+      }
+    },
+    "empty": {
+      "title": "まだスニペットがありません",
+      "description": "リンク、住所、結びの挨拶など、よく入力するテキストを追加してください。"
+    }
+  },
+  "style": {
+    "title": "スタイル",
+    "tabs": {
+      "personal": "個人メッセージ",
+      "work": "仕事のメッセージ",
+      "email": "メール",
+      "other": "その他"
+    },
+    "apps": {
+      "personal": "Messages、WhatsApp、Telegram、Signal などのチャットアプリ向け。",
+      "work": "Slack、Teams、Discord、Linear、Zoom 向け。",
+      "email": "Mail、Outlook、Superhuman、Spark などのメールアプリ向け。",
+      "other": "メモ、ドキュメント、ブラウザなど、その他すべて向け。コードエディタでは常に話した言葉をそのまま残します。"
+    },
+    "presets": {
+      "formal": {
+        "title": "フォーマル",
+        "hint": "大文字と句読点をきちんと付ける"
+      },
+      "casual": {
+        "title": "カジュアル",
+        "hint": "大文字あり、句読点は控えめ"
+      },
+      "veryCasual": {
+        "title": "とてもカジュアル",
+        "hint": "小文字、句読点は最小限"
+      },
+      "custom": {
+        "title": "カスタム",
+        "hint": "スタイルを自分の言葉で説明"
+      }
+    },
+    "samples": {
+      "personal": "ねえ、金曜の夜ご飯空いてる？川の近くに新しいお店を見つけたよ。",
+      "work": "皆さん、レビューは木曜日に変更になりました。メモは後で共有します。",
+      "email": "Dana さん、草稿を送っていただきありがとうございます。今日中に読んで、金曜日までに返信します。",
+      "other": "リリースが木曜日に変更されたので、レビューは水曜日になりました。"
+    },
+    "customPlaceholder": "例: です・ます調にする、短くまとめる、感嘆符を使わない。",
+    "customEmpty": "何か入力するまで、Heed は話した言葉をそのまま残します。",
+    "hero": {
+      "title": "アプリごとに<em>ふさわしい</em>書き方で。",
+      "body": "メッセージ、仕事のチャット、メールでどれくらいくだけた調子にするかを選べます。音声入力の際に Heed がそれに合わせます。"
+    },
+    "off": "アプリに合わせた書き方がオフのため、スタイルは無効です。",
+    "turnOn": "オンにする",
+    "withoutCleanup": "AI 整形がオンの場合、Heed はスタイルに合わせて書き直します。オフの場合、カジュアルは最後の句点を省き、とてもカジュアルはさらに最初の単語を小文字にします。"
+  },
+  "transforms": {
+    "title": "トランスフォーム",
+    "on": "オン",
+    "off": "オフ",
+    "toggle": "トランスフォームのオン／オフ",
+    "hero": {
+      "title": "話すだけで、どんなテキストも<em>書き換え</em>",
+      "body": "任意のアプリでテキストを選択し、編集ショートカットを押したまま変更内容を話します。保存したトランスフォームは専用のキーで実行でき、話す必要はありません。",
+      "action": "オンにする",
+      "example1": "「もっと親しみやすく」",
+      "example2": "「箇条書きにして」"
+    },
+    "noProvider": "トランスフォームは後処理で設定したAIプロバイダーを使います。先にそこでプロバイダーとモデルを追加してください。",
+    "noProviderAction": "プロバイダーを設定",
+    "command": {
+      "title": "声で編集",
+      "description": "押したまま、選択したテキストをどう変えるか話します。何も選択していなければ、Heedが頼んだ内容を書いて貼り付けます。"
+    },
+    "autoApply": {
+      "title": "音声入力後に自動適用",
+      "description": "整形の後、毎回の音声入力にトランスフォームを適用します。結果が話した内容から離れすぎた場合は、元の言葉を残します。",
+      "placeholder": "トランスフォームを選択"
+    },
+    "showChange": {
+      "title": "直前の変更を表示",
+      "description": "直前のトランスフォームで何が変わったかを単語ごとに確認できます。",
+      "view": "表示"
+    },
+    "mine": "マイ・トランスフォーム",
+    "reset": "初期設定に戻す",
+    "resetConfirm": "もう一度クリックで初期化",
+    "hint": "<keys/> を押すと、直前のトランスフォームで変わった箇所を表示します。",
+    "shortcut": {
+      "add": "ショートカットを追加",
+      "remove": "ショートカットを削除",
+      "pressKeys": "キーを押してください"
+    },
+    "card": {
+      "edit": "{{name}}を編集",
+      "delete": "{{name}}を削除",
+      "shortcut": "{{name}}のショートカット"
+    },
+    "create": {
+      "title": "自分で作成",
+      "description": "プロンプトに名前とショートカットを付けます。"
+    },
+    "editor": {
+      "newTitle": "新しいトランスフォーム",
+      "editTitle": "トランスフォームを編集",
+      "description": "選択したテキストをどう変えるかを書いてください。Heedは選択範囲と一緒にAIプロバイダーへ送ります。",
+      "name": "名前",
+      "namePlaceholder": "親しみやすい返信",
+      "prompt": "プロンプト",
+      "promptPlaceholder": "短く温かみのある返信に書き換えて。事実はすべて残すこと。",
+      "shortcut": "ショートカット",
+      "save": "保存",
+      "cancel": "キャンセル"
+    },
+    "presets": {
+      "polish": {
+        "name": "磨き上げ",
+        "description": "意味と口調はそのままに、より明確で簡潔に。"
+      },
+      "prompt_engineer": {
+        "name": "プロンプトエンジニア",
+        "description": "ラフなメモを、AIモデル向けの明確なプロンプトに整えます。"
+      }
+    },
+    "change": {
+      "title": "直前の変更",
+      "spoken": "話した内容：「{{instruction}}」",
+      "close": "閉じる",
+      "undoHint": "元に戻すには、元のテキストをコピーして変更箇所に貼り付けます。",
+      "copyOriginal": "元のテキストをコピー",
+      "copied": "元のテキストをコピーしました。変更箇所に貼り付けると元に戻せます。",
+      "empty": "まだ変更はありません。トランスフォームを実行すると、変更内容がここに表示されます。"
+    },
+    "errors": {
+      "generic": "トランスフォームを更新できませんでした：{{error}}"
+    }
   }
 }

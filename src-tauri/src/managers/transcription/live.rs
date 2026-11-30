@@ -92,7 +92,7 @@ impl<'a> LiveSession<'a> {
                 Ok(stream
                     .finish()?
                     .map(|(text, model_detected_language)| RunOutcome {
-                        setup: *setup,
+                        setup: setup.streamed(),
                         text,
                         model_detected_language,
                     }))

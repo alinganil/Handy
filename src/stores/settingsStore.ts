@@ -10,6 +10,7 @@ import type {
   ShortcutActivation,
   VadBackend,
   LanguageDetectionMode,
+  WritingStyles,
 } from "@/bindings";
 import { commands } from "@/bindings";
 import { notify } from "@/stores/noticeStore";
@@ -96,6 +97,14 @@ const settingUpdaters: {
     commands.changeAudioFeedbackVolumeSetting(value as number),
   sound_theme: (value) => commands.changeSoundThemeSetting(value as string),
   start_hidden: (value) => commands.changeStartHiddenSetting(value as boolean),
+  app_aware_style: (value) =>
+    commands.changeAppAwareStyleSetting(value as boolean),
+  meeting_capture_system_audio: (value) =>
+    commands.changeMeetingCaptureSystemAudioSetting(value as boolean),
+  meeting_noise_suppression: (value) =>
+    commands.changeMeetingNoiseSuppressionSetting(value as boolean),
+  meetings_use_local_model: (value) =>
+    commands.changeMeetingsUseLocalModelSetting(value as boolean),
   autostart_enabled: (value) =>
     commands.changeAutostartSetting(value as boolean),
   spoken_languages: (value) =>
@@ -144,6 +153,8 @@ const settingUpdaters: {
     commands.changeOverlayPositionSetting(value as string),
   debug_mode: (value) => commands.changeDebugModeSetting(value as boolean),
   custom_words: (value) => commands.updateCustomWords(value as string[]),
+  writing_styles: (value) =>
+    commands.changeWritingStyles(value as WritingStyles),
   word_correction_threshold: (value) =>
     commands.changeWordCorrectionThresholdSetting(value as number),
   paste_delay_ms: (value) =>
@@ -170,6 +181,10 @@ const settingUpdaters: {
     commands.changeMuteWhileRecordingSetting(value as boolean),
   append_trailing_space: (value) =>
     commands.changeAppendTrailingSpaceSetting(value as boolean),
+  paste_when_focused: (value) =>
+    commands.changePasteWhenFocusedSetting(value as boolean),
+  paste_wait_secs: (value) =>
+    commands.changePasteWaitSecsSetting(value as number),
   log_level: (value) => commands.setLogLevel(value as any),
   app_language: (value) => commands.changeAppLanguageSetting(value as string),
   theme: (value) => commands.changeThemeSetting(value as string),
@@ -205,6 +220,8 @@ const settingUpdaters: {
     commands.changeChineseScriptSetting(value as ChineseScript),
   show_tray_icon: (value) =>
     commands.changeShowTrayIconSetting(value as boolean),
+  tray_show_meeting_timer: (value) =>
+    commands.changeTrayShowMeetingTimerSetting(value as boolean),
   transcribe_accelerator: (value) =>
     commands.changeTranscribeAcceleratorSetting(
       value as TranscribeAcceleratorSetting,

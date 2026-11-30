@@ -206,22 +206,22 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({
       descriptionMode={descriptionMode}
       grouped={grouped}
     >
-      <div className="flex items-center space-x-1">
+      <div className="flex items-center gap-1.5">
         <div className="relative" ref={dropdownRef}>
           <button
             type="button"
-            className={`px-2 py-1 text-sm font-semibold bg-wash border border-line-strong rounded min-w-[200px] text-start flex items-center justify-between transition-all duration-150 ${
+            className={`flex h-9 min-w-[180px] items-center justify-between rounded-[10px] border border-line bg-background ps-3 pe-2.5 text-start text-[13.5px] text-text shadow-[0_1px_1px_rgb(0_0_0/0.03)] transition-[border-color] duration-100 ${
               isUpdating("selected_language")
-                ? "opacity-50 cursor-not-allowed"
-                : "hover:bg-logo-primary/10 cursor-pointer hover:border-logo-primary"
+                ? "cursor-not-allowed opacity-50"
+                : "cursor-pointer hover:border-line-strong"
             }`}
             onClick={handleToggle}
             disabled={isUpdating("selected_language")}
           >
             <span className="truncate">{selectedLanguageName}</span>
             <svg
-              className={`w-4 h-4 ms-2 transition-transform duration-200 ${
-                isOpen ? "transform rotate-180" : ""
+              className={`ms-2 size-4 text-ink-2 transition-transform duration-200 ${
+                isOpen ? "rotate-180" : ""
               }`}
               fill="none"
               stroke="currentColor"
@@ -230,16 +230,16 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({
               <path
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                strokeWidth={2}
-                d="M19 9l-7 7-7-7"
+                strokeWidth={1.75}
+                d="M6 9l6 6 6-6"
               />
             </svg>
           </button>
 
           {isOpen && !isUpdating("selected_language") && (
-            <div className="absolute top-full left-0 right-0 mt-1 bg-background border border-line-strong rounded shadow-lg z-50 max-h-60 overflow-hidden">
+            <div className="absolute end-0 top-full z-50 mt-1.5 max-h-60 w-full min-w-[220px] overflow-hidden rounded-[12px] border border-line bg-background shadow-2">
               {/* Search input */}
-              <div className="p-2 border-b border-line-strong">
+              <div className="border-b border-line p-1.5">
                 <input
                   ref={searchInputRef}
                   type="text"
@@ -247,11 +247,11 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({
                   onChange={handleSearchChange}
                   onKeyDown={handleKeyDown}
                   placeholder={t("settings.general.language.searchPlaceholder")}
-                  className="w-full px-2 py-1 text-sm bg-wash border border-line rounded focus:outline-none focus:ring-1 focus:ring-logo-primary focus:border-logo-primary"
+                  className="h-8 w-full rounded-[8px] border border-line bg-background px-2.5 text-[13px] placeholder:text-ink-3 focus:border-logo-primary focus:outline-none"
                 />
               </div>
 
-              <div className="max-h-48 overflow-y-auto">
+              <div className="max-h-48 overflow-y-auto p-1">
                 {filteredLanguages.length === 0 ? (
                   <div className="px-2 py-2 text-sm text-ink-3 text-center">
                     {t("settings.general.language.noResults")}
@@ -263,7 +263,7 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({
                       detector.downloading ? (
                         <div
                           key={language.value}
-                          className="flex items-center justify-between gap-2 px-2 py-1 text-sm text-ink-3"
+                          className="flex items-center justify-between gap-2 px-2.5 py-1.5 text-[13.5px] text-ink-3"
                         >
                           <span className="truncate">{language.label}</span>
                           <LanguageDetectorDownload
@@ -285,7 +285,7 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({
                           <button
                             type="button"
                             onClick={detector.download}
-                            className="group flex w-full items-center justify-between gap-2 px-2 py-1 text-sm text-ink-3 transition-colors duration-150 hover:bg-logo-primary/10 hover:text-text"
+                            className="group flex w-full items-center justify-between gap-2 rounded-[8px] px-2.5 py-1.5 text-[13.5px] text-ink-3 transition-colors duration-100 hover:bg-wash hover:text-text"
                           >
                             <span className="truncate">{language.label}</span>
                             <LanguageDetectorDownload
@@ -298,7 +298,7 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({
                     ) : language.disabled ? (
                       <div
                         key={language.value}
-                        className="flex items-center justify-between gap-2 px-2 py-1 text-sm text-ink-3"
+                        className="flex items-center justify-between gap-2 px-2.5 py-1.5 text-[13.5px] text-ink-3"
                       >
                         <span className="truncate">{language.label}</span>
                         {language.note && (
@@ -314,10 +314,10 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({
                       <button
                         key={language.value}
                         type="button"
-                        className={`w-full px-2 py-1 text-sm text-start transition-colors duration-150 ${
+                        className={`w-full rounded-[8px] px-2.5 py-1.5 text-start text-[13.5px] transition-colors duration-100 ${
                           selectedLanguage === language.value
-                            ? "bg-logo-primary/20 text-logo-primary font-semibold"
-                            : "hover:bg-logo-primary/10"
+                            ? "bg-accent-wash font-medium text-text"
+                            : "hover:bg-wash"
                         }`}
                         onClick={() => handleLanguageSelect(language.value)}
                       >
@@ -339,8 +339,8 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({
         />
       </div>
       {isUpdating("selected_language") && (
-        <div className="absolute inset-0 bg-wash rounded flex items-center justify-center">
-          <div className="w-4 h-4 border-2 border-logo-primary border-t-transparent rounded-full animate-spin"></div>
+        <div className="absolute inset-0 flex items-center justify-center">
+          <div className="size-3.5 animate-spin rounded-full border-[1.5px] border-ink-3 border-t-transparent" />
         </div>
       )}
     </SettingContainer>

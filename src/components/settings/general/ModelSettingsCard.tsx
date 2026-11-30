@@ -37,7 +37,7 @@ export const ModelSettingsCard: React.FC = () => {
         />
       )}
       {supportsTranslation && (
-        <TranslateToEnglish descriptionMode="tooltip" grouped={true} />
+        <TranslateToEnglish descriptionMode="inline" grouped={true} />
       )}
     </SettingsGroup>
   );

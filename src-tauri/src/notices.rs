@@ -26,14 +26,16 @@ pub enum NoticeLevel {
 }
 
 /// Each source has one slot in the store. Only dictation notices use the
-/// overlay: a file job finishes while the user is doing something else, and
-/// `Model` is a switch the user made in Settings or the tray.
+/// overlay: a file job finishes while the user is doing something else,
+/// `Model` is a switch the user made in Settings or the tray, and `Meeting`
+/// is a recording the user started from the Meetings page.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, Type)]
 #[serde(rename_all = "lowercase")]
 pub enum NoticeSource {
     Dictation,
     File,
     Model,
+    Meeting,
 }
 
 /// The frontend maps each code to its text in `src/lib/notices.ts`.
@@ -51,6 +53,24 @@ pub enum NoticeCode {
     PostProcessFailed,
     FileTranscriptionFailed,
     FilePostProcessFailed,
+    /// A meeting records the microphone alone: system audio couldn't start.
+    SystemAudioUnavailable,
+    /// An online model is selected but its provider has no key.
+    CloudKeyMissing,
+    /// The online provider rejected the API key.
+    CloudKeyInvalid,
+    /// The online provider is limiting requests or out of credit.
+    CloudRateLimited,
+    /// The online provider couldn't be reached.
+    CloudUnreachable,
+    /// A transform ran with no AI provider and model set up.
+    TransformNoProvider,
+    /// A transform had no selected text and no spoken instruction.
+    TransformNothingToEdit,
+    /// The AI provider returned no usable rewrite.
+    TransformFailed,
+    /// No text field took focus in time, so the dictation was copied instead.
+    PasteWaitExpired,
 }
 
 impl NoticeCode {
@@ -65,8 +85,18 @@ impl NoticeCode {
             | Self::RecordingFailed
             | Self::ModelLoadFailed
             | Self::NoModelSelected
-            | Self::FileTranscriptionFailed => NoticeLevel::Error,
-            Self::PostProcessFailed | Self::FilePostProcessFailed => NoticeLevel::Warning,
+            | Self::FileTranscriptionFailed
+            | Self::CloudKeyMissing
+            | Self::CloudKeyInvalid
+            | Self::CloudRateLimited
+            | Self::CloudUnreachable
+            | Self::TransformNoProvider
+            | Self::TransformNothingToEdit
+            | Self::TransformFailed => NoticeLevel::Error,
+            Self::PostProcessFailed
+            | Self::FilePostProcessFailed
+            | Self::SystemAudioUnavailable
+            | Self::PasteWaitExpired => NoticeLevel::Warning,
         }
     }
 
@@ -85,6 +115,15 @@ impl NoticeCode {
             Self::PostProcessFailed => &strings.post_process_failed_title,
             Self::FileTranscriptionFailed => &strings.file_transcription_failed_title,
             Self::FilePostProcessFailed => &strings.file_post_process_failed_title,
+            Self::SystemAudioUnavailable => &strings.system_audio_unavailable_title,
+            Self::CloudKeyMissing => &strings.cloud_key_missing_title,
+            Self::CloudKeyInvalid => &strings.cloud_key_invalid_title,
+            Self::CloudRateLimited => &strings.cloud_rate_limited_title,
+            Self::CloudUnreachable => &strings.cloud_unreachable_title,
+            Self::TransformNoProvider => &strings.transform_no_provider_title,
+            Self::TransformNothingToEdit => &strings.transform_nothing_to_edit_title,
+            Self::TransformFailed => &strings.transform_failed_title,
+            Self::PasteWaitExpired => &strings.paste_wait_expired_title,
         }
     }
 }

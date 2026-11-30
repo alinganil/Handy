@@ -14,42 +14,61 @@ import { MuteWhileRecording } from "../MuteWhileRecording";
 import { ModelSettingsCard } from "./ModelSettingsCard";
 import { PreferredLanguages } from "../PreferredLanguages";
 import { ChineseScriptSetting } from "../ChineseScript";
+import { MeetingTimerSetting } from "../MeetingTimerSetting";
 import { isChinese } from "@/lib/utils/languageSuggestions";
 
 export const GeneralSettings: React.FC = () => {
   const { t } = useTranslation();
   const { audioFeedbackEnabled, getSetting } = useSettings();
   const isLinux = type() === "linux";
+  // Only macOS shows text beside the tray icon.
+  const isMac = type() === "macos";
   // Only for Chinese speakers, or anyone who already picked a script.
   const speaksChinese =
     (getSetting("spoken_languages") ?? []).some(isChinese) ||
     (getSetting("chinese_script") ?? "as_transcribed") !== "as_transcribed";
   return (
-    <div className="max-w-3xl w-full mx-auto space-y-6">
+    <div className="w-full space-y-8">
       <SettingsGroup title={t("settings.general.title")}>
-        <ShortcutInput shortcutId="transcribe" grouped={true} />
-        <ShortcutActivationSetting descriptionMode="tooltip" grouped={true} />
+        <ShortcutInput
+          shortcutId="transcribe"
+          descriptionMode="inline"
+          grouped={true}
+        />
+        <ShortcutActivationSetting descriptionMode="inline" grouped={true} />
         {/* Cancel shortcut remains hidden on Linux because of dynamic shortcut instability. */}
-        {!isLinux && <ShortcutInput shortcutId="cancel" grouped={true} />}
+        {!isLinux && (
+          <ShortcutInput
+            shortcutId="cancel"
+            descriptionMode="inline"
+            grouped={true}
+          />
+        )}
+        <ShortcutInput
+          shortcutId="paste_last_transcript"
+          descriptionMode="inline"
+          grouped={true}
+        />
       </SettingsGroup>
       <SettingsGroup title={t("settings.languages.title")}>
-        <PreferredLanguages descriptionMode="tooltip" grouped={true} />
+        <PreferredLanguages descriptionMode="inline" grouped={true} />
         {speaksChinese && (
           <ChineseScriptSetting descriptionMode="tooltip" grouped={true} />
         )}
       </SettingsGroup>
       <ModelSettingsCard />
       <SettingsGroup title={t("settings.sound.title")}>
-        <MicrophoneSelector descriptionMode="tooltip" grouped={true} />
+        <MicrophoneSelector descriptionMode="inline" grouped={true} />
         <ChannelSelector descriptionMode="tooltip" grouped={true} />
-        <MuteWhileRecording descriptionMode="tooltip" grouped={true} />
-        <AudioFeedback descriptionMode="tooltip" grouped={true} />
+        <MuteWhileRecording descriptionMode="inline" grouped={true} />
+        <AudioFeedback descriptionMode="inline" grouped={true} />
         <OutputDeviceSelector
-          descriptionMode="tooltip"
+          descriptionMode="inline"
           grouped={true}
           disabled={!audioFeedbackEnabled}
         />
         <VolumeSlider disabled={!audioFeedbackEnabled} />
+        {isMac && <MeetingTimerSetting descriptionMode="inline" grouped />}
       </SettingsGroup>
     </div>
   );

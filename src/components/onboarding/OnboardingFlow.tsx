@@ -11,7 +11,10 @@ import {
 import { usePermissions } from "./usePermissions";
 import type { ChineseScriptChoice } from "@/lib/utils/languageSuggestions";
 import { isChinese } from "@/lib/utils/languageSuggestions";
+import { Intro } from "./screens/Intro";
+import { Goals } from "./screens/Goals";
 import { Welcome } from "./screens/Welcome";
+import { navigateTo } from "@/lib/navigation";
 import { Permissions } from "./screens/Permissions";
 import { Model } from "./screens/Model";
 import { Demo } from "./screens/Demo";
@@ -129,7 +132,9 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
     (s) => s !== "permissions" || permissions.needed || store.welcomeBack,
   );
   const step = steps.includes(store.step) ? store.step : steps[0];
-  const progress = { index: steps.indexOf(step), count: steps.length };
+  // Intro stands apart: the bar counts the steps after it.
+  const counted: OnboardingStep[] = steps.filter((s) => s !== "intro");
+  const progress = { index: counted.indexOf(step), count: counted.length };
   // Reaching returnTo ends the detour.
   const go = (to: OnboardingStep) =>
     store.set(
@@ -155,6 +160,9 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
       await commands.completeOnboarding();
     }
     onComplete();
+    // Open where they said they'd spend their time.
+    if (store.goals.includes("meetings"))
+      setTimeout(() => navigateTo("meetings"));
     // After Settings replaces the flow, so Welcome doesn't flash.
     if (!preview) clearOnboardingProgress();
   };
@@ -186,10 +194,23 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
   };
 
   switch (step) {
+    case "intro":
+      return <Intro onContinue={next} />;
+    case "goals":
+      return (
+        <Goals
+          progress={progress}
+          selected={store.goals}
+          onChange={(goals) => store.set({ goals })}
+          onBack={back}
+          onContinue={next}
+        />
+      );
     case "welcome":
       return (
         <Welcome
           progress={progress}
+          onBack={back}
           onContinue={() => {
             saveLanguages();
             onward();

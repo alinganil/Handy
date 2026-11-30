@@ -2,6 +2,9 @@
    output and made the first dev CSS compile take ~16s. */
 @import "tailwindcss" source(".");
 @import "./styles/theme.css";
+@import "@fontsource-variable/inter/opsz.css";
+@import "@fontsource-variable/fraunces/full.css";
+@import "@fontsource-variable/fraunces/full-italic.css";
 
 /* Register the shared color tokens (src/styles/theme.css) as Tailwind
    utilities */
@@ -25,12 +28,17 @@
   --color-ink-3: var(--color-ink-3);
   --color-line: var(--color-line);
   --color-line-strong: var(--color-line-strong);
+  --color-sidebar: var(--color-sidebar);
+  --color-on-accent: var(--color-on-accent);
+  --color-accent-wash: var(--color-accent-wash);
+  --color-rec: var(--color-rec);
+  --color-rec-wash: var(--color-rec-wash);
 }
 
 /* Noto Sans CJK subset (see src/lib/utils/cjkFont.ts): Windows' CJK fonts
    have no semibold to match Segoe UI. */
 @font-face {
-  font-family: "Handy CJK Subset";
+  font-family: "Heed CJK Subset";
   src: url("./assets/fonts/cjk-subset.woff2") format("woff2");
   font-weight: 100 900;
   font-display: block;
@@ -40,13 +48,13 @@
    Names avoid Tailwind's defaults, which Settings still uses. */
 @theme {
   --font-display:
-    ui-rounded, "SF Pro Rounded", system-ui, -apple-system,
+    "Fraunces Variable", "Inter Variable", Georgia, system-ui, -apple-system,
     "Segoe UI Variable Display", "Segoe UI", sans-serif;
   --font-ui:
-    system-ui, -apple-system, "Segoe UI Variable Text", "Segoe UI", Roboto,
-    "Noto Sans", sans-serif;
+    "Inter Variable", system-ui, -apple-system, "Segoe UI Variable Text",
+    "Segoe UI", Roboto, "Noto Sans", sans-serif;
   --font-cjk-subset:
-    "Handy CJK Subset", -apple-system, "Segoe UI Variable Text", "Segoe UI",
+    "Heed CJK Subset", -apple-system, "Segoe UI Variable Text", "Segoe UI",
     system-ui, sans-serif;
 
   --text-title: 26px; /* screen titles */
@@ -57,10 +65,23 @@
   --text-label: 12px; /* labels */
   --text-tag: 11px; /* tags, column codes, small grade chips */
 
-  --radius-panel: 16px; /* panels, the selected card */
-  --radius-card: 12px;
-  --radius-control: 10px; /* buttons, fields, table rows */
-  --radius-chip: 6px; /* grade chips */
+  --radius-panel: 18px; /* toasts, dialogs, the selected card */
+  --radius-card: 14px; /* menus, popovers, the recorder bar */
+  --radius-control: 10px; /* buttons, fields, rows */
+  --radius-chip: 6px; /* checkboxes, keycaps, chips */
+
+  /* Tailwind's scale, rounder: every rounded-* in the app follows. */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
+
+  --shadow-1: 0 1px 2px rgb(28 27 25 / 0.06);
+  --shadow-2:
+    0 0 0 1px rgb(28 27 25 / 0.06), 0 4px 12px -2px rgb(28 27 25 / 0.1);
+  --shadow-3:
+    0 0 0 1px rgb(28 27 25 / 0.06), 0 12px 32px -8px rgb(28 27 25 / 0.18);
 
   /* Onboarding's side gutter. */
   --spacing-gutter: 64px;
@@ -68,11 +89,23 @@
   --spacing-lead: 20px;
   --spacing-lead-max: 32px;
 
-  --ease-glide: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-glide: cubic-bezier(0.22, 1, 0.36, 1); /* enters */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1); /* moves and resizes */
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1); /* leaves */
+  --ease-breathe: cubic-bezier(0.45, 0, 0.55, 1); /* loops */
 
-  /* The mascot waves once on arrival (it rests tilted -8deg) */
+  /* An icon swapped for its result (copy → copied) */
+  --animate-pop: pop 200ms var(--ease-glide);
+  /* A page arrives */
+  --animate-page: page 150ms var(--ease-glide);
+  /* The recording dot, while the mic is on */
+  --animate-breathe: breathe 1600ms var(--ease-breathe) infinite;
+  /* Notes being written: a highlight passes over the status */
+  --animate-sweep: sweep 1800ms var(--ease-breathe) infinite;
+
+  /* Unused since the rebrand; kept for the onboarding preview */
   --animate-wave: wave 1100ms var(--ease-glide) 250ms both;
-  /* A high five: lunge, squash, settle; the burst over it */
+  /* A tap on the tile: squash and settle; the burst over it */
   --animate-slap: slap 420ms var(--ease-glide);
   --animate-burst: burst 420ms var(--ease-glide);
   /* Something new rises into place */
@@ -105,21 +138,11 @@
     }
   }
   @keyframes slap {
-    0% {
-      rotate: -8deg;
-      scale: 1;
-    }
     30% {
-      rotate: 4deg;
-      scale: 1.16 1.08;
+      scale: 1.08;
     }
     45% {
-      rotate: 2deg;
-      scale: 0.94 1.02;
-    }
-    100% {
-      rotate: -8deg;
-      scale: 1;
+      scale: 0.96;
     }
   }
   @keyframes burst {
@@ -155,6 +178,31 @@
       scale: 0.97;
     }
   }
+  @keyframes page {
+    from {
+      opacity: 0;
+      translate: 0 2px;
+    }
+  }
+  @keyframes pop {
+    from {
+      opacity: 0;
+      scale: 0.6;
+    }
+  }
+  @keyframes breathe {
+    50% {
+      opacity: 0.35;
+    }
+  }
+  @keyframes sweep {
+    from {
+      background-position: -100% 0;
+    }
+    to {
+      background-position: 200% 0;
+    }
+  }
   /* Via a variable: Tailwind can't polyfill color-mix inside a keyframe. */
   @keyframes key-slot {
     50% {
@@ -163,11 +211,11 @@
   }
 }
 
-/* Onboarding honours reduced motion everywhere inside it. */
+/* The whole app honours reduced motion. */
 @media (prefers-reduced-motion: reduce) {
-  [data-onboarding] *,
-  [data-onboarding] *::before,
-  [data-onboarding] *::after {
+  :root *,
+  :root *::before,
+  :root *::after {
     animation-duration: 1ms !important;
     transition-duration: 1ms !important;
   }
@@ -175,9 +223,12 @@
 
 :root {
   /* Typography */
-  font-size: 15px;
-  line-height: 24px;
+  font-size: 14px;
+  line-height: 20px;
   font-weight: 400;
+  font-family: var(--font-ui);
+  font-feature-settings: "cv05", "cv11", "ss03";
+  font-optical-sizing: auto;
 
   /* Typography settings */
   font-synthesis: none;
@@ -208,10 +259,20 @@
 
 :root[data-theme="light"] {
   color-scheme: light;
+  --shadow-1: 0 1px 2px rgb(28 27 25 / 0.06);
+  --shadow-2:
+    0 0 0 1px rgb(28 27 25 / 0.06), 0 4px 12px -2px rgb(28 27 25 / 0.1);
+  --shadow-3:
+    0 0 0 1px rgb(28 27 25 / 0.06), 0 12px 32px -8px rgb(28 27 25 / 0.18);
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
+  --shadow-1: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-2:
+    0 0 0 1px rgb(255 255 255 / 0.06), 0 6px 16px -4px rgb(0 0 0 / 0.5);
+  --shadow-3:
+    0 0 0 1px rgb(255 255 255 / 0.08), 0 16px 40px -8px rgb(0 0 0 / 0.65);
 }
 
 .container {
@@ -227,6 +288,11 @@
   :root {
     /* Just a bit darker than the (already dark) background, keeping its warm tint */
     --color-log-surface: color-mix(in srgb, var(--color-background), black 15%);
+    --shadow-1: 0 1px 2px rgb(0 0 0 / 0.4);
+    --shadow-2:
+      0 0 0 1px rgb(255 255 255 / 0.06), 0 6px 16px -4px rgb(0 0 0 / 0.5);
+    --shadow-3:
+      0 0 0 1px rgb(255 255 255 / 0.08), 0 16px 40px -8px rgb(0 0 0 / 0.65);
   }
 }
 
@@ -269,4 +335,413 @@
   fill: var(--color-wordmark-stroke);
   stroke: var(--color-wordmark-stroke);
   stroke-width: 1;
+}
+
+/* A task's strikethrough draws left to right; text-decoration can't animate.
+   Inline with cloned decoration so every wrapped line gets its own stroke. */
+.task-text {
+  color: var(--color-text);
+  background: linear-gradient(currentColor, currentColor) 0 58% / 0% 1px
+    no-repeat;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition:
+    background-size 200ms var(--ease-standard),
+    color 200ms var(--ease-standard);
+}
+.task-text.is-done {
+  color: var(--color-ink-3);
+  background-size: 100% 1px;
+}
+
+/* Notes being written: a soft highlight passes over the status. */
+.status-sweep {
+  background: linear-gradient(
+      90deg,
+      transparent,
+      var(--color-wash),
+      transparent
+    ) -100%
+    0 / 50% 100% no-repeat;
+  animation: var(--animate-sweep);
+}
+@media (prefers-reduced-motion: reduce) {
+  .status-sweep {
+    animation: none;
+    background: none;
+  }
+  .animate-breathe {
+    animation: none;
+  }
+}
+
+/* Range inputs: a thin track filled in accent, a white thumb that lifts on
+   hover. The fill is drawn by the component's inline gradient. */
+.heed-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.08),
+    0 1px 3px rgb(0 0 0 / 0.2);
+  transition: transform 100ms var(--ease-standard);
+}
+.heed-range:hover::-webkit-slider-thumb,
+.heed-range:focus-visible::-webkit-slider-thumb {
+  transform: scale(1.12);
+}
+.heed-range:focus-visible::-webkit-slider-thumb {
+  box-shadow:
+    0 0 0 3px var(--color-accent-wash),
+    0 1px 3px rgb(0 0 0 / 0.2);
+}
+
+/* Focus shows only for keyboard users, in the accent, app-wide. */
+:focus-visible {
+  outline-color: var(--color-logo-primary);
+}
+::selection {
+  background: var(--color-accent-wash);
+}
+
+/* react-select menus drop in like the app's own menus. */
+.app-select__menu {
+  animation: var(--animate-drop);
+  transform-origin: top;
+}
+.app-select__option {
+  transition: background-color 100ms ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-select__menu {
+    animation: none;
+  }
+}
+
+/* macOS: a native window. The title bar is hidden and the content runs under
+   it, so the sidebar shows the system's translucent sidebar material and
+   makes room for the traffic lights. */
+:root[data-platform="macos"],
+:root[data-platform="macos"] body {
+  background-color: transparent;
+}
+:root[data-platform="macos"] .heed-sidebar {
+  background-color: color-mix(in srgb, var(--color-sidebar) 45%, transparent);
+}
+:root[data-platform="macos"] .heed-sidebar-header {
+  height: auto;
+  padding-top: 38px;
+  padding-bottom: 10px;
+}
+:root[data-platform="macos"] .heed-titlebar-strip {
+  height: 28px;
+}
+:root[data-platform="macos"] [data-onboarding] {
+  background-color: var(--color-background);
+}
+:root[data-platform="macos"] .heed-titlebar {
+  padding-inline-start: 88px;
+}
+:root[data-platform="macos"] .heed-footer {
+  background-color: color-mix(in srgb, var(--color-sidebar) 45%, transparent);
+}
+
+/* The brand's display face: Fraunces with its soft corners, for headlines
+   only. Inter stays for everything people read and operate. */
+.font-display,
+.heed-display {
+  font-variation-settings:
+    "SOFT" 100,
+    "WONK" 0;
+  font-optical-sizing: auto;
+}
+.heed-display {
+  font-family: var(--font-display);
+  font-weight: 560;
+  letter-spacing: -0.02em;
+}
+
+/* Section icons: one small motion each, on hovering its row. */
+.heed-icon * {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.heed-icon .heed-hand {
+  transform-box: view-box;
+  transform-origin: 12px 12px;
+}
+.heed-icon .heed-check {
+  stroke-dasharray: 1;
+}
+.heed-icon-snippets .heed-line {
+  transform-origin: left center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .group:hover .heed-icon-home .heed-icon-dot {
+    animation: pop 260ms var(--ease-glide);
+  }
+  .group:hover .heed-icon-meetings .heed-bar {
+    animation: heed-level 640ms var(--ease-breathe);
+  }
+  .group:hover .heed-icon-meetings .heed-bar:nth-child(2) {
+    animation-delay: 50ms;
+  }
+  .group:hover .heed-icon-meetings .heed-bar:nth-child(3) {
+    animation-delay: 100ms;
+  }
+  .group:hover .heed-icon-meetings .heed-bar:nth-child(4) {
+    animation-delay: 150ms;
+  }
+  .group:hover .heed-icon-tasks .heed-check {
+    animation: heed-draw 360ms var(--ease-standard);
+  }
+  .group:hover .heed-icon-dictionary .heed-line {
+    animation: heed-nudge 360ms var(--ease-standard);
+  }
+  .group:hover .heed-icon-dictionary .heed-icon-dot {
+    animation: pop 260ms var(--ease-glide) 60ms both;
+  }
+  .group:hover .heed-icon-history .heed-hand {
+    animation: heed-rewind 560ms var(--ease-standard);
+  }
+  .group:hover .heed-icon-transforms .heed-wand {
+    animation: heed-wave 520ms var(--ease-standard);
+  }
+  .group:hover .heed-icon-transforms .heed-spark {
+    animation: heed-twinkle 520ms var(--ease-glide) 80ms;
+  }
+  .group:hover .heed-icon-transforms .heed-icon-dot {
+    animation: pop 260ms var(--ease-glide) 160ms both;
+  }
+  .group:hover .heed-icon-snippets .heed-line {
+    animation: heed-type 420ms var(--ease-standard);
+  }
+  .group:hover .heed-icon-snippets .heed-icon-dot {
+    animation: pop 260ms var(--ease-glide) 140ms both;
+  }
+  .group:hover .heed-icon-style .heed-small {
+    animation: heed-lift 420ms var(--ease-standard);
+  }
+}
+@keyframes heed-level {
+  40% {
+    scale: 1 0.45;
+  }
+  75% {
+    scale: 1 1.15;
+  }
+}
+@keyframes heed-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes heed-nudge {
+  50% {
+    translate: 2px 0;
+  }
+}
+@keyframes heed-type {
+  from {
+    scale: 0 1;
+  }
+}
+@keyframes heed-lift {
+  50% {
+    translate: 0 -2px;
+  }
+}
+/* The wand flicks from its handle; the spark turns and settles. */
+.heed-icon .heed-wand {
+  transform-box: view-box;
+  transform-origin: 4.5px 19.5px;
+}
+@keyframes heed-wave {
+  40% {
+    rotate: -12deg;
+  }
+  75% {
+    rotate: 4deg;
+  }
+}
+@keyframes heed-twinkle {
+  50% {
+    rotate: 45deg;
+    scale: 0.7;
+  }
+}
+@keyframes heed-rewind {
+  from {
+    rotate: 0deg;
+  }
+  to {
+    rotate: -360deg;
+  }
+}
+
+/* The content sheet floats on the sidebar's material on macOS, so the frame
+   around it stays translucent while the sheet itself is solid. */
+:root[data-platform="macos"] .heed-content {
+  background-color: color-mix(in srgb, var(--color-sidebar) 45%, transparent);
+}
+:root[data-platform="macos"] .heed-sheet {
+  margin-top: 6px;
+}
+
+/* Hero cards: film grain over the glow, and an italic lean on one word. */
+.heed-hero-grain {
+  background-image: url("/noise.png");
+  background-size: 180px;
+  mix-blend-mode: overlay;
+  opacity: 0.1;
+}
+.heed-hero-title em {
+  font-style: italic;
+  font-variation-settings:
+    "SOFT" 100,
+    "WONK" 1;
+}
+
+/* Heed card: a holographic sheen that follows the pointer (--px, --py) and
+   drifts on its own (--dx, --dy) when idle. --hover blends between the two. */
+@property --hover {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --dx {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0.35;
+}
+@property --dy {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0.3;
+}
+.heed-card {
+  --px: 0.5;
+  --py: 0.5;
+  --x: calc(var(--px) * var(--hover) + var(--dx) * (1 - var(--hover)));
+  --y: calc(var(--py) * var(--hover) + var(--dy) * (1 - var(--hover)));
+  transition: --hover 450ms cubic-bezier(0.22, 1, 0.36, 1);
+  animation: heed-card-drift 14s ease-in-out infinite;
+}
+.heed-card[data-hover] {
+  --hover: 1;
+}
+.heed-card-glow {
+  background:
+    radial-gradient(
+      90% 120% at calc(105% - var(--x) * 30%) -10%,
+      rgb(109 107 224 / 0.55),
+      transparent 60%
+    ),
+    radial-gradient(
+      70% 90% at calc(-5% + var(--x) * 25%) 115%,
+      rgb(255 128 102 / 0.38),
+      transparent 60%
+    ),
+    radial-gradient(
+      50% 60% at 60% calc(100% - var(--y) * 40%),
+      rgb(242 196 109 / 0.16),
+      transparent 70%
+    );
+}
+.heed-card-foil {
+  background: linear-gradient(
+    115deg,
+    transparent 22%,
+    rgb(109 107 224 / 0.5) 34%,
+    rgb(255 128 102 / 0.42) 42%,
+    rgb(242 196 109 / 0.38) 50%,
+    rgb(109 107 224 / 0.4) 58%,
+    transparent 72%
+  );
+  background-size: 260% 260%;
+  background-position: calc(var(--x) * 100%) calc(var(--y) * 100%);
+  mix-blend-mode: color-dodge;
+  opacity: calc(0.4 + var(--hover) * 0.25);
+}
+.heed-card-iris {
+  background: conic-gradient(
+    from calc(var(--x) * 1turn) at 50% 55%,
+    rgb(109 107 224),
+    rgb(120 200 220),
+    rgb(242 196 109),
+    rgb(255 128 102),
+    rgb(200 120 220),
+    rgb(109 107 224)
+  );
+  mix-blend-mode: screen;
+  opacity: 0.09;
+}
+.heed-card-glare {
+  background: radial-gradient(
+    circle at calc(var(--x) * 100%) calc(var(--y) * 100%),
+    rgb(255 255 255 / 0.2),
+    rgb(255 255 255 / 0.05) 30%,
+    transparent 55%
+  );
+  mix-blend-mode: screen;
+  opacity: calc(0.3 + var(--hover) * 0.7);
+}
+@keyframes heed-card-drift {
+  0%,
+  100% {
+    --dx: 0.3;
+    --dy: 0.25;
+  }
+  50% {
+    --dx: 0.72;
+    --dy: 0.7;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .heed-card {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* GlowGroup: the brand's three lights turning slowly behind an icon. Multiply
+   tints a light sheet; screen lifts a dark one. */
+.heed-glow {
+  background: conic-gradient(
+    from 0deg,
+    rgb(109 107 224),
+    rgb(255 128 102),
+    rgb(242 196 109),
+    rgb(109 107 224)
+  );
+  filter: blur(7px);
+  mix-blend-mode: multiply;
+  opacity: 0.38;
+  animation: heed-glow-turn 7s linear infinite;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .heed-glow {
+    mix-blend-mode: screen;
+    opacity: 0.5;
+  }
+}
+:root[data-theme="dark"] .heed-glow {
+  mix-blend-mode: screen;
+  opacity: 0.5;
+}
+@keyframes heed-glow-turn {
+  to {
+    rotate: 1turn;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .heed-glow {
+    animation: none;
+  }
 }

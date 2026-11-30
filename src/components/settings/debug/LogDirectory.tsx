@@ -60,10 +60,10 @@ export const LogDirectory: React.FC<LogDirectoryProps> = ({
     >
       {loading ? (
         <div className="animate-pulse">
-          <div className="h-8 bg-wash rounded" />
+          <div className="h-9 rounded-[10px] bg-line/60" />
         </div>
       ) : error ? (
-        <div className="p-3 bg-error-wash border border-transparent rounded text-xs text-error">
+        <div className="rounded-[10px] bg-error-wash p-3 text-xs text-error">
           {t("errors.loadDirectory", { error })}
         </div>
       ) : (

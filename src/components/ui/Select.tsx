@@ -39,33 +39,37 @@ type NonCreatableProps = {
 
 export type SelectProps = BaseProps & (CreatableProps | NonCreatableProps);
 
-const baseBackground = "var(--color-wash)";
-const hoverBackground =
-  "color-mix(in srgb, var(--color-logo-primary) 10%, transparent)";
-const focusBackground =
-  "color-mix(in srgb, var(--color-logo-primary) 20%, transparent)";
-const neutralBorder = "var(--color-line-strong)";
+const baseBackground = "var(--color-background)";
+const hoverBackground = "var(--color-wash)";
+const focusBackground = "var(--color-accent-wash)";
+const neutralBorder = "var(--color-line)";
 
 const selectStyles: StylesConfig<SelectOption, false> = {
   control: (base, state) => ({
     ...base,
-    minHeight: 40,
-    borderRadius: 6,
+    minHeight: 36,
+    borderRadius: 10,
     borderColor: state.isFocused ? "var(--color-logo-primary)" : neutralBorder,
-    boxShadow: state.isFocused ? "0 0 0 1px var(--color-logo-primary)" : "none",
-    backgroundColor: state.isFocused ? focusBackground : baseBackground,
-    fontSize: "0.875rem",
+    boxShadow: state.isFocused
+      ? "0 0 0 3px var(--color-accent-wash)"
+      : "0 1px 1px rgb(0 0 0 / 0.03)",
+    backgroundColor: baseBackground,
+    fontSize: 13.5,
+    opacity: state.isDisabled ? 0.5 : 1,
+    cursor: state.isDisabled ? "not-allowed" : "pointer",
     color: "var(--color-text)",
-    transition: "all 150ms ease",
+    transition: "border-color 100ms ease, box-shadow 100ms ease",
     ":hover": {
-      borderColor: "var(--color-logo-primary)",
-      backgroundColor: hoverBackground,
+      borderColor: state.isFocused
+        ? "var(--color-logo-primary)"
+        : "var(--color-line-strong)",
     },
   }),
   valueContainer: (base) => ({
     ...base,
-    paddingInline: 10,
-    paddingBlock: 6,
+    paddingInlineStart: 12,
+    paddingInlineEnd: 4,
+    paddingBlock: 2,
   }),
   input: (base) => ({
     ...base,
@@ -77,16 +81,23 @@ const selectStyles: StylesConfig<SelectOption, false> = {
   }),
   dropdownIndicator: (base, state) => ({
     ...base,
-    color: state.isFocused ? "var(--color-logo-primary)" : "var(--color-ink-3)",
+    color: "var(--color-ink-2)",
+    paddingInline: 10,
+    transform: state.selectProps.menuIsOpen ? "rotate(180deg)" : undefined,
+    transition: "transform 200ms ease",
+    "& svg": { width: 16, height: 16 },
     ":hover": {
-      color: "var(--color-logo-primary)",
+      color: "var(--color-text)",
     },
   }),
+  indicatorSeparator: () => ({ display: "none" }),
   clearIndicator: (base) => ({
     ...base,
     color: "var(--color-ink-3)",
+    paddingInline: 4,
+    "& svg": { width: 14, height: 14 },
     ":hover": {
-      color: "var(--color-logo-primary)",
+      color: "var(--color-text)",
     },
   }),
   menu: (provided) => ({
@@ -94,8 +105,15 @@ const selectStyles: StylesConfig<SelectOption, false> = {
     zIndex: 30,
     backgroundColor: "var(--color-background)",
     color: "var(--color-text)",
+    borderRadius: 12,
     border: "1px solid var(--color-line)",
-    boxShadow: "0 10px 30px rgba(15, 15, 15, 0.2)",
+    marginTop: 6,
+    boxShadow: "var(--shadow-2)",
+    overflow: "hidden",
+  }),
+  menuList: (base) => ({
+    ...base,
+    padding: 4,
   }),
   option: (base, state) => ({
     ...base,
@@ -105,6 +123,10 @@ const selectStyles: StylesConfig<SelectOption, false> = {
         ? hoverBackground
         : "transparent",
     color: "var(--color-text)",
+    borderRadius: 8,
+    fontSize: 13.5,
+    paddingBlock: 6,
+    paddingInline: 10,
     cursor: state.isDisabled ? "not-allowed" : base.cursor,
     opacity: state.isDisabled ? 0.5 : 1,
   }),

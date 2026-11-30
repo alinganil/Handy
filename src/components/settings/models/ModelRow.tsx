@@ -172,6 +172,17 @@ export const ModelRow: React.FC<{ entry: Entry }> = ({ entry }) => {
     </span>
   );
 
+  // The model in use says so; the others offer "Use" on hover and focus.
+  const badge = on ? (
+    <span className="shrink-0 text-tag font-semibold text-logo-primary">
+      {t("modelSelector.inUse")}
+    </span>
+  ) : place === "ready" && !inert ? (
+    <span className="shrink-0 text-tag font-semibold text-ink-3 opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+      {t("modelSelector.use")}
+    </span>
+  ) : null;
+
   return (
     <ModelTableRow
       entry={entry}
@@ -179,6 +190,7 @@ export const ModelRow: React.FC<{ entry: Entry }> = ({ entry }) => {
       mark={mark}
       download={download}
       line={line}
+      badge={badge}
       slot={slot}
       tail={ask || undefined}
       inert={inert}

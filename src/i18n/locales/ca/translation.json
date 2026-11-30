@@ -3,6 +3,7 @@
     "settings": "Configuració...",
     "checkUpdates": "Comprova si hi ha actualitzacions...",
     "copyLastTranscript": "Copia l'última transcripció",
+    "pasteLastTranscript": "Enganxa l'última transcripció",
     "unloadModel": "Allibera el model de la memòria",
     "model": "Model",
     "quit": "Surt",
@@ -14,18 +15,35 @@
   },
   "sidebar": {
     "general": "General",
+    "meetings": "Meetings",
+    "tasks": "Tasks",
     "models": "Models",
     "advanced": "Avançat",
     "postProcessing": "Postprocessament",
     "history": "Historial",
     "debug": "Depuració",
-    "about": "Quant a"
+    "about": "Quant a",
+    "settingsGroup": "Settings",
+    "home": "Home",
+    "dictionary": "Dictionary",
+    "search": "Search",
+    "setup": {
+      "title": "Configura Heed",
+      "progress": "{{done}} de {{total}} fets",
+      "dictate": "Dicta un cop",
+      "dictionary": "Afegeix una paraula",
+      "meeting": "Grava una reunió",
+      "cleanup": "Configura la neteja amb IA"
+    },
+    "snippets": "Fragments",
+    "style": "Estil",
+    "transforms": "Transformacions"
   },
   "onboarding": {
     "customModelDescription": "Sense suport oficial",
     "migration": {
       "title": "Cal actualitzar els vostres models",
-      "description": "Handy ara utilitza un tipus de model més nou. Baixeu la versió nova per continuar transcrivint. Les versions antigues s'eliminaran.",
+      "description": "Heed ara utilitza un tipus de model més nou. Baixeu la versió nova per continuar transcrivint. Les versions antigues s'eliminaran.",
       "replaces": "Substitueix {{name}}",
       "oldFormat": "Format antic",
       "failed": "Ha fallat la baixada",
@@ -62,11 +80,11 @@
     "permissions": {
       "microphone": {
         "name": "Micròfon",
-        "why": "Perquè el Handy us pugui sentir. L'àudio es converteix en text en aquest ordinador i no es puja mai enlloc."
+        "why": "Perquè el Heed us pugui sentir. L'àudio es converteix en text en aquest ordinador i no es puja mai enlloc."
       },
       "accessibility": {
         "name": "Accessibilitat",
-        "why": "Perquè la drecera funcioni a totes les aplicacions i el Handy pugui escriure el text on tingueu el cursor."
+        "why": "Perquè la drecera funcioni a totes les aplicacions i el Heed pugui escriure el text on tingueu el cursor."
       },
       "errors": {
         "checkFailed": "No s'han pogut comprovar els permisos. Torneu-ho a provar.",
@@ -80,12 +98,12 @@
       "openSettings": "Obre la configuració",
       "allowed": "Permès",
       "waiting": "En espera",
-      "turnOnMac": "Activeu el Handy a Configuració del Sistema i torneu aquí.",
+      "turnOnMac": "Activeu el Heed a Configuració del Sistema i torneu aquí.",
       "turnOnWindows": "Activeu l'accés al micròfon a Configuració de Windows i torneu aquí.",
       "hintBoth": "Permeteu-los tots dos per continuar",
       "hintMicrophone": "Permeteu el micròfon per continuar",
       "welcomeBack": "Us donem la benvinguda de nou. Continuem on ho havíeu deixat.",
-      "relaunch": "La drecera no respon després d'això? <relaunch>Reinicieu el Handy</relaunch> i tornareu a aparèixer just aquí."
+      "relaunch": "La drecera no respon després d'això? <relaunch>Reinicieu el Heed</relaunch> i tornareu a aparèixer just aquí."
     },
     "shell": {
       "back": "Enrere",
@@ -96,11 +114,11 @@
       "title": "Parleu en lloc d'escriure, a qualsevol aplicació",
       "subtitle": "Trieu les llengües en què dictareu",
       "languagesLabel": "Llengües",
-      "noMatch": "Cap llengua coincideix amb «{{query}}». Els models del Handy cobreixen unes 100 llengües; en trobareu més a la configuració.",
+      "noMatch": "Cap llengua coincideix amb «{{query}}». Els models del Heed cobreixen unes 100 llengües; en trobareu més a la configuració.",
       "appLanguage": "Llengua de l'aplicació",
       "menusIn": "Menús en <b>{{language}}</b>",
       "chinese": {
-        "question": "Parleu {{languages}}. Quins caràcters ha d'escriure el Handy?",
+        "question": "Parleu {{languages}}. Quins caràcters ha d'escriure el Heed?",
         "label": "Caràcters xinesos",
         "zh-Hans": "Simplificat",
         "zh-Hant": "Taiwan",
@@ -170,7 +188,7 @@
     },
     "try": {
       "title": "Proveu-ho!",
-      "subtitle": "El Handy és a la cantonada per guiar-vos",
+      "subtitle": "El Heed és a la cantonada per guiar-vos",
       "noteLabel": "Nota",
       "placeholder": "Nota nova",
       "hold": "Manteniu premut <keys/> i parleu.",
@@ -198,14 +216,14 @@
     },
     "done": {
       "title": "Tot a punt",
-      "subMac": "El Handy ja és a la barra de menús. Manteniu premut o premeu <keys/> a qualsevol aplicació per parlar.",
-      "subTray": "El Handy ja és a la safata del sistema. Manteniu premut o premeu <keys/> a qualsevol aplicació per parlar.",
+      "subMac": "El Heed ja és a la barra de menús. Manteniu premut o premeu <keys/> a qualsevol aplicació per parlar.",
+      "subTray": "El Heed ja és a la safata del sistema. Manteniu premut o premeu <keys/> a qualsevol aplicació per parlar.",
       "hint": "Podeu canviar-ho més tard a la configuració",
       "highFiveLabel": "Xoqueu-la",
-      "atLogin": "Inicia el Handy quan entri a la sessió",
+      "atLogin": "Inicia el Heed quan entri a la sessió",
       "finish": "Fet",
       "panel": {
-        "name": "Handy",
+        "name": "Heed",
         "ready": "A punt",
         "languages": "Llengües",
         "model": "Model de veu",
@@ -217,6 +235,24 @@
     "linux": {
       "tryIt": "No funciona? <guide>Guia de configuració per a Linux</guide>",
       "done": "No funciona a altres aplicacions? <guide>Guia de configuració per a Linux</guide>"
+    },
+    "intro": {
+      "title": "Configurem <em>Heed</em>",
+      "subtitle": "En pocs minuts podràs parlar en lloc d'escriure a qualsevol aplicació. La teva veu es queda en aquest ordinador.",
+      "start": "Configura"
+    },
+    "goals": {
+      "title": "What will you use Heed for?",
+      "subtitle": "Pick any. Heed writes the way each one needs.",
+      "hint": "You can skip this.",
+      "skip": "Skip",
+      "options": {
+        "email": "Writing email",
+        "chat": "Messages and chat",
+        "notes": "Notes and documents",
+        "code": "Code and terminals",
+        "meetings": "Meeting notes"
+      }
     }
   },
   "modelTable": {
@@ -321,7 +357,26 @@
     "modelUnloaded": "Model alliberat de la memòria",
     "noModelDownloadRequired": "No hi ha cap model: cal baixar-ne un",
     "downloadSpeed": "{{speed}} MB/s",
-    "lockedWhileTranscribing": "Podràs canviar de model quan acabi la transcripció a l'Historial."
+    "lockedWhileTranscribing": "Podràs canviar de model quan acabi la transcripció a l'Historial.",
+    "title": "Model de veu",
+    "downloaded": "Baixats",
+    "available": "Disponibles",
+    "inUse": "En ús",
+    "use": "Utilitza",
+    "noneDownloaded": "Encara no hi ha cap model baixat",
+    "manage": "Gestiona els models",
+    "downloadModel": "Baixa {{name}}",
+    "chooseModel": "Tria un model",
+    "languageCount": "Idiomes: {{n}}",
+    "hint": {
+      "fast": "Ràpid",
+      "balanced": "Equilibrat",
+      "slower": "Més lent",
+      "veryAccurate": "Molt precís",
+      "accurate": "Precís",
+      "lessAccurate": "Menys precís"
+    },
+    "online": "En línia"
   },
   "settings": {
     "modelSettings": {
@@ -330,7 +385,7 @@
     "general": {
       "title": "General",
       "shortcut": {
-        "title": "Dreceres del Handy",
+        "title": "Dreceres del Heed",
         "description": "Configura les dreceres de teclat per iniciar l'enregistrament de veu per a la transcripció",
         "loading": "S'estan carregant les dreceres...",
         "none": "No hi ha cap drecera configurada",
@@ -348,6 +403,10 @@
           "transcribe_with_post_process": {
             "name": "Drecera de postprocessament",
             "description": "Opcional: una drecera específica que sempre aplica postprocessament amb IA a la transcripció."
+          },
+          "paste_last_transcript": {
+            "name": "Enganxa l'última transcripció",
+            "description": "Enganxa l'última transcripció a l'aplicació activa."
           }
         },
         "errors": {
@@ -372,7 +431,7 @@
       },
       "preferredLanguages": {
         "title": "Llengües preferides",
-        "description": "Les llengües que parleu. El Handy les utilitza per recomanar models.",
+        "description": "Les llengües que parleu. El Heed les utilitza per recomanar models.",
         "noMatch": "Cap llengua coincideix amb «{{query}}»",
         "weak": "Cap model reconeix bé {{languages}} encara."
       },
@@ -389,6 +448,10 @@
           "push_to_talk": "Enregistreu mentre manteniu premuda la drecera",
           "toggle": "Premeu la drecera per iniciar l'enregistrament i torneu-la a prémer per aturar-lo"
         }
+      },
+      "meetingTimer": {
+        "label": "Temporitzador de reunió a la barra de menús",
+        "description": "Mostra al costat de la icona de la barra de menús quant de temps fa que es grava una reunió."
       }
     },
     "models": {
@@ -399,17 +462,17 @@
         "fits": "Per a les vostres llengües",
         "untested": "Sense provar"
       },
-      "untestedNote": "No s'han provat amb el Handy. Poden ser més lents o cometre més errors.",
+      "untestedNote": "No s'han provat amb el Heed. Poden ser més lents o cometre més errors.",
       "untestedHidden_one": "{{count}} model més no està ajustat per al dictat. Cerqueu-lo per trobar-lo.",
       "untestedHidden_other": "{{count}} models més no estan ajustats per al dictat. Cerqueu per trobar-ne algun.",
-      "emptyYours": "Encara no hi ha models. Trieu-ne un a sota: es baixa i el Handy l'utilitza.",
+      "emptyYours": "Encara no hi ha models. Trieu-ne un a sota: es baixa i el Heed l'utilitza.",
       "showMore": "Mostra'n {{count}} més",
       "showFewer": "Mostra'n menys",
       "download": "Baixa i utilitza",
       "downloadingThenUse": "{{percent}} % de {{total}}, i després canvia",
       "loading": "S'està carregant…",
       "deleteAsk": "Voleu suprimir {{name}}? S'alliberen {{size}}.",
-      "deleteAskActive": "Voleu suprimir {{name}}? El Handy no podrà transcriure fins que en trieu un altre.",
+      "deleteAskActive": "Voleu suprimir {{name}}? El Heed no podrà transcriure fins que en trieu un altre.",
       "cancel": "Cancel·la",
       "deleteModel": "Suprimeix {{name}}",
       "cancelDownload": "Atura la baixada de {{name}}",
@@ -423,14 +486,54 @@
         "marks": "? encara no s'ha mesurat. — no entén aquesta llengua."
       },
       "retiredNotice": {
-        "title": "Els models antics ja no funcionen amb Handy",
+        "title": "Els models antics ja no funcionen amb Heed",
         "description": "Ocupen {{size}} a l'ordinador.",
         "delete": "Suprimeix els models",
         "deleteFailed": "No s'han pogut suprimir alguns models antics. Consulteu el registre per a més detalls."
       },
       "rescan": {
         "label": "Torna a cercar",
-        "tooltip": "Torna a cercar models afegits a la carpeta de models o a la memòria cau de Hugging Face des de fora del Handy"
+        "tooltip": "Torna a cercar models afegits a la carpeta de models o a la memòria cau de Hugging Face des de fora del Heed"
+      },
+      "online": {
+        "description": "Fes servir el model de veu d'un proveïdor amb la teva pròpia clau d'API. L'àudio es puja al proveïdor que triïs; els models locals no surten mai d'aquest ordinador.",
+        "connected": "Connectat",
+        "notConnected": "No connectat",
+        "keyPlaceholder": "Enganxa la clau d'API",
+        "keySaved": "Clau desada",
+        "save": "Desa",
+        "replace": "Substitueix",
+        "remove": "Elimina",
+        "test": "Prova",
+        "testing": "Provant…",
+        "testOk": "La connexió funciona",
+        "baseUrl": "URL base",
+        "modelName": "Nom del model",
+        "keyOptional": "Clau d'API (opcional)",
+        "customName": "Punt d'accés personalitzat",
+        "customDescription": "Qualsevol servidor amb un punt d'accés /audio/transcriptions compatible amb OpenAI.",
+        "noVocabulary": "No fa servir les teves paraules personalitzades",
+        "insecureStorage": "No hi ha cap clauer del sistema en marxa, així que les claus d'API es desen a la carpeta de dades de Heed. Inicia un clauer com GNOME Keyring o KWallet per desar-les-hi.",
+        "meetingsLocal": "Model local per a les reunions",
+        "meetingsLocalDescription": "Les reunions es transcriuen en aquest ordinador, encara que el dictat faci servir un model en línia.",
+        "saveFailed": "No s'ha pogut desar la clau",
+        "errors": {
+          "missing_key": "No hi ha cap clau d'API desada.",
+          "invalid_key": "El proveïdor ha rebutjat aquesta clau.",
+          "forbidden": "Aquesta clau no té permís per fer servir la conversió de veu a text.",
+          "rate_limited": "Massa peticions, o el compte s'ha quedat sense crèdit.",
+          "network": "No s'ha pogut accedir al proveïdor. Comprova la connexió.",
+          "not_configured": "Primer defineix una URL base i un nom de model.",
+          "other": "La prova ha fallat: {{detail}}"
+        },
+        "consent": {
+          "title": "Vols enviar l'àudio a {{provider}}?",
+          "body": "El dictat amb {{model}} puja les teves gravacions a {{provider}} per transcriure-les, d'acord amb les seves condicions de privadesa. Els models locals no pugen mai res.",
+          "meetingsLocal": "Les reunions es queden en aquest ordinador mentre «{{setting}}» estigui activat.",
+          "meetingsOnline": "Les reunions també es pugen, perquè «{{setting}}» està desactivat.",
+          "confirm": "Utilitza {{provider}}",
+          "cancel": "Mantén-ho local"
+        }
       }
     },
     "languages": {
@@ -471,7 +574,8 @@
         "output": "Sortida",
         "transcription": "Transcripció",
         "history": "Historial",
-        "experimental": "Experimental"
+        "experimental": "Experimental",
+        "mcp": "MCP Server"
       },
       "experimentalToggle": {
         "label": "Funcions experimentals",
@@ -500,11 +604,11 @@
       },
       "autostart": {
         "label": "Inicia en entrar a la sessió",
-        "description": "Inicia automàticament el Handy quan entreu a la sessió de l'ordinador."
+        "description": "Inicia automàticament el Heed quan entreu a la sessió de l'ordinador."
       },
       "showTrayIcon": {
         "label": "Mostra la icona a la safata",
-        "description": "Mostra la icona del Handy a la safata del sistema."
+        "description": "Mostra la icona del Heed a la safata del sistema."
       },
       "overlay": {
         "style": {
@@ -625,6 +729,49 @@
           "traditionalTw": "Tradicional (Taiwan)",
           "traditionalHk": "Tradicional (Hong Kong)"
         }
+      },
+      "mcp": {
+        "groupDescription": "Let AI agents like Claude Code, Claude Desktop or Cursor read your meetings, transcripts and tasks.",
+        "enable": {
+          "label": "MCP Server",
+          "description": "Serve your meetings, transcripts and tasks to AI agents over MCP. Every request needs the access token."
+        },
+        "status": {
+          "title": "Status",
+          "description": "Whether the server is listening, and where.",
+          "running": "Running at {{url}}",
+          "stopped": "Not running",
+          "error": "Couldn't start: {{error}}"
+        },
+        "port": {
+          "title": "Port",
+          "description": "The port the server listens on. Change it if another app already uses it."
+        },
+        "bindAll": {
+          "label": "Allow Other Devices",
+          "warning": "Anyone on your network with the token can read your meetings. Prefer Tailscale over an open network."
+        },
+        "token": {
+          "title": "Access Token",
+          "description": "Clients send this as a bearer token. Regenerating it disconnects every client until you update them.",
+          "show": "Show",
+          "hide": "Hide",
+          "regenerate": "Regenerate"
+        },
+        "connect": {
+          "title": "Connect a Client",
+          "description": "Add Heed to your AI agent with one of these.",
+          "claudeCode": "Claude Code",
+          "json": "JSON config (Claude Desktop, Cursor and others)"
+        },
+        "copy": "Copy",
+        "copied": "Copied",
+        "copyFailed": "Couldn't copy to the clipboard",
+        "updateFailed": "Couldn't update the MCP server"
+      },
+      "pasteWhenFocused": {
+        "label": "Espera un camp de text",
+        "description": "Quan no hi ha cap camp de text seleccionat, Heed espera que en facis clic en un abans d'enganxar. Prem Esc per cancel·lar."
       }
     },
     "postProcessing": {
@@ -688,6 +835,10 @@
         "cancel": "Cancel·leu",
         "selectToEdit": "Seleccioneu una indicació more amunt per veure'n i editar-ne els detalls.",
         "createFirst": "Feu clic a «Creeu una indicació nova» més amunt per crear la primera indicació de postprocessament."
+      },
+      "appAware": {
+        "label": "Match the app you're in",
+        "description": "Writes formally in email, casually in chat, and exactly in code editors and terminals. Only the app's name is used, never what's on screen."
       }
     },
     "history": {
@@ -741,7 +892,7 @@
       },
       "updateChecks": {
         "label": "Comproveu si hi ha actualitzacions",
-        "description": "Comprova automàticament si hi ha versions noves del Handy",
+        "description": "Comprova automàticament si hi ha versions noves del Heed",
         "lockedDescription": "Desactivat per la configuració del sistema (HANDY_DISABLE_UPDATER)"
       },
       "whatsNewPreview": {
@@ -847,7 +998,7 @@
       },
       "keyboardDiagnostic": {
         "title": "Diagnòstic del teclat",
-        "description": "Comprova si els esdeveniments del teclat arriben al Handy. Només se'n registra el recompte, mai les tecles que premeu.",
+        "description": "Comprova si els esdeveniments del teclat arriben al Heed. Només se'n registra el recompte, mai les tecles que premeu.",
         "run": "Executa un diagnòstic de 10 s",
         "running": "S'està escoltant… prema la drecera unes quantes vegades (p. ex., Option+Space)",
         "secureInputLabel": "Entrada segura",
@@ -861,43 +1012,40 @@
         "mouse": "Ratolí",
         "verdictBlocked": "L'entrada segura bloca els esdeveniments de tecla. Les dreceres amb tecles no poden funcionar fins que es resolgui.",
         "verdictSuspicious": "Han arribat esdeveniments de modificadors, però no de tecles. Alguna cosa suprimeix les tecles tot i que l'entrada segura consta com a desactivada. Informeu-ne al GitHub.",
-        "verdictOk": "Els esdeveniments de tecla arriben al Handy amb normalitat.",
+        "verdictOk": "Els esdeveniments de tecla arriben al Heed amb normalitat.",
         "verdictNoEvents": "No s'ha capturat cap esdeveniment. Heu premut alguna tecla durant la prova?",
         "failed": "El diagnòstic ha fallat: {{error}}"
       }
     },
     "about": {
       "title": "Quant a",
-      "version": {
-        "title": "Versió",
-        "description": "Versió actual del Handy"
-      },
       "whatsNewUpdates": {
         "label": "Mostra les novetats",
-        "description": "Mostra les notes de la versió després d'actualitzar el Handy"
+        "description": "Mostra les notes de la versió després d'actualitzar el Heed"
       },
       "appDataDirectory": {
         "title": "Directori de dades de l'aplicació",
-        "description": "Ubicació on el Handy desa les dades"
+        "description": "Ubicació on el Heed desa les dades"
       },
       "sourceCode": {
         "title": "Codi font",
         "description": "Consulta el codi font i col·laboreu-hi",
         "button": "Mostra al GitHub"
       },
-      "supportDevelopment": {
-        "title": "Dona suport al desenvolupament",
-        "description": "Ajudeu-nos a continuar desenvolupant el Handy",
-        "button": "Feu una donació"
+      "basedOn": {
+        "title": "Based on Handy",
+        "description": "Heed is built on Handy by CJ Pais, under the MIT license. Not affiliated with or endorsed by Handy.",
+        "button": "View Handy"
       },
       "acknowledgments": {
         "title": "Agraïments",
         "ggml": {
           "title": "ggml",
           "description": "Biblioteca de tensors d'alt rendiment per a la inferència d'aprenentatge automàtic al dispositiu",
-          "details": "La transcripció local de veu a text del Handy es basa en el transcribe.cpp i el ggml. Gràcies a la gran feina de Georgi Gerganov i dels col·laboradors."
+          "details": "La transcripció local de veu a text del Heed es basa en el transcribe.cpp i el ggml. Gràcies a la gran feina de Georgi Gerganov i dels col·laboradors."
         }
-      }
+      },
+      "versionLine": "Heed v{{version}}"
     }
   },
   "footer": {
@@ -913,10 +1061,11 @@
     "portableUpdateMessage": "Les instal·lacions portables no es poden actualitzar automàticament. Baixa l'instal·lador per al vostre sistema a continuació, executeu-lo i instal·leu-lo a la mateixa carpeta. La carpeta Data/ (configuració, models i enregistraments) es conserva.",
     "portableUpdateButton": "Baixa l'instal·lador",
     "portableUpdateBrowseMessage": "Les instal·lacions portables no es poden actualitzar automàticament. Baixa l'última versió per al vostre sistema des de GitHub Releases i instal·leu-la a la mateixa carpeta. La carpeta Data/ (configuració, models i enregistraments) es conserva.",
-    "portableUpdateBrowseButton": "Obriu GitHub Releases"
+    "portableUpdateBrowseButton": "Obriu GitHub Releases",
+    "version": "Heed v{{version}}"
   },
   "whatsNew": {
-    "title": "Novetats del Handy v{{version}}"
+    "title": "Novetats del Heed v{{version}}"
   },
   "common": {
     "playbackPosition": "Posició de reproducció",
@@ -927,7 +1076,9 @@
     "open": "Obre",
     "copy": "Copia",
     "clear": "Neteja",
-    "noOptionsFound": "No s'ha trobat cap opció"
+    "noOptionsFound": "No s'ha trobat cap opció",
+    "dismiss": "Descarta",
+    "undo": "Desfés"
   },
   "errors": {
     "loadDirectory": "Error en carregar el directori: {{error}}",
@@ -943,7 +1094,7 @@
     "microphoneSilentTitle": "El micròfon està en silenci",
     "microphoneSilent": "El micròfon només ha enviat silenci. Comprova que no estigui silenciat o tria un altre micròfon a Configuració.",
     "recordingFailedTitle": "No s'ha pogut iniciar l'enregistrament",
-    "modelLoadFailed": "Handy no ha pogut carregar aquest model. Torna-ho a provar o tria'n un altre.",
+    "modelLoadFailed": "Heed no ha pogut carregar aquest model. Torna-ho a provar o tria'n un altre.",
     "modelLoadFailedTitle": "No s'ha pogut carregar el model",
     "noModelSelected": "Baixa o tria un model a Configuració > Models.",
     "noModelSelectedTitle": "Cap model seleccionat",
@@ -951,13 +1102,31 @@
     "pasteFailedTitle": "No s'ha pogut enganxar el text",
     "pasteFailed": "No s'ha pogut enganxar el text a l'aplicació activa.",
     "pasteBlockedElevatedTitle": "No es pot enganxar en apps admin",
-    "pasteBlockedElevated": "L'aplicació activa s'executa com a administrador, així que Handy no hi pot enganxar. Pots copiar la transcripció des d'Historial.",
+    "pasteBlockedElevated": "L'aplicació activa s'executa com a administrador, així que Heed no hi pot enganxar. Pots copiar la transcripció des d'Historial.",
     "postProcessFailedTitle": "Enganxat sense postprocessament",
     "postProcessFailed": "El postprocessament no ha acabat, així que la transcripció s'ha enganxat tal qual.",
+    "pasteWaitExpiredTitle": "Copiat: cap camp de text",
+    "pasteWaitExpired": "No hi havia cap camp de text seleccionat, així que Heed ha copiat la transcripció al porta-retalls. Enganxa-la on la necessitis.",
     "filePostProcessFailedTitle": "Transcrit sense postprocessament",
     "filePostProcessFailed": "El postprocessament no ha acabat, així que la transcripció s'ha desat tal qual.",
     "fileTranscriptionFailedTitle": "La transcripció del fitxer ha fallat",
-    "transcriptionFailedTitle": "La transcripció ha fallat"
+    "transcriptionFailedTitle": "La transcripció ha fallat",
+    "systemAudioUnavailableTitle": "Àudio de la trucada no enregistrat",
+    "systemAudioUnavailable": "Heed només enregistra el micròfon. Per incloure les altres persones de la trucada, permet Heed a Privacitat i seguretat → Gravació de la pantalla i l'àudio del sistema. Cal macOS 14.2 o posterior.",
+    "cloudKeyMissingTitle": "Model en línia no connectat",
+    "cloudKeyMissing": "Afegeix-ne la clau d'API a Configuració > Models o tria un model local.",
+    "cloudKeyInvalidTitle": "Clau del model en línia rebutjada",
+    "cloudKeyInvalid": "El proveïdor no ha acceptat la clau d'API. Substitueix-la a Configuració > Models.",
+    "cloudRateLimitedTitle": "Límit de peticions del model en línia",
+    "cloudRateLimited": "El proveïdor limita les peticions o el compte s'ha quedat sense crèdit. Torna-ho a provar aviat o tria un model local.",
+    "cloudUnreachableTitle": "No es pot accedir al model en línia",
+    "cloudUnreachable": "Comprova la connexió a internet o tria un model local a Configuració > Models.",
+    "transformNoProviderTitle": "Cap proveïdor d'IA",
+    "transformNoProvider": "Les transformacions fan servir el proveïdor d'IA de Postprocessament. Primer afegeix-hi un proveïdor i un model.",
+    "transformNothingToEditTitle": "Res a editar",
+    "transformNothingToEdit": "Primer selecciona text o digues què vols que s'escrigui.",
+    "transformFailedTitle": "No s'ha pogut editar",
+    "transformFailed": "El proveïdor d'IA no ha retornat cap reescriptura útil, així que el text no ha canviat."
   },
   "notices": {
     "errorOne": "{{n}} error",
@@ -968,11 +1137,11 @@
   },
   "appLanguage": {
     "title": "Llengua de l'aplicació",
-    "description": "Canvia la llengua de la interfície del Handy"
+    "description": "Canvia la llengua de la interfície del Heed"
   },
   "theme": {
     "title": "Tema de l'aplicació",
-    "description": "Tria si el Handy segueix el tema del sistema o es manté en mode clar o fosc",
+    "description": "Tria si el Heed segueix el tema del sistema o es manté en mode clar o fosc",
     "options": {
       "system": "Sistema",
       "light": "Clar",
@@ -982,7 +1151,10 @@
   "overlay": {
     "transcribing": "S'està transcrivint...",
     "processing": "S'està processant...",
-    "loadingModel": "S'està carregant el model..."
+    "loadingModel": "S'està carregant el model...",
+    "editing": "Edita",
+    "rewriting": "S'està reescrivint...",
+    "pasteWaiting": "Fes clic en un camp de text"
   },
   "secureInput": {
     "blockedWithCulprit_one": "{{name}} pot estar blocant 1 drecera",
@@ -994,5 +1166,453 @@
     "learnMore": "Com es resol",
     "recorderBlocked": "Ara no se'n poden enregistrar dreceres: l'entrada segura del macOS bloca els esdeveniments de tecla. Resol primer l'avís d'entrada segura.",
     "dismiss": "Descarta"
+  },
+  "meetings": {
+    "untitled": "Untitled meeting",
+    "start": "Start",
+    "stop": "Stop",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "openTasks_one": "{{count}} open task",
+    "openTasks_other": "{{count}} open tasks",
+    "startFailed": "Couldn't Start the Meeting",
+    "stopFailed": "Couldn't Save the Meeting",
+    "deleteFailed": "Couldn't Delete the Meeting",
+    "duration": {
+      "underMinute": "Under a minute",
+      "minutes": "{{count}} min",
+      "hours": "{{hours}} h {{minutes}} min"
+    },
+    "recorder": {
+      "description": "Transcribed on this computer. Your Post Process provider writes the notes.",
+      "titlePlaceholder": "Meeting name"
+    },
+    "empty": {
+      "title": "No meetings yet",
+      "description": "Start one when your next call begins."
+    },
+    "status": {
+      "recording": "Recording",
+      "transcribing": "Transcribing",
+      "transcribingPercent": "Transcribing {{percent}}%",
+      "summarizing": "Writing notes",
+      "ready": "Ready",
+      "failed": "Failed",
+      "joining": "Joining"
+    },
+    "detail": {
+      "back": "Meetings",
+      "copy": "Copy",
+      "regenerate": "Write notes again",
+      "delete": "Delete meeting",
+      "confirmDelete": "Click again to delete",
+      "retry": "Retry",
+      "failed": "Couldn't transcribe this recording. Retry, or pick another model.",
+      "notesFailed": "Couldn't write notes: {{error}}",
+      "noTranscript": "No transcript yet.",
+      "actionItems": "Action items",
+      "keyPoints": "Key points",
+      "decisions": "Decisions",
+      "tabs": {
+        "notes": "Notes",
+        "transcript": "Transcript",
+        "tasks": "Tasques"
+      },
+      "progress": {
+        "transcribing": "Transcribing the recording…",
+        "summarizing": "Writing notes…"
+      },
+      "errors": {
+        "interrupted": "The recording stopped when Heed quit",
+        "no_speech": "No speech was heard in this recording",
+        "bot_failed": "The bot couldn't join the meeting"
+      },
+      "noProvider": {
+        "title": "Choose a provider to get notes",
+        "description": "Turn on Post Process in Advanced, then pick a provider and model. A local model keeps everything on this computer."
+      },
+      "vocabulary": {
+        "title": "Words Heed heard",
+        "description": "Add names and terms to Custom Words so future transcripts spell them right.",
+        "add": "Add to Custom Words",
+        "addAll": "Add all",
+        "dismiss": "Dismiss",
+        "folded_one": "{{count}} afegida al diccionari",
+        "folded_other": "{{count}} afegides al diccionari",
+        "unfolded_one": "{{count}} paraula torna als suggeriments",
+        "unfolded_other": "{{count}} paraules tornen als suggeriments",
+        "saveFailed": "No s'han pogut afegir les paraules"
+      },
+      "openCount_one": "{{count}} open",
+      "openCount_other": "{{count}} open",
+      "noNotes": "No hi ha notes d'aquesta reunió."
+    },
+    "tasks": {
+      "title": "Tasks",
+      "openCount_one": "{{count}} open",
+      "openCount_other": "{{count}} open",
+      "add": "Add an action item",
+      "markDone": "Mark as done",
+      "markOpen": "Mark as not done",
+      "delete": "Delete task",
+      "empty": {
+        "open": {
+          "title": "Nothing open",
+          "description": "Action items from your meetings land here."
+        },
+        "done": {
+          "title": "Encara no hi ha res fet",
+          "description": "Les tasques que marquis apareixeran aquí."
+        }
+      },
+      "tabs": {
+        "open": "Obertes",
+        "done": "Fetes"
+      }
+    },
+    "title": "Meetings",
+    "mode": {
+      "mic": "This computer",
+      "bot": "Envia un bot",
+      "mac": "Aquest Mac"
+    },
+    "bot": {
+      "linkPlaceholder": "Paste a Teams, Meet or Zoom link",
+      "send": "Send bot",
+      "description": "A bot named Heed joins the call and transcribes everyone, with names. Tell people it's there.",
+      "needsSetup": "Connect Vexa to send a bot to Teams, Meet or Zoom calls.",
+      "settings": "Meeting bot settings",
+      "setupTitle": "Meeting bot, powered by Vexa",
+      "privacyHosted": "Hosted Vexa transcribes calls on Vexa's servers. Self-host Vexa to keep calls on your own machines.",
+      "privacySelfHosted": "Calls are transcribed on your own Vexa server.",
+      "url": "Vexa address",
+      "key": "API key",
+      "keySaved": "Saved. Paste a new key to replace it.",
+      "getKey": "Get a key at vexa.ai",
+      "save": "Save",
+      "saveFailed": "Couldn't Save Bot Settings",
+      "sendFailed": "Couldn't Send the Bot",
+      "stop": "Stop bot",
+      "state": {
+        "joining": "The bot is joining. It may wait in the lobby until someone lets it in.",
+        "recording": "The bot is in the call and transcribing."
+      }
+    },
+    "count_one": "{{count}} reunió",
+    "count_other": "{{count}} reunions",
+    "hero": {
+      "title": "Notes de reunió, <em>privades</em>",
+      "body": "Heed enregistra i transcriu en aquest ordinador i després converteix la trucada en notes i tasques. L'àudio es queda aquí tret que enviïs un bot."
+    },
+    "capture": {
+      "settings": "Configuració de l'enregistrament",
+      "systemAudio": {
+        "label": "Enregistra l'àudio de la trucada",
+        "description": "També enregistra el que reprodueix el Mac, perquè les altres persones de la trucada hi siguin quan portes auriculars. macOS demanarà permís una vegada."
+      },
+      "noiseSuppression": {
+        "label": "Redueix el soroll de fons",
+        "description": "Filtra ventiladors, teclejat i soroll de la sala del micròfon abans de transcriure."
+      }
+    }
+  },
+  "home": {
+    "greeting": {
+      "morning": "Good morning",
+      "afternoon": "Good afternoon",
+      "evening": "Good evening",
+      "night": "Working late"
+    },
+    "stats": {
+      "wpm": "wpm",
+      "measuring": "Dictate a little more to measure",
+      "minutes_one": "{{count}} min",
+      "minutes_other": "{{count}} min",
+      "hours": "{{hours}} h {{minutes}} min"
+    },
+    "today": "Today",
+    "todayEmpty": "Nothing dictated yet today.",
+    "copy": "Copy",
+    "latestMeeting": "Latest meeting",
+    "tasks": "Tasks",
+    "openTasks_one": "{{count}} open",
+    "openTasks_other": "{{count}} open",
+    "hero": {
+      "title": "Parla, i Heed <em>escriu</em>.",
+      "body": "Fes servir la drecera a qualsevol app. Tot es queda en aquest ordinador.",
+      "startMeeting": "Inicia una reunió"
+    },
+    "earlier": "Abans",
+    "earlierEmpty": "No hi ha dictats anteriors.",
+    "emptyHint": "Els dictats apareixen aquí a mesura que els fas.",
+    "start": "Nova reunió",
+    "rail": {
+      "words": "paraules en total",
+      "streak": "dies seguits",
+      "saved": "{{time}} estalviats respecte a escriure"
+    },
+    "activity": {
+      "title": "Activitat",
+      "label": "Paraules dictades per dia en les últimes 20 setmanes",
+      "cell": "{{date}} · Paraules: {{count}}",
+      "less": "Menys",
+      "more": "Més"
+    },
+    "card": {
+      "week": "Aquesta setmana",
+      "month": "Aquest mes",
+      "all": "Sempre",
+      "range": "Període",
+      "words": "paraules",
+      "since": "des de {{date}}",
+      "serial": "Núm. {{id}}",
+      "serialTitle": "Dictats registrats"
+    },
+    "apps": {
+      "title": "On dictes",
+      "empty": "Aquí apareixen les aplicacions on dictes.",
+      "words": "Paraules: {{count}}"
+    }
+  },
+  "dictionary": {
+    "title": "Diccionari",
+    "count_one": "{{count}} paraula",
+    "count_other": "{{count}} paraules",
+    "addNew": "Afegeix",
+    "addPlaceholder": "Un nom, producte o terme",
+    "addHint": "Retorn per afegir, Esc per tancar",
+    "duplicate": "Ja és al teu diccionari",
+    "remove": "Treu {{word}}",
+    "search": "Cerca paraules",
+    "noMatches": "Res no coincideix amb «{{query}}»",
+    "sort": {
+      "alpha": "Ordre: de la A a la Z",
+      "newest": "Ordre: més recents primer"
+    },
+    "tabs": {
+      "all": "Totes",
+      "recent": "Afegides fa poc"
+    },
+    "import": {
+      "action": "Importa",
+      "added_one": "{{count}} paraula afegida",
+      "added_other": "{{count}} paraules afegides",
+      "none": "No hi ha paraules noves en aquest fitxer",
+      "failed": "No s'ha pogut llegir aquest fitxer"
+    },
+    "hero": {
+      "title": "Heed ho escriu a la <em>teva</em> manera.",
+      "body": "Afegeix els noms, productes i argot que fas servir, i Heed els escriurà bé en dictats i notes de reunions.",
+      "action": "Afegeix una paraula",
+      "tryExample": "Afegeix «{{word}}»"
+    },
+    "empty": {
+      "title": "Encara no hi ha paraules",
+      "description": "Afegeix noms que Heed escriu malament o importa una llista. Les paraules de les teves reunions també apareixen aquí."
+    },
+    "chipHint": "Coma o Retorn després de cada paraula",
+    "addCount": "Afegeix {{count}}",
+    "undone_one": "{{count}} paraula eliminada",
+    "undone_other": "{{count}} paraules eliminades"
+  },
+  "command": {
+    "label": "Go to",
+    "placeholder": "Search pages and meetings, or start a meeting",
+    "empty": "Nothing matches.",
+    "esc": "esc",
+    "startMeeting": "Start a meeting",
+    "groups": {
+      "actions": "Actions",
+      "pages": "Pages",
+      "meetings": "Meetings"
+    }
+  },
+  "snippets": {
+    "title": "Fragments",
+    "count_one": "{{count}} fragment",
+    "count_other": "{{count}} fragments",
+    "addNew": "Afegeix",
+    "trigger": "Frase activadora",
+    "triggerPlaceholder": "El que diràs, com ara «l'enllaç del meu calendari»",
+    "expansion": "Text a inserir",
+    "expansionPlaceholder": "El text que Heed escriu per tu. Es mantenen els salts de línia i els enllaços.",
+    "editorHint": "Digues la frase sola o enmig d'una oració",
+    "taken": "Un altre fragment ja fa servir aquesta frase",
+    "save": "Desa",
+    "cancel": "Cancel·la",
+    "edit": "Edita {{trigger}}",
+    "remove": "Treu {{trigger}}",
+    "removed": "S'ha tret «{{trigger}}»",
+    "saveFailed": "No s'ha pogut desar el fragment",
+    "search": "Cerca fragments",
+    "noMatches": "Res no coincideix amb «{{query}}»",
+    "quoted": "«{{text}}»",
+    "import": {
+      "action": "Importa",
+      "added_one": "{{count}} fragment afegit",
+      "added_other": "{{count}} fragments afegits",
+      "none": "No hi ha fragments nous en aquest fitxer",
+      "invalid": "Aquest fitxer no és una exportació de fragments",
+      "failed": "No s'ha pogut llegir aquest fitxer"
+    },
+    "export": {
+      "action": "Exporta els fragments",
+      "done_one": "{{count}} fragment exportat",
+      "done_other": "{{count}} fragments exportats",
+      "failed": "No s'han pogut exportar els fragments"
+    },
+    "hero": {
+      "title": "Digues-ho un cop. Heed <em>escriu</em> la resta.",
+      "body": "Desa el text que escrius sovint i digues la seva frase en qualsevol app per inserir-lo.",
+      "action": "Afegeix un fragment",
+      "tryExample": "Afegeix «{{trigger}}»",
+      "examples": {
+        "link": {
+          "trigger": "l'enllaç del meu calendari",
+          "expansion": "https://cal.com/el-teu-nom"
+        },
+        "standup": {
+          "trigger": "notes de la reunió diària",
+          "expansion": "Ahir: … Avui: … Bloquejos: cap"
+        },
+        "address": {
+          "trigger": "adreça de l'oficina",
+          "expansion": "Carrer del Port, 4, 2a planta"
+        }
+      }
+    },
+    "empty": {
+      "title": "Encara no hi ha fragments",
+      "description": "Afegeix text que escrius sovint, com un enllaç, una adreça o una signatura."
+    }
+  },
+  "style": {
+    "title": "Estil",
+    "tabs": {
+      "personal": "Missatges personals",
+      "work": "Missatges de feina",
+      "email": "Correu",
+      "other": "Altres"
+    },
+    "apps": {
+      "personal": "Per a Messages, WhatsApp, Telegram, Signal i altres apps de xat.",
+      "work": "Per a Slack, Teams, Discord, Linear i Zoom.",
+      "email": "Per a Mail, Outlook, Superhuman, Spark i altres apps de correu.",
+      "other": "Per a notes, documents, navegadors i tota la resta. Els editors de codi sempre mantenen les teves paraules exactes."
+    },
+    "presets": {
+      "formal": {
+        "title": "Formal",
+        "hint": "Majúscules i puntuació completa"
+      },
+      "casual": {
+        "title": "Informal",
+        "hint": "Majúscules, puntuació més lleugera"
+      },
+      "veryCasual": {
+        "title": "Molt informal",
+        "hint": "Minúscules, puntuació mínima"
+      },
+      "custom": {
+        "title": "Personalitzat",
+        "hint": "Descriu l'estil amb les teves paraules"
+      }
+    },
+    "samples": {
+      "personal": "Ei, estàs lliure per sopar divendres? He trobat un lloc nou a prop del riu.",
+      "work": "Hola, equip, la revisió s'ha mogut a dijous. Després compartiré les notes.",
+      "email": "Hola, Dana, gràcies per enviar l'esborrany. El llegiré avui i et respondré abans de divendres.",
+      "other": "El llançament s'ha mogut a dijous, així que la revisió ara és dimecres."
+    },
+    "customPlaceholder": "Per exemple: fes servir el valencià, sigues breu, sense signes d'exclamació.",
+    "customEmpty": "Fins que no hi escriguis res, Heed manté les teves paraules tal com són.",
+    "hero": {
+      "title": "Escriu com <em>espera</em> cada app.",
+      "body": "Tria com d'informal vols sonar en missatges, xat de feina i correu. Heed s'hi adapta mentre dictes."
+    },
+    "off": "Els estils estan desactivats perquè l'escriptura segons l'app està desactivada.",
+    "turnOn": "Activa",
+    "withoutCleanup": "Amb la neteja amb IA activada, Heed reescriu el text segons l'estil. Sense, Informal treu el punt final i Molt informal també posa la primera paraula en minúscula."
+  },
+  "transforms": {
+    "title": "Transformacions",
+    "on": "Activades",
+    "off": "Desactivades",
+    "toggle": "Activa o desactiva les transformacions",
+    "hero": {
+      "title": "Reescriu qualsevol text només <em>dient-ho</em>",
+      "body": "Selecciona text a qualsevol app, mantén la drecera d'edició i digues què cal canviar. Les transformacions desades tenen les seves pròpies tecles, sense parlar.",
+      "action": "Activa",
+      "example1": "«Fes-ho més amable»",
+      "example2": "«Converteix-ho en una llista»"
+    },
+    "noProvider": "Les transformacions fan servir el proveïdor d'IA configurat a Postprocessament. Primer afegeix-hi un proveïdor i un model.",
+    "noProviderAction": "Configura el proveïdor",
+    "command": {
+      "title": "Edita amb la veu",
+      "description": "Mantén-la premuda i digues què cal canviar del text seleccionat. Sense selecció, Heed escriu el que demanes i ho enganxa."
+    },
+    "autoApply": {
+      "title": "Aplica després de dictar",
+      "description": "Aplica una transformació a cada dictat, després de la neteja. Si el resultat s'allunya massa del que has dit, es mantenen les teves paraules.",
+      "placeholder": "Tria una transformació"
+    },
+    "showChange": {
+      "title": "Mostra l'últim canvi",
+      "description": "Mira paraula per paraula què ha canviat l'última transformació.",
+      "view": "Mostra"
+    },
+    "mine": "Les meves transformacions",
+    "reset": "Restableix els valors per defecte",
+    "resetConfirm": "Torna a fer clic per restablir",
+    "hint": "Prem <keys/> per veure què ha canviat l'última transformació.",
+    "shortcut": {
+      "add": "Afegeix una drecera",
+      "remove": "Treu la drecera",
+      "pressKeys": "Prem les tecles"
+    },
+    "card": {
+      "edit": "Edita {{name}}",
+      "delete": "Suprimeix {{name}}",
+      "shortcut": "Drecera de {{name}}"
+    },
+    "create": {
+      "title": "Crea la teva",
+      "description": "Dona a un prompt un nom i una drecera."
+    },
+    "editor": {
+      "newTitle": "Nova transformació",
+      "editTitle": "Edita la transformació",
+      "description": "Descriu com ha de canviar el text seleccionat. Heed ho envia amb la teva selecció al teu proveïdor d'IA.",
+      "name": "Nom",
+      "namePlaceholder": "Resposta amable",
+      "prompt": "Prompt",
+      "promptPlaceholder": "Reescriu això com una resposta breu i càlida. Conserva tots els fets.",
+      "shortcut": "Drecera",
+      "save": "Desa",
+      "cancel": "Cancel·la"
+    },
+    "presets": {
+      "polish": {
+        "name": "Poleix",
+        "description": "Més clar i concís, amb el mateix sentit i la mateixa veu."
+      },
+      "prompt_engineer": {
+        "name": "Enginyer de prompts",
+        "description": "Converteix notes en brut en un prompt clar per a un model d'IA."
+      }
+    },
+    "change": {
+      "title": "Últim canvi",
+      "spoken": "Has dit: «{{instruction}}»",
+      "close": "Tanca",
+      "undoHint": "Copia l'original i enganxa'l sobre el canvi per desfer-lo.",
+      "copyOriginal": "Copia l'original",
+      "copied": "S'ha copiat l'original. Enganxa'l sobre el canvi per desfer-lo.",
+      "empty": "Encara no hi ha canvis. Executa una transformació i aquí veuràs què ha canviat."
+    },
+    "errors": {
+      "generic": "No s'han pogut actualitzar les transformacions: {{error}}"
+    }
   }
 }

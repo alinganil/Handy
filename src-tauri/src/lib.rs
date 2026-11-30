@@ -1,4 +1,7 @@
+mod accuracy;
 mod actions;
+mod app_context;
+mod app_icon;
 #[cfg(all(target_os = "macos", target_arch = "aarch64"))]
 mod apple_intelligence;
 mod audio_feedback;
@@ -10,16 +13,20 @@ pub mod cli;
 mod clipboard;
 mod commands;
 pub mod engine_supervisor;
+mod focus;
 mod helpers;
 mod input;
 mod language_detection;
 mod languages;
 mod llm_client;
 mod managers;
+mod mcp;
+mod meetings;
 mod memory;
 mod notices;
 mod overlay;
 mod paste_tx;
+mod paste_wait;
 pub mod portable;
 #[cfg(target_os = "linux")]
 mod primary_selection;
@@ -27,13 +34,16 @@ mod secure_input;
 mod settings;
 mod shortcut;
 mod signal_handle;
+mod snippets;
 mod system_languages;
 mod transcription_coordinator;
 mod transcription_hook;
+mod transforms;
 mod tray;
 mod tray_i18n;
 mod utils;
 pub mod webkit_renderer;
+mod writing_style;
 
 pub use cli::CliArgs;
 #[cfg(debug_assertions)]
@@ -109,7 +119,7 @@ fn build_console_filter() -> env_filter::Filter {
     builder.build()
 }
 
-fn show_main_window(app: &AppHandle) {
+pub(crate) fn show_main_window(app: &AppHandle) {
     if let Some(main_window) = app.get_webview_window("main") {
         if let Err(e) = main_window.unminimize() {
             log::error!("Failed to unminimize webview window: {}", e);
@@ -227,6 +237,10 @@ fn initialize_core_logic(app_handle: &AppHandle) {
     app_handle.manage(history_manager.clone());
     app_handle.manage(tray::TrayState::new());
     app_handle.manage(TranscriptionJobManager::new(app_handle));
+    app_handle.manage(
+        meetings::MeetingManager::new(app_handle).expect("Failed to initialize meeting notes"),
+    );
+    mcp::init(app_handle);
 
     // Note: Shortcuts are NOT initialized here.
     // The frontend is responsible for calling the `initialize_shortcuts` command
@@ -313,6 +327,9 @@ fn initialize_core_logic(app_handle: &AppHandle) {
             }
             "copy_last_transcript" => {
                 tray::copy_last_transcript(app);
+            }
+            "paste_last_transcript" => {
+                actions::paste_last_transcript(app);
             }
             "unload_model" => {
                 let transcription_manager = app.state::<Arc<TranscriptionManager>>();
@@ -689,6 +706,9 @@ pub fn run(cli_args: CliArgs) {
     let specta_builder = Builder::<tauri::Wry>::new()
         .commands(collect_commands![
             shortcut::change_binding,
+            shortcut::change_app_aware_style_setting,
+            shortcut::change_meeting_capture_system_audio_setting,
+            shortcut::change_meeting_noise_suppression_setting,
             shortcut::reset_binding,
             shortcut::change_shortcut_activation_setting,
             shortcut::change_hold_threshold_ms_setting,
@@ -735,6 +755,8 @@ pub fn run(cli_args: CliArgs) {
             shortcut::resume_all_bindings,
             shortcut::change_mute_while_recording_setting,
             shortcut::change_append_trailing_space_setting,
+            shortcut::change_paste_when_focused_setting,
+            shortcut::change_paste_wait_secs_setting,
             shortcut::change_lazy_stream_close_setting,
             shortcut::change_vad_enabled_setting,
             shortcut::change_long_form_chunking_setting,
@@ -748,6 +770,7 @@ pub fn run(cli_args: CliArgs) {
             shortcut::change_keyboard_implementation_setting,
             shortcut::get_keyboard_implementation,
             shortcut::change_show_tray_icon_setting,
+            shortcut::change_tray_show_meeting_timer_setting,
             shortcut::change_transcribe_accelerator_setting,
             shortcut::change_transcribe_gpu_device,
             shortcut::get_available_accelerators,
@@ -772,6 +795,12 @@ pub fn run(cli_args: CliArgs) {
             commands::initialize_enigo,
             commands::initialize_shortcuts,
             commands::complete_onboarding,
+            commands::snippets::add_snippet,
+            commands::snippets::update_snippet,
+            commands::snippets::delete_snippet,
+            commands::snippets::import_snippets,
+            commands::snippets::export_snippets,
+            commands::snippets::change_writing_styles,
             commands::models::get_available_models,
             commands::models::get_model_info,
             commands::models::download_model,
@@ -784,12 +813,22 @@ pub fn run(cli_args: CliArgs) {
             commands::models::set_active_model,
             commands::models::get_current_model,
             commands::models::get_transcription_model_status,
+            commands::cloud_stt::get_cloud_stt_overview,
+            commands::cloud_stt::has_cloud_stt_key,
+            commands::cloud_stt::set_cloud_stt_key,
+            commands::cloud_stt::clear_cloud_stt_key,
+            commands::cloud_stt::test_cloud_stt_provider,
+            commands::cloud_stt::set_cloud_stt_custom_endpoint,
+            commands::cloud_stt::consent_cloud_stt_provider,
+            commands::cloud_stt::change_meetings_use_local_model_setting,
             commands::models::is_model_loading,
             commands::models::rescan_local_models,
+            commands::models::get_recommended_model,
             commands::audio::update_microphone_mode,
             commands::audio::get_microphone_mode,
             commands::audio::get_windows_microphone_permission_status,
             commands::audio::open_microphone_privacy_settings,
+            commands::audio::reset_privacy_permission,
             commands::audio::get_available_microphones,
             commands::audio::set_selected_microphone,
             commands::audio::get_selected_microphone,
@@ -808,7 +847,34 @@ pub fn run(cli_args: CliArgs) {
             commands::transcription::get_model_load_status,
             commands::transcription::get_language_status,
             commands::transcription::unload_model_manually,
+            meetings::start_meeting,
+            meetings::stop_meeting,
+            meetings::get_active_meeting,
+            meetings::get_vexa_config,
+            meetings::set_vexa_config,
+            meetings::send_meeting_bot,
+            meetings::stop_meeting_bot,
+            meetings::list_meetings,
+            meetings::get_meeting,
+            meetings::rename_meeting,
+            meetings::delete_meeting,
+            meetings::retry_meeting,
+            meetings::list_meeting_tasks,
+            meetings::add_meeting_task,
+            meetings::set_meeting_task_done,
+            meetings::delete_meeting_task,
+            meetings::learn_meeting_words,
+            meetings::dismiss_meeting_words,
+            mcp::get_mcp_status,
+            mcp::set_mcp_enabled,
+            mcp::set_mcp_port,
+            mcp::set_mcp_bind_all,
+            mcp::regenerate_mcp_token,
             commands::history::get_history_entries,
+            commands::history::get_dictation_stats,
+            commands::history::get_dictation_activity,
+            commands::history::get_app_usage,
+            app_icon::get_app_icon,
             commands::history::toggle_history_entry_saved,
             commands::history::get_audio_file_path,
             commands::history::delete_history_entry,
@@ -821,10 +887,20 @@ pub fn run(cli_args: CliArgs) {
             notices::get_active_notices,
             notices::dismiss_notice,
             notices::dismiss_overlay_notice,
+            transforms::set_transforms_enabled,
+            transforms::save_transform,
+            transforms::delete_transform,
+            transforms::set_transform_shortcut,
+            transforms::reset_transforms,
+            transforms::set_transform_auto_apply,
+            transforms::get_last_transform,
+            transforms::copy_last_transform_original,
         ])
         .events(collect_events![
             managers::history::HistoryUpdatePayload,
             managers::transcription_jobs::TranscriptionJob,
+            meetings::MeetingsChanged,
+            meetings::MeetingLevel,
             managers::transcription::StreamTextEvent,
             managers::transcription::StreamPhaseEvent,
             transcription_coordinator::RecordingStateEvent,
@@ -933,6 +1009,18 @@ pub fn run(cli_args: CliArgs) {
 
     #[allow(unused_mut)]
     let mut app = builder
+        // Remembers where and how big the main window was. Visibility is left
+        // out so --start-hidden keeps working, and the overlay manages itself.
+        .plugin(
+            tauri_plugin_window_state::Builder::default()
+                .with_state_flags(
+                    tauri_plugin_window_state::StateFlags::SIZE
+                        | tauri_plugin_window_state::StateFlags::POSITION
+                        | tauri_plugin_window_state::StateFlags::MAXIMIZED,
+                )
+                .with_denylist(&["recording_overlay"])
+                .build(),
+        )
         .plugin(tauri_plugin_fs::init())
         .plugin(tauri_plugin_process::init())
         .plugin(tauri_plugin_updater::Builder::new().build())
@@ -1015,11 +1103,30 @@ pub fn run(cli_args: CliArgs) {
 
             // Create main window programmatically so we can set data_directory
             // for portable mode (redirects WebView2 cache to portable Data dir)
+            // First launch opens at the standard size, shrunk to fit small
+            // screens; after that the window-state plugin restores the size
+            // and position the user left it at.
+            let open_size = app
+                .primary_monitor()
+                .ok()
+                .flatten()
+                .map(|monitor| {
+                    let area = monitor.work_area().size.to_logical::<f64>(monitor.scale_factor());
+                    utils::fit_window_size(
+                        utils::MAIN_WINDOW_SIZE,
+                        utils::MAIN_WINDOW_MIN_SIZE,
+                        (area.width, area.height),
+                    )
+                })
+                .unwrap_or(utils::MAIN_WINDOW_SIZE);
             let mut win_builder =
                 tauri::WebviewWindowBuilder::new(app, "main", tauri::WebviewUrl::App("/".into()))
-                    .title("Handy")
-                    .inner_size(utils::MAIN_WINDOW_SIZE.0, utils::MAIN_WINDOW_SIZE.1)
-                    .min_inner_size(utils::MAIN_WINDOW_SIZE.0, utils::MAIN_WINDOW_SIZE.1)
+                    .title("Heed")
+                    .inner_size(open_size.0, open_size.1)
+                    .min_inner_size(
+                        utils::MAIN_WINDOW_MIN_SIZE.0,
+                        utils::MAIN_WINDOW_MIN_SIZE.1,
+                    )
                     .resizable(true)
                     .maximizable(true)
                     .visible(false);
@@ -1028,26 +1135,28 @@ pub fn run(cli_args: CliArgs) {
                 win_builder = win_builder.data_directory(data_dir.join("webview"));
             }
 
-            // Only used on macOS (to size it) and Windows (to disable WebView2
-            // browser accelerators).
-            #[cfg_attr(
-                not(any(target_os = "macos", target_os = "windows")),
-                allow(unused_variables)
-            )]
-            let main_window = win_builder.build()?;
-
-            // macOS draws the title bar inside the inner size; grow the window to fit it.
+            // A native Mac window: the content runs under a hidden title bar,
+            // the traffic lights sit in the sidebar, and the sidebar shows
+            // the system's translucent sidebar material.
             #[cfg(target_os = "macos")]
             {
-                let bar = utils::measure_title_bar(&main_window);
-                if bar > 0.0 {
-                    let (width, height) = utils::MAIN_WINDOW_SIZE;
-                    let size = tauri::LogicalSize::new(width, height + bar);
-                    let _ = main_window.set_min_size(Some(size));
-                    let _ = main_window.set_size(size);
-                    let _ = main_window.center();
-                }
+                use tauri::utils::config::WindowEffectsConfig;
+                use tauri::window::{Effect, EffectState};
+                win_builder = win_builder
+                    .title_bar_style(tauri::TitleBarStyle::Overlay)
+                    .hidden_title(true)
+                    .transparent(true)
+                    .effects(WindowEffectsConfig {
+                        effects: vec![Effect::Sidebar],
+                        state: Some(EffectState::FollowsWindowActiveState),
+                        radius: None,
+                        color: None,
+                    });
             }
+
+            // Only used on Windows (to disable WebView2 browser accelerators).
+            #[cfg_attr(not(target_os = "windows"), allow(unused_variables))]
+            let main_window = win_builder.build()?;
 
             // Disable WebView2 browser accelerators (F5, F6, Ctrl+F, F12, ...).
             // A settings window has no use for them, and pressing F6 while
@@ -1221,6 +1330,12 @@ pub fn run(cli_args: CliArgs) {
                 tray::recreate_tray_icon(app);
             }
             show_main_window(app);
+        }
+        // A meeting recording when Heed quits is saved and queued, not lost.
+        tauri::RunEvent::ExitRequested { .. } => {
+            if let Some(meetings) = app.try_state::<Arc<meetings::MeetingManager>>() {
+                meetings.stop_for_exit();
+            }
         }
         // No transcription teardown on exit: transcribe.cpp runs only in the
         // worker process, which exits by itself as soon as this process's end

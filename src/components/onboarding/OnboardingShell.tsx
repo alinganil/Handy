@@ -1,5 +1,9 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
+import { Check } from "lucide-react";
+import { cn } from "@/lib/utils/cn";
+import { HeroGlow } from "../ui/HeroGlow";
+import { InkButton } from "../ui/Surface";
 
 interface OnboardingShellProps {
   /** Where this screen is in the flow; no dashes on a standalone screen. */
@@ -14,6 +18,8 @@ interface OnboardingShellProps {
   /** Warnings read as warnings, not hints. */
   hintTone?: "quiet" | "warning";
   primary?: React.ReactNode;
+  /** The dark, glowing stage the intro opens on, instead of the plain sheet. */
+  stage?: boolean;
 }
 
 /** Frame for every onboarding screen: progress dashes, screen, footer. */
@@ -26,20 +32,30 @@ export const OnboardingShell: React.FC<OnboardingShellProps> = ({
   hint,
   hintTone = "quiet",
   primary,
+  stage = false,
 }) => {
   const { t } = useTranslation();
   return (
     <div
       data-onboarding=""
-      className="h-screen w-full flex overflow-hidden bg-background select-none cursor-default"
+      // Inline so it wins over the macOS rule that paints [data-onboarding].
+      style={stage ? { backgroundColor: "#15141c" } : undefined}
+      className={cn(
+        "relative isolate flex h-screen w-full cursor-default overflow-hidden select-none",
+        stage ? "text-[#f6f4f0]" : "bg-background text-text",
+      )}
     >
-      {/* Disabled buttons go neutral so the only pink one is the next step.
+      {stage && <HeroGlow />}
+      {/* Disabled buttons go neutral so the only accent one is the next step.
           The column is capped so a long row truncates instead of widening. */}
-      <div className="relative m-auto grid h-[600px] w-[720px] shrink-0 grid-cols-[minmax(0,1fr)] grid-rows-[48px_1fr_76px] font-ui text-body leading-[1.6] text-text antialiased [&_button:disabled]:border-line [&_button:disabled]:bg-wash [&_button:disabled]:text-ink-3 [&_button:disabled]:opacity-100">
-        <div className="relative flex items-center justify-between ps-[28px] pe-[20px]">
+      <div className="relative m-auto grid h-[600px] w-[720px] shrink-0 grid-cols-[minmax(0,1fr)] grid-rows-[48px_1fr_76px] font-ui text-body leading-[1.6] antialiased [&_button:disabled]:border-line [&_button:disabled]:bg-wash [&_button:disabled]:text-ink-3 [&_button:disabled]:opacity-100">
+        <div
+          data-tauri-drag-region
+          className="heed-titlebar relative flex items-center justify-between ps-[28px] pe-[20px]"
+        >
           {progress ? (
             <div
-              className="flex gap-[6px]"
+              className="flex w-[240px] gap-[4px]"
               role="img"
               aria-label={t("onboarding.shell.progress", {
                 step: progress.index + 1,
@@ -49,14 +65,14 @@ export const OnboardingShell: React.FC<OnboardingShellProps> = ({
               {Array.from({ length: progress.count }, (_, i) => (
                 <i
                   key={i}
-                  className={`h-[4px] rounded-[2px] transition-[width,background-color] duration-300 ease-glide ${
-                    i === progress.index
-                      ? "w-[28px] bg-background-ui"
-                      : i < progress.index
-                        ? "w-[14px] bg-ink-3"
-                        : "w-[14px] bg-line"
-                  }`}
-                />
+                  className="h-[2px] flex-1 overflow-hidden rounded-full bg-text/10"
+                >
+                  <i
+                    className={`block h-full origin-left rounded-full bg-text transition-transform duration-500 ease-glide rtl:origin-right ${
+                      i <= progress.index ? "scale-x-100" : "scale-x-0"
+                    }`}
+                  />
+                </i>
               ))}
             </div>
           ) : (
@@ -68,13 +84,9 @@ export const OnboardingShell: React.FC<OnboardingShellProps> = ({
         <div className="flex items-center justify-between gap-[16px] px-[28px] pb-[4px]">
           {left ??
             (onBack ? (
-              <button
-                type="button"
-                onClick={onBack}
-                className="-ms-[12px] cursor-pointer rounded-lg border border-transparent px-[12px] py-[7.5px] text-body font-medium text-ink-2 transition-colors hover:bg-wash hover:text-text focus:outline-none focus-visible:ring-1 focus-visible:ring-logo-primary"
-              >
+              <StepButton quiet onClick={onBack}>
                 {t("onboarding.shell.back")}
-              </button>
+              </StepButton>
             ) : (
               <span />
             ))}
@@ -163,7 +175,7 @@ export const ScreenTitle: React.FC<{
   className?: string;
 }> = ({ children, className = "" }) => (
   <h1
-    className={`m-0 font-display leading-[1.15] tracking-[-0.015em] text-balance text-title font-[650] ${className}`}
+    className={`heed-display m-0 text-[32px] leading-[1.12] text-balance ${className}`}
   >
     {children}
   </h1>
@@ -177,3 +189,42 @@ export const ScreenSub: React.FC<{
     {children}
   </p>
 );
+
+/** The footer's buttons: the ink pill to go on, `quiet` for Back and Skip. */
+export const StepButton: React.FC<React.ComponentProps<typeof InkButton>> = ({
+  className,
+  ...props
+}) => (
+  <InkButton
+    {...props}
+    className={cn(
+      "h-10 px-5 text-[14px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-logo-primary",
+      className,
+    )}
+  />
+);
+
+/** A choice card's mark: an empty ring, or an ink disc with a check. */
+export const ChoiceMark: React.FC<{ on: boolean; className?: string }> = ({
+  on,
+  className,
+}) => (
+  <span
+    aria-hidden="true"
+    className={cn(
+      "grid size-[20px] shrink-0 place-items-center rounded-full border-[1.5px] transition-colors duration-150",
+      on ? "border-text bg-text text-background" : "border-line-strong",
+      className,
+    )}
+  >
+    {on && <Check size={12} strokeWidth={3} />}
+  </span>
+);
+
+/** A choice card's frame: a hairline at rest, an ink ring once chosen. */
+export const choiceCard = (on: boolean, interactive = true) =>
+  cn(
+    "rounded-card border bg-background transition-[background-color,border-color,box-shadow] duration-150",
+    on ? "border-text shadow-[0_0_0_0.5px_var(--color-text)]" : "border-line",
+    !on && interactive && "hover:border-line-strong hover:bg-wash/50",
+  );

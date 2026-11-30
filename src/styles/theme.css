@@ -1,4 +1,4 @@
-/* Handy Colors: every color the app uses comes from here. Pick by job:
+/* Heed colors: every color the app uses comes from here. Pick by job:
  * greys (ink-2, ink-3, line-strong, line, wash) for text, edges and fills;
  * logo-primary / background-ui for brand and primary actions; plum for keys
  * and picks (onboarding); moss / warning / error (+ -wash) for status.
@@ -9,27 +9,56 @@
   /* Palette source of truth. Each themed color is defined once as a
      light/dark pair; the active tokens below and the `data-theme` overrides
      in App.css reference these, so a hex value lives in exactly one place. */
-  --light-color-text: #0f0f0f;
-  --light-color-background: #fbfbfb;
-  --light-color-logo-primary: #faa2ca;
-  --light-color-logo-stroke: #382731;
+  --light-color-text: #1c1b19;
+  --light-color-background: #fbfaf8;
+  --light-color-logo-primary: #4442b0;
+  --light-color-logo-stroke: #1c1b19;
 
-  --dark-color-text: #fbfbfb;
-  --dark-color-background: #2c2b29;
-  --dark-color-logo-primary: #f28cbb;
+  --dark-color-text: #ece9e4;
+  --dark-color-background: #1a1917;
+  --dark-color-logo-primary: #a3a1f2;
+  --dark-color-logo-stroke: #ece9e4;
+
+  /* Surfaces and grey steps: secondary text, icons, edges, dividers, hover. */
+  --light-color-sidebar: #f4f2ee;
+  --dark-color-sidebar: #211f1d;
+  --light-color-ink-2: #5e5b55;
+  --dark-color-ink-2: #a7a39b;
+  --light-color-ink-3: #8c8881;
+  --dark-color-ink-3: #77736c;
+  --light-color-line: #e6e3dd;
+  --dark-color-line: #2e2c29;
+  --light-color-line-strong: #cbc6bd;
+  --dark-color-line-strong: #4a4640;
+  --light-color-wash: #efede9;
+  --dark-color-wash: #272523;
+
+  /* Iris: primary actions, links, focus, the mark's dot. */
+  --light-color-background-ui: #4442b0;
+  --dark-color-background-ui: #a3a1f2;
+  --light-color-on-accent: #ffffff;
+  --dark-color-on-accent: #1a1917;
+  --light-color-accent-wash: #e9e8f1;
+  --dark-color-accent-wash: #302f3a;
+
+  /* Recording. Nothing else uses this hue. */
+  --light-color-rec: #e04a2f;
+  --dark-color-rec: #ff6b52;
+  --light-color-rec-wash: #f8e8e4;
+  --dark-color-rec-wash: #3f2620;
 
   /* Status colors. Each has a -wash tint below. */
-  --light-color-warning: #d97706;
-  --light-color-error: #dc2626;
-  --dark-color-warning: #fbbf24;
-  --dark-color-error: #f87171;
+  --light-color-warning: #98520a;
+  --light-color-error: #b8283e;
+  --dark-color-warning: #e9ae52;
+  --dark-color-error: #f07a8c;
 
-  /* Success. Pink already means "recording", so it gets its own hue. */
-  --light-color-moss: #2f7d5b;
-  --dark-color-moss: #86c9a4;
+  /* Success. */
+  --light-color-moss: #2e7552;
+  --dark-color-moss: #7cc29b;
 
   /* Plum: the ink for keycaps and picked items. */
-  --light-color-plum: var(--light-color-logo-stroke);
+  --light-color-plum: #2e2a3a;
   --dark-color-plum: var(--dark-color-text);
 
   /* Demo's drawn app window. */
@@ -47,35 +76,47 @@
   --dark-color-demo-alu-hi: #5a585d;
   --light-color-demo-alu-lo: #cdccd1;
   --dark-color-demo-alu-lo: #3b3a3e;
+  /* Demo and Try it's desktop: the brand's indigo, vermilion and amber
+     glows, soft on light and lit from the dark hero base on dark. */
   --light-demo-wallpaper:
     radial-gradient(
-      110% 80% at 90% 105%,
-      color-mix(in srgb, var(--light-color-logo-primary) 50%, #fbfbfb) 0%,
-      transparent 60%
+      70% 70% at 92% 100%,
+      rgb(255 128 102 / 0.32) 0%,
+      transparent 70%
     ),
     radial-gradient(
-      90% 80% at 5% -5%,
-      color-mix(in srgb, #c7b9ef 55%, #fbfbfb) 0%,
-      transparent 62%
+      60% 60% at 55% 115%,
+      rgb(242 196 109 / 0.34) 0%,
+      transparent 70%
     ),
-    color-mix(in srgb, #e9e1f3 60%, #fbfbfb);
+    radial-gradient(
+      80% 80% at 8% -10%,
+      rgb(109 107 224 / 0.3) 0%,
+      transparent 70%
+    ),
+    #f1efec;
   --dark-demo-wallpaper:
     radial-gradient(
-      110% 80% at 90% 105%,
-      color-mix(in srgb, var(--dark-color-logo-primary) 26%, #1b1719) 0%,
-      transparent 60%
+      70% 70% at 92% 100%,
+      rgb(255 128 102 / 0.28) 0%,
+      transparent 70%
     ),
     radial-gradient(
-      90% 80% at 5% -5%,
-      color-mix(in srgb, #7c68c0 38%, #1b1719) 0%,
-      transparent 62%
+      60% 60% at 55% 115%,
+      rgb(242 196 109 / 0.2) 0%,
+      transparent 70%
     ),
-    #1f1a1e;
+    radial-gradient(
+      80% 80% at 8% -10%,
+      rgb(109 107 224 / 0.42) 0%,
+      transparent 70%
+    ),
+    #15141c;
 
-  /* The wordmark. Dark mode outlines it in white to cut down on pinks. */
-  --light-color-wordmark: var(--light-color-logo-primary);
-  --light-color-wordmark-stroke: var(--light-color-logo-stroke);
-  --dark-color-wordmark: var(--dark-color-logo-primary);
+  /* The wordmark is ink, with no outline. */
+  --light-color-wordmark: var(--light-color-text);
+  --light-color-wordmark-stroke: var(--light-color-text);
+  --dark-color-wordmark: var(--dark-color-text);
   --dark-color-wordmark-stroke: var(--dark-color-text);
 
   /* Mascot outline and face; dark mode uses the background, not muddy plum. */
@@ -92,39 +133,14 @@
     0 10px 26px -10px rgba(0, 0, 0, 0.6);
 
   /* Status tints for the box behind a status color. */
-  --light-color-moss-wash: color-mix(
-    in srgb,
-    var(--light-color-moss) 12%,
-    var(--light-color-background)
-  );
-  --dark-color-moss-wash: color-mix(
-    in srgb,
-    var(--dark-color-moss) 14%,
-    var(--dark-color-background)
-  );
-  --light-color-warning-wash: color-mix(
-    in srgb,
-    var(--light-color-warning) 12%,
-    var(--light-color-background)
-  );
-  --dark-color-warning-wash: color-mix(
-    in srgb,
-    var(--dark-color-warning) 14%,
-    var(--dark-color-background)
-  );
-  --light-color-error-wash: color-mix(
-    in srgb,
-    var(--light-color-error) 12%,
-    var(--light-color-background)
-  );
-  --dark-color-error-wash: color-mix(
-    in srgb,
-    var(--dark-color-error) 14%,
-    var(--dark-color-background)
-  );
+  --light-color-moss-wash: #e2eae4;
+  --dark-color-moss-wash: #283129;
+  --light-color-warning-wash: #efe6db;
+  --dark-color-warning-wash: #372e1f;
+  --light-color-error-wash: #f3e1e2;
+  --dark-color-error-wash: #382727;
 
   /* Tokens that do not change between light and dark */
-  --color-background-ui: #da5893;
   --color-mid-gray: #808080;
 
   /* Active palette — defaults to light, follows the OS via the media query
@@ -148,17 +164,19 @@
   --color-moss-wash: var(--light-color-moss-wash);
   --color-warning-wash: var(--light-color-warning-wash);
   --color-error-wash: var(--light-color-error-wash);
+  --color-sidebar: var(--light-color-sidebar);
+  --color-ink-2: var(--light-color-ink-2);
+  --color-ink-3: var(--light-color-ink-3);
+  --color-line: var(--light-color-line);
+  --color-line-strong: var(--light-color-line-strong);
+  --color-wash: var(--light-color-wash);
+  --color-background-ui: var(--light-color-background-ui);
+  --color-on-accent: var(--light-color-on-accent);
+  --color-accent-wash: var(--light-color-accent-wash);
+  --color-rec: var(--light-color-rec);
+  --color-rec-wash: var(--light-color-rec-wash);
+  --color-tile-dot: var(--dark-color-logo-primary);
 
-  /* Grey steps: secondary text, hints/icons, control edges, dividers, hover fill. */
-  --color-ink-2: color-mix(in srgb, var(--color-text) 60%, transparent);
-  --color-ink-3: var(--color-mid-gray);
-  --color-line-strong: color-mix(
-    in srgb,
-    var(--color-mid-gray) 80%,
-    transparent
-  );
-  --color-line: color-mix(in srgb, var(--color-mid-gray) 20%, transparent);
-  --color-wash: color-mix(in srgb, var(--color-mid-gray) 10%, transparent);
   /* Edge of a picked card or option. */
   --color-plum-pick: color-mix(in srgb, var(--color-plum) 60%, transparent);
   /* The far end of a capture slot's breathing edge (KeySlot). */
@@ -186,6 +204,18 @@
     --color-moss-wash: var(--dark-color-moss-wash);
     --color-warning-wash: var(--dark-color-warning-wash);
     --color-error-wash: var(--dark-color-error-wash);
+    --color-sidebar: var(--dark-color-sidebar);
+    --color-ink-2: var(--dark-color-ink-2);
+    --color-ink-3: var(--dark-color-ink-3);
+    --color-line: var(--dark-color-line);
+    --color-line-strong: var(--dark-color-line-strong);
+    --color-wash: var(--dark-color-wash);
+    --color-background-ui: var(--dark-color-background-ui);
+    --color-on-accent: var(--dark-color-on-accent);
+    --color-accent-wash: var(--dark-color-accent-wash);
+    --color-rec: var(--dark-color-rec);
+    --color-rec-wash: var(--dark-color-rec-wash);
+    --color-tile-dot: var(--light-color-logo-primary);
   }
 }
 
@@ -193,7 +223,7 @@
  * Explicit theme override, driven by the `theme` setting via
  * `document.documentElement.dataset.theme`. When set, the higher-specificity
  * attribute selectors win over the `prefers-color-scheme` media query above,
- * so a user can keep Handy light or dark regardless of the OS setting.
+ * so a user can keep Heed light or dark regardless of the OS setting.
  * `system` (or no attribute) leaves the OS in charge.
  *
  * Lives here (not in App.css) so every window that imports the shared palette —
@@ -219,6 +249,18 @@
   --color-moss-wash: var(--light-color-moss-wash);
   --color-warning-wash: var(--light-color-warning-wash);
   --color-error-wash: var(--light-color-error-wash);
+  --color-sidebar: var(--light-color-sidebar);
+  --color-ink-2: var(--light-color-ink-2);
+  --color-ink-3: var(--light-color-ink-3);
+  --color-line: var(--light-color-line);
+  --color-line-strong: var(--light-color-line-strong);
+  --color-wash: var(--light-color-wash);
+  --color-background-ui: var(--light-color-background-ui);
+  --color-on-accent: var(--light-color-on-accent);
+  --color-accent-wash: var(--light-color-accent-wash);
+  --color-rec: var(--light-color-rec);
+  --color-rec-wash: var(--light-color-rec-wash);
+  --color-tile-dot: var(--dark-color-logo-primary);
 }
 
 :root[data-theme="dark"] {
@@ -241,4 +283,16 @@
   --color-moss-wash: var(--dark-color-moss-wash);
   --color-warning-wash: var(--dark-color-warning-wash);
   --color-error-wash: var(--dark-color-error-wash);
+  --color-sidebar: var(--dark-color-sidebar);
+  --color-ink-2: var(--dark-color-ink-2);
+  --color-ink-3: var(--dark-color-ink-3);
+  --color-line: var(--dark-color-line);
+  --color-line-strong: var(--dark-color-line-strong);
+  --color-wash: var(--dark-color-wash);
+  --color-background-ui: var(--dark-color-background-ui);
+  --color-on-accent: var(--dark-color-on-accent);
+  --color-accent-wash: var(--dark-color-accent-wash);
+  --color-rec: var(--dark-color-rec);
+  --color-rec-wash: var(--dark-color-rec-wash);
+  --color-tile-dot: var(--light-color-logo-primary);
 }

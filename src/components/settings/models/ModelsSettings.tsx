@@ -2,7 +2,9 @@ import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { RefreshCw } from "lucide-react";
 import { Tooltip } from "@/components/ui/Tooltip";
+import { UnderlineTabs } from "@/components/ui/Surface";
 import { useModelStore } from "@/stores/modelStore";
+import { isCloudModelId } from "@/stores/cloudSttStore";
 import {
   ModelTable,
   Note,
@@ -13,6 +15,9 @@ import RetiredModelsNotice from "./RetiredModelsNotice";
 import { ModelRow } from "./ModelRow";
 import { Legend } from "./Legend";
 import { useModelEntries } from "./modelEntries";
+import { OnlineModels } from "./OnlineModels";
+
+type ModelsTab = "local" | "online";
 
 /** Past this many models on disk, the rest fold under "Show N more". */
 const YOURS_LIMIT = 5;
@@ -53,6 +58,10 @@ export const ModelsSettings: React.FC<ModelsSettingsProps> = ({
   const { facts, lists } = useModelEntries();
   const { filters, setFilters, searching, matches } = useModelFilters();
   const [more, setMore] = useState(false);
+  // Opens where the model in use lives.
+  const [tab, setTab] = useState<ModelsTab>(() =>
+    isCloudModelId(useModelStore.getState().currentModel) ? "online" : "local",
+  );
 
   if (loading) {
     return (
@@ -140,7 +149,9 @@ export const ModelsSettings: React.FC<ModelsSettingsProps> = ({
       {/* The title, and across from it where to change the languages the
           grades are for. */}
       <div className="mb-[16px] flex flex-none items-center justify-between gap-[12px] px-[12px]">
-        <h1 className="text-xl font-semibold">{t("settings.models.title")}</h1>
+        <h1 className="heed-display text-[30px] leading-9">
+          {t("settings.models.title")}
+        </h1>
         {onChangeLanguages && (
           <button
             type="button"
@@ -151,31 +162,47 @@ export const ModelsSettings: React.FC<ModelsSettingsProps> = ({
           </button>
         )}
       </div>
-      <div className="mx-[12px] mb-[16px] flex-none empty:hidden">
-        <RetiredModelsNotice />
+      <div className="mx-[12px] flex-none">
+        <UnderlineTabs<ModelsTab>
+          items={[
+            { value: "local", label: t("settings.models.sections.yours") },
+            { value: "online", label: t("modelSelector.online") },
+          ]}
+          value={tab}
+          onChange={setTab}
+        />
       </div>
-      <ModelTable
-        grading={facts}
-        filters={filters}
-        setFilters={setFilters}
-        // "Yours" always shows at rest; a search hides empty sections.
-        sections={sections.filter(
-          (s) => s.rows.length || (s.key === "yours" && !searching),
-        )}
-        renderRow={(e) => <ModelRow key={e.id} entry={e} />}
-        actionsHead={<Legend tier={facts.tier} />}
-        footer={
-          !searching &&
-          lists.untested.length > 0 && (
-            <Note>
-              {t("settings.models.untestedHidden", {
-                count: lists.untested.length,
-              })}
-            </Note>
-          )
-        }
-        thinEdge
-      />
+      {tab === "online" ? (
+        <OnlineModels />
+      ) : (
+        <>
+          <div className="mx-[12px] mb-[16px] flex-none empty:hidden">
+            <RetiredModelsNotice />
+          </div>
+          <ModelTable
+            grading={facts}
+            filters={filters}
+            setFilters={setFilters}
+            // "Yours" always shows at rest; a search hides empty sections.
+            sections={sections.filter(
+              (s) => s.rows.length || (s.key === "yours" && !searching),
+            )}
+            renderRow={(e) => <ModelRow key={e.id} entry={e} />}
+            actionsHead={<Legend tier={facts.tier} />}
+            footer={
+              !searching &&
+              lists.untested.length > 0 && (
+                <Note>
+                  {t("settings.models.untestedHidden", {
+                    count: lists.untested.length,
+                  })}
+                </Note>
+              )
+            }
+            thinEdge
+          />
+        </>
+      )}
     </div>
   );
 };

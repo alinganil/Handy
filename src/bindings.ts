@@ -13,6 +13,30 @@ async changeBinding(id: string, binding: string) : Promise<Result<BindingRespons
     else return { status: "error", error: e  as any };
 }
 },
+async changeAppAwareStyleSetting(enabled: boolean) : Promise<Result<null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("change_app_aware_style_setting", { enabled }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async changeMeetingCaptureSystemAudioSetting(enabled: boolean) : Promise<Result<null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("change_meeting_capture_system_audio_setting", { enabled }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async changeMeetingNoiseSuppressionSetting(enabled: boolean) : Promise<Result<null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("change_meeting_noise_suppression_setting", { enabled }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
 async resetBinding(id: string) : Promise<Result<BindingResponse, string>> {
     try {
     return { status: "ok", data: await TAURI_INVOKE("reset_binding", { id }) };
@@ -383,6 +407,22 @@ async changeAppendTrailingSpaceSetting(enabled: boolean) : Promise<Result<null, 
     else return { status: "error", error: e  as any };
 }
 },
+async changePasteWhenFocusedSetting(enabled: boolean) : Promise<Result<null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("change_paste_when_focused_setting", { enabled }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async changePasteWaitSecsSetting(secs: number) : Promise<Result<null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("change_paste_wait_secs_setting", { secs }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
 async changeLazyStreamCloseSetting(enabled: boolean) : Promise<Result<null, string>> {
     try {
     return { status: "ok", data: await TAURI_INVOKE("change_lazy_stream_close_setting", { enabled }) };
@@ -486,6 +526,14 @@ async getKeyboardImplementation() : Promise<string> {
 async changeShowTrayIconSetting(enabled: boolean) : Promise<Result<null, string>> {
     try {
     return { status: "ok", data: await TAURI_INVOKE("change_show_tray_icon_setting", { enabled }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async changeTrayShowMeetingTimerSetting(enabled: boolean) : Promise<Result<null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("change_tray_show_meeting_timer_setting", { enabled }) };
 } catch (e) {
     if(e instanceof Error) throw e;
     else return { status: "error", error: e  as any };
@@ -684,6 +732,60 @@ async completeOnboarding() : Promise<Result<null, string>> {
     else return { status: "error", error: e  as any };
 }
 },
+async addSnippet(trigger: string, expansion: string) : Promise<Result<Snippet[], string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("add_snippet", { trigger, expansion }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async updateSnippet(snippet: Snippet) : Promise<Result<Snippet[], string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("update_snippet", { snippet }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async deleteSnippet(id: string) : Promise<Result<Snippet[], string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("delete_snippet", { id }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * Merges snippets from an exported JSON file. Existing triggers win.
+ */
+async importSnippets(json: string) : Promise<Result<SnippetImport, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("import_snippets", { json }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * Writes every snippet to `path` as JSON that `import_snippets` reads back.
+ */
+async exportSnippets(path: string) : Promise<Result<number, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("export_snippets", { path }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async changeWritingStyles(styles: WritingStyles) : Promise<Result<null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("change_writing_styles", { styles }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
 async getAvailableModels() : Promise<Result<ModelInfo[], string>> {
     try {
     return { status: "ok", data: await TAURI_INVOKE("get_available_models") };
@@ -778,6 +880,84 @@ async getTranscriptionModelStatus() : Promise<Result<string | null, string>> {
     else return { status: "error", error: e  as any };
 }
 },
+/**
+ * Every provider, whether it's connected, and its models.
+ */
+async getCloudSttOverview() : Promise<Result<CloudSttOverview, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("get_cloud_stt_overview") };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async hasCloudSttKey(provider: CloudProvider) : Promise<boolean> {
+    return await TAURI_INVOKE("has_cloud_stt_key", { provider });
+},
+/**
+ * Saves the provider's API key in the OS credential store.
+ */
+async setCloudSttKey(provider: CloudProvider, key: string) : Promise<Result<null, CloudSttError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("set_cloud_stt_key", { provider, key }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * Forgets the provider's API key. If dictation was using it, the last local
+ * model takes over.
+ */
+async clearCloudSttKey(provider: CloudProvider) : Promise<Result<null, CloudSttError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("clear_cloud_stt_key", { provider }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * Makes a small authenticated request with the saved key.
+ */
+async testCloudSttProvider(provider: CloudProvider) : Promise<Result<null, CloudSttError>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("test_cloud_stt_provider", { provider }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * The custom endpoint's API root and model name. A selected custom model
+ * follows a rename.
+ */
+async setCloudSttCustomEndpoint(baseUrl: string, model: string) : Promise<Result<null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("set_cloud_stt_custom_endpoint", { baseUrl, model }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * Records that the user agreed to send audio to `provider`. Asked once, the
+ * first time one of its models is chosen.
+ */
+async consentCloudSttProvider(provider: CloudProvider) : Promise<void> {
+    await TAURI_INVOKE("consent_cloud_stt_provider", { provider });
+},
+/**
+ * Keep meetings on this device while dictation uses an online model.
+ */
+async changeMeetingsUseLocalModelSetting(enabled: boolean) : Promise<Result<null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("change_meetings_use_local_model_setting", { enabled }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
 async isModelLoading() : Promise<Result<boolean, string>> {
     try {
     return { status: "ok", data: await TAURI_INVOKE("is_model_loading") };
@@ -793,6 +973,18 @@ async isModelLoading() : Promise<Result<boolean, string>> {
 async rescanLocalModels() : Promise<Result<null, string>> {
     try {
     return { status: "ok", data: await TAURI_INVOKE("rescan_local_models") };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * The model to suggest for the user's spoken languages on this machine, by
+ * id, or `None` when nothing in the catalog fits.
+ */
+async getRecommendedModel() : Promise<Result<string | null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("get_recommended_model") };
 } catch (e) {
     if(e instanceof Error) throw e;
     else return { status: "error", error: e  as any };
@@ -820,6 +1012,24 @@ async getWindowsMicrophonePermissionStatus() : Promise<WindowsMicrophonePermissi
 async openMicrophonePrivacySettings() : Promise<Result<null, string>> {
     try {
     return { status: "ok", data: await TAURI_INVOKE("open_microphone_privacy_settings") };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * Clears Heed's entry for `service` in macOS's privacy database, so the next
+ * request shows the system prompt again.
+ * 
+ * macOS ties a grant to the app's code signature. After an update signed
+ * differently, System Settings can still show Heed as allowed while the new
+ * build isn't trusted, and asking again does nothing until the old entry is
+ * gone. Resetting only touches Heed's own bundle id. Elsewhere this is a
+ * no-op.
+ */
+async resetPrivacyPermission(service: PrivacyService) : Promise<Result<null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("reset_privacy_permission", { service }) };
 } catch (e) {
     if(e instanceof Error) throw e;
     else return { status: "error", error: e  as any };
@@ -947,9 +1157,220 @@ async unloadModelManually() : Promise<Result<null, string>> {
     else return { status: "error", error: e  as any };
 }
 },
+async startMeeting(title: string | null) : Promise<Result<Meeting, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("start_meeting", { title }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async stopMeeting() : Promise<Result<Meeting, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("stop_meeting") };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async getActiveMeeting() : Promise<Meeting | null> {
+    return await TAURI_INVOKE("get_active_meeting");
+},
+async getVexaConfig() : Promise<VexaConfig> {
+    return await TAURI_INVOKE("get_vexa_config");
+},
+async setVexaConfig(url: string, apiKey: string | null) : Promise<Result<null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("set_vexa_config", { url, apiKey }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async sendMeetingBot(link: string, title: string | null) : Promise<Result<Meeting, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("send_meeting_bot", { link, title }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async stopMeetingBot(id: number) : Promise<Result<null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("stop_meeting_bot", { id }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async listMeetings() : Promise<Result<Meeting[], string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("list_meetings") };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async getMeeting(id: number) : Promise<Result<MeetingDetail | null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("get_meeting", { id }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async renameMeeting(id: number, title: string) : Promise<Result<null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("rename_meeting", { id, title }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async deleteMeeting(id: number) : Promise<Result<null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("delete_meeting", { id }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async retryMeeting(id: number) : Promise<void> {
+    await TAURI_INVOKE("retry_meeting", { id });
+},
+async listMeetingTasks() : Promise<Result<MeetingTask[], string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("list_meeting_tasks") };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async addMeetingTask(meetingId: number, text: string) : Promise<Result<MeetingTask, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("add_meeting_task", { meetingId, text }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async setMeetingTaskDone(taskId: number, done: boolean) : Promise<Result<null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("set_meeting_task_done", { taskId, done }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async deleteMeetingTask(taskId: number) : Promise<Result<null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("delete_meeting_task", { taskId }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async learnMeetingWords(meetingId: number, words: string[]) : Promise<Result<null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("learn_meeting_words", { meetingId, words }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async dismissMeetingWords(meetingId: number, words: string[]) : Promise<Result<null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("dismiss_meeting_words", { meetingId, words }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async getMcpStatus() : Promise<McpStatus> {
+    return await TAURI_INVOKE("get_mcp_status");
+},
+async setMcpEnabled(enabled: boolean) : Promise<Result<McpStatus, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("set_mcp_enabled", { enabled }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async setMcpPort(port: number) : Promise<Result<McpStatus, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("set_mcp_port", { port }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async setMcpBindAll(bindAll: boolean) : Promise<Result<McpStatus, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("set_mcp_bind_all", { bindAll }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async regenerateMcpToken() : Promise<Result<McpStatus, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("regenerate_mcp_token") };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
 async getHistoryEntries(cursor: number | null, limit: number | null) : Promise<Result<PaginatedHistory, string>> {
     try {
     return { status: "ok", data: await TAURI_INVOKE("get_history_entries", { cursor, limit }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * Totals for the Home page: words, speed, time saved and streak, over the
+ * last `days` days or all time.
+ */
+async getDictationStats(days: number | null) : Promise<Result<DictationStats, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("get_dictation_stats", { days }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * Words per day over the last `days` days, for the Home page's activity grid.
+ */
+async getDictationActivity(days: number) : Promise<Result<DayActivity[], string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("get_dictation_activity", { days }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * The `limit` apps dictated into most over the last `days` days, or all
+ * time, for the Home page.
+ */
+async getAppUsage(days: number | null, limit: number) : Promise<Result<AppUsage[], string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("get_app_usage", { days, limit }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * The icon of the app with this id as a PNG data URL, or `None` when the
+ * app isn't installed or the platform has no icons to give.
+ */
+async getAppIcon(appId: string) : Promise<Result<string | null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("get_app_icon", { appId }) };
 } catch (e) {
     if(e instanceof Error) throw e;
     else return { status: "error", error: e  as any };
@@ -1051,6 +1472,78 @@ async dismissNotice(source: NoticeSource, code: NoticeCode) : Promise<void> {
  */
 async dismissOverlayNotice() : Promise<void> {
     await TAURI_INVOKE("dismiss_overlay_notice");
+},
+async setTransformsEnabled(enabled: boolean) : Promise<Result<null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("set_transforms_enabled", { enabled }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * Creates a transform (`id` = `None`) or renames and rewords one.
+ */
+async saveTransform(id: string | null, name: string, prompt: string) : Promise<Result<Transform, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("save_transform", { id, name, prompt }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async deleteTransform(id: string) : Promise<Result<null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("delete_transform", { id }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * Sets or clears a transform's shortcut. Returns the shortcut as saved.
+ */
+async setTransformShortcut(id: string, shortcut: string | null) : Promise<Result<string | null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("set_transform_shortcut", { id, shortcut }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * Puts back the built-in transforms and removes the user's own.
+ */
+async resetTransforms() : Promise<Result<null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("reset_transforms") };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async setTransformAutoApply(enabled: boolean, transformId: string | null) : Promise<Result<null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("set_transform_auto_apply", { enabled, transformId }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async getLastTransform() : Promise<TransformChange | null> {
+    return await TAURI_INVOKE("get_last_transform");
+},
+/**
+ * Puts the text from before the last transform on the clipboard. Heed's
+ * window has focus here, so pasting would land in Heed, not the edited app.
+ */
+async copyLastTransformOriginal() : Promise<Result<null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("copy_last_transform_original") };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
 }
 }
 
@@ -1059,6 +1552,8 @@ async dismissOverlayNotice() : Promise<void> {
 
 export const events = __makeEvents__<{
 historyUpdatePayload: HistoryUpdatePayload,
+meetingLevel: MeetingLevel,
+meetingsChanged: MeetingsChanged,
 noticesChanged: NoticesChanged,
 recordingStateEvent: RecordingStateEvent,
 streamPhaseEvent: StreamPhaseEvent,
@@ -1067,6 +1562,8 @@ transcriptionCompleteEvent: TranscriptionCompleteEvent,
 transcriptionJob: TranscriptionJob
 }>({
 historyUpdatePayload: "history-update-payload",
+meetingLevel: "meeting-level",
+meetingsChanged: "meetings-changed",
 noticesChanged: "notices-changed",
 recordingStateEvent: "recording-state-event",
 streamPhaseEvent: "stream-phase-event",
@@ -1126,13 +1623,63 @@ selected_channel?: number | null; clamshell_microphone?: string | null; selected
  * Every language the person dictates in (codes, e.g. ["en", "zh"]),
  * picked during onboarding. Empty until then.
  */
-spoken_languages?: string[]; overlay_position?: OverlayPosition; debug_mode?: boolean; log_level?: LogLevel; custom_words?: string[]; model_unload_timeout?: ModelUnloadTimeout; word_correction_threshold?: number; history_limit?: number; recording_retention_period?: RecordingRetentionPeriod; paste_method?: PasteMethod; clipboard_handling?: ClipboardHandling; auto_submit?: boolean; auto_submit_key?: AutoSubmitKey; post_process_enabled?: boolean; post_process_provider_id?: string; post_process_providers?: PostProcessProvider[]; post_process_api_keys?: SecretMap; post_process_models?: Partial<{ [key in string]: string }>; post_process_prompts?: LLMPrompt[]; post_process_selected_prompt_id?: string | null; mute_while_recording?: boolean; append_trailing_space?: boolean; app_language?: string; theme?: Theme; experimental_enabled?: boolean; lazy_stream_close?: boolean; 
+spoken_languages?: string[]; overlay_position?: OverlayPosition; debug_mode?: boolean; log_level?: LogLevel; custom_words?: string[]; 
+/**
+ * Cleanup writes for the app being dictated into (email, chat, code).
+ */
+app_aware_style?: boolean; 
+/**
+ * Spoken triggers and the text they insert.
+ */
+snippets?: Snippet[]; 
+/**
+ * Tone per kind of app; applies with `app_aware_style`.
+ */
+writing_styles?: WritingStyles; 
+/**
+ * The Vexa server that sends meeting bots: hosted, or self-hosted.
+ */
+vexa_url?: string; vexa_api_key?: SecretString; 
+/**
+ * Mix what the computer plays (the other people on a call) into meeting
+ * recordings. macOS only.
+ */
+meeting_capture_system_audio?: boolean; 
+/**
+ * Run RNNoise on the meeting microphone.
+ */
+meeting_noise_suppression?: boolean; 
+/**
+ * Serve meetings, transcripts and tasks to AI agents over MCP.
+ */
+mcp_enabled?: boolean; mcp_port?: number; 
+/**
+ * Listen on every interface instead of loopback only.
+ */
+mcp_bind_all?: boolean; 
+/**
+ * Bearer token MCP clients must send; generated on first enable.
+ */
+mcp_token?: SecretString; model_unload_timeout?: ModelUnloadTimeout; word_correction_threshold?: number; history_limit?: number; recording_retention_period?: RecordingRetentionPeriod; paste_method?: PasteMethod; clipboard_handling?: ClipboardHandling; auto_submit?: boolean; auto_submit_key?: AutoSubmitKey; post_process_enabled?: boolean; post_process_provider_id?: string; post_process_providers?: PostProcessProvider[]; post_process_api_keys?: SecretMap; post_process_models?: Partial<{ [key in string]: string }>; post_process_prompts?: LLMPrompt[]; post_process_selected_prompt_id?: string | null; mute_while_recording?: boolean; append_trailing_space?: boolean; 
+/**
+ * When nothing that takes text has focus, wait for a text field instead
+ * of pasting into nothing (macOS).
+ */
+paste_when_focused?: boolean; 
+/**
+ * How long a dictation waits for a text field before it is copied.
+ */
+paste_wait_secs?: number; app_language?: string; theme?: Theme; experimental_enabled?: boolean; lazy_stream_close?: boolean; 
 /**
  * Experimental, macOS only: move a Bluetooth headset (AirPods) to this
  * Mac while recording, so its microphone does not return silence while
  * another Apple device is playing through it.
  */
-airpods_mode?: boolean; keyboard_implementation?: KeyboardImplementation; show_tray_icon?: boolean; paste_delay_ms?: number; paste_delay_after_ms?: number; 
+airpods_mode?: boolean; keyboard_implementation?: KeyboardImplementation; show_tray_icon?: boolean; 
+/**
+ * macOS: show the running meeting time beside the tray icon.
+ */
+tray_show_meeting_timer?: boolean; paste_delay_ms?: number; paste_delay_after_ms?: number; 
 /**
  * Debug-gated ("beta") receipt-sequenced paste: restore the clipboard only
  * after the target app actually reads the transcript, instead of after a
@@ -1170,7 +1717,41 @@ language_detection_window_secs?: number;
  * not gated on this — that follows model capability. Migrated from the old
  * `overlay_position` (position `none` → style `None`).
  */
-overlay_style?: OverlayStyle }
+overlay_style?: OverlayStyle; 
+/**
+ * Transcribe meetings on this device even while dictation uses an
+ * online model.
+ */
+meetings_use_local_model?: boolean; 
+/**
+ * The local model chosen last: what meetings use while an online model
+ * is selected.
+ */
+last_local_model?: string; 
+/**
+ * Online providers the user agreed to send audio to, by slug.
+ */
+cloud_stt_consented?: string[]; 
+/**
+ * A custom OpenAI-compatible transcription endpoint (API root).
+ */
+cloud_stt_custom_base_url?: string; cloud_stt_custom_model?: string; 
+/**
+ * Opt-in: rewrite selected text by voice or with saved transforms.
+ */
+transforms_enabled?: boolean; transforms?: Transform[]; 
+/**
+ * Run `transform_auto_apply_id` on every dictation, after cleanup.
+ */
+transform_auto_apply?: boolean; transform_auto_apply_id?: string | null }
+/**
+ * Words dictated into one app, for the Home page's "Where you dictate" panel.
+ */
+export type AppUsage = { app_id: string; 
+/**
+ * The name last seen for the app.
+ */
+app_name: string; words: number }
 export type AudioDevice = { index: string; name: string; is_default: boolean }
 export type AutoSubmitKey = "enter" | "ctrl_enter" | "cmd_enter"
 export type AutoUnavailableReason = 
@@ -1206,7 +1787,119 @@ export type ChineseScript =
  */
 "traditional_hk"
 export type ClipboardHandling = "dont_modify" | "copy_to_clipboard"
+export type CloudModelInfo = { 
+/**
+ * `cloud:<provider>:<model>`, as stored in `selected_model`.
+ */
+id: string; provider: CloudProvider; model: string; name: string }
+export type CloudProvider = "openai" | "groq" | "deepgram" | "elevenlabs" | 
+/**
+ * Any server that speaks OpenAI's `/audio/transcriptions`.
+ */
+"custom"
+export type CloudProviderInfo = { provider: CloudProvider; 
+/**
+ * Has what it needs to transcribe.
+ */
+connected: boolean; has_key: boolean; key_required: boolean; 
+/**
+ * The user agreed to send audio to it.
+ */
+consented: boolean; 
+/**
+ * Custom words reach the model.
+ */
+supports_vocabulary: boolean; models: CloudModelInfo[] }
+export type CloudSttError = 
+/**
+ * No API key is saved for the provider.
+ */
+{ kind: "missing_key" } | 
+/**
+ * The provider rejected the key (401).
+ */
+{ kind: "invalid_key" } | 
+/**
+ * The key works but may not use this (403).
+ */
+{ kind: "forbidden"; detail: string } | 
+/**
+ * The audio was over the provider's upload limit (413).
+ */
+{ kind: "too_large" } | 
+/**
+ * Too many requests, or the account's quota is used up (429).
+ */
+{ kind: "rate_limited" } | { kind: "timeout" } | 
+/**
+ * The provider couldn't be reached.
+ */
+{ kind: "network"; detail: string } | { kind: "server"; status: number; detail: string } | 
+/**
+ * Any other refusal, such as a bad model name.
+ */
+{ kind: "rejected"; status: number; detail: string } | 
+/**
+ * The provider answered with something that isn't a transcript.
+ */
+{ kind: "bad_response"; detail: string } | 
+/**
+ * A custom endpoint without a usable URL or model.
+ */
+{ kind: "not_configured"; detail: string } | 
+/**
+ * The audio couldn't be encoded.
+ */
+{ kind: "audio"; detail: string } | 
+/**
+ * The OS credential store failed.
+ */
+{ kind: "key_store"; detail: string } | 
+/**
+ * The user cancelled.
+ */
+{ kind: "cancelled" } | 
+/**
+ * The user hasn't confirmed sending audio to this provider.
+ */
+{ kind: "consent_required" }
+export type CloudSttOverview = { providers: CloudProviderInfo[]; key_storage: KeyStorage }
 export type CustomSounds = { start: boolean; stop: boolean }
+/**
+ * Words dictated on one local day, for the Home page's activity grid.
+ */
+export type DayActivity = { 
+/**
+ * Local date as `YYYY-MM-DD`.
+ */
+day: string; words: number }
+/**
+ * Running totals of dictation, kept apart from History so they survive its
+ * retention limit. Counts only; no text.
+ */
+export type DictationStats = { total_words: number; words_today: number; 
+/**
+ * Words per minute of speech, once there's enough to measure.
+ */
+words_per_minute: number | null; 
+/**
+ * Typing the same words at 40 wpm, minus the time spent speaking them.
+ */
+minutes_saved: number; 
+/**
+ * Days in a row with at least one dictation, up to today or yesterday.
+ */
+streak_days: number; 
+/**
+ * Dictations counted in these totals.
+ */
+dictations: number; 
+/**
+ * Oldest day with a dictation, as `YYYY-MM-DD`.
+ */
+first_day: string | null }
+export type DiffKind = "same" | "removed" | "added"
+export type DiffSegment = { kind: DiffKind; text: string }
 export type GpuDeviceOption = { id: string; name: string; total_vram_mb: number }
 export type HistoryEntry = { id: number; file_name: string; timestamp: number; saved: boolean; title: string; transcription_text: string; post_processed_text: string | null; post_process_prompt: string | null; post_process_requested: boolean; 
 /**
@@ -1221,7 +1914,15 @@ language: string | null;
 /**
  * How that language was chosen; `None` before it was recorded.
  */
-language_source: LanguageSource | null }
+language_source: LanguageSource | null; 
+/**
+ * The app dictated into: its bundle id on macOS, executable on Windows.
+ */
+app_id: string | null; 
+/**
+ * That app's display name when the entry was saved.
+ */
+app_name: string | null }
 export type HistoryUpdatePayload = { action: "added"; entry: HistoryEntry } | { action: "updated"; entry: HistoryEntry } | { action: "deleted"; id: number } | { action: "toggled"; id: number }
 /**
  * Result of changing keyboard implementation
@@ -1231,6 +1932,19 @@ export type ImplementationChangeResult = { success: boolean;
  * List of binding IDs that were reset to defaults due to incompatibility
  */
 reset_bindings: string[] }
+/**
+ * Where API keys are kept on this machine.
+ */
+export type KeyStorage = 
+/**
+ * The OS credential store.
+ */
+"keychain" | 
+/**
+ * A file in the app's data folder, because no credential store is
+ * running (some Linux desktops).
+ */
+"app_data"
 export type KeyboardDiagnosticReport = { secure_input_enabled: boolean; culprit_pid: number | null; culprit_name: string | null; 
 /**
  * Counts only — key identity is deliberately never captured.
@@ -1302,6 +2016,56 @@ export type LanguageStatus =
  */
 { kind: "auto_unavailable"; language: string; reason: AutoUnavailableReason }
 export type LogLevel = "trace" | "debug" | "info" | "warn" | "error"
+export type McpStatus = { enabled: boolean; running: boolean; 
+/**
+ * The local address clients connect to.
+ */
+url: string; token: string; port: number; bind_all: boolean; 
+/**
+ * Why the server isn't running, e.g. the port is taken.
+ */
+error: string | null }
+export type Meeting = { id: number; title: string; 
+/**
+ * Unix seconds.
+ */
+started_at: number; duration_secs: number; status: MeetingStatus; 
+/**
+ * Why notes are missing: `no_provider`, or the provider's error.
+ */
+notes_error: string | null; history_entry_id: number | null; summary: string | null; key_points: string[]; decisions: string[]; 
+/**
+ * Words the notes suggested adding to Custom Words.
+ */
+vocabulary: string[]; open_tasks: number; source: MeetingSource; 
+/**
+ * The call app of a bot meeting: `google_meet`, `teams` or `zoom`.
+ */
+platform: string | null }
+export type MeetingDetail = { meeting: Meeting; tasks: MeetingTask[]; transcript: string | null }
+/**
+ * Meeting loudness while it records, from 0 to 1.
+ */
+export type MeetingLevel = { level: number }
+export type MeetingSource = 
+/**
+ * Recorded from this computer's microphone.
+ */
+"microphone" | 
+/**
+ * A Vexa bot joined the call.
+ */
+"bot"
+export type MeetingStatus = 
+/**
+ * A bot is on its way in, or waiting in the lobby.
+ */
+"joining" | "recording" | "transcribing" | "summarizing" | "ready" | "failed"
+export type MeetingTask = { id: number; meeting_id: number; text: string; owner: string | null; done: boolean }
+/**
+ * Something about a meeting or its tasks changed; the UI reloads.
+ */
+export type MeetingsChanged = { meeting_id: number | null }
 export type ModelInfo = { id: string; name: string; description: string; filename: string; source: ModelSource; size_mb: number; is_downloaded: boolean; is_downloading: boolean; partial_size: number; accuracy_score: number; speed_score: number; supports_translation: boolean; is_recommended: boolean; supported_languages: string[]; supports_language_selection: boolean; is_custom: boolean; supports_streaming: boolean; supports_language_detection: boolean }
 export type ModelLoadStatus = { is_loaded: boolean; current_model: string | null }
 /**
@@ -1337,7 +2101,43 @@ detail: string | null }
 /**
  * The frontend maps each code to its text in `src/lib/notices.ts`.
  */
-export type NoticeCode = "TranscriptionFailed" | "PasteFailed" | "PasteBlockedElevated" | "NoMicrophone" | "MicrophoneSilent" | "MicPermissionDenied" | "RecordingFailed" | "ModelLoadFailed" | "NoModelSelected" | "PostProcessFailed" | "FileTranscriptionFailed" | "FilePostProcessFailed"
+export type NoticeCode = "TranscriptionFailed" | "PasteFailed" | "PasteBlockedElevated" | "NoMicrophone" | "MicrophoneSilent" | "MicPermissionDenied" | "RecordingFailed" | "ModelLoadFailed" | "NoModelSelected" | "PostProcessFailed" | "FileTranscriptionFailed" | "FilePostProcessFailed" | 
+/**
+ * A meeting records the microphone alone: system audio couldn't start.
+ */
+"SystemAudioUnavailable" | 
+/**
+ * An online model is selected but its provider has no key.
+ */
+"CloudKeyMissing" | 
+/**
+ * The online provider rejected the API key.
+ */
+"CloudKeyInvalid" | 
+/**
+ * The online provider is limiting requests or out of credit.
+ */
+"CloudRateLimited" | 
+/**
+ * The online provider couldn't be reached.
+ */
+"CloudUnreachable" | 
+/**
+ * A transform ran with no AI provider and model set up.
+ */
+"TransformNoProvider" | 
+/**
+ * A transform had no selected text and no spoken instruction.
+ */
+"TransformNothingToEdit" | 
+/**
+ * The AI provider returned no usable rewrite.
+ */
+"TransformFailed" | 
+/**
+ * No text field took focus in time, so the dictation was copied instead.
+ */
+"PasteWaitExpired"
 export type NoticeLevel = 
 /**
  * Nothing came out, or Handy can't do its job.
@@ -1349,10 +2149,11 @@ export type NoticeLevel =
 "warning"
 /**
  * Each source has one slot in the store. Only dictation notices use the
- * overlay: a file job finishes while the user is doing something else, and
- * `Model` is a switch the user made in Settings or the tray.
+ * overlay: a file job finishes while the user is doing something else,
+ * `Model` is a switch the user made in Settings or the tray, and `Meeting`
+ * is a recording the user started from the Meetings page.
  */
-export type NoticeSource = "dictation" | "file" | "model"
+export type NoticeSource = "dictation" | "file" | "model" | "meeting"
 export type NoticesChanged = { 
 /**
  * Every active notice, newest first.
@@ -1388,6 +2189,10 @@ export type PostProcessApiFormat =
 "anthropic"
 export type PostProcessProvider = { id: string; label: string; base_url: string; allow_base_url_edit?: boolean; models_endpoint?: string | null; supports_structured_output?: boolean; api_format?: PostProcessApiFormat }
 /**
+ * A macOS privacy permission Heed can ask for again.
+ */
+export type PrivacyService = "Accessibility" | "Microphone"
+/**
  * Recording phase events for windows that follow along (onboarding's Try it).
  */
 export type RecordingPhase = 
@@ -1415,6 +2220,10 @@ export type RecordingStateEvent = { phase: RecordingPhase }
  */
 export type RetiredModel = { id: string; name: string; size_mb: number; replacement_repo: string }
 export type SecretMap = Partial<{ [key in string]: string }>
+/**
+ * A secret that never shows in logs.
+ */
+export type SecretString = string
 export type SecureInputStatus = { 
 /**
  * Secure input is currently enabled (live check)
@@ -1466,6 +2275,20 @@ export type ShortcutActivation =
  */
 "hold_or_toggle"
 export type ShortcutBinding = { id: string; name: string; description: string; default_binding: string; current_binding: string }
+export type Snippet = { id: string; 
+/**
+ * What the user says, e.g. "my LinkedIn".
+ */
+trigger: string; 
+/**
+ * What Heed types. May span lines.
+ */
+expansion: string }
+export type SnippetImport = { added: number; 
+/**
+ * Entries left out as invalid or already present.
+ */
+skipped: number; snippets: Snippet[] }
 export type SoundTheme = "marimba" | "pop" | "custom"
 /**
  * Phase of the streaming overlay card, emitted to drive its UI state.
@@ -1499,6 +2322,23 @@ export type StreamTextEvent = { committed: string; tentative: string }
  * Semantic kind of "working" phase, used to localize the spinner label.
  */
 export type StreamWorkKind = "transcribing" | "polishing"
+export type StylePreset = 
+/**
+ * Full punctuation and capitals.
+ */
+"formal" | 
+/**
+ * Capitals, light punctuation.
+ */
+"casual" | 
+/**
+ * Lowercase, minimal punctuation.
+ */
+"very_casual" | 
+/**
+ * The user's own instructions.
+ */
+"custom"
 /**
  * UI appearance mode. `System` follows the OS `prefers-color-scheme`; `Light`
  * and `Dark` force one of the two palettes Handy already ships.
@@ -1546,9 +2386,40 @@ export type TranscriptionOutcome =
  * Transcribing or pasting failed.
  */
 "failed"
+/**
+ * A saved prompt that rewrites the selection.
+ */
+export type Transform = { id: string; name: string; prompt: string; 
+/**
+ * The key combination that runs it, e.g. "option+1".
+ */
+shortcut?: string | null }
+/**
+ * What the last transform changed, for the diff view.
+ */
+export type TransformChange = { 
+/**
+ * The saved transform's name; `None` for a spoken edit.
+ */
+name: string | null; 
+/**
+ * What the user said, for a spoken edit.
+ */
+instruction: string | null; before: string; after: string; segments: DiffSegment[] }
 export type TypingTool = "auto" | "wtype" | "kwtype" | "dotool" | "ydotool" | "xdotool"
 export type VadBackend = "silero" | "earshot"
+/**
+ * The meeting bot's server, without the key.
+ */
+export type VexaConfig = { url: string; has_key: boolean }
 export type WindowsMicrophonePermissionStatus = { supported: boolean; overall_access: PermissionAccess; device_access: PermissionAccess; app_access: PermissionAccess; desktop_app_access: PermissionAccess }
+export type WritingStyle = { preset: StylePreset; 
+/**
+ * Instructions for `Custom`. Kept when another preset is picked, so
+ * switching back doesn't lose them.
+ */
+custom?: string }
+export type WritingStyles = { personal: WritingStyle; work: WritingStyle; email: WritingStyle; other: WritingStyle }
 
 /** tauri-specta globals **/
 

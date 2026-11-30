@@ -3,6 +3,7 @@
     "settings": "सेटिङहरू...",
     "checkUpdates": "अपडेटहरू जाँच गर्नुहोस्...",
     "copyLastTranscript": "पछिल्लो ट्रान्सक्रिप्ट कपी गर्नुहोस्",
+    "pasteLastTranscript": "पछिल्लो ट्रान्सक्रिप्ट पेस्ट गर्नुहोस्",
     "unloadModel": "मोडेल अनलोड गर्नुहोस्",
     "model": "मोडेल",
     "quit": "बाहिर निस्कनुहोस्",
@@ -14,18 +15,35 @@
   },
   "sidebar": {
     "general": "सामान्य",
+    "meetings": "Meetings",
+    "tasks": "Tasks",
     "models": "मोडेलहरू",
     "advanced": "उन्नत",
     "postProcessing": "पोस्ट प्रोसेस",
     "history": "हिस्ट्री",
     "debug": "डिबग",
-    "about": "बारेमा"
+    "about": "बारेमा",
+    "settingsGroup": "Settings",
+    "home": "Home",
+    "dictionary": "Dictionary",
+    "search": "Search",
+    "setup": {
+      "title": "Heed सेट अप गर्नुहोस्",
+      "progress": "{{total}} मध्ये {{done}} पूरा",
+      "dictate": "एक पटक डिक्टेट गर्नुहोस्",
+      "dictionary": "एउटा शब्द थप्नुहोस्",
+      "meeting": "बैठक रेकर्ड गर्नुहोस्",
+      "cleanup": "AI सफाइ सेट अप गर्नुहोस्"
+    },
+    "snippets": "स्निपेटहरू",
+    "style": "शैली",
+    "transforms": "रूपान्तरण"
   },
   "onboarding": {
     "customModelDescription": "आधिकारिक रूपमा समर्थित छैन",
     "migration": {
       "title": "तपाईंका मोडेलहरू अपडेट गर्नुपर्छ",
-      "description": "Handy ले अब नयाँ प्रकारको मोडेल प्रयोग गर्छ। ट्रान्सक्राइब गर्न जारी राख्न नयाँ संस्करण डाउनलोड गर्नुहोस्। पुराना संस्करणहरू हटाइनेछन्।",
+      "description": "Heed ले अब नयाँ प्रकारको मोडेल प्रयोग गर्छ। ट्रान्सक्राइब गर्न जारी राख्न नयाँ संस्करण डाउनलोड गर्नुहोस्। पुराना संस्करणहरू हटाइनेछन्।",
       "replaces": "{{name}} को सट्टा",
       "oldFormat": "पुरानो ढाँचा",
       "failed": "डाउनलोड असफल भयो",
@@ -62,11 +80,11 @@
     "permissions": {
       "microphone": {
         "name": "माइक्रोफोन",
-        "why": "ताकि Handy ले तपाईंलाई सुन्न सकोस्। अडियो यही कम्प्युटरमा टेक्स्टमा बदलिन्छ र कहिल्यै अपलोड गरिँदैन।"
+        "why": "ताकि Heed ले तपाईंलाई सुन्न सकोस्। अडियो यही कम्प्युटरमा टेक्स्टमा बदलिन्छ र कहिल्यै अपलोड गरिँदैन।"
       },
       "accessibility": {
         "name": "एक्सेसिबिलिटी",
-        "why": "ताकि तपाईंको सर्टकट हरेक एपमा चलोस्, र Handy ले कर्सर भएको ठाउँमा टेक्स्ट टाइप गर्न सकोस्।"
+        "why": "ताकि तपाईंको सर्टकट हरेक एपमा चलोस्, र Heed ले कर्सर भएको ठाउँमा टेक्स्ट टाइप गर्न सकोस्।"
       },
       "errors": {
         "checkFailed": "अनुमतिहरू जाँच गर्न सकिएन। कृपया फेरि प्रयास गर्नुहोस्।",
@@ -80,12 +98,12 @@
       "openSettings": "सेटिङहरू खोल्नुहोस्",
       "allowed": "अनुमति दिइयो",
       "waiting": "प्रतीक्षामा",
-      "turnOnMac": "System Settings मा Handy अन गर्नुहोस्, अनि यहाँ फर्कनुहोस्।",
+      "turnOnMac": "System Settings मा Heed अन गर्नुहोस्, अनि यहाँ फर्कनुहोस्।",
       "turnOnWindows": "Windows Settings मा माइक्रोफोन पहुँच अन गर्नुहोस्, अनि यहाँ फर्कनुहोस्।",
       "hintBoth": "जारी राख्न दुवैलाई अनुमति दिनुहोस्",
       "hintMicrophone": "जारी राख्न माइक्रोफोनलाई अनुमति दिनुहोस्",
       "welcomeBack": "फेरि स्वागत छ। जहाँ छोड्नुभएको थियो, त्यहीँबाट सुरु गरौँ।",
-      "relaunch": "यसपछि सर्टकटले काम गरेन? <relaunch>Handy फेरि सुरु गर्नुहोस्</relaunch> र तपाईं ठ्याक्कै यहीँ फर्कनुहुनेछ।"
+      "relaunch": "यसपछि सर्टकटले काम गरेन? <relaunch>Heed फेरि सुरु गर्नुहोस्</relaunch> र तपाईं ठ्याक्कै यहीँ फर्कनुहुनेछ।"
     },
     "shell": {
       "back": "पछाडि",
@@ -96,11 +114,11 @@
       "title": "टाइप गर्नुको सट्टा बोल्नुहोस्, जुनसुकै एपमा",
       "subtitle": "तपाईंले बोल्ने भाषाहरू छान्नुहोस्",
       "languagesLabel": "भाषाहरू",
-      "noMatch": "“{{query}}” सँग मिल्ने कुनै भाषा छैन। Handy का मोडेलहरूले करिब १०० भाषा समेट्छन्; थप भाषाहरू सेटिङमा छन्।",
+      "noMatch": "“{{query}}” सँग मिल्ने कुनै भाषा छैन। Heed का मोडेलहरूले करिब १०० भाषा समेट्छन्; थप भाषाहरू सेटिङमा छन्।",
       "appLanguage": "एपको भाषा",
       "menusIn": "मेनुहरू <b>{{language}}</b> मा",
       "chinese": {
-        "question": "तपाईं {{languages}} बोल्नुहुन्छ। Handy ले कुन अक्षर लेखोस्?",
+        "question": "तपाईं {{languages}} बोल्नुहुन्छ। Heed ले कुन अक्षर लेखोस्?",
         "label": "चिनियाँ अक्षर",
         "zh-Hans": "सरलीकृत",
         "zh-Hant": "ताइवान",
@@ -170,7 +188,7 @@
     },
     "try": {
       "title": "एकपटक प्रयास गरेर हेरौँ!",
-      "subtitle": "Handy कुनामा छ, तपाईंलाई बाटो देखाउन",
+      "subtitle": "Heed कुनामा छ, तपाईंलाई बाटो देखाउन",
       "noteLabel": "नोट",
       "placeholder": "नयाँ नोट",
       "hold": "<keys/> थिचिराखेर बोल्नुहोस्।",
@@ -198,14 +216,14 @@
     },
     "done": {
       "title": "सबै तयार छ",
-      "subMac": "Handy अब तपाईंको मेनु बारमा छ। जुनसुकै एपमा बोल्न <keys/> थिचिराख्नुहोस् वा थिच्नुहोस्।",
-      "subTray": "Handy अब तपाईंको सिस्टम ट्रेमा छ। जुनसुकै एपमा बोल्न <keys/> थिचिराख्नुहोस् वा थिच्नुहोस्।",
+      "subMac": "Heed अब तपाईंको मेनु बारमा छ। जुनसुकै एपमा बोल्न <keys/> थिचिराख्नुहोस् वा थिच्नुहोस्।",
+      "subTray": "Heed अब तपाईंको सिस्टम ट्रेमा छ। जुनसुकै एपमा बोल्न <keys/> थिचिराख्नुहोस् वा थिच्नुहोस्।",
       "hint": "यी कुरा पछि सेटिङमा परिवर्तन गर्न सकिन्छ",
       "highFiveLabel": "हाई फाइभ",
-      "atLogin": "लग इन गर्दा Handy सुरु गर्नुहोस्",
+      "atLogin": "लग इन गर्दा Heed सुरु गर्नुहोस्",
       "finish": "सम्पन्न",
       "panel": {
-        "name": "Handy",
+        "name": "Heed",
         "ready": "तयार",
         "languages": "भाषाहरू",
         "model": "स्पिच मोडेल",
@@ -217,6 +235,24 @@
     "linux": {
       "tryIt": "काम गरेन? <guide>Linux सेटअप गाइड</guide>",
       "done": "अन्य एपहरूमा काम गरेन? <guide>Linux सेटअप गाइड</guide>"
+    },
+    "intro": {
+      "title": "<em>Heed</em> सेट गरौं",
+      "subtitle": "केही मिनेटमै, तपाईं कुनै पनि एपमा टाइप गर्नुको सट्टा बोल्न सक्नुहुन्छ। तपाईंको आवाज यही कम्प्युटरमा रहन्छ।",
+      "start": "सेट गर्नुहोस्"
+    },
+    "goals": {
+      "title": "What will you use Heed for?",
+      "subtitle": "Pick any. Heed writes the way each one needs.",
+      "hint": "You can skip this.",
+      "skip": "Skip",
+      "options": {
+        "email": "Writing email",
+        "chat": "Messages and chat",
+        "notes": "Notes and documents",
+        "code": "Code and terminals",
+        "meetings": "Meeting notes"
+      }
     }
   },
   "modelTable": {
@@ -321,7 +357,26 @@
     "modelUnloaded": "मोडेल अनलोड गरियो",
     "noModelDownloadRequired": "मोडेल छैन - डाउनलोड आवश्यक",
     "downloadSpeed": "{{speed}} MB/s",
-    "lockedWhileTranscribing": "हिस्ट्रीमा ट्रान्सक्रिप्सन सकिएपछि तपाईं मोडेल परिवर्तन गर्न सक्नुहुन्छ।"
+    "lockedWhileTranscribing": "हिस्ट्रीमा ट्रान्सक्रिप्सन सकिएपछि तपाईं मोडेल परिवर्तन गर्न सक्नुहुन्छ।",
+    "title": "वाणी मोडेल",
+    "downloaded": "डाउनलोड गरिएका",
+    "available": "उपलब्ध",
+    "inUse": "प्रयोगमा",
+    "use": "प्रयोग गर्नुहोस्",
+    "noneDownloaded": "अहिलेसम्म कुनै मोडेल डाउनलोड गरिएको छैन",
+    "manage": "मोडेलहरू व्यवस्थापन गर्नुहोस्",
+    "downloadModel": "{{name}} डाउनलोड गर्नुहोस्",
+    "chooseModel": "मोडेल छान्नुहोस्",
+    "languageCount": "भाषाहरू: {{n}}",
+    "hint": {
+      "fast": "छिटो",
+      "balanced": "सन्तुलित",
+      "slower": "ढिलो",
+      "veryAccurate": "धेरै सटीक",
+      "accurate": "सटीक",
+      "lessAccurate": "कम सटीक"
+    },
+    "online": "अनलाइन"
   },
   "settings": {
     "modelSettings": {
@@ -330,7 +385,7 @@
     "general": {
       "title": "सामान्य",
       "shortcut": {
-        "title": "Handy सर्टकटहरू",
+        "title": "Heed सर्टकटहरू",
         "description": "स्पिच-टु-टेक्स्ट रेकर्डिङ सुरु गर्न किबोर्ड सर्टकटहरू सेट अप गर्नुहोस्",
         "loading": "सर्टकटहरू लोड गरिँदैछन्...",
         "none": "कुनै सर्टकट सेट गरिएको छैन",
@@ -348,6 +403,10 @@
           "transcribe_with_post_process": {
             "name": "पोस्ट-प्रोसेसिङ हटकी",
             "description": "वैकल्पिक: तपाईंको ट्रान्सक्रिप्सनमा सधैँ AI पोस्ट-प्रोसेसिङ लागू गर्ने छुट्टै हटकी।"
+          },
+          "paste_last_transcript": {
+            "name": "पछिल्लो ट्रान्सक्रिप्ट पेस्ट गर्नुहोस्",
+            "description": "तपाईंको पछिल्लो ट्रान्सक्रिप्ट सक्रिय एपमा पेस्ट गर्छ।"
           }
         },
         "errors": {
@@ -372,7 +431,7 @@
       },
       "preferredLanguages": {
         "title": "मनपर्ने भाषाहरू",
-        "description": "तपाईंले बोल्ने भाषाहरू। Handy ले यिनको आधारमा मोडेल सिफारिस गर्छ।",
+        "description": "तपाईंले बोल्ने भाषाहरू। Heed ले यिनको आधारमा मोडेल सिफारिस गर्छ।",
         "noMatch": "“{{query}}” सँग मिल्ने कुनै भाषा छैन",
         "weak": "कुनै मोडेलले अहिलेसम्म {{languages}} राम्ररी चिन्दैन।"
       },
@@ -389,6 +448,10 @@
           "push_to_talk": "सर्टकट थिचिराखेसम्म रेकर्ड गर्छ",
           "toggle": "रेकर्डिङ सुरु गर्न सर्टकट ट्याप गर्नुहोस्, रोक्न फेरि ट्याप गर्नुहोस्"
         }
+      },
+      "meetingTimer": {
+        "label": "मेनु बारमा बैठक टाइमर",
+        "description": "बैठक कति समयदेखि रेकर्ड भइरहेको छ, मेनु बार आइकनको छेउमा देखाउँछ।"
       }
     },
     "models": {
@@ -399,17 +462,17 @@
         "fits": "तपाईंका भाषाहरूका लागि",
         "untested": "परीक्षण नगरिएको"
       },
-      "untestedNote": "Handy मा परीक्षण गरिएको छैन। यिनी ढिलो हुन सक्छन् वा बढी गल्ती गर्न सक्छन्।",
+      "untestedNote": "Heed मा परीक्षण गरिएको छैन। यिनी ढिलो हुन सक्छन् वा बढी गल्ती गर्न सक्छन्।",
       "untestedHidden_one": "थप {{count}} मोडेल डिक्टेसनका लागि ट्युन गरिएको छैन। भेट्न खोज्नुहोस्।",
       "untestedHidden_other": "थप {{count}} मोडेलहरू डिक्टेसनका लागि ट्युन गरिएका छैनन्। भेट्न खोज्नुहोस्।",
-      "emptyYours": "अहिलेसम्म कुनै मोडेल छैन। तल एउटा छान्नुहोस्: त्यो डाउनलोड हुन्छ, अनि Handy ले प्रयोग गर्छ।",
+      "emptyYours": "अहिलेसम्म कुनै मोडेल छैन। तल एउटा छान्नुहोस्: त्यो डाउनलोड हुन्छ, अनि Heed ले प्रयोग गर्छ।",
       "showMore": "थप {{count}} देखाउनुहोस्",
       "showFewer": "कम देखाउनुहोस्",
       "download": "डाउनलोड गरी प्रयोग गर्नुहोस्",
       "downloadingThenUse": "{{total}} को {{percent}}%, त्यसपछि बदलिन्छ",
       "loading": "लोड गरिँदैछ…",
       "deleteAsk": "{{name}} मेटाउने? {{size}} खाली हुन्छ।",
-      "deleteAskActive": "{{name}} मेटाउने? अर्को मोडेल नछान्दासम्म Handy ले ट्रान्सक्राइब गर्न सक्दैन।",
+      "deleteAskActive": "{{name}} मेटाउने? अर्को मोडेल नछान्दासम्म Heed ले ट्रान्सक्राइब गर्न सक्दैन।",
       "cancel": "रद्द गर्नुहोस्",
       "deleteModel": "{{name}} मेटाउनुहोस्",
       "cancelDownload": "{{name}} को डाउनलोड रोक्नुहोस्",
@@ -423,14 +486,54 @@
         "marks": "? अहिलेसम्म नापिएको छैन। — ले त्यो भाषा सुन्दैन।"
       },
       "retiredNotice": {
-        "title": "पुराना मोडेलहरूले अब Handy सँग काम गर्दैनन्",
+        "title": "पुराना मोडेलहरूले अब Heed सँग काम गर्दैनन्",
         "description": "तिनीहरूले तपाईंको कम्प्युटरमा {{size}} ठाउँ ओगटेका छन्।",
         "delete": "मोडेलहरू मेटाउनुहोस्",
         "deleteFailed": "केही पुराना मोडेलहरू मेटाउन सकिएन। विवरणका लागि लग हेर्नुहोस्।"
       },
       "rescan": {
         "label": "फेरि स्क्यान गर्नुहोस्",
-        "tooltip": "Handy बाहिरबाट मोडेल फोल्डर वा Hugging Face क्यासमा थपिएका मोडेलहरू फेरि स्क्यान गर्नुहोस्"
+        "tooltip": "Heed बाहिरबाट मोडेल फोल्डर वा Hugging Face क्यासमा थपिएका मोडेलहरू फेरि स्क्यान गर्नुहोस्"
+      },
+      "online": {
+        "description": "आफ्नै API कुञ्जीसँग कुनै प्रदायकको स्पिच मोडेल प्रयोग गर्नुहोस्। अडियो तपाईंले छानेको प्रदायकमा अपलोड हुन्छ; स्थानीय मोडेलहरू कहिल्यै यो कम्प्युटर छोड्दैनन्।",
+        "connected": "जोडिएको",
+        "notConnected": "जोडिएको छैन",
+        "keyPlaceholder": "API कुञ्जी टाँस्नुहोस्",
+        "keySaved": "कुञ्जी सुरक्षित गरियो",
+        "save": "सुरक्षित गर्नुहोस्",
+        "replace": "बदल्नुहोस्",
+        "remove": "हटाउनुहोस्",
+        "test": "परीक्षण",
+        "testing": "परीक्षण हुँदैछ…",
+        "testOk": "जडानले काम गर्छ",
+        "baseUrl": "आधार URL",
+        "modelName": "मोडेलको नाम",
+        "keyOptional": "API कुञ्जी (वैकल्पिक)",
+        "customName": "अनुकूल इन्डपोइन्ट",
+        "customDescription": "OpenAI-अनुकूल /audio/transcriptions इन्डपोइन्ट भएको जुनसुकै सर्भर।",
+        "noVocabulary": "तपाईंका अनुकूल शब्दहरू प्रयोग गर्दैन",
+        "insecureStorage": "कुनै प्रणाली किचेन चलिरहेको छैन, त्यसैले API कुञ्जीहरू Heed को डेटा फोल्डरमा सुरक्षित हुन्छन्। तिनलाई किचेनमा राख्न GNOME Keyring वा KWallet जस्तो किरिङ सुरु गर्नुहोस्।",
+        "meetingsLocal": "बैठकहरूका लागि स्थानीय मोडेल प्रयोग गर्नुहोस्",
+        "meetingsLocalDescription": "डिक्टेसनले अनलाइन मोडेल प्रयोग गर्दा पनि बैठकहरू यही कम्प्युटरमा ट्रान्सक्राइब हुन्छन्।",
+        "saveFailed": "कुञ्जी सुरक्षित गर्न सकिएन",
+        "errors": {
+          "missing_key": "कुनै API कुञ्जी सुरक्षित गरिएको छैन।",
+          "invalid_key": "प्रदायकले यो कुञ्जी अस्वीकार गर्‍यो।",
+          "forbidden": "यो कुञ्जीलाई स्पिच-टु-टेक्स्ट प्रयोग गर्ने अनुमति छैन।",
+          "rate_limited": "धेरै अनुरोधहरू, वा खाताको क्रेडिट सकियो।",
+          "network": "प्रदायकमा पुग्न सकिएन। आफ्नो जडान जाँच गर्नुहोस्।",
+          "not_configured": "पहिले आधार URL र मोडेलको नाम सेट गर्नुहोस्।",
+          "other": "परीक्षण असफल भयो: {{detail}}"
+        },
+        "consent": {
+          "title": "{{provider}} मा अडियो पठाउने?",
+          "body": "{{model}} सँग डिक्टेसन गर्दा तपाईंका रेकर्डिङहरू ट्रान्सक्राइब गर्न {{provider}} मा अपलोड हुन्छन्, उनीहरूको गोपनीयता सर्तअनुसार। स्थानीय मोडेलहरूले कहिल्यै केही अपलोड गर्दैनन्।",
+          "meetingsLocal": "“{{setting}}” सक्रिय रहुन्जेल बैठकहरू यही कम्प्युटरमा रहन्छन्।",
+          "meetingsOnline": "बैठकहरू पनि अपलोड हुन्छन्, किनकि “{{setting}}” बन्द छ।",
+          "confirm": "{{provider}} प्रयोग गर्नुहोस्",
+          "cancel": "स्थानीय राख्नुहोस्"
+        }
       }
     },
     "languages": {
@@ -471,7 +574,8 @@
         "output": "आउटपुट",
         "transcription": "ट्रान्सक्रिप्सन",
         "history": "हिस्ट्री",
-        "experimental": "प्रयोगात्मक"
+        "experimental": "प्रयोगात्मक",
+        "mcp": "MCP Server"
       },
       "experimentalToggle": {
         "label": "प्रयोगात्मक सुविधाहरू",
@@ -500,11 +604,11 @@
       },
       "autostart": {
         "label": "स्टार्टअपमा सुरु गर्नुहोस्",
-        "description": "कम्प्युटरमा लगइन गर्दा Handy स्वतः सुरु गर्नुहोस्।"
+        "description": "कम्प्युटरमा लगइन गर्दा Heed स्वतः सुरु गर्नुहोस्।"
       },
       "showTrayIcon": {
         "label": "ट्रे आइकन देखाउनुहोस्",
-        "description": "सिस्टम ट्रेमा Handy आइकन देखाउनुहोस्।"
+        "description": "सिस्टम ट्रेमा Heed आइकन देखाउनुहोस्।"
       },
       "overlay": {
         "style": {
@@ -625,6 +729,49 @@
           "traditionalTw": "परम्परागत (ताइवान)",
           "traditionalHk": "परम्परागत (हङकङ)"
         }
+      },
+      "mcp": {
+        "groupDescription": "Let AI agents like Claude Code, Claude Desktop or Cursor read your meetings, transcripts and tasks.",
+        "enable": {
+          "label": "MCP Server",
+          "description": "Serve your meetings, transcripts and tasks to AI agents over MCP. Every request needs the access token."
+        },
+        "status": {
+          "title": "Status",
+          "description": "Whether the server is listening, and where.",
+          "running": "Running at {{url}}",
+          "stopped": "Not running",
+          "error": "Couldn't start: {{error}}"
+        },
+        "port": {
+          "title": "Port",
+          "description": "The port the server listens on. Change it if another app already uses it."
+        },
+        "bindAll": {
+          "label": "Allow Other Devices",
+          "warning": "Anyone on your network with the token can read your meetings. Prefer Tailscale over an open network."
+        },
+        "token": {
+          "title": "Access Token",
+          "description": "Clients send this as a bearer token. Regenerating it disconnects every client until you update them.",
+          "show": "Show",
+          "hide": "Hide",
+          "regenerate": "Regenerate"
+        },
+        "connect": {
+          "title": "Connect a Client",
+          "description": "Add Heed to your AI agent with one of these.",
+          "claudeCode": "Claude Code",
+          "json": "JSON config (Claude Desktop, Cursor and others)"
+        },
+        "copy": "Copy",
+        "copied": "Copied",
+        "copyFailed": "Couldn't copy to the clipboard",
+        "updateFailed": "Couldn't update the MCP server"
+      },
+      "pasteWhenFocused": {
+        "label": "टेक्स्ट फिल्डको प्रतीक्षा गर्नुहोस्",
+        "description": "कुनै टेक्स्ट फिल्ड चयन नभएमा, Heed ले पेस्ट गर्नुअघि तपाईंले कुनै फिल्डमा क्लिक गर्ने प्रतीक्षा गर्छ। रद्द गर्न Esc थिच्नुहोस्।"
       }
     },
     "postProcessing": {
@@ -688,6 +835,10 @@
         "cancel": "रद्द गर्नुहोस्",
         "selectToEdit": "विवरण हेर्न र सम्पादन गर्न माथिबाट प्रम्प्ट चयन गर्नुहोस्।",
         "createFirst": "आफ्नो पहिलो पोस्ट-प्रोसेसिङ प्रम्प्ट बनाउन माथिको 'नयाँ प्रम्प्ट बनाउनुहोस्' क्लिक गर्नुहोस्।"
+      },
+      "appAware": {
+        "label": "Match the app you're in",
+        "description": "Writes formally in email, casually in chat, and exactly in code editors and terminals. Only the app's name is used, never what's on screen."
       }
     },
     "history": {
@@ -741,7 +892,7 @@
       },
       "updateChecks": {
         "label": "अपडेटहरू जाँच गर्नुहोस्",
-        "description": "Handy को नयाँ संस्करण स्वतः जाँच गर्नुहोस्",
+        "description": "Heed को नयाँ संस्करण स्वतः जाँच गर्नुहोस्",
         "lockedDescription": "प्रणाली कन्फिगरेसनद्वारा असक्षम पारिएको (HANDY_DISABLE_UPDATER)"
       },
       "whatsNewPreview": {
@@ -847,7 +998,7 @@
       },
       "keyboardDiagnostic": {
         "title": "किबोर्ड डायग्नोस्टिक",
-        "description": "किबोर्ड इभेन्टहरू Handy सम्म पुग्छन् कि पुग्दैनन् भनी जाँच्छ। इभेन्टको संख्या मात्र रेकर्ड हुन्छ — तपाईंले कुन कुञ्जी थिच्नुभयो भन्ने कहिल्यै होइन।",
+        "description": "किबोर्ड इभेन्टहरू Heed सम्म पुग्छन् कि पुग्दैनन् भनी जाँच्छ। इभेन्टको संख्या मात्र रेकर्ड हुन्छ — तपाईंले कुन कुञ्जी थिच्नुभयो भन्ने कहिल्यै होइन।",
         "run": "१० सेकेन्डको डायग्नोस्टिक चलाउनुहोस्",
         "running": "सुनिरहेको छ… आफ्नो सर्टकट केही पटक थिच्नुहोस् (जस्तै Option+Space)",
         "secureInputLabel": "Secure Input",
@@ -861,43 +1012,40 @@
         "mouse": "माउस",
         "verdictBlocked": "Secure Input ले कुञ्जी इभेन्टहरू रोकिरहेको छ — यो समाधान नभएसम्म सामान्य कुञ्जी भएका सर्टकटहरूले काम गर्न सक्दैनन्।",
         "verdictSuspicious": "मोडिफायर इभेन्टहरू आए तर कुञ्जी इभेन्ट आएनन् — Secure Input अक्षम देखिए पनि केहीले कुञ्जीहरू दबाइरहेको छ। कृपया यसको रिपोर्ट GitHub मा गर्नुहोस्।",
-        "verdictOk": "कुञ्जी इभेन्टहरू Handy सम्म सामान्य रूपमा पुगिरहेका छन्।",
+        "verdictOk": "कुञ्जी इभेन्टहरू Heed सम्म सामान्य रूपमा पुगिरहेका छन्।",
         "verdictNoEvents": "कुनै इभेन्ट कैद भएन — के तपाईंले परीक्षणको क्रममा कुनै कुञ्जी थिच्नुभयो?",
         "failed": "डायग्नोस्टिक असफल: {{error}}"
       }
     },
     "about": {
       "title": "बारेमा",
-      "version": {
-        "title": "संस्करण",
-        "description": "Handy को हालको संस्करण"
-      },
       "whatsNewUpdates": {
         "label": "नयाँ के छ देखाउनुहोस्",
-        "description": "Handy अपडेट भएपछि रिलिज नोटहरू देखाउनुहोस्"
+        "description": "Heed अपडेट भएपछि रिलिज नोटहरू देखाउनुहोस्"
       },
       "appDataDirectory": {
         "title": "एप डेटा डाइरेक्टरी",
-        "description": "Handy ले आफ्नो डेटा भण्डारण गर्ने स्थान"
+        "description": "Heed ले आफ्नो डेटा भण्डारण गर्ने स्थान"
       },
       "sourceCode": {
         "title": "स्रोत कोड",
         "description": "स्रोत कोड हेर्नुहोस् र योगदान गर्नुहोस्",
         "button": "GitHub मा हेर्नुहोस्"
       },
-      "supportDevelopment": {
-        "title": "विकासलाई सहयोग गर्नुहोस्",
-        "description": "Handy निर्माण जारी राख्न हामीलाई सहयोग गर्नुहोस्",
-        "button": "दान गर्नुहोस्"
+      "basedOn": {
+        "title": "Based on Handy",
+        "description": "Heed is built on Handy by CJ Pais, under the MIT license. Not affiliated with or endorsed by Handy.",
+        "button": "View Handy"
       },
       "acknowledgments": {
         "title": "आभार",
         "ggml": {
           "title": "ggml",
           "description": "अन-डिभाइस मेसिन लर्निङ अनुमानका लागि उच्च-प्रदर्शन टेन्सर लाइब्रेरी",
-          "details": "Handy को स्थानीय स्पिच-टु-टेक्स्ट transcribe.cpp र ggml मा आधारित छ। Georgi Gerganov र योगदानकर्ताहरूको उत्कृष्ट कामका लागि धन्यवाद।"
+          "details": "Heed को स्थानीय स्पिच-टु-टेक्स्ट transcribe.cpp र ggml मा आधारित छ। Georgi Gerganov र योगदानकर्ताहरूको उत्कृष्ट कामका लागि धन्यवाद।"
         }
-      }
+      },
+      "versionLine": "Heed v{{version}}"
     }
   },
   "footer": {
@@ -913,10 +1061,11 @@
     "portableUpdateMessage": "पोर्टेबल इन्स्टलहरू स्वतः अपडेट गर्न सकिँदैन। तलबाट आफ्नो प्रणालीका लागि इन्स्टलर डाउनलोड गर्नुहोस्, चलाउनुहोस् र उही फोल्डरमा इन्स्टल गर्नुहोस् — तपाईंको Data/ फोल्डर (सेटिङ, मोडेल, रेकर्डिङ) जस्ताको तस्तै रहन्छ।",
     "portableUpdateButton": "इन्स्टलर डाउनलोड गर्नुहोस्",
     "portableUpdateBrowseMessage": "पोर्टेबल इन्स्टलहरू स्वतः अपडेट गर्न सकिँदैन। GitHub Releases बाट आफ्नो प्रणालीका लागि पछिल्लो संस्करण डाउनलोड गर्नुहोस् र उही फोल्डरमा इन्स्टल गर्नुहोस् — तपाईंको Data/ फोल्डर (सेटिङ, मोडेल, रेकर्डिङ) जस्ताको तस्तै रहन्छ।",
-    "portableUpdateBrowseButton": "GitHub Releases खोल्नुहोस्"
+    "portableUpdateBrowseButton": "GitHub Releases खोल्नुहोस्",
+    "version": "Heed v{{version}}"
   },
   "whatsNew": {
-    "title": "Handy v{{version}} मा नयाँ"
+    "title": "Heed v{{version}} मा नयाँ"
   },
   "common": {
     "playbackPosition": "प्लेब्याकको स्थान",
@@ -927,7 +1076,9 @@
     "open": "खोल्नुहोस्",
     "copy": "कपी गर्नुहोस्",
     "clear": "खाली गर्नुहोस्",
-    "noOptionsFound": "कुनै विकल्प भेटिएन"
+    "noOptionsFound": "कुनै विकल्प भेटिएन",
+    "dismiss": "हटाउनुहोस्",
+    "undo": "पूर्ववत गर्नुहोस्"
   },
   "errors": {
     "loadDirectory": "डाइरेक्टरी लोड गर्दा त्रुटि: {{error}}",
@@ -943,7 +1094,7 @@
     "microphoneSilentTitle": "माइक्रोफोन मौन छ",
     "microphoneSilent": "तपाईंको माइक्रोफोनले मौनता मात्र पठायो। यो म्युट छैन भनी जाँच गर्नुहोस्, वा सेटिङहरूमा अर्को माइक्रोफोन छान्नुहोस्।",
     "recordingFailedTitle": "रेकर्डिङ सुरु गर्न सकिएन",
-    "modelLoadFailed": "Handy ले यो मोडेल लोड गर्न सकेन। फेरि प्रयास गर्नुहोस् वा अर्को मोडेल छान्नुहोस्।",
+    "modelLoadFailed": "Heed ले यो मोडेल लोड गर्न सकेन। फेरि प्रयास गर्नुहोस् वा अर्को मोडेल छान्नुहोस्।",
     "modelLoadFailedTitle": "मोडेल लोड गर्न सकिएन",
     "noModelSelected": "सेटिङहरू > मोडेलहरूमा गएर मोडेल डाउनलोड गर्नुहोस् वा छान्नुहोस्।",
     "noModelSelectedTitle": "कुनै मोडेल छानिएको छैन",
@@ -951,13 +1102,31 @@
     "pasteFailedTitle": "टेक्स्ट पेस्ट गर्न सकिएन",
     "pasteFailed": "सक्रिय एपमा टेक्स्ट पेस्ट गर्न सकिएन।",
     "pasteBlockedElevatedTitle": "एडमिन एपमा पेस्ट गर्न सकिँदैन",
-    "pasteBlockedElevated": "सक्रिय एप प्रशासकको रूपमा चलिरहेको छ, त्यसैले Handy ले त्यसमा पेस्ट गर्न सक्दैन। तपाईं हिस्ट्रीबाट ट्रान्सक्रिप्ट कपी गर्न सक्नुहुन्छ।",
+    "pasteBlockedElevated": "सक्रिय एप प्रशासकको रूपमा चलिरहेको छ, त्यसैले Heed ले त्यसमा पेस्ट गर्न सक्दैन। तपाईं हिस्ट्रीबाट ट्रान्सक्रिप्ट कपी गर्न सक्नुहुन्छ।",
     "postProcessFailedTitle": "पोस्ट प्रोसेस बिना पेस्ट गरियो",
     "postProcessFailed": "पोस्ट प्रोसेस पूरा भएन, त्यसैले ट्रान्सक्रिप्ट जस्तो थियो त्यस्तै पेस्ट गरियो।",
+    "pasteWaitExpiredTitle": "कपी भयो: टेक्स्ट फिल्ड छैन",
+    "pasteWaitExpired": "कुनै टेक्स्ट फिल्ड चयन गरिएको थिएन, त्यसैले Heed ले ट्रान्सक्रिप्ट क्लिपबोर्डमा कपी गर्‍यो। चाहिएको ठाउँमा पेस्ट गर्नुहोस्।",
     "filePostProcessFailedTitle": "पोस्ट प्रोसेस बिना ट्रान्सक्राइब गरियो",
     "filePostProcessFailed": "पोस्ट प्रोसेस पूरा भएन, त्यसैले ट्रान्सक्रिप्ट जस्तो थियो त्यस्तै सुरक्षित गरियो।",
     "fileTranscriptionFailedTitle": "फाइल ट्रान्सक्रिप्सन गर्न सकिएन",
-    "transcriptionFailedTitle": "ट्रान्सक्रिप्सन गर्न सकिएन"
+    "transcriptionFailedTitle": "ट्रान्सक्रिप्सन गर्न सकिएन",
+    "systemAudioUnavailableTitle": "कल अडियो रेकर्ड भएन",
+    "systemAudioUnavailable": "Heed ले तपाईंको माइक्रोफोन मात्र रेकर्ड गरिरहेको छ। कलमा अरूलाई समावेश गर्न, गोपनीयता र सुरक्षा → स्क्रिन र सिस्टम अडियो रेकर्डिङमा Heed लाई अनुमति दिनुहोस्। यसका लागि macOS 14.2 वा पछिल्लो चाहिन्छ।",
+    "cloudKeyMissingTitle": "अनलाइन मोडेल जोडिएको छैन",
+    "cloudKeyMissing": "सेटिङहरू > मोडेलहरूमा यसको API कुञ्जी थप्नुहोस्, वा कुनै स्थानीय मोडेल छान्नुहोस्।",
+    "cloudKeyInvalidTitle": "अनलाइन मोडेलको कुञ्जी अस्वीकृत भयो",
+    "cloudKeyInvalid": "प्रदायकले API कुञ्जी स्वीकार गरेन। सेटिङहरू > मोडेलहरूमा यसलाई बदल्नुहोस्।",
+    "cloudRateLimitedTitle": "अनलाइन मोडेलले अनुरोध सीमित गर्‍यो",
+    "cloudRateLimited": "प्रदायकले अनुरोधहरू सीमित गर्दैछ वा खाताको क्रेडिट सकियो। केही बेरमा फेरि प्रयास गर्नुहोस्, वा कुनै स्थानीय मोडेल छान्नुहोस्।",
+    "cloudUnreachableTitle": "अनलाइन मोडेलमा पुग्न सकिएन",
+    "cloudUnreachable": "आफ्नो इन्टरनेट जडान जाँच गर्नुहोस्, वा सेटिङहरू > मोडेलहरूमा कुनै स्थानीय मोडेल छान्नुहोस्।",
+    "transformNoProviderTitle": "AI प्रदायक सेट छैन",
+    "transformNoProvider": "रूपान्तरणहरूले पोस्ट प्रोसेसमा सेट गरिएको AI प्रदायक प्रयोग गर्छन्। पहिले त्यहाँ प्रदायक र मोडेल थप्नुहोस्।",
+    "transformNothingToEditTitle": "सम्पादन गर्न केही छैन",
+    "transformNothingToEdit": "पहिले केही पाठ छान्नुहोस्, वा के लेख्ने हो भन्नुहोस्।",
+    "transformFailedTitle": "सम्पादन असफल",
+    "transformFailed": "AI प्रदायकले प्रयोगयोग्य पुनर्लेखन फर्काएन, त्यसैले तपाईंको पाठ परिवर्तन भएन।"
   },
   "notices": {
     "errorOne": "{{n}} त्रुटि",
@@ -968,11 +1137,11 @@
   },
   "appLanguage": {
     "title": "एपको भाषा",
-    "description": "Handy इन्टरफेसको भाषा परिवर्तन गर्नुहोस्"
+    "description": "Heed इन्टरफेसको भाषा परिवर्तन गर्नुहोस्"
   },
   "theme": {
     "title": "अनुप्रयोगको थिम",
-    "description": "Handy ले तपाईंको सिस्टम थिम अनुसरण गर्ने वा उज्यालो वा अँध्यारो रहने छान्नुहोस्",
+    "description": "Heed ले तपाईंको सिस्टम थिम अनुसरण गर्ने वा उज्यालो वा अँध्यारो रहने छान्नुहोस्",
     "options": {
       "system": "सिस्टम",
       "light": "उज्यालो",
@@ -982,7 +1151,10 @@
   "overlay": {
     "transcribing": "ट्रान्सक्राइब गरिँदैछ...",
     "processing": "प्रशोधन गरिँदैछ...",
-    "loadingModel": "मोडेल लोड गरिँदैछ..."
+    "loadingModel": "मोडेल लोड गरिँदैछ...",
+    "editing": "सम्पादन",
+    "rewriting": "फेरि लेखिँदैछ...",
+    "pasteWaiting": "पेस्ट गर्न टेक्स्ट फिल्डमा क्लिक गर्नुहोस्"
   },
   "secureInput": {
     "blockedWithCulprit_one": "{{name}} ले 1 सर्टकट रोकिरहेको हुन सक्छ",
@@ -994,5 +1166,453 @@
     "learnMore": "यसलाई कसरी ठिक गर्ने",
     "recorderBlocked": "अहिले सर्टकट रेकर्ड गर्न सकिँदैन — macOS Secure Input ले कुञ्जी इभेन्टहरू रोकिरहेको छ। पहिले Secure Input चेतावनी समाधान गर्नुहोस्।",
     "dismiss": "हटाउनुहोस्"
+  },
+  "meetings": {
+    "untitled": "Untitled meeting",
+    "start": "Start",
+    "stop": "Stop",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "openTasks_one": "{{count}} open task",
+    "openTasks_other": "{{count}} open tasks",
+    "startFailed": "Couldn't Start the Meeting",
+    "stopFailed": "Couldn't Save the Meeting",
+    "deleteFailed": "Couldn't Delete the Meeting",
+    "duration": {
+      "underMinute": "Under a minute",
+      "minutes": "{{count}} min",
+      "hours": "{{hours}} h {{minutes}} min"
+    },
+    "recorder": {
+      "description": "Transcribed on this computer. Your Post Process provider writes the notes.",
+      "titlePlaceholder": "Meeting name"
+    },
+    "empty": {
+      "title": "No meetings yet",
+      "description": "Start one when your next call begins."
+    },
+    "status": {
+      "recording": "Recording",
+      "transcribing": "Transcribing",
+      "transcribingPercent": "Transcribing {{percent}}%",
+      "summarizing": "Writing notes",
+      "ready": "Ready",
+      "failed": "Failed",
+      "joining": "Joining"
+    },
+    "detail": {
+      "back": "Meetings",
+      "copy": "Copy",
+      "regenerate": "Write notes again",
+      "delete": "Delete meeting",
+      "confirmDelete": "Click again to delete",
+      "retry": "Retry",
+      "failed": "Couldn't transcribe this recording. Retry, or pick another model.",
+      "notesFailed": "Couldn't write notes: {{error}}",
+      "noTranscript": "No transcript yet.",
+      "actionItems": "Action items",
+      "keyPoints": "Key points",
+      "decisions": "Decisions",
+      "tabs": {
+        "notes": "Notes",
+        "transcript": "Transcript",
+        "tasks": "कामहरू"
+      },
+      "progress": {
+        "transcribing": "Transcribing the recording…",
+        "summarizing": "Writing notes…"
+      },
+      "errors": {
+        "interrupted": "The recording stopped when Heed quit",
+        "no_speech": "No speech was heard in this recording",
+        "bot_failed": "The bot couldn't join the meeting"
+      },
+      "noProvider": {
+        "title": "Choose a provider to get notes",
+        "description": "Turn on Post Process in Advanced, then pick a provider and model. A local model keeps everything on this computer."
+      },
+      "vocabulary": {
+        "title": "Words Heed heard",
+        "description": "Add names and terms to Custom Words so future transcripts spell them right.",
+        "add": "Add to Custom Words",
+        "addAll": "Add all",
+        "dismiss": "Dismiss",
+        "folded_one": "{{count}} शब्दकोशमा थपियो",
+        "folded_other": "{{count}} शब्दकोशमा थपियो",
+        "unfolded_one": "{{count}} शब्द सुझावमा फर्कियो",
+        "unfolded_other": "{{count}} शब्द सुझावमा फर्कियो",
+        "saveFailed": "शब्दहरू थप्न सकिएन"
+      },
+      "openCount_one": "{{count}} open",
+      "openCount_other": "{{count}} open",
+      "noNotes": "यो बैठकका लागि कुनै नोट छैन।"
+    },
+    "tasks": {
+      "title": "Tasks",
+      "openCount_one": "{{count}} open",
+      "openCount_other": "{{count}} open",
+      "add": "Add an action item",
+      "markDone": "Mark as done",
+      "markOpen": "Mark as not done",
+      "delete": "Delete task",
+      "empty": {
+        "open": {
+          "title": "Nothing open",
+          "description": "Action items from your meetings land here."
+        },
+        "done": {
+          "title": "अहिलेसम्म केही सकिएको छैन",
+          "description": "तपाईंले चिन्ह लगाएका कामहरू यहाँ देखिन्छन्।"
+        }
+      },
+      "tabs": {
+        "open": "खुला",
+        "done": "सकियो"
+      }
+    },
+    "title": "Meetings",
+    "mode": {
+      "mic": "This computer",
+      "bot": "बोट पठाउनुहोस्",
+      "mac": "यो Mac"
+    },
+    "bot": {
+      "linkPlaceholder": "Paste a Teams, Meet or Zoom link",
+      "send": "Send bot",
+      "description": "A bot named Heed joins the call and transcribes everyone, with names. Tell people it's there.",
+      "needsSetup": "Connect Vexa to send a bot to Teams, Meet or Zoom calls.",
+      "settings": "Meeting bot settings",
+      "setupTitle": "Meeting bot, powered by Vexa",
+      "privacyHosted": "Hosted Vexa transcribes calls on Vexa's servers. Self-host Vexa to keep calls on your own machines.",
+      "privacySelfHosted": "Calls are transcribed on your own Vexa server.",
+      "url": "Vexa address",
+      "key": "API key",
+      "keySaved": "Saved. Paste a new key to replace it.",
+      "getKey": "Get a key at vexa.ai",
+      "save": "Save",
+      "saveFailed": "Couldn't Save Bot Settings",
+      "sendFailed": "Couldn't Send the Bot",
+      "stop": "Stop bot",
+      "state": {
+        "joining": "The bot is joining. It may wait in the lobby until someone lets it in.",
+        "recording": "The bot is in the call and transcribing."
+      }
+    },
+    "count_one": "{{count}} बैठक",
+    "count_other": "{{count}} बैठकहरू",
+    "hero": {
+      "title": "बैठकका नोटहरू, पूर्ण <em>निजी</em>",
+      "body": "Heed ले यही कम्प्युटरमा रेकर्ड र ट्रान्सक्राइब गर्छ, अनि कललाई नोट र कामहरूमा बदल्छ। तपाईंले बोट नपठाएसम्म अडियो यहीँ रहन्छ।"
+    },
+    "capture": {
+      "settings": "रेकर्डिङ सेटिङहरू",
+      "systemAudio": {
+        "label": "कल अडियो रेकर्ड गर्नुहोस्",
+        "description": "तपाईंको Mac ले बजाएको आवाज पनि रेकर्ड गर्छ, ताकि हेडफोन लगाउँदा पनि कलका अरू मानिसहरू समावेश हुन्छन्। macOS ले एक पटक अनुमति माग्नेछ।"
+      },
+      "noiseSuppression": {
+        "label": "पृष्ठभूमिको आवाज घटाउनुहोस्",
+        "description": "ट्रान्सक्राइब गर्नुअघि माइक्रोफोनबाट पंखा, टाइपिङ र कोठाको आवाज हटाउँछ।"
+      }
+    }
+  },
+  "home": {
+    "greeting": {
+      "morning": "Good morning",
+      "afternoon": "Good afternoon",
+      "evening": "Good evening",
+      "night": "Working late"
+    },
+    "stats": {
+      "wpm": "wpm",
+      "measuring": "Dictate a little more to measure",
+      "minutes_one": "{{count}} min",
+      "minutes_other": "{{count}} min",
+      "hours": "{{hours}} h {{minutes}} min"
+    },
+    "today": "Today",
+    "todayEmpty": "Nothing dictated yet today.",
+    "copy": "Copy",
+    "latestMeeting": "Latest meeting",
+    "tasks": "Tasks",
+    "openTasks_one": "{{count}} open",
+    "openTasks_other": "{{count}} open",
+    "hero": {
+      "title": "बोल्नुहोस्, र Heed <em>लेख्छ</em>।",
+      "body": "कुनै पनि एपमा आफ्नो सर्टकट प्रयोग गर्नुहोस्। सबै कुरा यही कम्प्युटरमा रहन्छ।",
+      "startMeeting": "बैठक सुरु गर्नुहोस्"
+    },
+    "earlier": "पहिले",
+    "earlierEmpty": "पहिलेको कुनै डिक्टेसन छैन।",
+    "emptyHint": "डिक्टेसन गर्दै जाँदा यहाँ देखिन्छन्।",
+    "start": "नयाँ बैठक",
+    "rail": {
+      "words": "जम्मा शब्द",
+      "streak": "दिन लगातार",
+      "saved": "टाइप गर्नुभन्दा {{time}} बचत"
+    },
+    "activity": {
+      "title": "गतिविधि",
+      "label": "पछिल्ला २० हप्तामा प्रतिदिन बोलिएका शब्द",
+      "cell": "{{date}} · शब्द: {{count}}",
+      "less": "कम",
+      "more": "धेरै"
+    },
+    "card": {
+      "week": "यो हप्ता",
+      "month": "यो महिना",
+      "all": "सबै समय",
+      "range": "समय अवधि",
+      "words": "शब्द",
+      "since": "{{date}} देखि",
+      "serial": "नं. {{id}}",
+      "serialTitle": "रेकर्ड गरिएका डिक्टेसन"
+    },
+    "apps": {
+      "title": "तपाईं कहाँ डिक्टेट गर्नुहुन्छ",
+      "empty": "तपाईंले डिक्टेट गर्ने एपहरू यहाँ देखिन्छन्।",
+      "words": "शब्दहरू: {{count}}"
+    }
+  },
+  "dictionary": {
+    "title": "शब्दकोश",
+    "count_one": "{{count}} शब्द",
+    "count_other": "{{count}} शब्दहरू",
+    "addNew": "नयाँ थप्नुहोस्",
+    "addPlaceholder": "नाम, उत्पादन वा शब्द",
+    "addHint": "थप्न Enter, बन्द गर्न Esc",
+    "duplicate": "पहिले नै तपाईंको शब्दकोशमा छ",
+    "remove": "{{word}} हटाउनुहोस्",
+    "search": "शब्द खोज्नुहोस्",
+    "noMatches": "“{{query}}” सँग केही मेल खाएन",
+    "sort": {
+      "alpha": "क्रम: A देखि Z",
+      "newest": "क्रम: नयाँ पहिले"
+    },
+    "tabs": {
+      "all": "सबै",
+      "recent": "भर्खर थपिएका"
+    },
+    "import": {
+      "action": "आयात गर्नुहोस्",
+      "added_one": "{{count}} शब्द थपियो",
+      "added_other": "{{count}} शब्दहरू थपिए",
+      "none": "त्यो फाइलमा कुनै नयाँ शब्द छैन",
+      "failed": "त्यो फाइल पढ्न सकिएन"
+    },
+    "hero": {
+      "title": "Heed ले <em>तपाईंकै</em> तरिकाले लेख्छ।",
+      "body": "तपाईंले प्रयोग गर्ने नाम, उत्पादन र शब्दहरू थप्नुहोस्, अनि Heed ले डिक्टेसन र मिटिङ नोटमा तिनलाई सही लेख्छ।",
+      "action": "शब्द थप्नुहोस्",
+      "tryExample": "“{{word}}” थप्नुहोस्"
+    },
+    "empty": {
+      "title": "अहिलेसम्म कुनै शब्द छैन",
+      "description": "Heed ले गलत लेख्ने नामहरू थप्नुहोस्, वा सूची आयात गर्नुहोस्। तपाईंका मिटिङका शब्दहरू पनि यहीँ देखिन्छन्।"
+    },
+    "chipHint": "हरेक शब्दपछि अल्पविराम वा Enter",
+    "addCount": "{{count}} थप्नुहोस्",
+    "undone_one": "{{count}} शब्द हटाइयो",
+    "undone_other": "{{count}} शब्द हटाइयो"
+  },
+  "command": {
+    "label": "Go to",
+    "placeholder": "Search pages and meetings, or start a meeting",
+    "empty": "Nothing matches.",
+    "esc": "esc",
+    "startMeeting": "Start a meeting",
+    "groups": {
+      "actions": "Actions",
+      "pages": "Pages",
+      "meetings": "Meetings"
+    }
+  },
+  "snippets": {
+    "title": "स्निपेटहरू",
+    "count_one": "{{count}} स्निपेट",
+    "count_other": "{{count}} स्निपेटहरू",
+    "addNew": "नयाँ थप्नुहोस्",
+    "trigger": "ट्रिगर वाक्यांश",
+    "triggerPlaceholder": "तपाईंले बोल्ने कुरा, जस्तै “मेरो क्यालेन्डर लिङ्क”",
+    "expansion": "हाल्ने पाठ",
+    "expansionPlaceholder": "Heed ले तपाईंका लागि टाइप गर्ने पाठ। लाइन ब्रेक र लिङ्कहरू जस्ताको तस्तै रहन्छन्।",
+    "editorHint": "ट्रिगर एक्लै वा वाक्यको बीचमा बोल्नुहोस्",
+    "taken": "अर्को स्निपेटले यो ट्रिगर प्रयोग गर्छ",
+    "save": "सेभ गर्नुहोस्",
+    "cancel": "रद्द गर्नुहोस्",
+    "edit": "{{trigger}} सम्पादन गर्नुहोस्",
+    "remove": "{{trigger}} हटाउनुहोस्",
+    "removed": "“{{trigger}}” हटाइयो",
+    "saveFailed": "स्निपेट सेभ गर्न सकिएन",
+    "search": "स्निपेट खोज्नुहोस्",
+    "noMatches": "“{{query}}” सँग केही मेल खाएन",
+    "quoted": "“{{text}}”",
+    "import": {
+      "action": "आयात गर्नुहोस्",
+      "added_one": "{{count}} स्निपेट थपियो",
+      "added_other": "{{count}} स्निपेटहरू थपिए",
+      "none": "त्यो फाइलमा कुनै नयाँ स्निपेट छैन",
+      "invalid": "त्यो फाइल स्निपेट निर्यात होइन",
+      "failed": "त्यो फाइल पढ्न सकिएन"
+    },
+    "export": {
+      "action": "स्निपेटहरू निर्यात गर्नुहोस्",
+      "done_one": "{{count}} स्निपेट निर्यात गरियो",
+      "done_other": "{{count}} स्निपेटहरू निर्यात गरिए",
+      "failed": "स्निपेटहरू निर्यात गर्न सकिएन"
+    },
+    "hero": {
+      "title": "एक पटक भन्नुहोस्। बाँकी Heed ले <em>टाइप</em> गर्छ।",
+      "body": "तपाईंले प्रायः टाइप गर्ने पाठ सेभ गर्नुहोस्, अनि कुनै पनि एपमा त्यसको ट्रिगर बोलेर हाल्नुहोस्।",
+      "action": "स्निपेट थप्नुहोस्",
+      "tryExample": "“{{trigger}}” थप्नुहोस्",
+      "examples": {
+        "link": {
+          "trigger": "मेरो क्यालेन्डर लिङ्क",
+          "expansion": "https://cal.com/your-name"
+        },
+        "standup": {
+          "trigger": "स्ट्यान्डअप नोट",
+          "expansion": "हिजो: … आज: … अवरोध: छैन"
+        },
+        "address": {
+          "trigger": "अफिसको ठेगाना",
+          "expansion": "न्युरोड ४, दोस्रो तल्ला, काठमाडौं"
+        }
+      }
+    },
+    "empty": {
+      "title": "अहिलेसम्म कुनै स्निपेट छैन",
+      "description": "तपाईंले प्रायः टाइप गर्ने पाठ थप्नुहोस्, जस्तै लिङ्क, ठेगाना वा अन्त्यको अभिवादन।"
+    }
+  },
+  "style": {
+    "title": "शैली",
+    "tabs": {
+      "personal": "व्यक्तिगत सन्देश",
+      "work": "कामका सन्देश",
+      "email": "इमेल",
+      "other": "अन्य"
+    },
+    "apps": {
+      "personal": "Messages, WhatsApp, Telegram, Signal र अन्य च्याट एपहरूका लागि।",
+      "work": "Slack, Teams, Discord, Linear र Zoom का लागि।",
+      "email": "Mail, Outlook, Superhuman, Spark र अन्य इमेल एपहरूका लागि।",
+      "other": "नोट, कागजात, ब्राउजर र बाँकी सबैका लागि। कोड सम्पादकहरूमा तपाईंका शब्द सधैं जस्ताको तस्तै रहन्छन्।"
+    },
+    "presets": {
+      "formal": {
+        "title": "औपचारिक",
+        "hint": "ठूला अक्षर र पूरा विराम चिह्न"
+      },
+      "casual": {
+        "title": "अनौपचारिक",
+        "hint": "ठूला अक्षर, कम विराम चिह्न"
+      },
+      "veryCasual": {
+        "title": "धेरै अनौपचारिक",
+        "hint": "साना अक्षर, न्यूनतम विराम चिह्न"
+      },
+      "custom": {
+        "title": "आफ्नै",
+        "hint": "शैली आफ्नै शब्दमा वर्णन गर्नुहोस्"
+      }
+    },
+    "samples": {
+      "personal": "ए, शुक्रबार बेलुका खाना खान फुर्सद छ? मैले खोलाको नजिकै नयाँ ठाउँ भेटेँ।",
+      "work": "नमस्ते टिम, समीक्षा बिहीबारमा सारिएको छ। म पछि नोटहरू सेयर गर्छु।",
+      "email": "नमस्ते Dana, ड्राफ्ट पठाउनुभएकोमा धन्यवाद। म आज पढ्छु र शुक्रबारसम्म जवाफ दिन्छु।",
+      "other": "लन्च बिहीबारमा सरेकाले, समीक्षा अब बुधबार हुन्छ।"
+    },
+    "customPlaceholder": "उदाहरणका लागि: आदरार्थी भाषा प्रयोग गर्नुहोस्, छोटो राख्नुहोस्, विस्मयादिबोधक चिह्न नराख्नुहोस्।",
+    "customEmpty": "तपाईंले केही नलेखेसम्म, Heed ले तपाईंका शब्द जस्ताको तस्तै राख्छ।",
+    "hero": {
+      "title": "हरेक एपले <em>अपेक्षा</em> गरे अनुसार लेख्नुहोस्।",
+      "body": "सन्देश, कामको च्याट र इमेलमा कति अनौपचारिक सुनिने छान्नुहोस्। तपाईं डिक्टेट गर्दा Heed त्यसै अनुसार मिलाउँछ।"
+    },
+    "off": "एप अनुसार लेखन बन्द भएकाले शैलीहरू बन्द छन्।",
+    "turnOn": "सक्रिय गर्नुहोस्",
+    "withoutCleanup": "AI सफाइ सक्रिय हुँदा, Heed ले शैली मिलाउन पुनर्लेखन गर्छ। त्यसबिना, अनौपचारिकले अन्तिम पूर्णविराम हटाउँछ र धेरै अनौपचारिकले पहिलो शब्दलाई पनि साना अक्षरमा बदल्छ।"
+  },
+  "transforms": {
+    "title": "रूपान्तरण",
+    "on": "खुला",
+    "off": "बन्द",
+    "toggle": "रूपान्तरण खोल्नुहोस् वा बन्द गर्नुहोस्",
+    "hero": {
+      "title": "जुनसुकै पाठ बस <em>भनेरै</em> फेरि लेख्नुहोस्",
+      "body": "जुनसुकै एपमा पाठ छान्नुहोस्, सम्पादन सर्टकट थिचिराख्नुहोस् र के बदल्ने भन्नुहोस्। सुरक्षित रूपान्तरणहरू आफ्नै कुञ्जीले चल्छन्, बोल्नु पर्दैन।",
+      "action": "खोल्नुहोस्",
+      "example1": "“यसलाई अझ मिजासिलो बनाऊ”",
+      "example2": "“यसलाई सूचीमा बदल”"
+    },
+    "noProvider": "रूपान्तरणहरूले पोस्ट प्रोसेसमा सेट गरिएको AI प्रदायक प्रयोग गर्छन्। पहिले त्यहाँ प्रदायक र मोडेल थप्नुहोस्।",
+    "noProviderAction": "प्रदायक सेट गर्नुहोस्",
+    "command": {
+      "title": "आवाजले सम्पादन",
+      "description": "थिचिराख्नुहोस् र छानिएको पाठमा के बदल्ने भन्नुहोस्। केही छानिएको छैन भने Heed ले तपाईंले मागेको लेखेर टाँसिदिन्छ।"
+    },
+    "autoApply": {
+      "title": "डिक्टेसनपछि आफैँ लागू गर्नुहोस्",
+      "description": "सफाइपछि हरेक डिक्टेसनमा एउटा रूपान्तरण चलाउँछ। नतिजा तपाईंले भनेभन्दा धेरै फरक भए तपाईंकै शब्द रहन्छन्।",
+      "placeholder": "रूपान्तरण छान्नुहोस्"
+    },
+    "showChange": {
+      "title": "पछिल्लो परिवर्तन देखाउनुहोस्",
+      "description": "पछिल्लो रूपान्तरणले के बदल्यो, शब्द-शब्द हेर्नुहोस्।",
+      "view": "हेर्नुहोस्"
+    },
+    "mine": "मेरा रूपान्तरण",
+    "reset": "पूर्वनिर्धारितमा फर्काउनुहोस्",
+    "resetConfirm": "फर्काउन फेरि क्लिक गर्नुहोस्",
+    "hint": "पछिल्लो रूपान्तरणले के बदल्यो हेर्न <keys/> थिच्नुहोस्।",
+    "shortcut": {
+      "add": "सर्टकट थप्नुहोस्",
+      "remove": "सर्टकट हटाउनुहोस्",
+      "pressKeys": "कुञ्जी थिच्नुहोस्"
+    },
+    "card": {
+      "edit": "{{name}} सम्पादन गर्नुहोस्",
+      "delete": "{{name}} मेटाउनुहोस्",
+      "shortcut": "{{name}} को सर्टकट"
+    },
+    "create": {
+      "title": "आफ्नै बनाउनुहोस्",
+      "description": "प्रम्प्टलाई नाम र सर्टकट दिनुहोस्।"
+    },
+    "editor": {
+      "newTitle": "नयाँ रूपान्तरण",
+      "editTitle": "रूपान्तरण सम्पादन",
+      "description": "छानिएको पाठ कसरी बदलिनुपर्छ लेख्नुहोस्। Heed ले यसलाई तपाईंको छनोटसँगै तपाईंको AI प्रदायकलाई पठाउँछ।",
+      "name": "नाम",
+      "namePlaceholder": "मिजासिलो जवाफ",
+      "prompt": "प्रम्प्ट",
+      "promptPlaceholder": "यसलाई छोटो, न्यानो जवाफका रूपमा फेरि लेख। सबै तथ्य राख।",
+      "shortcut": "सर्टकट",
+      "save": "सुरक्षित गर्नुहोस्",
+      "cancel": "रद्द गर्नुहोस्"
+    },
+    "presets": {
+      "polish": {
+        "name": "निखार्नुहोस्",
+        "description": "अझ स्पष्ट र छोटो, उही अर्थ र उही लवजमा।"
+      },
+      "prompt_engineer": {
+        "name": "प्रम्प्ट इन्जिनियर",
+        "description": "कच्चा टिपोटलाई AI मोडेलका लागि स्पष्ट प्रम्प्टमा बदल्छ।"
+      }
+    },
+    "change": {
+      "title": "पछिल्लो परिवर्तन",
+      "spoken": "तपाईंले भन्नुभयो: “{{instruction}}”",
+      "close": "बन्द गर्नुहोस्",
+      "undoHint": "मूल पाठ प्रतिलिपि गर्नुहोस्, अनि परिवर्तनमाथि टाँसेर पूर्ववत गर्नुहोस्।",
+      "copyOriginal": "मूल प्रतिलिपि गर्नुहोस्",
+      "copied": "मूल प्रतिलिपि भयो। परिवर्तनमाथि टाँसेर पूर्ववत गर्नुहोस्।",
+      "empty": "अहिलेसम्म कुनै परिवर्तन छैन। रूपान्तरण चलाउनुहोस्, त्यसले के बदल्यो यहाँ देखिन्छ।"
+    },
+    "errors": {
+      "generic": "रूपान्तरण अद्यावधिक गर्न सकिएन: {{error}}"
+    }
   }
 }

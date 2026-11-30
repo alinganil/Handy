@@ -1,6 +1,8 @@
 pub mod audio;
+pub mod cloud_stt;
 pub mod history;
 pub mod models;
+pub mod snippets;
 pub mod transcription;
 
 use crate::settings::{

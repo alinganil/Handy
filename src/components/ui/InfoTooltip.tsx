@@ -17,10 +17,10 @@ export const InfoTooltip: React.FC<InfoTooltipProps> = ({
     <button
       type="button"
       aria-label="More information"
-      className="grid cursor-help text-ink-3 transition-colors duration-200 hover:text-logo-primary"
+      className="grid cursor-help rounded-full text-ink-3 transition-colors duration-100 hover:text-text focus-visible:outline-2 focus-visible:outline-logo-primary"
     >
       <svg
-        className="w-4 h-4"
+        className="size-3.5"
         fill="none"
         stroke="currentColor"
         viewBox="0 0 24 24"
@@ -29,7 +29,7 @@ export const InfoTooltip: React.FC<InfoTooltipProps> = ({
         <path
           strokeLinecap="round"
           strokeLinejoin="round"
-          strokeWidth={2}
+          strokeWidth={1.75}
           d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
         />
       </svg>

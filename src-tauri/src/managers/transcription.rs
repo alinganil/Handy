@@ -1,7 +1,8 @@
 use crate::audio_toolkit::chunking;
+use crate::audio_toolkit::text::apply_custom_words_with;
 use crate::audio_toolkit::{
-    apply_custom_words, detect_output_language, normalize_transcription_output,
-    remove_filler_words, OutputLanguageEvidence,
+    detect_output_language, normalize_transcription_output, remove_filler_words,
+    OutputLanguageEvidence,
 };
 use crate::chinese_script::{chinese_variety_for_text, convert_chinese_script};
 use crate::engine_supervisor::{
@@ -36,11 +37,14 @@ use tauri_specta::Event;
 use transcribe_cpp::{Backend, RunOptions, Task, Transcript};
 
 mod chunked;
+mod cloud;
 mod job;
 mod live;
 pub mod policy;
+mod stream;
 
 pub use job::ChunkControl;
+pub use stream::{DoneChunk, SampleSource, WavSource};
 
 const STREAM_PERF_LOG_INTERVAL: Duration = Duration::from_secs(5);
 
@@ -696,13 +700,28 @@ impl TranscriptionManager {
     /// loading, and returns whether it did. Only a dictation sets
     /// `raise_notice`: file jobs and Settings report their own failures.
     pub fn initiate_model_load(&self, raise_notice: bool) -> bool {
+        // An online model has nothing to load.
+        if crate::managers::cloud_stt::is_cloud_id(&get_settings(&self.app_handle).selected_model) {
+            return false;
+        }
+        self.initiate_load(None, raise_notice)
+    }
+
+    /// [`initiate_model_load`](Self::initiate_model_load) for `model_id`, or
+    /// the selected model when `None`. A given model loads unless it is the
+    /// one already loaded.
+    fn initiate_load(&self, model_id: Option<String>, raise_notice: bool) -> bool {
         let mut is_loading = self.is_loading.lock().unwrap();
         if *is_loading {
             return false;
         }
 
         let reload_pending = self.reload_model_on_next_use.load(Ordering::Acquire);
-        if !reload_pending && self.is_model_loaded() {
+        let loaded = match &model_id {
+            Some(id) => self.is_model_loaded() && self.get_current_model().as_ref() == Some(id),
+            None => self.is_model_loaded(),
+        };
+        if !reload_pending && loaded {
             return false;
         }
 
@@ -714,11 +733,12 @@ impl TranscriptionManager {
                     .reload_model_on_next_use
                     .store(false, Ordering::Release);
             }
-            let settings = get_settings(&self_clone.app_handle);
-            if let Err(e) = self_clone.load_model(&settings.selected_model) {
-                error!("Failed to load model {}: {}", settings.selected_model, e);
+            let model_id =
+                model_id.unwrap_or_else(|| get_settings(&self_clone.app_handle).selected_model);
+            if let Err(e) = self_clone.load_model(&model_id) {
+                error!("Failed to load model {}: {}", model_id, e);
                 if raise_notice {
-                    self_clone.raise_model_load_failed(&settings.selected_model, &e);
+                    self_clone.raise_model_load_failed(&model_id, &e);
                 }
             }
             let mut is_loading = self_clone.is_loading.lock().unwrap();
@@ -964,6 +984,7 @@ impl TranscriptionManager {
     /// worker for it.
     pub fn cancel_transcription(&self) {
         self.engine.cancel();
+        crate::managers::cloud_stt::cancel_in_flight();
     }
 
     /// Emit a working-phase event to the streaming overlay (spinner + label).
@@ -975,18 +996,23 @@ impl TranscriptionManager {
         .emit(&self.app_handle);
     }
 
-    /// Transcribe a whole clip in batch: a re-transcribed history entry, or
-    /// a file from the CLI.
+    /// Transcribe a whole clip in batch on the loaded local model: a file
+    /// from the CLI.
     pub fn transcribe(&self, audio: Vec<f32>) -> Result<String> {
-        Ok(self.complete(Instant::now(), audio, None)?.text)
+        Ok(self.complete(Instant::now(), audio, None, None)?.text)
     }
 
     /// Transcribe a finished recording: what its live decode produced, or a
-    /// batch run of the whole recording when there is no live result.
+    /// batch run of the whole recording when there is no live result. With
+    /// an online model selected, the recording is sent to it instead.
     pub fn transcribe_recording(&self, samples: Vec<f32>) -> Result<Transcription> {
         let started = Instant::now();
         let live = self.finalize_live(samples.len())?;
-        self.complete(started, samples, live)
+        let cloud = match live {
+            Some(_) => None,
+            None => self.selected_cloud_model()?,
+        };
+        self.complete(started, samples, live, cloud)
     }
 
     /// The final text of one transcription, from its live result or else a
@@ -996,6 +1022,7 @@ impl TranscriptionManager {
         started: Instant,
         audio: Vec<f32>,
         live: Option<RunOutcome>,
+        cloud: Option<crate::managers::cloud_stt::CloudModelId>,
     ) -> Result<Transcription> {
         #[cfg(debug_assertions)]
         if std::env::var("HANDY_FORCE_TRANSCRIPTION_FAILURE").is_ok() {
@@ -1015,9 +1042,10 @@ impl TranscriptionManager {
             });
         }
 
-        let outcome = match live {
-            Some(outcome) => outcome,
-            None => self.decode_batch(audio)?,
+        let outcome = match (live, cloud) {
+            (Some(outcome), _) => outcome,
+            (None, Some(model)) => self.decode_cloud(&model, audio)?,
+            (None, None) => self.decode_batch(audio)?,
         };
         let settings = get_settings(&self.app_handle);
         let language = outcome
@@ -1060,7 +1088,11 @@ impl TranscriptionManager {
 
     /// Decode a whole clip with the loaded model, loading it first if a load
     /// is under way.
-    fn decode_batch(&self, audio: Vec<f32>) -> Result<RunOutcome> {
+    fn decode_batch(&self, mut audio: Vec<f32>) -> Result<RunOutcome> {
+        let gain = crate::audio_toolkit::audio::normalize_speech_level(&mut audio);
+        if gain > 1.0 {
+            debug!("Raised quiet speech by {gain:.1}x before decoding");
+        }
         // A cancel from here on (during the model-load wait or chunk planning
         // included) stops every run of this transcription.
         let mark = self.engine.cancel_mark();
@@ -1289,9 +1321,17 @@ struct RunSetup {
 }
 
 impl RunSetup {
-    /// Custom words went to the model as vocabulary; skip fuzzy correction.
+    /// Custom words went to the model as vocabulary; fuzzy correction then
+    /// takes only close matches.
     fn custom_words_prompted(&self) -> bool {
         !self.run_options.vocabulary.is_empty()
+    }
+
+    /// This setup's result came from a stream, which never applies the
+    /// vocabulary; fuzzy correction then takes the full threshold.
+    fn streamed(mut self) -> Self {
+        self.run_options.vocabulary.clear();
+        self
     }
 
     /// The language the runs were in. When the model decided, the language
@@ -1410,7 +1450,7 @@ fn engine_error(e: EngineError) -> anyhow::Error {
 /// language hint was passed). Chunks that disagree leave it unknown. A single
 /// transcript passes through untouched.
 fn join_chunks(transcripts: Vec<Transcript>) -> (String, Option<String>) {
-    let language = agreed_language(&transcripts);
+    let language = agreed_language(transcripts.iter().map(|t| t.language.as_deref()));
     let text = match <[Transcript; 1]>::try_from(transcripts) {
         Ok([one]) => one.text,
         Err(many) => {
@@ -1421,12 +1461,12 @@ fn join_chunks(transcripts: Vec<Transcript>) -> (String, Option<String>) {
 }
 
 /// The language every chunk's model reported, if they all agree.
-fn agreed_language(transcripts: &[Transcript]) -> Option<String> {
-    let mut detected = transcripts.iter().map(|t| t.language.clone());
+fn agreed_language<'a>(mut detected: impl Iterator<Item = Option<&'a str>>) -> Option<String> {
     detected
         .next()
         .flatten()
-        .filter(|first| detected.all(|language| language.as_ref() == Some(first)))
+        .filter(|&first| detected.all(|language| language == Some(first)))
+        .map(str::to_string)
 }
 
 fn emit_stream_text(app_handle: &AppHandle, committed: &str, tentative: &str) {
@@ -1610,21 +1650,27 @@ fn with_model_detected_language(
     }
 }
 
-/// Custom words for transcribe-cpp's `vocabulary` slot, in priority order.
+/// Custom words for transcribe-cpp's `vocabulary` slot, in priority order:
+/// newest first. Whisper's prompt budget cuts the end of the list, and the
+/// words added most recently are the ones the user is fighting right now.
 /// Empty for models without Feature::Vocabulary, which would warn on every run
 /// and rely on fuzzy correction instead.
 fn vocabulary_for_model(supports_vocabulary: bool, custom_words: &[String]) -> Vec<String> {
     if supports_vocabulary {
-        custom_words.to_vec()
+        custom_words.iter().rev().cloned().collect()
     } else {
         Vec::new()
     }
 }
 
+/// Fuzzy correction after the model already saw the words is a safety net
+/// for names the prompt didn't fix, so it only takes close matches.
+const PROMPTED_CORRECTION_FACTOR: f64 = 0.5;
+
 /// Whether `text` is the custom words read back instead of a transcript. A
 /// model that takes them as a prompt can answer audio with no speech in it by
 /// repeating the list, or the end of it, in order.
-fn echoes_vocabulary(text: &str, vocabulary: &[String]) -> bool {
+pub(crate) fn echoes_vocabulary(text: &str, vocabulary: &[String]) -> bool {
     let words = |s: &str| -> Vec<String> {
         s.split(|c: char| !c.is_alphanumeric())
             .filter(|word| !word.is_empty())
@@ -1685,12 +1731,32 @@ fn transcribe_cpp_run_plan(
     }
 }
 
-fn post_process_transcription_text(
+pub(crate) fn post_process_transcription_text(
     raw: String,
     settings: &AppSettings,
     custom_words_already_prompted: bool,
     output_language: &OutputLanguageEvidence,
     supported_languages: &[String],
+) -> String {
+    post_process_with(
+        raw,
+        settings,
+        custom_words_already_prompted,
+        output_language,
+        supported_languages,
+        crate::accuracy::Stages::default(),
+    )
+}
+
+/// [`post_process_transcription_text`] with the accuracy stages chosen by
+/// the caller; only the accuracy benchmark turns any off.
+pub(crate) fn post_process_with(
+    raw: String,
+    settings: &AppSettings,
+    custom_words_already_prompted: bool,
+    output_language: &OutputLanguageEvidence,
+    supported_languages: &[String],
+    stages: crate::accuracy::Stages,
 ) -> String {
     fail_open_text_transform(raw, |raw| {
         // Last-resort language evidence: confidence-gated detection from the
@@ -1720,11 +1786,17 @@ fn post_process_transcription_text(
             None => raw,
         };
 
-        let corrected = if !settings.custom_words.is_empty() && !custom_words_already_prompted {
-            apply_custom_words(
+        let corrected = if !settings.custom_words.is_empty() {
+            let threshold = if custom_words_already_prompted {
+                settings.word_correction_threshold * PROMPTED_CORRECTION_FACTOR
+            } else {
+                settings.word_correction_threshold
+            };
+            apply_custom_words_with(
                 &raw,
                 &settings.custom_words,
-                settings.word_correction_threshold,
+                threshold,
+                stages.protect_common_words,
             )
         } else {
             raw
@@ -1737,7 +1809,13 @@ fn post_process_transcription_text(
             settings.filler_word_removal_enabled,
         );
 
-        let text = normalize_transcription_output(&without_fillers);
+        let mut text = normalize_transcription_output(&without_fillers);
+        let english = output_language
+            .language()
+            .is_some_and(|l| l == "en" || l.starts_with("en-") || l.starts_with("en_"));
+        if stages.itn && english {
+            text = crate::accuracy::itn::apply(&text);
+        }
         // Short, wordless clips often come back as just "." or "?".
         if text.chars().any(char::is_alphanumeric) {
             text
@@ -2410,34 +2488,29 @@ mod tests {
     }
 
     #[test]
-    fn fuzzy_correction_is_skipped_exactly_when_vocabulary_was_sent() {
+    fn fuzzy_correction_is_stricter_when_vocabulary_was_sent() {
         let settings = AppSettings {
             selected_language: "en".to_string(),
-            custom_words: vec!["Handy".to_string()],
+            custom_words: vec!["Kubernetes".to_string()],
             ..Default::default()
         };
         let evidence = OutputLanguageEvidence::UserSelected("en".to_string());
         let supported = languages(&["en"]);
+        let run = |text: &str, prompted: bool| {
+            post_process_transcription_text(
+                text.to_string(),
+                &settings,
+                prompted,
+                &evidence,
+                &supported,
+            )
+        };
 
-        // The model was already prompted with the term: leave its output alone.
-        let prompted = post_process_transcription_text(
-            "i use handy every day".to_string(),
-            &settings,
-            true,
-            &evidence,
-            &supported,
-        );
-        assert_eq!(prompted, "i use handy every day");
-
-        // No vocabulary sent: the fuzzy post-correction fixes the casing.
-        let corrected = post_process_transcription_text(
-            "i use handy every day".to_string(),
-            &settings,
-            false,
-            &evidence,
-            &supported,
-        );
-        assert_eq!(corrected, "i use Handy every day");
+        // A close match is fixed either way: the prompt can still miss it.
+        assert_eq!(run("deploy to kubernetes", true), "deploy to Kubernetes");
+        // A looser one only without the prompt, which already had its chance.
+        assert_eq!(run("deploy to cubernetes", true), "deploy to cubernetes");
+        assert_eq!(run("deploy to cubernetes", false), "deploy to Kubernetes");
     }
 
     #[test]

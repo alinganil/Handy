@@ -58,6 +58,42 @@ const NOTICE_DISPLAY: Record<NoticeCode, NoticeDisplay> = {
     title: "errors.filePostProcessFailedTitle",
     explanation: (t) => t("errors.filePostProcessFailed"),
   },
+  SystemAudioUnavailable: {
+    title: "errors.systemAudioUnavailableTitle",
+    explanation: (t) => t("errors.systemAudioUnavailable"),
+  },
+  CloudKeyMissing: {
+    title: "errors.cloudKeyMissingTitle",
+    explanation: (t) => t("errors.cloudKeyMissing"),
+  },
+  CloudKeyInvalid: {
+    title: "errors.cloudKeyInvalidTitle",
+    explanation: (t) => t("errors.cloudKeyInvalid"),
+  },
+  CloudRateLimited: {
+    title: "errors.cloudRateLimitedTitle",
+    explanation: (t) => t("errors.cloudRateLimited"),
+  },
+  CloudUnreachable: {
+    title: "errors.cloudUnreachableTitle",
+    explanation: (t) => t("errors.cloudUnreachable"),
+  },
+  TransformNoProvider: {
+    title: "errors.transformNoProviderTitle",
+    explanation: (t) => t("errors.transformNoProvider"),
+  },
+  TransformNothingToEdit: {
+    title: "errors.transformNothingToEditTitle",
+    explanation: (t) => t("errors.transformNothingToEdit"),
+  },
+  TransformFailed: {
+    title: "errors.transformFailedTitle",
+    explanation: (t) => t("errors.transformFailed"),
+  },
+  PasteWaitExpired: {
+    title: "errors.pasteWaitExpiredTitle",
+    explanation: (t) => t("errors.pasteWaitExpired"),
+  },
 };
 
 export const noticeDisplay = (code: NoticeCode) => NOTICE_DISPLAY[code];

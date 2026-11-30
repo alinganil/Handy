@@ -82,6 +82,40 @@ Control Handy from [Raycast](https://www.raycast.com) — start/stop recording, 
 
 [Source](https://github.com/mattiacolombomc/raycast-handy) · by [@mattiacolombomc](https://github.com/mattiacolombomc)
 
+### Heed MCP server
+
+Heed can serve your meetings, transcripts, tasks and dictation history to AI agents (Claude Code, Claude Desktop, Cursor and other [MCP](https://modelcontextprotocol.io) clients) over Streamable HTTP. It's off by default.
+
+**Enable it:** Settings → Advanced → MCP Server. Heed generates an access token the first time and listens on `http://127.0.0.1:47180/mcp` (the port is configurable). Every request must send `Authorization: Bearer <token>`.
+
+**Connect Claude Code** (the settings page has a copy button with your token filled in):
+
+```bash
+claude mcp add --transport http heed http://127.0.0.1:47180/mcp --header "Authorization: Bearer <token>"
+```
+
+Other clients take the same URL and header in their JSON config:
+
+```json
+{
+  "mcpServers": {
+    "heed": {
+      "type": "http",
+      "url": "http://127.0.0.1:47180/mcp",
+      "headers": { "Authorization": "Bearer <token>" }
+    }
+  }
+}
+```
+
+Tools: `list_meetings`, `get_meeting`, `search`, `list_tasks`, `get_dictation_stats` (read-only), plus `add_task` and `complete_task`, which only change tasks.
+
+**Reaching it from another device:** turn on _Allow other devices_ to listen on all interfaces, then connect to this computer's address. Anyone who can reach the port and has the token can read your meetings, so:
+
+- Prefer [Tailscale](https://tailscale.com) (or another private network) and use the machine's Tailscale address, e.g. `http://my-mac.tailnet-name.ts.net:47180/mcp`.
+- Don't expose the port to the open internet. The server speaks plain HTTP; if you must publish it, put it behind a reverse proxy that terminates TLS.
+- Regenerate the token if it leaks; clients stop working until you update them.
+
 ### Debug Mode
 
 Handy includes an advanced debug mode for development and troubleshooting. Access it by pressing:

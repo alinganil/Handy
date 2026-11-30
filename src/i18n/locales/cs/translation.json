@@ -3,6 +3,7 @@
     "settings": "Nastavení...",
     "checkUpdates": "Zkontrolovat aktualizace...",
     "copyLastTranscript": "Zkopírovat poslední přepis",
+    "pasteLastTranscript": "Vložit poslední přepis",
     "unloadModel": "Uvolnit model",
     "model": "Model",
     "quit": "Ukončit",
@@ -14,18 +15,35 @@
   },
   "sidebar": {
     "general": "Obecné",
+    "meetings": "Meetings",
+    "tasks": "Tasks",
     "models": "Modely",
     "advanced": "Pokročilé",
     "postProcessing": "Následné zpracování",
     "history": "Historie",
     "debug": "Ladění",
-    "about": "O aplikaci"
+    "about": "O aplikaci",
+    "settingsGroup": "Settings",
+    "home": "Home",
+    "dictionary": "Dictionary",
+    "search": "Search",
+    "setup": {
+      "title": "Nastavte Heed",
+      "progress": "Hotovo {{done}} z {{total}}",
+      "dictate": "Jednou nadiktujte",
+      "dictionary": "Přidejte slovo",
+      "meeting": "Nahrajte schůzku",
+      "cleanup": "Nastavte úpravy pomocí AI"
+    },
+    "snippets": "Úryvky",
+    "style": "Styl",
+    "transforms": "Transformace"
   },
   "onboarding": {
     "customModelDescription": "Oficiálně nepodporováno",
     "migration": {
       "title": "Vaše modely potřebují aktualizaci",
-      "description": "Handy nyní používá novější typ modelů. Stáhněte si novou verzi, abyste mohli dál přepisovat. Staré verze budou odstraněny.",
+      "description": "Heed nyní používá novější typ modelů. Stáhněte si novou verzi, abyste mohli dál přepisovat. Staré verze budou odstraněny.",
       "replaces": "Nahrazuje {{name}}",
       "oldFormat": "Starý formát",
       "failed": "Stahování selhalo",
@@ -62,11 +80,11 @@
     "permissions": {
       "microphone": {
         "name": "Mikrofon",
-        "why": "Aby vás Handy slyšel. Zvuk se mění na text přímo v tomto počítači a nikam se neodesílá."
+        "why": "Aby vás Heed slyšel. Zvuk se mění na text přímo v tomto počítači a nikam se neodesílá."
       },
       "accessibility": {
         "name": "Zpřístupnění",
-        "why": "Aby vaše zkratka fungovala v každé aplikaci a Handy mohl psát text tam, kde máte kurzor."
+        "why": "Aby vaše zkratka fungovala v každé aplikaci a Heed mohl psát text tam, kde máte kurzor."
       },
       "errors": {
         "checkFailed": "Nepodařilo se zkontrolovat oprávnění. Zkuste to prosím znovu.",
@@ -80,12 +98,12 @@
       "openSettings": "Otevřít nastavení",
       "allowed": "Povoleno",
       "waiting": "Čeká se",
-      "turnOnMac": "Zapněte Handy v Nastavení systému a pak se vraťte sem.",
+      "turnOnMac": "Zapněte Heed v Nastavení systému a pak se vraťte sem.",
       "turnOnWindows": "Zapněte přístup k mikrofonu v Nastavení Windows a pak se vraťte sem.",
       "hintBoth": "Pro pokračování povolte obojí",
       "hintMicrophone": "Pro pokračování povolte mikrofon",
       "welcomeBack": "Vítejte zpět. Pokračujeme tam, kde jste skončili.",
-      "relaunch": "Zkratka po tomhle nereaguje? <relaunch>Restartujte Handy</relaunch> a skončíte hned zase tady."
+      "relaunch": "Zkratka po tomhle nereaguje? <relaunch>Restartujte Heed</relaunch> a skončíte hned zase tady."
     },
     "shell": {
       "back": "Zpět",
@@ -96,11 +114,11 @@
       "title": "Mluvte místo psaní, v jakékoli aplikaci",
       "subtitle": "Vyberte jazyky, ve kterých budete diktovat",
       "languagesLabel": "Jazyky",
-      "noMatch": "Žádný jazyk neodpovídá „{{query}}“. Modely Handy pokrývají zhruba 100 jazyků, další najdete v nastavení.",
+      "noMatch": "Žádný jazyk neodpovídá „{{query}}“. Modely Heed pokrývají zhruba 100 jazyků, další najdete v nastavení.",
       "appLanguage": "Jazyk aplikace",
       "menusIn": "Nabídky v jazyce: <b>{{language}}</b>",
       "chinese": {
-        "question": "Mluvíte jazykem: {{languages}}. Jaké znaky má Handy psát?",
+        "question": "Mluvíte jazykem: {{languages}}. Jaké znaky má Heed psát?",
         "label": "Čínské znaky",
         "zh-Hans": "Zjednodušené",
         "zh-Hant": "Tchaj-wan",
@@ -170,7 +188,7 @@
     },
     "try": {
       "title": "Zkuste to!",
-      "subtitle": "Handy je v rohu a provede vás tím",
+      "subtitle": "Heed je v rohu a provede vás tím",
       "noteLabel": "Poznámka",
       "placeholder": "Nová poznámka",
       "hold": "Podržte <keys/> a mluvte.",
@@ -198,14 +216,14 @@
     },
     "done": {
       "title": "Hotovo",
-      "subMac": "Handy je teď na řádku nabídek. Podržte nebo klepněte na <keys/> v jakékoli aplikaci a mluvte.",
-      "subTray": "Handy je teď v oznamovací oblasti. Podržte nebo klepněte na <keys/> v jakékoli aplikaci a mluvte.",
+      "subMac": "Heed je teď na řádku nabídek. Podržte nebo klepněte na <keys/> v jakékoli aplikaci a mluvte.",
+      "subTray": "Heed je teď v oznamovací oblasti. Podržte nebo klepněte na <keys/> v jakékoli aplikaci a mluvte.",
       "hint": "Tohle můžete později změnit v Nastavení",
       "highFiveLabel": "Plácnout si",
-      "atLogin": "Spustit Handy po přihlášení",
+      "atLogin": "Spustit Heed po přihlášení",
       "finish": "Hotovo",
       "panel": {
-        "name": "Handy",
+        "name": "Heed",
         "ready": "Připraveno",
         "languages": "Jazyky",
         "model": "Model řeči",
@@ -217,6 +235,24 @@
     "linux": {
       "tryIt": "Nefunguje to? <guide>Průvodce nastavením pro Linux</guide>",
       "done": "Nefunguje to v jiných aplikacích? <guide>Průvodce nastavením pro Linux</guide>"
+    },
+    "intro": {
+      "title": "Nastavme <em>Heed</em>",
+      "subtitle": "Pár minut a v každé aplikaci můžete mluvit místo psaní. Váš hlas zůstává v tomto počítači.",
+      "start": "Nastavit"
+    },
+    "goals": {
+      "title": "What will you use Heed for?",
+      "subtitle": "Pick any. Heed writes the way each one needs.",
+      "hint": "You can skip this.",
+      "skip": "Skip",
+      "options": {
+        "email": "Writing email",
+        "chat": "Messages and chat",
+        "notes": "Notes and documents",
+        "code": "Code and terminals",
+        "meetings": "Meeting notes"
+      }
     }
   },
   "modelTable": {
@@ -321,7 +357,26 @@
     "modelUnloaded": "Model uvolněn",
     "noModelDownloadRequired": "Žádný model - je nutné stáhnout",
     "downloadSpeed": "{{speed}} MB/s",
-    "lockedWhileTranscribing": "Model můžete změnit, až se dokončí přepis v Historii."
+    "lockedWhileTranscribing": "Model můžete změnit, až se dokončí přepis v Historii.",
+    "title": "Řečový model",
+    "downloaded": "Stažené",
+    "available": "Dostupné",
+    "inUse": "Používá se",
+    "use": "Použít",
+    "noneDownloaded": "Zatím nejsou stažené žádné modely",
+    "manage": "Spravovat modely",
+    "downloadModel": "Stáhnout {{name}}",
+    "chooseModel": "Vyberte model",
+    "languageCount": "Jazyky: {{n}}",
+    "hint": {
+      "fast": "Rychlý",
+      "balanced": "Vyvážený",
+      "slower": "Pomalejší",
+      "veryAccurate": "Velmi přesný",
+      "accurate": "Přesný",
+      "lessAccurate": "Méně přesný"
+    },
+    "online": "Online"
   },
   "settings": {
     "modelSettings": {
@@ -330,7 +385,7 @@
     "general": {
       "title": "Obecné",
       "shortcut": {
-        "title": "Zkratky Handy",
+        "title": "Zkratky Heed",
         "description": "Nastavte klávesové zkratky pro spuštění nahrávání řeči na text",
         "loading": "Načítám zkratky...",
         "none": "Žádné zkratky nejsou nastavené",
@@ -348,6 +403,10 @@
           "transcribe_with_post_process": {
             "name": "Klávesa pro následné zpracování",
             "description": "Volitelné: Vyhrazená klávesová zkratka, která vždy použije AI následné zpracování na váš přepis."
+          },
+          "paste_last_transcript": {
+            "name": "Vložit poslední přepis",
+            "description": "Vloží poslední přepis do aktivní aplikace."
           }
         },
         "errors": {
@@ -372,7 +431,7 @@
       },
       "preferredLanguages": {
         "title": "Preferované jazyky",
-        "description": "Jazyky, kterými mluvíte. Handy podle nich doporučuje modely.",
+        "description": "Jazyky, kterými mluvíte. Heed podle nich doporučuje modely.",
         "noMatch": "Žádný jazyk neodpovídá „{{query}}“",
         "weak": "Zatím žádný model dobře nerozpoznává: {{languages}}."
       },
@@ -389,6 +448,10 @@
           "push_to_talk": "Nahrává, dokud držíte zkratku",
           "toggle": "Klepněte na zkratku pro zahájení nahrávání, klepněte znovu pro zastavení"
         }
+      },
+      "meetingTimer": {
+        "label": "Časovač schůzky v řádku nabídek",
+        "description": "Zobrazuje vedle ikony v řádku nabídek, jak dlouho se schůzka nahrává."
       }
     },
     "models": {
@@ -399,17 +462,17 @@
         "fits": "Pro vaše jazyky",
         "untested": "Netestováno"
       },
-      "untestedNote": "Netestováno s Handy. Mohou být pomalejší nebo dělat více chyb.",
+      "untestedNote": "Netestováno s Heed. Mohou být pomalejší nebo dělat více chyb.",
       "untestedHidden_one": "Další {{count}} model není vyladěn pro diktování. Najdete ho hledáním.",
       "untestedHidden_other": "Dalších {{count}} modelů není vyladěno pro diktování. Najdete je hledáním.",
-      "emptyYours": "Zatím žádné modely. Vyberte některý níže: stáhne se a Handy ho začne používat.",
+      "emptyYours": "Zatím žádné modely. Vyberte některý níže: stáhne se a Heed ho začne používat.",
       "showMore": "Zobrazit další ({{count}})",
       "showFewer": "Zobrazit méně",
       "download": "Stáhnout a použít",
       "downloadingThenUse": "{{percent}} % z {{total}}, poté se přepne",
       "loading": "Načítání…",
       "deleteAsk": "Smazat {{name}}? Uvolní se {{size}}.",
-      "deleteAskActive": "Smazat {{name}}? Handy nebude moci přepisovat, dokud nevyberete jiný model.",
+      "deleteAskActive": "Smazat {{name}}? Heed nebude moci přepisovat, dokud nevyberete jiný model.",
       "cancel": "Zrušit",
       "deleteModel": "Smazat {{name}}",
       "cancelDownload": "Zastavit stahování {{name}}",
@@ -423,14 +486,54 @@
         "marks": "? zatím nebylo změřeno. — tomuto jazyku nerozumí."
       },
       "retiredNotice": {
-        "title": "Staré modely už s Handy nefungují",
+        "title": "Staré modely už s Heed nefungují",
         "description": "Zabírají {{size}} na vašem počítači.",
         "delete": "Smazat modely",
         "deleteFailed": "Některé staré modely se nepodařilo smazat. Podrobnosti najdete v protokolu."
       },
       "rescan": {
         "label": "Znovu prohledat",
-        "tooltip": "Znovu prohledat modely přidané do složky modelů nebo mezipaměti Hugging Face mimo Handy"
+        "tooltip": "Znovu prohledat modely přidané do složky modelů nebo mezipaměti Hugging Face mimo Heed"
+      },
+      "online": {
+        "description": "Používejte řečový model poskytovatele s vlastním API klíčem. Zvuk se nahrává k vybranému poskytovateli; místní modely tento počítač nikdy neopouštějí.",
+        "connected": "Připojeno",
+        "notConnected": "Nepřipojeno",
+        "keyPlaceholder": "Vložte API klíč",
+        "keySaved": "Klíč uložen",
+        "save": "Uložit",
+        "replace": "Nahradit",
+        "remove": "Odebrat",
+        "test": "Otestovat",
+        "testing": "Testování…",
+        "testOk": "Připojení funguje",
+        "baseUrl": "Základní URL",
+        "modelName": "Název modelu",
+        "keyOptional": "API klíč (volitelné)",
+        "customName": "Vlastní koncový bod",
+        "customDescription": "Jakýkoli server s koncovým bodem /audio/transcriptions kompatibilním s OpenAI.",
+        "noVocabulary": "Nepoužívá vaše vlastní slova",
+        "insecureStorage": "Neběží žádná systémová klíčenka, proto se API klíče ukládají do datové složky Heed. Spusťte klíčenku jako GNOME Keyring nebo KWallet, aby se ukládaly do ní.",
+        "meetingsLocal": "Pro schůzky používat místní model",
+        "meetingsLocalDescription": "Schůzky se přepisují na tomto počítači, i když diktování používá online model.",
+        "saveFailed": "Klíč se nepodařilo uložit",
+        "errors": {
+          "missing_key": "Není uložen žádný API klíč.",
+          "invalid_key": "Poskytovatel tento klíč odmítl.",
+          "forbidden": "Tento klíč nesmí používat převod řeči na text.",
+          "rate_limited": "Příliš mnoho požadavků, nebo účtu došel kredit.",
+          "network": "Poskytovatel je nedostupný. Zkontrolujte připojení.",
+          "not_configured": "Nejprve nastavte základní URL a název modelu.",
+          "other": "Test selhal: {{detail}}"
+        },
+        "consent": {
+          "title": "Odesílat zvuk do {{provider}}?",
+          "body": "Diktování s {{model}} nahrává vaše nahrávky do {{provider}} k přepisu podle jeho podmínek ochrany soukromí. Místní modely nikdy nic nenahrávají.",
+          "meetingsLocal": "Schůzky zůstávají na tomto počítači, dokud je zapnuto „{{setting}}“.",
+          "meetingsOnline": "Nahrávají se i schůzky, protože „{{setting}}“ je vypnuto.",
+          "confirm": "Použít {{provider}}",
+          "cancel": "Zůstat u místního"
+        }
       }
     },
     "languages": {
@@ -471,7 +574,8 @@
         "output": "Výstup",
         "transcription": "Přepis",
         "history": "Historie",
-        "experimental": "Experimentální"
+        "experimental": "Experimentální",
+        "mcp": "MCP Server"
       },
       "experimentalToggle": {
         "label": "Experimentální funkce",
@@ -500,11 +604,11 @@
       },
       "autostart": {
         "label": "Spouštět při startu",
-        "description": "Automaticky spustit Handy po přihlášení do počítače."
+        "description": "Automaticky spustit Heed po přihlášení do počítače."
       },
       "showTrayIcon": {
         "label": "Zobrazit ikonu v systémové liště",
-        "description": "Zobrazit ikonu Handy v systémové liště."
+        "description": "Zobrazit ikonu Heed v systémové liště."
       },
       "overlay": {
         "style": {
@@ -625,6 +729,49 @@
           "traditionalTw": "Tradiční (Tchaj-wan)",
           "traditionalHk": "Tradiční (Hongkong)"
         }
+      },
+      "mcp": {
+        "groupDescription": "Let AI agents like Claude Code, Claude Desktop or Cursor read your meetings, transcripts and tasks.",
+        "enable": {
+          "label": "MCP Server",
+          "description": "Serve your meetings, transcripts and tasks to AI agents over MCP. Every request needs the access token."
+        },
+        "status": {
+          "title": "Status",
+          "description": "Whether the server is listening, and where.",
+          "running": "Running at {{url}}",
+          "stopped": "Not running",
+          "error": "Couldn't start: {{error}}"
+        },
+        "port": {
+          "title": "Port",
+          "description": "The port the server listens on. Change it if another app already uses it."
+        },
+        "bindAll": {
+          "label": "Allow Other Devices",
+          "warning": "Anyone on your network with the token can read your meetings. Prefer Tailscale over an open network."
+        },
+        "token": {
+          "title": "Access Token",
+          "description": "Clients send this as a bearer token. Regenerating it disconnects every client until you update them.",
+          "show": "Show",
+          "hide": "Hide",
+          "regenerate": "Regenerate"
+        },
+        "connect": {
+          "title": "Connect a Client",
+          "description": "Add Heed to your AI agent with one of these.",
+          "claudeCode": "Claude Code",
+          "json": "JSON config (Claude Desktop, Cursor and others)"
+        },
+        "copy": "Copy",
+        "copied": "Copied",
+        "copyFailed": "Couldn't copy to the clipboard",
+        "updateFailed": "Couldn't update the MCP server"
+      },
+      "pasteWhenFocused": {
+        "label": "Čekat na textové pole",
+        "description": "Když není vybráno žádné textové pole, Heed před vložením počká, až do nějakého kliknete. Esc zruší."
       }
     },
     "postProcessing": {
@@ -688,6 +835,10 @@
         "cancel": "Zrušit",
         "selectToEdit": "Vyberte výše prompt, abyste zobrazili a upravili jeho podrobnosti.",
         "createFirst": "Klikněte nahoře na 'Vytvořit nový prompt' a vytvořte svůj první prompt pro následné zpracování."
+      },
+      "appAware": {
+        "label": "Match the app you're in",
+        "description": "Writes formally in email, casually in chat, and exactly in code editors and terminals. Only the app's name is used, never what's on screen."
       }
     },
     "history": {
@@ -741,7 +892,7 @@
       },
       "updateChecks": {
         "label": "Kontrolovat aktualizace",
-        "description": "Automaticky kontrolovat nové verze Handy",
+        "description": "Automaticky kontrolovat nové verze Heed",
         "lockedDescription": "Zakázáno systémovou konfigurací (HANDY_DISABLE_UPDATER)"
       },
       "whatsNewPreview": {
@@ -847,7 +998,7 @@
       },
       "keyboardDiagnostic": {
         "title": "Diagnostika klávesnice",
-        "description": "Ověří, zda události klávesnice dorazí do Handy. Zaznamenává se pouze počet událostí — nikdy to, které klávesy stisknete.",
+        "description": "Ověří, zda události klávesnice dorazí do Heed. Zaznamenává se pouze počet událostí — nikdy to, které klávesy stisknete.",
         "run": "Spustit 10s diagnostiku",
         "running": "Naslouchání… několikrát stiskněte svou zkratku (např. Option+Space)",
         "secureInputLabel": "Secure Input",
@@ -861,43 +1012,40 @@
         "mouse": "Myš",
         "verdictBlocked": "Secure Input blokuje události kláves — zkratky obsahující běžnou klávesu nemohou fungovat, dokud se to nevyřeší.",
         "verdictSuspicious": "Dorazily události modifikátorů, ale žádné události kláves — něco klávesy potlačuje, přestože Secure Input hlásí, že je vypnutý. Nahlaste to prosím na GitHubu.",
-        "verdictOk": "Události kláves dorazí do Handy normálně.",
+        "verdictOk": "Události kláves dorazí do Heed normálně.",
         "verdictNoEvents": "Nebyly zachyceny žádné události — stiskli jste během testu nějaké klávesy?",
         "failed": "Diagnostika selhala: {{error}}"
       }
     },
     "about": {
       "title": "O aplikaci",
-      "version": {
-        "title": "Verze",
-        "description": "Aktuální verze Handy"
-      },
       "whatsNewUpdates": {
         "label": "Zobrazovat novinky",
-        "description": "Zobrazovat poznámky k vydání po aktualizacích Handy"
+        "description": "Zobrazovat poznámky k vydání po aktualizacích Heed"
       },
       "appDataDirectory": {
         "title": "Adresář dat aplikace",
-        "description": "Umístění, kde Handy ukládá data"
+        "description": "Umístění, kde Heed ukládá data"
       },
       "sourceCode": {
         "title": "Zdrojový kód",
         "description": "Zobrazit zdrojový kód a přispět",
         "button": "Zobrazit na GitHubu"
       },
-      "supportDevelopment": {
-        "title": "Podpořte vývoj",
-        "description": "Pomozte nám pokračovat ve vývoji Handy",
-        "button": "Přispět"
+      "basedOn": {
+        "title": "Based on Handy",
+        "description": "Heed is built on Handy by CJ Pais, under the MIT license. Not affiliated with or endorsed by Handy.",
+        "button": "View Handy"
       },
       "acknowledgments": {
         "title": "Poděkování",
         "ggml": {
           "title": "ggml",
           "description": "Vysoce výkonné inferenční zpracování modelu automatického rozpoznávání řeči Whisper od OpenAI",
-          "details": "Handy používá ggml pro rychlé lokální zpracování řeči na text. Díky skvělé práci Georgiho Gerganova a přispěvatelů."
+          "details": "Heed používá ggml pro rychlé lokální zpracování řeči na text. Díky skvělé práci Georgiho Gerganova a přispěvatelů."
         }
-      }
+      },
+      "versionLine": "Heed v{{version}}"
     }
   },
   "footer": {
@@ -913,10 +1061,11 @@
     "portableUpdateMessage": "Přenosné instalace nelze aktualizovat automaticky. Níže stáhněte instalátor pro svůj systém, spusťte jej a nainstalujte do stejné složky — vaše složka Data/ (nastavení, modely, nahrávky) zůstane na místě.",
     "portableUpdateButton": "Stáhnout instalátor",
     "portableUpdateBrowseMessage": "Přenosné instalace nelze aktualizovat automaticky. Stáhněte nejnovější verzi pro svůj systém z GitHub Releases a nainstalujte ji do stejné složky — vaše složka Data/ (nastavení, modely, nahrávky) zůstane na místě.",
-    "portableUpdateBrowseButton": "Otevřít GitHub Releases"
+    "portableUpdateBrowseButton": "Otevřít GitHub Releases",
+    "version": "Heed v{{version}}"
   },
   "whatsNew": {
-    "title": "Novinky v Handy v{{version}}"
+    "title": "Novinky v Heed v{{version}}"
   },
   "common": {
     "playbackPosition": "Pozice přehrávání",
@@ -927,7 +1076,9 @@
     "open": "Otevřít",
     "copy": "Kopírovat",
     "clear": "Vymazat",
-    "noOptionsFound": "Nenalezeny žádné možnosti"
+    "noOptionsFound": "Nenalezeny žádné možnosti",
+    "dismiss": "Zavřít",
+    "undo": "Zpět"
   },
   "errors": {
     "loadDirectory": "Chyba při načítání adresáře: {{error}}",
@@ -943,7 +1094,7 @@
     "microphoneSilentTitle": "Mikrofon je tichý",
     "microphoneSilent": "Mikrofon posílá jen ticho. Zkontrolujte, že není ztlumený, nebo vyberte jiný mikrofon v Nastavení.",
     "recordingFailedTitle": "Nepodařilo se spustit nahrávání",
-    "modelLoadFailed": "Handy nemohl načíst tento model. Zkuste to znovu nebo vyberte jiný.",
+    "modelLoadFailed": "Heed nemohl načíst tento model. Zkuste to znovu nebo vyberte jiný.",
     "modelLoadFailedTitle": "Nepodařilo se načíst model",
     "noModelSelected": "Stáhněte nebo vyberte model v Nastavení > Modely.",
     "noModelSelectedTitle": "Není vybrán žádný model",
@@ -951,13 +1102,31 @@
     "pasteFailedTitle": "Vložení textu se nezdařilo",
     "pasteFailed": "Text nebylo možné vložit do aktivní aplikace.",
     "pasteBlockedElevatedTitle": "Nelze vložit do aplikace správce",
-    "pasteBlockedElevated": "Aktivní aplikace běží jako správce, takže do ní Handy nemůže vkládat. Přepis můžete zkopírovat z Historie.",
+    "pasteBlockedElevated": "Aktivní aplikace běží jako správce, takže do ní Heed nemůže vkládat. Přepis můžete zkopírovat z Historie.",
     "postProcessFailedTitle": "Vloženo bez následného zpracování",
     "postProcessFailed": "Následné zpracování se nedokončilo, takže byl přepis vložen beze změn.",
+    "pasteWaitExpiredTitle": "Zkopírováno: žádné textové pole",
+    "pasteWaitExpired": "Nebylo vybráno žádné textové pole, proto Heed zkopíroval přepis do schránky. Vložte ho, kam potřebujete.",
     "filePostProcessFailedTitle": "Přepsáno bez následného zpracování",
     "filePostProcessFailed": "Následné zpracování se nedokončilo, takže byl přepis uložen beze změn.",
     "fileTranscriptionFailedTitle": "Přepis souboru selhal",
-    "transcriptionFailedTitle": "Přepis selhal"
+    "transcriptionFailedTitle": "Přepis selhal",
+    "systemAudioUnavailableTitle": "Zvuk hovoru se nenahrává",
+    "systemAudioUnavailable": "Heed nahrává jen váš mikrofon. Chcete-li zahrnout ostatní účastníky hovoru, povolte Heed v Soukromí a zabezpečení → Záznam obrazovky a systémového zvuku. Vyžaduje macOS 14.2 nebo novější.",
+    "cloudKeyMissingTitle": "Online model není připojen",
+    "cloudKeyMissing": "Přidejte jeho API klíč v Nastavení > Modely, nebo vyberte místní model.",
+    "cloudKeyInvalidTitle": "Klíč online modelu byl odmítnut",
+    "cloudKeyInvalid": "Poskytovatel API klíč nepřijal. Nahraďte ho v Nastavení > Modely.",
+    "cloudRateLimitedTitle": "Online model omezuje požadavky",
+    "cloudRateLimited": "Poskytovatel omezuje požadavky nebo účtu došel kredit. Zkuste to brzy znovu, nebo vyberte místní model.",
+    "cloudUnreachableTitle": "Online model je nedostupný",
+    "cloudUnreachable": "Zkontrolujte připojení k internetu, nebo vyberte místní model v Nastavení > Modely.",
+    "transformNoProviderTitle": "Chybí poskytovatel AI",
+    "transformNoProvider": "Transformace používají poskytovatele AI z Následného zpracování. Nejprve tam přidejte poskytovatele a model.",
+    "transformNothingToEditTitle": "Není co upravit",
+    "transformNothingToEdit": "Nejprve označte text, nebo řekněte, co se má napsat.",
+    "transformFailedTitle": "Úprava se nezdařila",
+    "transformFailed": "Poskytovatel AI nevrátil použitelný přepis, takže se váš text nezměnil."
   },
   "notices": {
     "errorOne": "{{n}} chyba",
@@ -968,11 +1137,11 @@
   },
   "appLanguage": {
     "title": "Jazyk aplikace",
-    "description": "Změňte jazyk rozhraní Handy"
+    "description": "Změňte jazyk rozhraní Heed"
   },
   "theme": {
     "title": "Motiv aplikace",
-    "description": "Zvolte, zda má Handy sledovat motiv systému, nebo zůstat světlý či tmavý",
+    "description": "Zvolte, zda má Heed sledovat motiv systému, nebo zůstat světlý či tmavý",
     "options": {
       "system": "Systém",
       "light": "Světlý",
@@ -982,7 +1151,10 @@
   "overlay": {
     "transcribing": "Přepisuji...",
     "processing": "Zpracovávám...",
-    "loadingModel": "Načítání modelu..."
+    "loadingModel": "Načítání modelu...",
+    "editing": "Úprava",
+    "rewriting": "Přepisuji...",
+    "pasteWaiting": "Klikněte do textového pole"
   },
   "secureInput": {
     "blockedWithCulprit_one": "{{name}} může blokovat 1 zkratku",
@@ -994,5 +1166,453 @@
     "learnMore": "Jak to vyřešit",
     "recorderBlocked": "Zkratky teď nelze nahrát — Secure Input v macOS blokuje události kláves. Nejprve vyřešte upozornění na Secure Input.",
     "dismiss": "Zavřít"
+  },
+  "meetings": {
+    "untitled": "Untitled meeting",
+    "start": "Start",
+    "stop": "Stop",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "openTasks_one": "{{count}} open task",
+    "openTasks_other": "{{count}} open tasks",
+    "startFailed": "Couldn't Start the Meeting",
+    "stopFailed": "Couldn't Save the Meeting",
+    "deleteFailed": "Couldn't Delete the Meeting",
+    "duration": {
+      "underMinute": "Under a minute",
+      "minutes": "{{count}} min",
+      "hours": "{{hours}} h {{minutes}} min"
+    },
+    "recorder": {
+      "description": "Transcribed on this computer. Your Post Process provider writes the notes.",
+      "titlePlaceholder": "Meeting name"
+    },
+    "empty": {
+      "title": "No meetings yet",
+      "description": "Start one when your next call begins."
+    },
+    "status": {
+      "recording": "Recording",
+      "transcribing": "Transcribing",
+      "transcribingPercent": "Transcribing {{percent}}%",
+      "summarizing": "Writing notes",
+      "ready": "Ready",
+      "failed": "Failed",
+      "joining": "Joining"
+    },
+    "detail": {
+      "back": "Meetings",
+      "copy": "Copy",
+      "regenerate": "Write notes again",
+      "delete": "Delete meeting",
+      "confirmDelete": "Click again to delete",
+      "retry": "Retry",
+      "failed": "Couldn't transcribe this recording. Retry, or pick another model.",
+      "notesFailed": "Couldn't write notes: {{error}}",
+      "noTranscript": "No transcript yet.",
+      "actionItems": "Action items",
+      "keyPoints": "Key points",
+      "decisions": "Decisions",
+      "tabs": {
+        "notes": "Notes",
+        "transcript": "Transcript",
+        "tasks": "Úkoly"
+      },
+      "progress": {
+        "transcribing": "Transcribing the recording…",
+        "summarizing": "Writing notes…"
+      },
+      "errors": {
+        "interrupted": "The recording stopped when Heed quit",
+        "no_speech": "No speech was heard in this recording",
+        "bot_failed": "The bot couldn't join the meeting"
+      },
+      "noProvider": {
+        "title": "Choose a provider to get notes",
+        "description": "Turn on Post Process in Advanced, then pick a provider and model. A local model keeps everything on this computer."
+      },
+      "vocabulary": {
+        "title": "Words Heed heard",
+        "description": "Add names and terms to Custom Words so future transcripts spell them right.",
+        "add": "Add to Custom Words",
+        "addAll": "Add all",
+        "dismiss": "Dismiss",
+        "folded_one": "Přidáno do slovníku: {{count}}",
+        "folded_other": "Přidáno do slovníku: {{count}}",
+        "unfolded_one": "Zpět v návrzích: {{count}}",
+        "unfolded_other": "Zpět v návrzích: {{count}}",
+        "saveFailed": "Slova se nepodařilo přidat"
+      },
+      "openCount_one": "{{count}} open",
+      "openCount_other": "{{count}} open",
+      "noNotes": "K této schůzce nejsou žádné poznámky."
+    },
+    "tasks": {
+      "title": "Tasks",
+      "openCount_one": "{{count}} open",
+      "openCount_other": "{{count}} open",
+      "add": "Add an action item",
+      "markDone": "Mark as done",
+      "markOpen": "Mark as not done",
+      "delete": "Delete task",
+      "empty": {
+        "open": {
+          "title": "Nothing open",
+          "description": "Action items from your meetings land here."
+        },
+        "done": {
+          "title": "Zatím nic hotového",
+          "description": "Úkoly, které odškrtnete, se zobrazí tady."
+        }
+      },
+      "tabs": {
+        "open": "Otevřené",
+        "done": "Hotové"
+      }
+    },
+    "title": "Meetings",
+    "mode": {
+      "mic": "This computer",
+      "bot": "Poslat bota",
+      "mac": "Tento Mac"
+    },
+    "bot": {
+      "linkPlaceholder": "Paste a Teams, Meet or Zoom link",
+      "send": "Send bot",
+      "description": "A bot named Heed joins the call and transcribes everyone, with names. Tell people it's there.",
+      "needsSetup": "Connect Vexa to send a bot to Teams, Meet or Zoom calls.",
+      "settings": "Meeting bot settings",
+      "setupTitle": "Meeting bot, powered by Vexa",
+      "privacyHosted": "Hosted Vexa transcribes calls on Vexa's servers. Self-host Vexa to keep calls on your own machines.",
+      "privacySelfHosted": "Calls are transcribed on your own Vexa server.",
+      "url": "Vexa address",
+      "key": "API key",
+      "keySaved": "Saved. Paste a new key to replace it.",
+      "getKey": "Get a key at vexa.ai",
+      "save": "Save",
+      "saveFailed": "Couldn't Save Bot Settings",
+      "sendFailed": "Couldn't Send the Bot",
+      "stop": "Stop bot",
+      "state": {
+        "joining": "The bot is joining. It may wait in the lobby until someone lets it in.",
+        "recording": "The bot is in the call and transcribing."
+      }
+    },
+    "count_one": "{{count}} schůzka",
+    "count_other": "{{count}} schůzek",
+    "hero": {
+      "title": "Poznámky ze schůzek, <em>soukromě</em>",
+      "body": "Heed nahrává a přepisuje na tomto počítači a z hovoru pak vytvoří poznámky a úkoly. Zvuk zůstává tady, pokud nepošlete bota."
+    },
+    "capture": {
+      "settings": "Nastavení nahrávání",
+      "systemAudio": {
+        "label": "Nahrávat zvuk hovoru",
+        "description": "Nahrává také to, co Mac přehrává, takže ostatní účastníci hovoru budou slyšet i se sluchátky. macOS jednou požádá o povolení."
+      },
+      "noiseSuppression": {
+        "label": "Potlačit šum v pozadí",
+        "description": "Před přepisem odfiltruje z mikrofonu ventilátory, psaní a hluk místnosti."
+      }
+    }
+  },
+  "home": {
+    "greeting": {
+      "morning": "Good morning",
+      "afternoon": "Good afternoon",
+      "evening": "Good evening",
+      "night": "Working late"
+    },
+    "stats": {
+      "wpm": "wpm",
+      "measuring": "Dictate a little more to measure",
+      "minutes_one": "{{count}} min",
+      "minutes_other": "{{count}} min",
+      "hours": "{{hours}} h {{minutes}} min"
+    },
+    "today": "Today",
+    "todayEmpty": "Nothing dictated yet today.",
+    "copy": "Copy",
+    "latestMeeting": "Latest meeting",
+    "tasks": "Tasks",
+    "openTasks_one": "{{count}} open",
+    "openTasks_other": "{{count}} open",
+    "hero": {
+      "title": "Mluvte a Heed <em>píše</em>.",
+      "body": "Použijte zkratku v libovolné aplikaci. Vše zůstává v tomto počítači.",
+      "startMeeting": "Zahájit schůzku"
+    },
+    "earlier": "Dříve",
+    "earlierEmpty": "Žádné dřívější diktáty.",
+    "emptyHint": "Diktáty se tu zobrazují průběžně.",
+    "start": "Nová schůzka",
+    "rail": {
+      "words": "slov celkem",
+      "streak": "dní v řadě",
+      "saved": "Ušetřeno {{time}} oproti psaní"
+    },
+    "activity": {
+      "title": "Aktivita",
+      "label": "Nadiktovaná slova za den za posledních 20 týdnů",
+      "cell": "{{date}} · Slova: {{count}}",
+      "less": "Méně",
+      "more": "Více"
+    },
+    "card": {
+      "week": "Tento týden",
+      "month": "Tento měsíc",
+      "all": "Celkem",
+      "range": "Období",
+      "words": "slov",
+      "since": "od {{date}}",
+      "serial": "č. {{id}}",
+      "serialTitle": "Zaznamenané diktáty"
+    },
+    "apps": {
+      "title": "Kde diktujete",
+      "empty": "Zde se zobrazí aplikace, do kterých diktujete.",
+      "words": "Slova: {{count}}"
+    }
+  },
+  "dictionary": {
+    "title": "Slovník",
+    "count_one": "{{count}} slovo",
+    "count_other": "Slov: {{count}}",
+    "addNew": "Přidat nové",
+    "addPlaceholder": "Jméno, produkt nebo pojem",
+    "addHint": "Enter pro přidání, Esc pro zavření",
+    "duplicate": "Už je ve slovníku",
+    "remove": "Odebrat {{word}}",
+    "search": "Hledat slova",
+    "noMatches": "Nic neodpovídá „{{query}}“",
+    "sort": {
+      "alpha": "Řazení: od A do Z",
+      "newest": "Řazení: nejnovější první"
+    },
+    "tabs": {
+      "all": "Vše",
+      "recent": "Nedávno přidané"
+    },
+    "import": {
+      "action": "Importovat",
+      "added_one": "Přidáno {{count}} slovo",
+      "added_other": "Přidáno slov: {{count}}",
+      "none": "V souboru nejsou žádná nová slova",
+      "failed": "Soubor nelze přečíst"
+    },
+    "hero": {
+      "title": "Heed to píše po <em>vašem</em>.",
+      "body": "Přidejte jména, produkty a žargon, které používáte, a Heed je správně zapíše v diktování i v poznámkách ze schůzek.",
+      "action": "Přidat slovo",
+      "tryExample": "Přidat „{{word}}“"
+    },
+    "empty": {
+      "title": "Zatím žádná slova",
+      "description": "Přidejte jména, která Heed píše špatně, nebo importujte seznam. Objeví se tu i slova z vašich schůzek."
+    },
+    "chipHint": "Čárka nebo Enter za každým slovem",
+    "addCount": "Přidat {{count}}",
+    "undone_one": "Odebráno {{count}} slovo",
+    "undone_other": "Odebráno slov: {{count}}"
+  },
+  "command": {
+    "label": "Go to",
+    "placeholder": "Search pages and meetings, or start a meeting",
+    "empty": "Nothing matches.",
+    "esc": "esc",
+    "startMeeting": "Start a meeting",
+    "groups": {
+      "actions": "Actions",
+      "pages": "Pages",
+      "meetings": "Meetings"
+    }
+  },
+  "snippets": {
+    "title": "Úryvky",
+    "count_one": "{{count}} úryvek",
+    "count_other": "Úryvků: {{count}}",
+    "addNew": "Přidat nový",
+    "trigger": "Spouštěcí fráze",
+    "triggerPlaceholder": "Co řeknete, třeba „odkaz na můj kalendář“",
+    "expansion": "Text k vložení",
+    "expansionPlaceholder": "Text, který za vás Heed napíše. Zalomení řádků a odkazy zůstanou zachovány.",
+    "editorHint": "Řekněte frázi samostatně nebo uprostřed věty",
+    "taken": "Tuto frázi už používá jiný úryvek",
+    "save": "Uložit",
+    "cancel": "Zrušit",
+    "edit": "Upravit {{trigger}}",
+    "remove": "Odebrat {{trigger}}",
+    "removed": "Odebráno „{{trigger}}“",
+    "saveFailed": "Úryvek nelze uložit",
+    "search": "Hledat úryvky",
+    "noMatches": "Nic neodpovídá „{{query}}“",
+    "quoted": "„{{text}}“",
+    "import": {
+      "action": "Importovat",
+      "added_one": "Přidán {{count}} úryvek",
+      "added_other": "Přidáno úryvků: {{count}}",
+      "none": "V souboru nejsou žádné nové úryvky",
+      "invalid": "Tento soubor není export úryvků",
+      "failed": "Soubor nelze přečíst"
+    },
+    "export": {
+      "action": "Exportovat úryvky",
+      "done_one": "Exportován {{count}} úryvek",
+      "done_other": "Exportováno úryvků: {{count}}",
+      "failed": "Úryvky nelze exportovat"
+    },
+    "hero": {
+      "title": "Řekněte to jednou. Zbytek Heed <em>napíše</em>.",
+      "body": "Uložte si text, který často píšete, a pak řekněte jeho frázi v jakékoli aplikaci, abyste ho vložili.",
+      "action": "Přidat úryvek",
+      "tryExample": "Přidat „{{trigger}}“",
+      "examples": {
+        "link": {
+          "trigger": "odkaz na můj kalendář",
+          "expansion": "https://cal.com/vase-jmeno"
+        },
+        "standup": {
+          "trigger": "poznámky ze standupu",
+          "expansion": "Včera: … Dnes: … Překážky: žádné"
+        },
+        "address": {
+          "trigger": "adresa kanceláře",
+          "expansion": "Přístavní 4, 2. patro"
+        }
+      }
+    },
+    "empty": {
+      "title": "Zatím žádné úryvky",
+      "description": "Přidejte text, který často píšete, třeba odkaz, adresu nebo podpis."
+    }
+  },
+  "style": {
+    "title": "Styl",
+    "tabs": {
+      "personal": "Osobní zprávy",
+      "work": "Pracovní zprávy",
+      "email": "E-mail",
+      "other": "Ostatní"
+    },
+    "apps": {
+      "personal": "Pro Messages, WhatsApp, Telegram, Signal a další chatovací aplikace.",
+      "work": "Pro Slack, Teams, Discord, Linear a Zoom.",
+      "email": "Pro Mail, Outlook, Superhuman, Spark a další e-mailové aplikace.",
+      "other": "Pro poznámky, dokumenty, prohlížeče a vše ostatní. Editory kódu vždy zachovají vaše slova přesně."
+    },
+    "presets": {
+      "formal": {
+        "title": "Formální",
+        "hint": "Velká písmena a úplná interpunkce"
+      },
+      "casual": {
+        "title": "Neformální",
+        "hint": "Velká písmena, lehčí interpunkce"
+      },
+      "veryCasual": {
+        "title": "Velmi neformální",
+        "hint": "Malá písmena, minimum interpunkce"
+      },
+      "custom": {
+        "title": "Vlastní",
+        "hint": "Popište styl vlastními slovy"
+      }
+    },
+    "samples": {
+      "personal": "Ahoj, máš v pátek čas na večeři? Našel jsem nové místo u řeky.",
+      "work": "Ahoj všichni, revize se přesouvá na čtvrtek. Poznámky pak nasdílím.",
+      "email": "Dobrý den, Dano, děkuji za zaslání návrhu. Dnes si ho přečtu a do pátku odpovím.",
+      "other": "Spuštění se přesunulo na čtvrtek, takže revize je teď ve středu."
+    },
+    "customPlaceholder": "Například: piš stručně, bez vykřičníků, používej spisovnou češtinu.",
+    "customEmpty": "Dokud něco nenapíšete, Heed ponechá vaše slova tak, jak jsou.",
+    "hero": {
+      "title": "Pište tak, jak to každá aplikace <em>očekává</em>.",
+      "body": "Vyberte si, jak neformálně chcete znít ve zprávách, pracovním chatu a e-mailu. Heed se tomu při diktování přizpůsobí."
+    },
+    "off": "Styly jsou vypnuté, protože psaní podle aplikace je vypnuté.",
+    "turnOn": "Zapnout",
+    "withoutCleanup": "Se zapnutými úpravami pomocí AI Heed text přepíše podle stylu. Bez nich Neformální odstraní tečku na konci a Velmi neformální navíc začne první slovo malým písmenem."
+  },
+  "transforms": {
+    "title": "Transformace",
+    "on": "Zap.",
+    "off": "Vyp.",
+    "toggle": "Zapnout nebo vypnout transformace",
+    "hero": {
+      "title": "Přepište jakýkoli text, stačí to <em>říct</em>",
+      "body": "Označte text v libovolné aplikaci, podržte zkratku pro úpravu a řekněte, co změnit. Uložené transformace mají vlastní klávesy, bez mluvení.",
+      "action": "Zapnout",
+      "example1": "„Udělej to přívětivější“",
+      "example2": "„Udělej z toho seznam“"
+    },
+    "noProvider": "Transformace používají poskytovatele AI nastaveného v Následném zpracování. Nejprve tam přidejte poskytovatele a model.",
+    "noProviderAction": "Nastavit poskytovatele",
+    "command": {
+      "title": "Úprava hlasem",
+      "description": "Podržte ji a řekněte, co v označeném textu změnit. Když nic označeno není, Heed napíše, o co požádáte, a vloží to."
+    },
+    "autoApply": {
+      "title": "Použít po diktování",
+      "description": "Po vyčištění použije transformaci na každé diktování. Pokud se výsledek od řečeného příliš liší, zůstanou vaše slova.",
+      "placeholder": "Vyberte transformaci"
+    },
+    "showChange": {
+      "title": "Zobrazit poslední změnu",
+      "description": "Podívejte se slovo po slově, co změnila poslední transformace.",
+      "view": "Zobrazit"
+    },
+    "mine": "Moje transformace",
+    "reset": "Obnovit výchozí",
+    "resetConfirm": "Klikněte znovu pro obnovení",
+    "hint": "Stiskněte <keys/> a uvidíte, co změnila poslední transformace.",
+    "shortcut": {
+      "add": "Přidat zkratku",
+      "remove": "Odebrat zkratku",
+      "pressKeys": "Stiskněte klávesy"
+    },
+    "card": {
+      "edit": "Upravit {{name}}",
+      "delete": "Smazat {{name}}",
+      "shortcut": "Zkratka pro {{name}}"
+    },
+    "create": {
+      "title": "Vytvořit vlastní",
+      "description": "Dejte promptu název a zkratku."
+    },
+    "editor": {
+      "newTitle": "Nová transformace",
+      "editTitle": "Upravit transformaci",
+      "description": "Popište, jak se má označený text změnit. Heed to odešle spolu s výběrem vašemu poskytovateli AI.",
+      "name": "Název",
+      "namePlaceholder": "Přátelská odpověď",
+      "prompt": "Prompt",
+      "promptPlaceholder": "Přepiš to jako krátkou, vřelou odpověď. Zachovej všechna fakta.",
+      "shortcut": "Zkratka",
+      "save": "Uložit",
+      "cancel": "Zrušit"
+    },
+    "presets": {
+      "polish": {
+        "name": "Vyladit",
+        "description": "Jasnější a stručnější, se stejným smyslem i hlasem."
+      },
+      "prompt_engineer": {
+        "name": "Prompt inženýr",
+        "description": "Udělá z hrubých poznámek jasný prompt pro model AI."
+      }
+    },
+    "change": {
+      "title": "Poslední změna",
+      "spoken": "Řekli jste: „{{instruction}}“",
+      "close": "Zavřít",
+      "undoHint": "Zkopírujte originál a vložte ho přes změnu, tím ji vrátíte.",
+      "copyOriginal": "Kopírovat originál",
+      "copied": "Originál zkopírován. Vložte ho přes změnu, tím ji vrátíte.",
+      "empty": "Zatím žádné změny. Spusťte transformaci a uvidíte zde, co změnila."
+    },
+    "errors": {
+      "generic": "Transformace se nepodařilo aktualizovat: {{error}}"
+    }
   }
 }

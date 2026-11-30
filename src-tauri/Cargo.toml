@@ -51,7 +51,7 @@ anyhow = "1.0.95"
 hound = "3.5.1"
 log = "0.4.25"
 env_filter = "0.1.0"
-tokio = { version = "1.43.0", features = ["process"] }
+tokio = { version = "1.43.0", features = ["process", "net", "macros", "sync", "time"] }
 earshot = "1.2.2"
 enigo = "0.6.1"
 # Feedback sounds. No `recording`: microphone capture is handy-recorder's.
@@ -66,6 +66,10 @@ symphonia-adapter-libopus = "0.2.9"
 # Resamples a decoded file to 16 kHz; the version handy-recorder already uses.
 rubato = "5"
 handy-recorder = "0.1.1"
+# RNNoise for meeting microphones. Pure Rust; no bundled CLI.
+nnnoiseless = { version = "0.5", default-features = false }
+# Lock-free hand-off from the system-audio callback; handy-recorder's version.
+rtrb = "0.4"
 reqwest = { version = "0.12", features = ["json", "stream", "gzip", "brotli", "deflate"] }
 futures-util = "0.3"
 rustfft = "6.4.0"
@@ -93,9 +97,32 @@ specta = "=2.0.0-rc.22"
 specta-typescript = "0.0.9"
 tauri-specta = { version = "=2.0.0-rc.21", features = ["derive", "typescript"] }
 tauri-plugin-dialog = "2.6"
+# MCP server (Streamable HTTP) for AI agents; hyper and friends are already
+# in the tree through reqwest.
+rmcp = { version = "3.12", default-features = false, features = [
+  "server",
+  "transport-streamable-http-server",
+] }
+hyper = { version = "1", features = ["server", "http1"] }
+hyper-util = { version = "0.1", features = ["tokio"] }
+http-body-util = "0.1"
+tokio-util = "0.7"
+subtle = "2.6"
+getrandom = "0.3"
+base64 = "0.22"
+# Online transcription API keys live in the OS credential store (Keychain,
+# Credential Manager, Secret Service). Pure-Rust D-Bus on Linux.
+keyring = { version = "3.6", features = [
+  "apple-native",
+  "windows-native",
+  "async-secret-service",
+  "async-io",
+  "crypto-rust",
+] }
 hf-hub = { git = "https://github.com/cjpais/hf-hub", branch = "cancellable-downloads", features = [
   "tokio",
 ] }
+tauri-plugin-window-state = "2"
 
 [target.'cfg(unix)'.dependencies]
 signal-hook = "0.3"
@@ -175,6 +202,10 @@ objc2 = "0.6"
 objc2-foundation = "0.3"
 objc2-app-kit = "0.3"
 objc2-service-management = "0.3.2"
+# Meeting system audio via Core Audio process taps (macOS 14.2+).
+objc2-core-audio = "0.3"
+objc2-core-audio-types = "0.3"
+objc2-core-foundation = "0.3"
 
 [target.'cfg(target_os = "linux")'.dependencies]
 # PRIMARY selection access for Shift+Insert paste (already in the tree via the clipboard plugin).

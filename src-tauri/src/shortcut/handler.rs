@@ -50,6 +50,17 @@ pub fn handle_shortcut_event(
         return;
     }
 
+    if let Some(transform_id) = crate::transforms::shortcuts::preset_id(binding_id) {
+        crate::transforms::on_preset_shortcut(app, transform_id, is_pressed);
+        return;
+    }
+    if binding_id == crate::transforms::shortcuts::SHOW_CHANGE_BINDING {
+        if is_pressed {
+            crate::transforms::show_last_change(app);
+        }
+        return;
+    }
+
     let Some(action) = ACTION_MAP.get(binding_id) else {
         warn!(
             "No action defined in ACTION_MAP for shortcut ID '{}'. Shortcut: '{}', Pressed: {}",
@@ -58,10 +69,11 @@ pub fn handle_shortcut_event(
         return;
     };
 
-    // Cancel binding: only fires when recording and key is pressed
+    // Cancel binding: only fires on press, while recording or while a
+    // dictation waits for a text field
     if binding_id == "cancel" {
         let audio_manager = app.state::<Arc<AudioRecordingManager>>();
-        if audio_manager.is_recording() && is_pressed {
+        if is_pressed && (audio_manager.is_recording() || crate::paste_wait::is_pending()) {
             action.start(app, binding_id, hotkey_string);
         }
         return;

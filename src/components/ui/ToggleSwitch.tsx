@@ -42,7 +42,7 @@ export const ToggleSwitch: React.FC<ToggleSwitchProps> = ({
       />
       {isUpdating && (
         <div className="absolute inset-0 flex items-center justify-center">
-          <div className="w-4 h-4 border-2 border-logo-primary border-t-transparent rounded-full animate-spin"></div>
+          <div className="size-3.5 border-[1.5px] border-ink-3 border-t-transparent rounded-full animate-spin"></div>
         </div>
       )}
     </SettingContainer>

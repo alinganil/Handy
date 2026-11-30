@@ -6,21 +6,22 @@ use log::{error, info, warn};
 use serde::{Deserialize, Serialize};
 use specta::Type;
 use std::cell::Cell;
-use std::collections::VecDeque;
+use std::collections::{HashSet, VecDeque};
 use std::panic::{catch_unwind, AssertUnwindSafe};
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, Ordering};
-use std::sync::{Arc, Condvar, Mutex, MutexGuard};
+use std::sync::{Arc, Condvar, Mutex, MutexGuard, OnceLock};
 use std::thread;
 use std::time::Duration;
 use tauri::{AppHandle, Manager};
 use tauri_specta::Event;
 
 use crate::actions::process_transcription_output;
-use crate::audio_toolkit::{decode_audio_file, read_wav_samples, save_wav_file};
+use crate::audio_toolkit::{decode_audio_file, save_wav_file};
 use crate::managers::history::{HistoryEntry, HistoryManager};
 use crate::managers::transcription::{
-    panic_payload_message, ChunkControl, Transcription, TranscriptionManager,
+    panic_payload_message, ChunkControl, DoneChunk, SampleSource, Transcription,
+    TranscriptionManager, WavSource,
 };
 use crate::notices::{self, Notice, NoticeCode, NoticeSource};
 
@@ -43,6 +44,20 @@ pub enum TranscriptionJobStatus {
     },
 }
 
+/// Keeps the chunks of a running transcription, so one that a quit or crash
+/// cut short resumes where it stopped. `total` is the recording's length in
+/// samples; chunks saved for another length don't belong to it.
+pub trait TranscriptCheckpoints: Send + Sync {
+    fn load(&self, entry_id: i64, total: usize) -> Vec<DoneChunk>;
+    fn save(&self, entry_id: i64, total: usize, chunk: &DoneChunk);
+    /// The transcription finished or was cancelled.
+    fn clear(&self, entry_id: i64);
+    /// Whether the entry is a meeting's recording.
+    fn is_meeting(&self, _entry_id: i64) -> bool {
+        false
+    }
+}
+
 /// A background transcription of one History entry.
 #[derive(Clone, Debug, Serialize, Deserialize, Type, tauri_specta::Event)]
 pub struct TranscriptionJob {
@@ -62,6 +77,9 @@ struct Jobs {
     retries: VecDeque<i64>,
     /// Entry ids of files waiting to be transcribed.
     files: VecDeque<i64>,
+    /// Queued entries known to be meeting recordings (before the meeting
+    /// itself links to them).
+    meetings: HashSet<i64>,
     running: Option<Running>,
 }
 
@@ -80,6 +98,7 @@ impl Jobs {
 
     /// Drops the entry from the queues; whether it was in one.
     fn unqueue(&mut self, entry_id: i64) -> bool {
+        self.meetings.remove(&entry_id);
         let before = self.retries.len() + self.files.len();
         self.retries.retain(|&id| id != entry_id);
         self.files.retain(|&id| id != entry_id);
@@ -91,6 +110,7 @@ pub struct TranscriptionJobManager {
     app: AppHandle,
     jobs: Mutex<Jobs>,
     wake: Condvar,
+    checkpoints: OnceLock<Arc<dyn TranscriptCheckpoints>>,
 }
 
 impl TranscriptionJobManager {
@@ -100,6 +120,7 @@ impl TranscriptionJobManager {
             app: app.clone(),
             jobs: Mutex::new(Jobs::default()),
             wake: Condvar::new(),
+            checkpoints: OnceLock::new(),
         });
         let runner = Arc::clone(&manager);
         thread::Builder::new()
@@ -107,6 +128,14 @@ impl TranscriptionJobManager {
             .spawn(move || runner.run_jobs())
             .expect("Failed to start the transcription job thread");
         manager
+    }
+
+    /// Where running transcriptions keep their finished chunks. Set once,
+    /// at startup.
+    pub fn set_checkpoints(&self, checkpoints: Arc<dyn TranscriptCheckpoints>) {
+        if self.checkpoints.set(checkpoints).is_err() {
+            warn!("Transcript checkpoints were already set");
+        }
     }
 
     fn lock(&self) -> MutexGuard<'_, Jobs> {
@@ -118,31 +147,27 @@ impl TranscriptionJobManager {
     /// Decodes `path` into a recording, then adds it to History and queues
     /// it. The recording exists first, so no entry is ever without audio.
     pub fn transcribe_file(&self, path: PathBuf) -> Result<HistoryEntry> {
-        // A malformed file may panic the decoder.
-        let samples = catch_unwind(AssertUnwindSafe(|| decode_audio_file(&path))).unwrap_or_else(
-            |payload| {
-                Err(anyhow!(
-                    "Failed to read the file: {}",
-                    panic_payload_message(payload.as_ref())
-                ))
-            },
-        )?;
-        if samples.is_empty() {
-            return Err(anyhow!("The file has no audio"));
-        }
+        self.transcribe_file_as(path, false)
+    }
 
+    /// [`transcribe_file`](Self::transcribe_file) for a meeting's recording,
+    /// which may have to stay on a local model.
+    pub fn transcribe_meeting_file(&self, path: PathBuf) -> Result<HistoryEntry> {
+        self.transcribe_file_as(path, true)
+    }
+
+    fn transcribe_file_as(&self, path: PathBuf, meeting: bool) -> Result<HistoryEntry> {
         let hm = self.app.state::<Arc<HistoryManager>>();
         let file_name = format!("handy-file-{}.wav", chrono::Utc::now().timestamp_millis());
         let recording = hm.get_audio_file_path(&file_name);
         // Written aside and renamed, so a crash never leaves a partial one.
         let partial = recording.with_extension("wav.partial");
-        if let Err(e) = save_wav_file(&partial, &samples)
+        if let Err(e) = keep_recording(&path, &partial)
             .and_then(|()| std::fs::rename(&partial, &recording).map_err(Into::into))
         {
             remove_recording(&partial);
             return Err(e);
         }
-        drop(samples);
 
         let source_name = path
             .file_name()
@@ -156,23 +181,26 @@ impl TranscriptionJobManager {
             }
         };
         info!("Queued file transcription for history entry {}", entry.id);
-        self.queue(entry.id, false);
+        self.queue(entry.id, false, meeting);
         Ok(entry)
     }
 
     /// Queues the entry to be transcribed again from its recording, ahead
     /// of any file.
     pub fn retry(&self, entry_id: i64) {
-        self.queue(entry_id, true);
+        self.queue(entry_id, true, false);
     }
 
     /// Queues the entry to be transcribed from its recording, unless it
     /// already is.
-    fn queue(&self, entry_id: i64, retry: bool) {
+    fn queue(&self, entry_id: i64, retry: bool, meeting: bool) {
         {
             let mut jobs = self.lock();
             if jobs.has(entry_id) {
                 return;
+            }
+            if meeting {
+                jobs.meetings.insert(entry_id);
             }
             if retry {
                 jobs.retries.push_back(entry_id);
@@ -201,6 +229,7 @@ impl TranscriptionJobManager {
         // A running job reports its own end from the job loop; a queued one
         // never reaches it, so it is reported here.
         if was_queued {
+            self.clear_checkpoints(entry_id);
             if idle && !crate::tray::dictation_in_progress(&self.app) {
                 self.app
                     .state::<Arc<TranscriptionManager>>()
@@ -226,7 +255,7 @@ impl TranscriptionJobManager {
 
     fn run_jobs(&self) {
         loop {
-            let (entry_id, cancelled) = {
+            let (entry_id, meeting, cancelled) = {
                 let mut jobs = self.lock();
                 let entry_id = loop {
                     if let Some(entry_id) =
@@ -239,19 +268,26 @@ impl TranscriptionJobManager {
                         .wait(jobs)
                         .unwrap_or_else(|poisoned| poisoned.into_inner());
                 };
+                let meeting = jobs.meetings.remove(&entry_id)
+                    || self
+                        .checkpoints
+                        .get()
+                        .is_some_and(|c| c.is_meeting(entry_id));
                 let cancelled = Arc::new(AtomicBool::new(false));
                 jobs.running = Some(Running {
                     entry_id,
                     cancelled: Arc::clone(&cancelled),
                 });
-                (entry_id, cancelled)
+                (entry_id, meeting, cancelled)
             };
             self.emit(entry_id, TranscriptionJobStatus::Running { percent: 0 });
 
             // A panic fails only this job; the rest of the loop still has to
             // run, or the model would stay held and the queue stuck.
-            let result = catch_unwind(AssertUnwindSafe(|| self.run_job(entry_id, &cancelled)))
-                .unwrap_or_else(|payload| Err(crashed(payload.as_ref())));
+            let result = catch_unwind(AssertUnwindSafe(|| {
+                self.run_job(entry_id, meeting, &cancelled)
+            }))
+            .unwrap_or_else(|payload| Err(crashed(payload.as_ref())));
 
             let idle = {
                 let mut jobs = self.lock();
@@ -270,10 +306,11 @@ impl TranscriptionJobManager {
             let status = match result {
                 Err(e) if !cancelled.load(Ordering::Acquire) => {
                     warn!("Transcription of history entry {} failed: {}", entry_id, e);
+                    let code = crate::managers::cloud_stt::notice_code(&e)
+                        .unwrap_or(NoticeCode::FileTranscriptionFailed);
                     notices::raise(
                         &self.app,
-                        Notice::new(NoticeCode::FileTranscriptionFailed, NoticeSource::File)
-                            .with_detail(e.to_string()),
+                        Notice::new(code, NoticeSource::File).with_detail(e.to_string()),
                     );
                     TranscriptionJobStatus::Failed {
                         error: e.to_string(),
@@ -298,14 +335,14 @@ impl TranscriptionJobManager {
         }
     }
 
-    fn run_job(&self, entry_id: i64, cancelled: &AtomicBool) -> Result<JobEnd> {
+    fn run_job(&self, entry_id: i64, meeting: bool, cancelled: &AtomicBool) -> Result<JobEnd> {
         let hm = Arc::clone(&self.app.state::<Arc<HistoryManager>>());
         let tm = Arc::clone(&self.app.state::<Arc<TranscriptionManager>>());
         let entry = tauri::async_runtime::block_on(hm.get_entry_by_id(entry_id))?
             .ok_or_else(|| anyhow!("History entry {} not found", entry_id))?;
-        let samples = read_wav_samples(hm.get_audio_file_path(&entry.file_name))
+        let mut source = WavSource::open(&hm.get_audio_file_path(&entry.file_name))
             .map_err(|e| anyhow!("Failed to load audio: {}", e))?;
-        if samples.is_empty() {
+        if source.len() == 0 {
             return Err(anyhow!("Recording has no audio samples"));
         }
 
@@ -315,14 +352,17 @@ impl TranscriptionJobManager {
             cancelled,
             percent: Cell::new(0),
         };
-        let Some(Transcription { text, language }) = tm.transcribe_in_chunks(samples, &control)?
-        else {
+        let transcribed = tm.transcribe_in_chunks(&mut source, &control, meeting)?;
+        let Some(Transcription { text, language }) = transcribed else {
+            self.clear_checkpoints(entry.id);
             return Ok(JobEnd::Cancelled);
         };
         if text.is_empty() {
+            self.clear_checkpoints(entry.id);
             return Err(anyhow!("Recording contains no speech"));
         }
         if cancelled.load(Ordering::Acquire) {
+            self.clear_checkpoints(entry.id);
             return Ok(JobEnd::Cancelled);
         }
 
@@ -330,9 +370,11 @@ impl TranscriptionJobManager {
             &self.app,
             &text,
             entry.post_process_requested,
+            None,
         ));
         // Post-processing can take a while; a cancel during it still wins.
         if cancelled.load(Ordering::Acquire) {
+            self.clear_checkpoints(entry.id);
             return Ok(JobEnd::Cancelled);
         }
         let post_process_failed = processed.post_process_failed;
@@ -343,10 +385,53 @@ impl TranscriptionJobManager {
             processed.post_process_prompt,
             language,
         )?;
+        self.clear_checkpoints(entry.id);
         Ok(JobEnd::Finished {
             post_process_failed,
         })
     }
+}
+
+impl TranscriptionJobManager {
+    fn clear_checkpoints(&self, entry_id: i64) {
+        if let Some(checkpoints) = self.checkpoints.get() {
+            checkpoints.clear(entry_id);
+        }
+    }
+}
+
+/// Copies a 16 kHz mono 16-bit WAV (a meeting recording) as it is, so a long
+/// one is never decoded into memory. Anything else is decoded and resampled.
+fn keep_recording(path: &Path, to: &Path) -> Result<()> {
+    let spec = hound::WavReader::open(path)
+        .ok()
+        .map(|r| (r.spec(), r.len()));
+    if let Some((spec, len)) = spec {
+        if spec.sample_rate == 16_000
+            && spec.channels == 1
+            && spec.bits_per_sample == 16
+            && spec.sample_format == hound::SampleFormat::Int
+        {
+            if len == 0 {
+                return Err(anyhow!("The file has no audio"));
+            }
+            std::fs::copy(path, to)?;
+            return Ok(());
+        }
+    }
+
+    // A malformed file may panic the decoder.
+    let samples =
+        catch_unwind(AssertUnwindSafe(|| decode_audio_file(path))).unwrap_or_else(|payload| {
+            Err(anyhow!(
+                "Failed to read the file: {}",
+                panic_payload_message(payload.as_ref())
+            ))
+        })?;
+    if samples.is_empty() {
+        return Err(anyhow!("The file has no audio"));
+    }
+    save_wav_file(to, &samples)
 }
 
 /// A cancelled job changes no notices.
@@ -388,6 +473,20 @@ impl ChunkControl for Control<'_> {
                 return true;
             }
             thread::sleep(DICTATION_POLL);
+        }
+    }
+
+    fn resumed(&self, total: usize) -> Vec<DoneChunk> {
+        self.manager
+            .checkpoints
+            .get()
+            .map(|checkpoints| checkpoints.load(self.entry_id, total))
+            .unwrap_or_default()
+    }
+
+    fn chunk_done(&self, total: usize, chunk: &DoneChunk) {
+        if let Some(checkpoints) = self.manager.checkpoints.get() {
+            checkpoints.save(self.entry_id, total, chunk);
         }
     }
 

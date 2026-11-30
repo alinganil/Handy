@@ -50,8 +50,8 @@ export const Slider: React.FC<SliderProps> = ({
       layout="horizontal"
       disabled={disabled}
     >
-      <div className="w-full">
-        <div className="flex items-center space-x-1 h-6">
+      <div className="w-[220px] max-w-full">
+        <div className="flex h-6 items-center gap-2.5">
           <input
             type="range"
             aria-label={label}
@@ -61,15 +61,15 @@ export const Slider: React.FC<SliderProps> = ({
             value={value}
             onChange={handleChange}
             disabled={disabled}
-            className="flex-grow h-2 rounded-lg appearance-none cursor-pointer focus:outline-none focus:ring-2 focus:ring-logo-primary disabled:opacity-50 disabled:cursor-not-allowed"
+            className="heed-range h-1 min-w-0 flex-1 rounded-full appearance-none cursor-pointer focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed"
             style={{
-              background: `linear-gradient(to right, var(--color-background-ui) ${
+              background: `linear-gradient(to right, var(--color-text) ${
                 ((value - min) / (max - min)) * 100
               }%, var(--color-line) ${((value - min) / (max - min)) * 100}%)`,
             }}
           />
           {showValue && (
-            <span className="text-sm font-medium text-text w-12 text-end">
+            <span className="w-11 shrink-0 text-end text-[13px] text-ink-2 tabular-nums">
               {formatValue(value)}
             </span>
           )}

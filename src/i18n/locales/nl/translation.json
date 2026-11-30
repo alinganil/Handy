@@ -3,6 +3,7 @@
     "settings": "Instellingen...",
     "checkUpdates": "Controleren op updates...",
     "copyLastTranscript": "Laatste transcriptie kopiëren",
+    "pasteLastTranscript": "Laatste transcriptie plakken",
     "unloadModel": "Model ontladen",
     "model": "Model",
     "quit": "Afsluiten",
@@ -14,18 +15,35 @@
   },
   "sidebar": {
     "general": "Algemeen",
+    "meetings": "Meetings",
+    "tasks": "Tasks",
     "models": "Modellen",
     "advanced": "Geavanceerd",
     "postProcessing": "Naverwerking",
     "history": "Geschiedenis",
     "debug": "Probleemoplossing",
-    "about": "Over Handy"
+    "about": "Over Heed",
+    "settingsGroup": "Settings",
+    "home": "Home",
+    "dictionary": "Dictionary",
+    "search": "Search",
+    "setup": {
+      "title": "Heed instellen",
+      "progress": "{{done}} van {{total}} gedaan",
+      "dictate": "Eén keer dicteren",
+      "dictionary": "Een woord toevoegen",
+      "meeting": "Een vergadering opnemen",
+      "cleanup": "AI-opschoning instellen"
+    },
+    "snippets": "Snippets",
+    "style": "Stijl",
+    "transforms": "Transformaties"
   },
   "onboarding": {
     "customModelDescription": "Niet officieel ondersteund",
     "migration": {
       "title": "Je modellen moeten worden bijgewerkt",
-      "description": "Handy gebruikt nu een nieuwer soort model. Download de nieuwe versie om te blijven transcriberen. Oude versies worden verwijderd.",
+      "description": "Heed gebruikt nu een nieuwer soort model. Download de nieuwe versie om te blijven transcriberen. Oude versies worden verwijderd.",
       "replaces": "Vervangt {{name}}",
       "oldFormat": "Oud formaat",
       "failed": "Downloaden mislukt",
@@ -62,11 +80,11 @@
     "permissions": {
       "microphone": {
         "name": "Microfoon",
-        "why": "Zodat Handy je kan horen. Audio wordt op deze computer omgezet in tekst en nooit geüpload."
+        "why": "Zodat Heed je kan horen. Audio wordt op deze computer omgezet in tekst en nooit geüpload."
       },
       "accessibility": {
         "name": "Toegankelijkheid",
-        "why": "Zodat je sneltoets in elke app werkt en Handy de tekst kan typen waar je cursor staat."
+        "why": "Zodat je sneltoets in elke app werkt en Heed de tekst kan typen waar je cursor staat."
       },
       "errors": {
         "checkFailed": "Machtigingen controleren mislukt. Probeer het opnieuw.",
@@ -80,12 +98,12 @@
       "openSettings": "Instellingen openen",
       "allowed": "Toegestaan",
       "waiting": "Wachten",
-      "turnOnMac": "Zet Handy aan in Systeeminstellingen en kom dan hier terug.",
+      "turnOnMac": "Zet Heed aan in Systeeminstellingen en kom dan hier terug.",
       "turnOnWindows": "Zet toegang tot de microfoon aan in Windows-instellingen en kom dan hier terug.",
       "hintBoth": "Sta beide toe om door te gaan",
       "hintMicrophone": "Sta de microfoon toe om door te gaan",
       "welcomeBack": "Welkom terug. We gaan verder waar je was gebleven.",
-      "relaunch": "Reageert de sneltoets hierna niet? <relaunch>Start Handy opnieuw</relaunch> en je komt direct weer hier uit."
+      "relaunch": "Reageert de sneltoets hierna niet? <relaunch>Start Heed opnieuw</relaunch> en je komt direct weer hier uit."
     },
     "shell": {
       "back": "Terug",
@@ -96,11 +114,11 @@
       "title": "Praat in plaats van typen, in elke app",
       "subtitle": "Kies de talen waarin je gaat dicteren",
       "languagesLabel": "Talen",
-      "noMatch": "Geen taal gevonden voor „{{query}}”. De modellen van Handy dekken ongeveer 100 talen; meer vind je in de instellingen.",
+      "noMatch": "Geen taal gevonden voor „{{query}}”. De modellen van Heed dekken ongeveer 100 talen; meer vind je in de instellingen.",
       "appLanguage": "App-taal",
       "menusIn": "Menu’s in het <b>{{language}}</b>",
       "chinese": {
-        "question": "Je spreekt {{languages}}. Welke tekens moet Handy schrijven?",
+        "question": "Je spreekt {{languages}}. Welke tekens moet Heed schrijven?",
         "label": "Chinese tekens",
         "zh-Hans": "Vereenvoudigd",
         "zh-Hant": "Taiwan",
@@ -170,7 +188,7 @@
     },
     "try": {
       "title": "Probeer het maar!",
-      "subtitle": "Handy staat in de hoek om je er doorheen te helpen",
+      "subtitle": "Heed staat in de hoek om je er doorheen te helpen",
       "noteLabel": "Notitie",
       "placeholder": "Nieuwe notitie",
       "hold": "Houd <keys/> ingedrukt en praat.",
@@ -198,14 +216,14 @@
     },
     "done": {
       "title": "Alles is klaar",
-      "subMac": "Handy staat nu in je menubalk. Houd <keys/> ingedrukt of tik erop in elke app om te praten.",
-      "subTray": "Handy staat nu in je systeemvak. Houd <keys/> ingedrukt of tik erop in elke app om te praten.",
+      "subMac": "Heed staat nu in je menubalk. Houd <keys/> ingedrukt of tik erop in elke app om te praten.",
+      "subTray": "Heed staat nu in je systeemvak. Houd <keys/> ingedrukt of tik erop in elke app om te praten.",
       "hint": "Je kunt dit later wijzigen in de instellingen",
       "highFiveLabel": "High five",
-      "atLogin": "Handy starten als ik inlog",
+      "atLogin": "Heed starten als ik inlog",
       "finish": "Klaar",
       "panel": {
-        "name": "Handy",
+        "name": "Heed",
         "ready": "Klaar",
         "languages": "Talen",
         "model": "Spraakmodel",
@@ -217,6 +235,24 @@
     "linux": {
       "tryIt": "Werkt het niet? <guide>Linux-installatiegids</guide>",
       "done": "Werkt het niet in andere apps? <guide>Linux-installatiegids</guide>"
+    },
+    "intro": {
+      "title": "Laten we <em>Heed</em> instellen",
+      "subtitle": "Een paar minuten, en je kunt in elke app praten in plaats van typen. Je stem blijft op deze computer.",
+      "start": "Instellen"
+    },
+    "goals": {
+      "title": "What will you use Heed for?",
+      "subtitle": "Pick any. Heed writes the way each one needs.",
+      "hint": "You can skip this.",
+      "skip": "Skip",
+      "options": {
+        "email": "Writing email",
+        "chat": "Messages and chat",
+        "notes": "Notes and documents",
+        "code": "Code and terminals",
+        "meetings": "Meeting notes"
+      }
     }
   },
   "modelTable": {
@@ -321,7 +357,26 @@
     "modelUnloaded": "Model ontladen",
     "noModelDownloadRequired": "Geen model - Download vereist",
     "downloadSpeed": "{{speed}} MB/s",
-    "lockedWhileTranscribing": "Je kunt van model wisselen zodra het transcriberen in Geschiedenis klaar is."
+    "lockedWhileTranscribing": "Je kunt van model wisselen zodra het transcriberen in Geschiedenis klaar is.",
+    "title": "Spraakmodel",
+    "downloaded": "Gedownload",
+    "available": "Beschikbaar",
+    "inUse": "In gebruik",
+    "use": "Gebruiken",
+    "noneDownloaded": "Nog geen modellen gedownload",
+    "manage": "Modellen beheren",
+    "downloadModel": "{{name}} downloaden",
+    "chooseModel": "Kies een model",
+    "languageCount": "Talen: {{n}}",
+    "hint": {
+      "fast": "Snel",
+      "balanced": "Gebalanceerd",
+      "slower": "Langzamer",
+      "veryAccurate": "Zeer nauwkeurig",
+      "accurate": "Nauwkeurig",
+      "lessAccurate": "Minder nauwkeurig"
+    },
+    "online": "Online"
   },
   "settings": {
     "modelSettings": {
@@ -348,6 +403,10 @@
           "transcribe_with_post_process": {
             "name": "Sneltoets voor naverwerking",
             "description": "Optioneel: Een specifieke sneltoets die altijd AI-naverwerking toepast op je transcriptie."
+          },
+          "paste_last_transcript": {
+            "name": "Laatste transcriptie plakken",
+            "description": "Plakt je laatste transcriptie in de actieve app."
           }
         },
         "errors": {
@@ -372,7 +431,7 @@
       },
       "preferredLanguages": {
         "title": "Voorkeurstalen",
-        "description": "De talen die je spreekt. Handy gebruikt ze om modellen aan te bevelen.",
+        "description": "De talen die je spreekt. Heed gebruikt ze om modellen aan te bevelen.",
         "noMatch": "Geen taal gevonden voor „{{query}}”",
         "weak": "Geen enkel model herkent {{languages}} al goed."
       },
@@ -389,6 +448,10 @@
           "push_to_talk": "Neemt op zolang je de sneltoets ingedrukt houdt",
           "toggle": "Tik op de sneltoets om de opname te starten, tik opnieuw om te stoppen"
         }
+      },
+      "meetingTimer": {
+        "label": "Vergadertimer in menubalk",
+        "description": "Toont naast het menubalkpictogram hoelang een vergadering al wordt opgenomen."
       }
     },
     "models": {
@@ -399,17 +462,17 @@
         "fits": "Voor jouw talen",
         "untested": "Niet getest"
       },
-      "untestedNote": "Niet getest met Handy. Ze kunnen langzamer zijn of meer fouten maken.",
+      "untestedNote": "Niet getest met Heed. Ze kunnen langzamer zijn of meer fouten maken.",
       "untestedHidden_one": "{{count}} ander model is niet afgestemd op dicteren. Zoek om het te vinden.",
       "untestedHidden_other": "{{count}} andere modellen zijn niet afgestemd op dicteren. Zoek om er een te vinden.",
-      "emptyYours": "Nog geen modellen. Kies hieronder een model: het wordt gedownload en daarna gebruikt Handy het.",
+      "emptyYours": "Nog geen modellen. Kies hieronder een model: het wordt gedownload en daarna gebruikt Heed het.",
       "showMore": "{{count}} meer tonen",
       "showFewer": "Minder tonen",
       "download": "Downloaden en gebruiken",
       "downloadingThenUse": "{{percent}}% van {{total}}, daarna wordt overgeschakeld",
       "loading": "Laden…",
       "deleteAsk": "{{name}} verwijderen? Dit maakt {{size}} vrij.",
-      "deleteAskActive": "{{name}} verwijderen? Handy kan niet transcriberen totdat je een ander model kiest.",
+      "deleteAskActive": "{{name}} verwijderen? Heed kan niet transcriberen totdat je een ander model kiest.",
       "cancel": "Annuleren",
       "deleteModel": "{{name}} verwijderen",
       "cancelDownload": "Downloaden van {{name}} stoppen",
@@ -423,14 +486,54 @@
         "marks": "? is nog niet gemeten. — verstaat die taal niet."
       },
       "retiredNotice": {
-        "title": "Oude modellen werken niet meer met Handy",
+        "title": "Oude modellen werken niet meer met Heed",
         "description": "Ze nemen {{size}} in beslag op je computer.",
         "delete": "Modellen verwijderen",
         "deleteFailed": "Sommige oude modellen konden niet worden verwijderd. Bekijk het logboek voor details."
       },
       "rescan": {
         "label": "Opnieuw scannen",
-        "tooltip": "Scannen naar modellen die buiten Handy om zijn toegevoegd aan de modellenmap of Hugging Face-cache"
+        "tooltip": "Scannen naar modellen die buiten Heed om zijn toegevoegd aan de modellenmap of Hugging Face-cache"
+      },
+      "online": {
+        "description": "Gebruik het spraakmodel van een aanbieder met je eigen API-sleutel. Audio wordt geüpload naar de aanbieder die je kiest; lokale modellen verlaten deze computer nooit.",
+        "connected": "Verbonden",
+        "notConnected": "Niet verbonden",
+        "keyPlaceholder": "Plak API-sleutel",
+        "keySaved": "Sleutel opgeslagen",
+        "save": "Opslaan",
+        "replace": "Vervangen",
+        "remove": "Verwijderen",
+        "test": "Testen",
+        "testing": "Testen…",
+        "testOk": "Verbinding werkt",
+        "baseUrl": "Basis-URL",
+        "modelName": "Modelnaam",
+        "keyOptional": "API-sleutel (optioneel)",
+        "customName": "Eigen endpoint",
+        "customDescription": "Elke server met een OpenAI-compatibel /audio/transcriptions-endpoint.",
+        "noVocabulary": "Gebruikt je eigen woorden niet",
+        "insecureStorage": "Er draait geen systeemsleutelhanger, dus API-sleutels worden in de gegevensmap van Heed bewaard. Start een sleutelhanger zoals GNOME Keyring of KWallet om ze daar te bewaren.",
+        "meetingsLocal": "Lokaal model voor vergaderingen",
+        "meetingsLocalDescription": "Vergaderingen worden op deze computer getranscribeerd, ook als dicteren een onlinemodel gebruikt.",
+        "saveFailed": "Kan de sleutel niet opslaan",
+        "errors": {
+          "missing_key": "Er is geen API-sleutel opgeslagen.",
+          "invalid_key": "De aanbieder heeft deze sleutel geweigerd.",
+          "forbidden": "Deze sleutel mag geen spraak-naar-tekst gebruiken.",
+          "rate_limited": "Te veel verzoeken, of het tegoed van het account is op.",
+          "network": "Kan de aanbieder niet bereiken. Controleer je verbinding.",
+          "not_configured": "Stel eerst een basis-URL en modelnaam in.",
+          "other": "De test is mislukt: {{detail}}"
+        },
+        "consent": {
+          "title": "Audio naar {{provider}} sturen?",
+          "body": "Dicteren met {{model}} uploadt je opnames naar {{provider}} om ze te transcriberen, onder hun privacyvoorwaarden. Lokale modellen uploaden nooit iets.",
+          "meetingsLocal": "Vergaderingen blijven op deze computer zolang ‘{{setting}}’ aan staat.",
+          "meetingsOnline": "Vergaderingen worden ook geüpload, omdat ‘{{setting}}’ uit staat.",
+          "confirm": "{{provider}} gebruiken",
+          "cancel": "Lokaal houden"
+        }
       }
     },
     "languages": {
@@ -471,7 +574,8 @@
         "output": "Uitvoer",
         "transcription": "Transcriptie",
         "history": "Geschiedenis",
-        "experimental": "Experimenteel"
+        "experimental": "Experimenteel",
+        "mcp": "MCP Server"
       },
       "experimentalToggle": {
         "label": "Experimentele functies",
@@ -500,11 +604,11 @@
       },
       "autostart": {
         "label": "Starten bij opstarten",
-        "description": "Handy automatisch starten zodra je inlogt op je computer."
+        "description": "Heed automatisch starten zodra je inlogt op je computer."
       },
       "showTrayIcon": {
         "label": "Pictogram in systeemvak tonen",
-        "description": "Toon het Handy-pictogram in het systeemvak."
+        "description": "Toon het Heed-pictogram in het systeemvak."
       },
       "overlay": {
         "style": {
@@ -625,6 +729,49 @@
           "traditionalTw": "Traditioneel (Taiwan)",
           "traditionalHk": "Traditioneel (Hongkong)"
         }
+      },
+      "mcp": {
+        "groupDescription": "Let AI agents like Claude Code, Claude Desktop or Cursor read your meetings, transcripts and tasks.",
+        "enable": {
+          "label": "MCP Server",
+          "description": "Serve your meetings, transcripts and tasks to AI agents over MCP. Every request needs the access token."
+        },
+        "status": {
+          "title": "Status",
+          "description": "Whether the server is listening, and where.",
+          "running": "Running at {{url}}",
+          "stopped": "Not running",
+          "error": "Couldn't start: {{error}}"
+        },
+        "port": {
+          "title": "Port",
+          "description": "The port the server listens on. Change it if another app already uses it."
+        },
+        "bindAll": {
+          "label": "Allow Other Devices",
+          "warning": "Anyone on your network with the token can read your meetings. Prefer Tailscale over an open network."
+        },
+        "token": {
+          "title": "Access Token",
+          "description": "Clients send this as a bearer token. Regenerating it disconnects every client until you update them.",
+          "show": "Show",
+          "hide": "Hide",
+          "regenerate": "Regenerate"
+        },
+        "connect": {
+          "title": "Connect a Client",
+          "description": "Add Heed to your AI agent with one of these.",
+          "claudeCode": "Claude Code",
+          "json": "JSON config (Claude Desktop, Cursor and others)"
+        },
+        "copy": "Copy",
+        "copied": "Copied",
+        "copyFailed": "Couldn't copy to the clipboard",
+        "updateFailed": "Couldn't update the MCP server"
+      },
+      "pasteWhenFocused": {
+        "label": "Wachten op een tekstveld",
+        "description": "Als er geen tekstveld is geselecteerd, wacht Heed met plakken tot je er een aanklikt. Druk op Esc om te annuleren."
       }
     },
     "postProcessing": {
@@ -688,6 +835,10 @@
         "cancel": "Annuleren",
         "selectToEdit": "Selecteer hierboven een prompt om de details te bekijken en te bewerken.",
         "createFirst": "Klik hierboven op 'Nieuwe prompt maken' om je eerste naverwerkingsprompt aan te maken."
+      },
+      "appAware": {
+        "label": "Match the app you're in",
+        "description": "Writes formally in email, casually in chat, and exactly in code editors and terminals. Only the app's name is used, never what's on screen."
       }
     },
     "history": {
@@ -741,7 +892,7 @@
       },
       "updateChecks": {
         "label": "Controleren op updates",
-        "description": "Automatisch controleren op nieuwe versies van Handy",
+        "description": "Automatisch controleren op nieuwe versies van Heed",
         "lockedDescription": "Uitgeschakeld door systeemconfiguratie (HANDY_DISABLE_UPDATER)"
       },
       "whatsNewPreview": {
@@ -847,7 +998,7 @@
       },
       "keyboardDiagnostic": {
         "title": "Toetsenborddiagnose",
-        "description": "Controleert of toetsenbordgebeurtenissen Handy bereiken. Alleen het aantal gebeurtenissen wordt vastgelegd — nooit welke toetsen je indrukt.",
+        "description": "Controleert of toetsenbordgebeurtenissen Heed bereiken. Alleen het aantal gebeurtenissen wordt vastgelegd — nooit welke toetsen je indrukt.",
         "run": "Diagnose van 10 s uitvoeren",
         "running": "Luisteren… druk je sneltoets een paar keer in (bijv. Option+Space)",
         "secureInputLabel": "Secure Input",
@@ -861,43 +1012,40 @@
         "mouse": "Muis",
         "verdictBlocked": "Secure Input blokkeert toetsgebeurtenissen — sneltoetsen met een gewone toets kunnen pas weer werken als dit is opgelost.",
         "verdictSuspicious": "Er kwamen wel modificatiegebeurtenissen binnen, maar geen toetsgebeurtenissen — iets onderdrukt toetsen terwijl Secure Input als uitgeschakeld wordt gemeld. Meld dit op GitHub.",
-        "verdictOk": "Toetsgebeurtenissen bereiken Handy normaal.",
+        "verdictOk": "Toetsgebeurtenissen bereiken Heed normaal.",
         "verdictNoEvents": "Geen gebeurtenissen vastgelegd — heb je tijdens de test toetsen ingedrukt?",
         "failed": "Diagnose mislukt: {{error}}"
       }
     },
     "about": {
-      "title": "Over Handy",
-      "version": {
-        "title": "Versie",
-        "description": "Huidige versie van Handy"
-      },
+      "title": "Over Heed",
       "whatsNewUpdates": {
         "label": "Toon 'Wat is er nieuw'",
-        "description": "Release-notes tonen nadat Handy is bijgewerkt"
+        "description": "Release-notes tonen nadat Heed is bijgewerkt"
       },
       "appDataDirectory": {
         "title": "App-datamap",
-        "description": "Locatie waar Handy de gegevens opslaat"
+        "description": "Locatie waar Heed de gegevens opslaat"
       },
       "sourceCode": {
         "title": "Broncode",
         "description": "Bekijk de broncode en draag bij",
         "button": "Bekijk op GitHub"
       },
-      "supportDevelopment": {
-        "title": "Ontwikkeling ondersteunen",
-        "description": "Help ons om te blijven bouwen aan Handy",
-        "button": "Doneren"
+      "basedOn": {
+        "title": "Based on Handy",
+        "description": "Heed is built on Handy by CJ Pais, under the MIT license. Not affiliated with or endorsed by Handy.",
+        "button": "View Handy"
       },
       "acknowledgments": {
         "title": "Dankbetuigingen",
         "ggml": {
           "title": "ggml",
           "description": "Krachtige tensorbibliotheek voor lokale AI-verwerking",
-          "details": "Handy's lokale spraak-naar-tekst is gebouwd op transcribe.cpp en ggml. Met dank aan het geweldige werk van Georgi Gerganov en alle bijdragers."
+          "details": "Heed's lokale spraak-naar-tekst is gebouwd op transcribe.cpp en ggml. Met dank aan het geweldige werk van Georgi Gerganov en alle bijdragers."
         }
-      }
+      },
+      "versionLine": "Heed v{{version}}"
     }
   },
   "footer": {
@@ -913,10 +1061,11 @@
     "portableUpdateMessage": "Draagbare (portable) installaties kunnen niet automatisch worden bijgewerkt. Download hieronder het installatiebestand voor je systeem, voer het uit en installeer in dezelfde map — je Data/-map (instellingen, modellen, opnames) blijft behouden.",
     "portableUpdateButton": "Installatiebestand downloaden",
     "portableUpdateBrowseMessage": "Draagbare (portable) installaties kunnen niet automatisch worden bijgewerkt. Download de nieuwste versie voor je systeem van GitHub Releases en installeer die in dezelfde map — je Data/-map (instellingen, modellen, opnames) blijft behouden.",
-    "portableUpdateBrowseButton": "GitHub Releases openen"
+    "portableUpdateBrowseButton": "GitHub Releases openen",
+    "version": "Heed v{{version}}"
   },
   "whatsNew": {
-    "title": "Nieuw in Handy v{{version}}"
+    "title": "Nieuw in Heed v{{version}}"
   },
   "common": {
     "playbackPosition": "Afspeelpositie",
@@ -927,7 +1076,9 @@
     "open": "Openen",
     "copy": "Kopiëren",
     "clear": "Wissen",
-    "noOptionsFound": "Geen opties gevonden"
+    "noOptionsFound": "Geen opties gevonden",
+    "dismiss": "Sluiten",
+    "undo": "Ongedaan maken"
   },
   "errors": {
     "loadDirectory": "Fout bij laden van map: {{error}}",
@@ -943,7 +1094,7 @@
     "microphoneSilentTitle": "Microfoon is stil",
     "microphoneSilent": "Je microfoon stuurde alleen stilte. Controleer of hij niet gedempt is, of kies een andere microfoon via Instellingen.",
     "recordingFailedTitle": "Opname starten mislukt",
-    "modelLoadFailed": "Handy kon dit model niet laden. Probeer het opnieuw of kies een ander model.",
+    "modelLoadFailed": "Heed kon dit model niet laden. Probeer het opnieuw of kies een ander model.",
     "modelLoadFailedTitle": "Model laden mislukt",
     "noModelSelected": "Download of kies een model via Instellingen > Modellen.",
     "noModelSelectedTitle": "Geen model geselecteerd",
@@ -951,13 +1102,31 @@
     "pasteFailedTitle": "Tekst plakken mislukt",
     "pasteFailed": "Tekst kon niet worden geplakt in de actieve applicatie.",
     "pasteBlockedElevatedTitle": "Kan niet plakken in admin-apps",
-    "pasteBlockedElevated": "De actieve applicatie draait als administrator, dus Handy kan er niet in plakken. Je kunt de transcriptie kopiëren vanuit Geschiedenis.",
+    "pasteBlockedElevated": "De actieve applicatie draait als administrator, dus Heed kan er niet in plakken. Je kunt de transcriptie kopiëren vanuit Geschiedenis.",
     "postProcessFailedTitle": "Geplakt zonder naverwerking",
     "postProcessFailed": "De naverwerking is niet voltooid, dus de transcriptie is ongewijzigd geplakt.",
+    "pasteWaitExpiredTitle": "Gekopieerd: geen tekstveld",
+    "pasteWaitExpired": "Er was geen tekstveld geselecteerd, dus Heed heeft de transcriptie naar het klembord gekopieerd. Plak hem waar je hem nodig hebt.",
     "filePostProcessFailedTitle": "Getranscribeerd zonder naverwerking",
     "filePostProcessFailed": "De naverwerking is niet voltooid, dus de transcriptie is ongewijzigd opgeslagen.",
     "fileTranscriptionFailedTitle": "Transcriptie van bestand mislukt",
-    "transcriptionFailedTitle": "Transcriptie mislukt"
+    "transcriptionFailedTitle": "Transcriptie mislukt",
+    "systemAudioUnavailableTitle": "Gespreksaudio niet opgenomen",
+    "systemAudioUnavailable": "Heed neemt alleen je microfoon op. Sta Heed toe onder Privacy en beveiliging → Scherm- en systeemaudio-opname om de anderen in het gesprek mee te nemen. Vereist macOS 14.2 of nieuwer.",
+    "cloudKeyMissingTitle": "Onlinemodel niet verbonden",
+    "cloudKeyMissing": "Voeg de API-sleutel toe via Instellingen > Modellen, of kies een lokaal model.",
+    "cloudKeyInvalidTitle": "Sleutel van onlinemodel geweigerd",
+    "cloudKeyInvalid": "De aanbieder accepteerde de API-sleutel niet. Vervang hem via Instellingen > Modellen.",
+    "cloudRateLimitedTitle": "Onlinemodel beperkt verzoeken",
+    "cloudRateLimited": "De aanbieder beperkt verzoeken of het tegoed van het account is op. Probeer het zo opnieuw, of kies een lokaal model.",
+    "cloudUnreachableTitle": "Onlinemodel niet bereikbaar",
+    "cloudUnreachable": "Controleer je internetverbinding, of kies een lokaal model via Instellingen > Modellen.",
+    "transformNoProviderTitle": "Geen AI-provider ingesteld",
+    "transformNoProvider": "Transformaties gebruiken de AI-provider uit Naverwerking. Stel daar eerst een provider en model in.",
+    "transformNothingToEditTitle": "Niets te bewerken",
+    "transformNothingToEdit": "Selecteer eerst tekst, of zeg wat je geschreven wilt hebben.",
+    "transformFailedTitle": "Bewerken mislukt",
+    "transformFailed": "De AI-provider gaf geen bruikbare herschrijving terug, dus je tekst is niet veranderd."
   },
   "notices": {
     "errorOne": "{{n}} fout",
@@ -968,11 +1137,11 @@
   },
   "appLanguage": {
     "title": "Interfacetaal",
-    "description": "Wijzig de taal van de Handy-interface"
+    "description": "Wijzig de taal van de Heed-interface"
   },
   "theme": {
     "title": "App-thema",
-    "description": "Kies of Handy het systeemthema volgt of licht of donker blijft",
+    "description": "Kies of Heed het systeemthema volgt of licht of donker blijft",
     "options": {
       "system": "Systeem",
       "light": "Licht",
@@ -982,7 +1151,10 @@
   "overlay": {
     "transcribing": "Transcriberen...",
     "processing": "Verwerken...",
-    "loadingModel": "Model laden..."
+    "loadingModel": "Model laden...",
+    "editing": "Wijzig",
+    "rewriting": "Herschrijven...",
+    "pasteWaiting": "Klik in een tekstveld"
   },
   "secureInput": {
     "blockedWithCulprit_one": "{{name}} blokkeert mogelijk 1 sneltoets",
@@ -994,5 +1166,453 @@
     "learnMore": "Hoe je dit oplost",
     "recorderBlocked": "Sneltoetsen kunnen nu niet worden opgenomen — Secure Input van macOS blokkeert toetsgebeurtenissen. Los eerst de Secure Input-waarschuwing op.",
     "dismiss": "Sluiten"
+  },
+  "meetings": {
+    "untitled": "Untitled meeting",
+    "start": "Start",
+    "stop": "Stop",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "openTasks_one": "{{count}} open task",
+    "openTasks_other": "{{count}} open tasks",
+    "startFailed": "Couldn't Start the Meeting",
+    "stopFailed": "Couldn't Save the Meeting",
+    "deleteFailed": "Couldn't Delete the Meeting",
+    "duration": {
+      "underMinute": "Under a minute",
+      "minutes": "{{count}} min",
+      "hours": "{{hours}} h {{minutes}} min"
+    },
+    "recorder": {
+      "description": "Transcribed on this computer. Your Post Process provider writes the notes.",
+      "titlePlaceholder": "Meeting name"
+    },
+    "empty": {
+      "title": "No meetings yet",
+      "description": "Start one when your next call begins."
+    },
+    "status": {
+      "recording": "Recording",
+      "transcribing": "Transcribing",
+      "transcribingPercent": "Transcribing {{percent}}%",
+      "summarizing": "Writing notes",
+      "ready": "Ready",
+      "failed": "Failed",
+      "joining": "Joining"
+    },
+    "detail": {
+      "back": "Meetings",
+      "copy": "Copy",
+      "regenerate": "Write notes again",
+      "delete": "Delete meeting",
+      "confirmDelete": "Click again to delete",
+      "retry": "Retry",
+      "failed": "Couldn't transcribe this recording. Retry, or pick another model.",
+      "notesFailed": "Couldn't write notes: {{error}}",
+      "noTranscript": "No transcript yet.",
+      "actionItems": "Action items",
+      "keyPoints": "Key points",
+      "decisions": "Decisions",
+      "tabs": {
+        "notes": "Notes",
+        "transcript": "Transcript",
+        "tasks": "Taken"
+      },
+      "progress": {
+        "transcribing": "Transcribing the recording…",
+        "summarizing": "Writing notes…"
+      },
+      "errors": {
+        "interrupted": "The recording stopped when Heed quit",
+        "no_speech": "No speech was heard in this recording",
+        "bot_failed": "The bot couldn't join the meeting"
+      },
+      "noProvider": {
+        "title": "Choose a provider to get notes",
+        "description": "Turn on Post Process in Advanced, then pick a provider and model. A local model keeps everything on this computer."
+      },
+      "vocabulary": {
+        "title": "Words Heed heard",
+        "description": "Add names and terms to Custom Words so future transcripts spell them right.",
+        "add": "Add to Custom Words",
+        "addAll": "Add all",
+        "dismiss": "Dismiss",
+        "folded_one": "{{count}} toegevoegd aan woordenboek",
+        "folded_other": "{{count}} toegevoegd aan woordenboek",
+        "unfolded_one": "{{count}} woord terug in suggesties",
+        "unfolded_other": "{{count}} woorden terug in suggesties",
+        "saveFailed": "Kan de woorden niet toevoegen"
+      },
+      "openCount_one": "{{count}} open",
+      "openCount_other": "{{count}} open",
+      "noNotes": "Geen notities voor deze vergadering."
+    },
+    "tasks": {
+      "title": "Tasks",
+      "openCount_one": "{{count}} open",
+      "openCount_other": "{{count}} open",
+      "add": "Add an action item",
+      "markDone": "Mark as done",
+      "markOpen": "Mark as not done",
+      "delete": "Delete task",
+      "empty": {
+        "open": {
+          "title": "Nothing open",
+          "description": "Action items from your meetings land here."
+        },
+        "done": {
+          "title": "Nog niets afgerond",
+          "description": "Taken die je afvinkt, verschijnen hier."
+        }
+      },
+      "tabs": {
+        "open": "Open",
+        "done": "Klaar"
+      }
+    },
+    "title": "Meetings",
+    "mode": {
+      "mic": "This computer",
+      "bot": "Bot sturen",
+      "mac": "Deze Mac"
+    },
+    "bot": {
+      "linkPlaceholder": "Paste a Teams, Meet or Zoom link",
+      "send": "Send bot",
+      "description": "A bot named Heed joins the call and transcribes everyone, with names. Tell people it's there.",
+      "needsSetup": "Connect Vexa to send a bot to Teams, Meet or Zoom calls.",
+      "settings": "Meeting bot settings",
+      "setupTitle": "Meeting bot, powered by Vexa",
+      "privacyHosted": "Hosted Vexa transcribes calls on Vexa's servers. Self-host Vexa to keep calls on your own machines.",
+      "privacySelfHosted": "Calls are transcribed on your own Vexa server.",
+      "url": "Vexa address",
+      "key": "API key",
+      "keySaved": "Saved. Paste a new key to replace it.",
+      "getKey": "Get a key at vexa.ai",
+      "save": "Save",
+      "saveFailed": "Couldn't Save Bot Settings",
+      "sendFailed": "Couldn't Send the Bot",
+      "stop": "Stop bot",
+      "state": {
+        "joining": "The bot is joining. It may wait in the lobby until someone lets it in.",
+        "recording": "The bot is in the call and transcribing."
+      }
+    },
+    "count_one": "{{count}} vergadering",
+    "count_other": "{{count}} vergaderingen",
+    "hero": {
+      "title": "Vergadernotities, <em>privé</em>",
+      "body": "Heed neemt op en transcribeert op deze computer en maakt van het gesprek notities en taken. Je audio blijft hier, tenzij je een bot stuurt."
+    },
+    "capture": {
+      "settings": "Opname-instellingen",
+      "systemAudio": {
+        "label": "Gespreksaudio opnemen",
+        "description": "Neemt ook op wat je Mac afspeelt, zodat de anderen in het gesprek erbij zijn als je een koptelefoon draagt. macOS vraagt één keer om toestemming."
+      },
+      "noiseSuppression": {
+        "label": "Achtergrondgeluid verminderen",
+        "description": "Filtert ventilatoren, typen en kamergeluid uit je microfoon voordat er wordt getranscribeerd."
+      }
+    }
+  },
+  "home": {
+    "greeting": {
+      "morning": "Good morning",
+      "afternoon": "Good afternoon",
+      "evening": "Good evening",
+      "night": "Working late"
+    },
+    "stats": {
+      "wpm": "wpm",
+      "measuring": "Dictate a little more to measure",
+      "minutes_one": "{{count}} min",
+      "minutes_other": "{{count}} min",
+      "hours": "{{hours}} h {{minutes}} min"
+    },
+    "today": "Today",
+    "todayEmpty": "Nothing dictated yet today.",
+    "copy": "Copy",
+    "latestMeeting": "Latest meeting",
+    "tasks": "Tasks",
+    "openTasks_one": "{{count}} open",
+    "openTasks_other": "{{count}} open",
+    "hero": {
+      "title": "Spreek, en Heed <em>typt</em>.",
+      "body": "Gebruik je sneltoets in elke app. Alles blijft op deze computer.",
+      "startMeeting": "Een vergadering starten"
+    },
+    "earlier": "Eerder",
+    "earlierEmpty": "Geen eerdere dicteringen.",
+    "emptyHint": "Dicteringen verschijnen hier zodra je ze maakt.",
+    "start": "Nieuwe vergadering",
+    "rail": {
+      "words": "woorden in totaal",
+      "streak": "dagen op rij",
+      "saved": "{{time}} bespaard ten opzichte van typen"
+    },
+    "activity": {
+      "title": "Activiteit",
+      "label": "Gedicteerde woorden per dag in de afgelopen 20 weken",
+      "cell": "{{date}} · Woorden: {{count}}",
+      "less": "Minder",
+      "more": "Meer"
+    },
+    "card": {
+      "week": "Deze week",
+      "month": "Deze maand",
+      "all": "Altijd",
+      "range": "Periode",
+      "words": "woorden",
+      "since": "sinds {{date}}",
+      "serial": "Nr. {{id}}",
+      "serialTitle": "Vastgelegde dictaten"
+    },
+    "apps": {
+      "title": "Waar je dicteert",
+      "empty": "Apps waarin je dicteert, verschijnen hier.",
+      "words": "Woorden: {{count}}"
+    }
+  },
+  "dictionary": {
+    "title": "Woordenboek",
+    "count_one": "{{count}} woord",
+    "count_other": "{{count}} woorden",
+    "addNew": "Nieuw toevoegen",
+    "addPlaceholder": "Een naam, product of term",
+    "addHint": "Enter om toe te voegen, Esc om te sluiten",
+    "duplicate": "Staat al in je woordenboek",
+    "remove": "{{word}} verwijderen",
+    "search": "Woorden zoeken",
+    "noMatches": "Niets komt overeen met ‘{{query}}’",
+    "sort": {
+      "alpha": "Sortering: A tot Z",
+      "newest": "Sortering: nieuwste eerst"
+    },
+    "tabs": {
+      "all": "Alle",
+      "recent": "Recent toegevoegd"
+    },
+    "import": {
+      "action": "Importeren",
+      "added_one": "{{count}} woord toegevoegd",
+      "added_other": "{{count}} woorden toegevoegd",
+      "none": "Geen nieuwe woorden in dat bestand",
+      "failed": "Kon dat bestand niet lezen"
+    },
+    "hero": {
+      "title": "Heed schrijft het <em>zoals</em> jij.",
+      "body": "Voeg de namen, producten en vaktermen toe die je gebruikt, en Heed schrijft ze goed in dictaten en vergadernotities.",
+      "action": "Woord toevoegen",
+      "tryExample": "‘{{word}}’ toevoegen"
+    },
+    "empty": {
+      "title": "Nog geen woorden",
+      "description": "Voeg namen toe die Heed verkeerd schrijft, of importeer een lijst. Woorden uit je vergaderingen verschijnen hier ook."
+    },
+    "chipHint": "Komma of Enter na elk woord",
+    "addCount": "{{count}} toevoegen",
+    "undone_one": "{{count}} woord verwijderd",
+    "undone_other": "{{count}} woorden verwijderd"
+  },
+  "command": {
+    "label": "Go to",
+    "placeholder": "Search pages and meetings, or start a meeting",
+    "empty": "Nothing matches.",
+    "esc": "esc",
+    "startMeeting": "Start a meeting",
+    "groups": {
+      "actions": "Actions",
+      "pages": "Pages",
+      "meetings": "Meetings"
+    }
+  },
+  "snippets": {
+    "title": "Snippets",
+    "count_one": "{{count}} snippet",
+    "count_other": "{{count}} snippets",
+    "addNew": "Nieuw toevoegen",
+    "trigger": "Triggerzin",
+    "triggerPlaceholder": "Wat je zegt, zoals ‘mijn agendalink’",
+    "expansion": "In te voegen tekst",
+    "expansionPlaceholder": "De tekst die Heed voor je typt. Regeleinden en links blijven behouden.",
+    "editorHint": "Zeg de trigger los of midden in een zin",
+    "taken": "Een andere snippet gebruikt deze trigger al",
+    "save": "Opslaan",
+    "cancel": "Annuleren",
+    "edit": "{{trigger}} bewerken",
+    "remove": "{{trigger}} verwijderen",
+    "removed": "‘{{trigger}}’ verwijderd",
+    "saveFailed": "Kon de snippet niet opslaan",
+    "search": "Snippets zoeken",
+    "noMatches": "Niets komt overeen met ‘{{query}}’",
+    "quoted": "‘{{text}}’",
+    "import": {
+      "action": "Importeren",
+      "added_one": "{{count}} snippet toegevoegd",
+      "added_other": "{{count}} snippets toegevoegd",
+      "none": "Geen nieuwe snippets in dat bestand",
+      "invalid": "Dat bestand is geen snippetexport",
+      "failed": "Kon dat bestand niet lezen"
+    },
+    "export": {
+      "action": "Snippets exporteren",
+      "done_one": "{{count}} snippet geëxporteerd",
+      "done_other": "{{count}} snippets geëxporteerd",
+      "failed": "Kon de snippets niet exporteren"
+    },
+    "hero": {
+      "title": "Zeg het één keer. Heed <em>typt</em> de rest.",
+      "body": "Sla tekst op die je vaak typt en zeg de trigger in een willekeurige app om hem in te voegen.",
+      "action": "Snippet toevoegen",
+      "tryExample": "‘{{trigger}}’ toevoegen",
+      "examples": {
+        "link": {
+          "trigger": "mijn agendalink",
+          "expansion": "https://cal.com/jouw-naam"
+        },
+        "standup": {
+          "trigger": "standupnotities",
+          "expansion": "Gisteren: … Vandaag: … Blokkades: geen"
+        },
+        "address": {
+          "trigger": "kantooradres",
+          "expansion": "Havenstraat 4, 2e verdieping"
+        }
+      }
+    },
+    "empty": {
+      "title": "Nog geen snippets",
+      "description": "Voeg tekst toe die je vaak typt, zoals een link, een adres of een afsluiting."
+    }
+  },
+  "style": {
+    "title": "Stijl",
+    "tabs": {
+      "personal": "Privéberichten",
+      "work": "Werkberichten",
+      "email": "E-mail",
+      "other": "Overig"
+    },
+    "apps": {
+      "personal": "Voor Messages, WhatsApp, Telegram, Signal en andere chatapps.",
+      "work": "Voor Slack, Teams, Discord, Linear en Zoom.",
+      "email": "Voor Mail, Outlook, Superhuman, Spark en andere e-mailapps.",
+      "other": "Voor notities, documenten, browsers en al het andere. Code-editors houden je woorden altijd precies zoals je ze zegt."
+    },
+    "presets": {
+      "formal": {
+        "title": "Formeel",
+        "hint": "Hoofdletters en volledige interpunctie"
+      },
+      "casual": {
+        "title": "Informeel",
+        "hint": "Hoofdletters, lichtere interpunctie"
+      },
+      "veryCasual": {
+        "title": "Heel informeel",
+        "hint": "Kleine letters, minimale interpunctie"
+      },
+      "custom": {
+        "title": "Aangepast",
+        "hint": "Beschrijf de stijl in je eigen woorden"
+      }
+    },
+    "samples": {
+      "personal": "Hé, heb je vrijdag tijd om uit eten te gaan? Ik heb een nieuwe plek bij de rivier gevonden.",
+      "work": "Hoi allemaal, de review is verplaatst naar donderdag. Ik deel de notities achteraf.",
+      "email": "Hoi Dana, bedankt voor het concept. Ik lees het vandaag en reageer voor vrijdag.",
+      "other": "De lancering is verplaatst naar donderdag, dus de review is nu op woensdag."
+    },
+    "customPlaceholder": "Bijvoorbeeld: gebruik Vlaamse woorden, houd het kort, geen uitroeptekens.",
+    "customEmpty": "Zolang je niets schrijft, laat Heed je woorden zoals ze zijn.",
+    "hero": {
+      "title": "Schrijf zoals elke app het <em>verwacht</em>.",
+      "body": "Kies hoe informeel je klinkt in berichten, werkchat en e-mail. Heed past zich aan terwijl je dicteert."
+    },
+    "off": "Stijlen staan uit omdat app-bewust schrijven is uitgeschakeld.",
+    "turnOn": "Inschakelen",
+    "withoutCleanup": "Met AI-opschoning aan herschrijft Heed de tekst in de gekozen stijl. Zonder AI-opschoning laat Informeel de laatste punt weg en zet Heel informeel ook het eerste woord in kleine letters."
+  },
+  "transforms": {
+    "title": "Transformaties",
+    "on": "Aan",
+    "off": "Uit",
+    "toggle": "Transformaties in- of uitschakelen",
+    "hero": {
+      "title": "Herschrijf elke tekst door het gewoon te <em>zeggen</em>",
+      "body": "Selecteer tekst in een app, houd de bewerksnelkoppeling ingedrukt en zeg wat er moet veranderen. Opgeslagen transformaties hebben eigen toetsen, zonder te praten.",
+      "action": "Inschakelen",
+      "example1": "‘Maak dit vriendelijker’",
+      "example2": "‘Maak hier een lijst van’"
+    },
+    "noProvider": "Transformaties gebruiken de AI-provider die in Naverwerking is ingesteld. Voeg daar eerst een provider en model toe.",
+    "noProviderAction": "Provider instellen",
+    "command": {
+      "title": "Bewerken met je stem",
+      "description": "Houd hem ingedrukt en zeg wat er aan de geselecteerde tekst moet veranderen. Zonder selectie schrijft Heed wat je vraagt en plakt het."
+    },
+    "autoApply": {
+      "title": "Automatisch toepassen na dicteren",
+      "description": "Past na het opschonen een transformatie toe op elk dictaat. Wijkt het resultaat te ver af van wat je zei, dan blijven je eigen woorden staan.",
+      "placeholder": "Kies een transformatie"
+    },
+    "showChange": {
+      "title": "Laatste wijziging tonen",
+      "description": "Zie woord voor woord wat de laatste transformatie heeft veranderd.",
+      "view": "Bekijken"
+    },
+    "mine": "Mijn transformaties",
+    "reset": "Standaard herstellen",
+    "resetConfirm": "Klik nogmaals om te herstellen",
+    "hint": "Druk op <keys/> om te zien wat de laatste transformatie veranderde.",
+    "shortcut": {
+      "add": "Snelkoppeling toevoegen",
+      "remove": "Snelkoppeling verwijderen",
+      "pressKeys": "Druk op toetsen"
+    },
+    "card": {
+      "edit": "{{name}} bewerken",
+      "delete": "{{name}} verwijderen",
+      "shortcut": "Snelkoppeling voor {{name}}"
+    },
+    "create": {
+      "title": "Maak je eigen",
+      "description": "Geef een prompt een naam en een snelkoppeling."
+    },
+    "editor": {
+      "newTitle": "Nieuwe transformatie",
+      "editTitle": "Transformatie bewerken",
+      "description": "Beschrijf hoe de geselecteerde tekst moet veranderen. Heed stuurt dit met je selectie naar je AI-provider.",
+      "name": "Naam",
+      "namePlaceholder": "Vriendelijk antwoord",
+      "prompt": "Prompt",
+      "promptPlaceholder": "Herschrijf dit als een kort, warm antwoord. Behoud alle feiten.",
+      "shortcut": "Snelkoppeling",
+      "save": "Opslaan",
+      "cancel": "Annuleren"
+    },
+    "presets": {
+      "polish": {
+        "name": "Oppoetsen",
+        "description": "Duidelijker en beknopter, met dezelfde betekenis en stem."
+      },
+      "prompt_engineer": {
+        "name": "Prompt-engineer",
+        "description": "Maakt van ruwe notities een duidelijke prompt voor een AI-model."
+      }
+    },
+    "change": {
+      "title": "Laatste wijziging",
+      "spoken": "Je zei: ‘{{instruction}}’",
+      "close": "Sluiten",
+      "undoHint": "Kopieer het origineel en plak het over de wijziging om die ongedaan te maken.",
+      "copyOriginal": "Origineel kopiëren",
+      "copied": "Origineel gekopieerd. Plak het over de wijziging om die ongedaan te maken.",
+      "empty": "Nog geen wijzigingen. Voer een transformatie uit en hier zie je wat er veranderde."
+    },
+    "errors": {
+      "generic": "Kan transformaties niet bijwerken: {{error}}"
+    }
   }
 }

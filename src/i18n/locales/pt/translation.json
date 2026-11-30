@@ -3,6 +3,7 @@
     "settings": "Configurações...",
     "checkUpdates": "Verificar Atualizações...",
     "copyLastTranscript": "Copiar última transcrição",
+    "pasteLastTranscript": "Colar última transcrição",
     "unloadModel": "Descarregar modelo",
     "model": "Modelo",
     "quit": "Sair",
@@ -14,18 +15,35 @@
   },
   "sidebar": {
     "general": "Geral",
+    "meetings": "Meetings",
+    "tasks": "Tasks",
     "models": "Modelos",
     "advanced": "Avançado",
     "postProcessing": "Pós-Processamento",
     "history": "Histórico",
     "debug": "Depuração",
-    "about": "Sobre"
+    "about": "Sobre",
+    "settingsGroup": "Settings",
+    "home": "Home",
+    "dictionary": "Dictionary",
+    "search": "Search",
+    "setup": {
+      "title": "Configurar o Heed",
+      "progress": "{{done}} de {{total}} feitos",
+      "dictate": "Dite uma vez",
+      "dictionary": "Adicione uma palavra",
+      "meeting": "Grave uma reunião",
+      "cleanup": "Configure a limpeza com IA"
+    },
+    "snippets": "Trechos",
+    "style": "Estilo",
+    "transforms": "Transformações"
   },
   "onboarding": {
     "customModelDescription": "Não suportado oficialmente",
     "migration": {
       "title": "Seus modelos precisam de uma atualização",
-      "description": "O Handy agora usa um tipo de modelo mais recente. Baixe a nova versão para continuar transcrevendo. As versões antigas serão removidas.",
+      "description": "O Heed agora usa um tipo de modelo mais recente. Baixe a nova versão para continuar transcrevendo. As versões antigas serão removidas.",
       "replaces": "Substitui {{name}}",
       "oldFormat": "Formato antigo",
       "failed": "Falha no download",
@@ -62,11 +80,11 @@
     "permissions": {
       "microphone": {
         "name": "Microfone",
-        "why": "Para o Handy poder ouvir você. O áudio vira texto neste computador e nunca é enviado."
+        "why": "Para o Heed poder ouvir você. O áudio vira texto neste computador e nunca é enviado."
       },
       "accessibility": {
         "name": "Acessibilidade",
-        "why": "Para o seu atalho funcionar em todos os apps e o Handy digitar o texto onde está o cursor."
+        "why": "Para o seu atalho funcionar em todos os apps e o Heed digitar o texto onde está o cursor."
       },
       "errors": {
         "checkFailed": "Erro ao verificar permissões. Por favor, tente novamente.",
@@ -80,12 +98,12 @@
       "openSettings": "Abrir ajustes",
       "allowed": "Permitido",
       "waiting": "Aguardando",
-      "turnOnMac": "Ative o Handy em Ajustes do Sistema e depois volte aqui.",
+      "turnOnMac": "Ative o Heed em Ajustes do Sistema e depois volte aqui.",
       "turnOnWindows": "Ative o acesso ao microfone em Configurações do Windows e depois volte aqui.",
       "hintBoth": "Permita as duas para continuar",
       "hintMicrophone": "Permita o microfone para continuar",
       "welcomeBack": "Bem-vindo de volta. Retomando de onde você parou.",
-      "relaunch": "O atalho não responde depois disso? <relaunch>Reinicie o Handy</relaunch> e você volta direto para cá."
+      "relaunch": "O atalho não responde depois disso? <relaunch>Reinicie o Heed</relaunch> e você volta direto para cá."
     },
     "shell": {
       "back": "Voltar",
@@ -96,11 +114,11 @@
       "title": "Fale em vez de digitar, em qualquer app",
       "subtitle": "Escolha os idiomas em que você vai ditar",
       "languagesLabel": "Idiomas",
-      "noMatch": "Nenhum idioma corresponde a “{{query}}”. Os modelos do Handy cobrem cerca de 100 idiomas; há mais nos ajustes.",
+      "noMatch": "Nenhum idioma corresponde a “{{query}}”. Os modelos do Heed cobrem cerca de 100 idiomas; há mais nos ajustes.",
       "appLanguage": "Idioma do app",
       "menusIn": "Menus em <b>{{language}}</b>",
       "chinese": {
-        "question": "Você fala {{languages}}. Quais caracteres o Handy deve escrever?",
+        "question": "Você fala {{languages}}. Quais caracteres o Heed deve escrever?",
         "label": "Caracteres chineses",
         "zh-Hans": "Simplificado",
         "zh-Hant": "Taiwan",
@@ -170,7 +188,7 @@
     },
     "try": {
       "title": "Experimente!",
-      "subtitle": "O Handy está no canto para guiar você",
+      "subtitle": "O Heed está no canto para guiar você",
       "noteLabel": "Nota",
       "placeholder": "Nova nota",
       "hold": "Mantenha <keys/> pressionado e fale.",
@@ -198,14 +216,14 @@
     },
     "done": {
       "title": "Tudo pronto",
-      "subMac": "O Handy agora está na barra de menus. Mantenha pressionado ou toque em <keys/> em qualquer app para falar.",
-      "subTray": "O Handy agora está na bandeja do sistema. Mantenha pressionado ou toque em <keys/> em qualquer app para falar.",
+      "subMac": "O Heed agora está na barra de menus. Mantenha pressionado ou toque em <keys/> em qualquer app para falar.",
+      "subTray": "O Heed agora está na bandeja do sistema. Mantenha pressionado ou toque em <keys/> em qualquer app para falar.",
       "hint": "Você pode alterar isso depois nos Ajustes",
       "highFiveLabel": "Toca aqui",
-      "atLogin": "Abrir o Handy quando eu entrar",
+      "atLogin": "Abrir o Heed quando eu entrar",
       "finish": "Concluído",
       "panel": {
-        "name": "Handy",
+        "name": "Heed",
         "ready": "Pronto",
         "languages": "Idiomas",
         "model": "Modelo de fala",
@@ -217,6 +235,24 @@
     "linux": {
       "tryIt": "Não funcionou? <guide>Guia de configuração do Linux</guide>",
       "done": "Não funciona em outros apps? <guide>Guia de configuração do Linux</guide>"
+    },
+    "intro": {
+      "title": "Vamos configurar o <em>Heed</em>",
+      "subtitle": "Em poucos minutos, você pode falar em vez de digitar em qualquer app. Sua voz fica neste computador.",
+      "start": "Configurar"
+    },
+    "goals": {
+      "title": "What will you use Heed for?",
+      "subtitle": "Pick any. Heed writes the way each one needs.",
+      "hint": "You can skip this.",
+      "skip": "Skip",
+      "options": {
+        "email": "Writing email",
+        "chat": "Messages and chat",
+        "notes": "Notes and documents",
+        "code": "Code and terminals",
+        "meetings": "Meeting notes"
+      }
     }
   },
   "modelTable": {
@@ -321,7 +357,26 @@
     "modelUnloaded": "Modelo Descarregado",
     "noModelDownloadRequired": "Sem Modelo - Download Necessário",
     "downloadSpeed": "{{speed}} MB/s",
-    "lockedWhileTranscribing": "Você poderá trocar de modelo quando a transcrição no Histórico terminar."
+    "lockedWhileTranscribing": "Você poderá trocar de modelo quando a transcrição no Histórico terminar.",
+    "title": "Modelo de fala",
+    "downloaded": "Transferidos",
+    "available": "Disponíveis",
+    "inUse": "Em uso",
+    "use": "Usar",
+    "noneDownloaded": "Nenhum modelo transferido ainda",
+    "manage": "Gerir modelos",
+    "downloadModel": "Transferir {{name}}",
+    "chooseModel": "Escolha um modelo",
+    "languageCount": "Idiomas: {{n}}",
+    "hint": {
+      "fast": "Rápido",
+      "balanced": "Equilibrado",
+      "slower": "Mais lento",
+      "veryAccurate": "Muito preciso",
+      "accurate": "Preciso",
+      "lessAccurate": "Menos preciso"
+    },
+    "online": "Online"
   },
   "settings": {
     "modelSettings": {
@@ -330,7 +385,7 @@
     "general": {
       "title": "Geral",
       "shortcut": {
-        "title": "Atalhos do Handy",
+        "title": "Atalhos do Heed",
         "description": "Configure atalhos de teclado para iniciar a gravação de voz para texto",
         "loading": "Carregando atalhos...",
         "none": "Nenhum atalho configurado",
@@ -348,6 +403,10 @@
           "transcribe_with_post_process": {
             "name": "Tecla de Pós-Processamento",
             "description": "Opcional: Uma tecla de atalho dedicada que sempre aplica pós-processamento com IA à sua transcrição."
+          },
+          "paste_last_transcript": {
+            "name": "Colar última transcrição",
+            "description": "Cola sua última transcrição no aplicativo ativo."
           }
         },
         "errors": {
@@ -372,7 +431,7 @@
       },
       "preferredLanguages": {
         "title": "Idiomas preferidos",
-        "description": "Os idiomas que você fala. O Handy os usa para recomendar modelos.",
+        "description": "Os idiomas que você fala. O Heed os usa para recomendar modelos.",
         "noMatch": "Nenhum idioma corresponde a “{{query}}”",
         "weak": "Nenhum modelo reconhece bem {{languages}} ainda."
       },
@@ -389,6 +448,10 @@
           "push_to_talk": "Grava enquanto você mantém o atalho pressionado",
           "toggle": "Toque no atalho para começar a gravar, toque novamente para parar"
         }
+      },
+      "meetingTimer": {
+        "label": "Cronômetro de reunião na barra de menus",
+        "description": "Mostra ao lado do ícone da barra de menus há quanto tempo uma reunião está sendo gravada."
       }
     },
     "models": {
@@ -399,17 +462,17 @@
         "fits": "Para os seus idiomas",
         "untested": "Não testados"
       },
-      "untestedNote": "Não testados com o Handy. Podem ser mais lentos ou cometer mais erros.",
+      "untestedNote": "Não testados com o Heed. Podem ser mais lentos ou cometer mais erros.",
       "untestedHidden_one": "Mais {{count}} modelo não é otimizado para ditado. Busque para encontrá-lo.",
       "untestedHidden_other": "Mais {{count}} modelos não são otimizados para ditado. Busque para encontrar um.",
-      "emptyYours": "Nenhum modelo ainda. Escolha um abaixo: ele é baixado e o Handy passa a usá-lo.",
+      "emptyYours": "Nenhum modelo ainda. Escolha um abaixo: ele é baixado e o Heed passa a usá-lo.",
       "showMore": "Mostrar mais {{count}}",
       "showFewer": "Mostrar menos",
       "download": "Baixar e usar",
       "downloadingThenUse": "{{percent}}% de {{total}}, depois troca",
       "loading": "Carregando…",
       "deleteAsk": "Excluir {{name}}? Libera {{size}}.",
-      "deleteAskActive": "Excluir {{name}}? O Handy não poderá transcrever até você escolher outro.",
+      "deleteAskActive": "Excluir {{name}}? O Heed não poderá transcrever até você escolher outro.",
       "cancel": "Cancelar",
       "deleteModel": "Excluir {{name}}",
       "cancelDownload": "Parar o download de {{name}}",
@@ -423,14 +486,54 @@
         "marks": "? ainda não foi medido. — não entende esse idioma."
       },
       "retiredNotice": {
-        "title": "Os modelos antigos não funcionam mais com o Handy",
+        "title": "Os modelos antigos não funcionam mais com o Heed",
         "description": "Eles estão ocupando {{size}} no seu computador.",
         "delete": "Excluir modelos",
         "deleteFailed": "Não foi possível excluir alguns modelos antigos. Verifique o log para mais detalhes."
       },
       "rescan": {
         "label": "Reescanear",
-        "tooltip": "Reescaneia em busca de modelos adicionados à pasta de modelos ou ao cache do Hugging Face fora do Handy"
+        "tooltip": "Reescaneia em busca de modelos adicionados à pasta de modelos ou ao cache do Hugging Face fora do Heed"
+      },
+      "online": {
+        "description": "Use o modelo de voz de um provedor com sua própria chave de API. O áudio é enviado ao provedor que você escolher; modelos locais nunca saem deste computador.",
+        "connected": "Conectado",
+        "notConnected": "Não conectado",
+        "keyPlaceholder": "Cole a chave de API",
+        "keySaved": "Chave salva",
+        "save": "Salvar",
+        "replace": "Substituir",
+        "remove": "Remover",
+        "test": "Testar",
+        "testing": "Testando…",
+        "testOk": "A conexão funciona",
+        "baseUrl": "URL base",
+        "modelName": "Nome do modelo",
+        "keyOptional": "Chave de API (opcional)",
+        "customName": "Endpoint personalizado",
+        "customDescription": "Qualquer servidor com um endpoint /audio/transcriptions compatível com a OpenAI.",
+        "noVocabulary": "Não usa suas palavras personalizadas",
+        "insecureStorage": "Nenhum chaveiro do sistema está em execução, então as chaves de API ficam na pasta de dados do Heed. Inicie um chaveiro como o GNOME Keyring ou o KWallet para guardá-las nele.",
+        "meetingsLocal": "Usar modelo local em reuniões",
+        "meetingsLocalDescription": "As reuniões são transcritas neste computador, mesmo quando o ditado usa um modelo online.",
+        "saveFailed": "Não foi possível salvar a chave",
+        "errors": {
+          "missing_key": "Nenhuma chave de API salva.",
+          "invalid_key": "O provedor recusou esta chave.",
+          "forbidden": "Esta chave não tem permissão para usar fala para texto.",
+          "rate_limited": "Pedidos demais, ou a conta ficou sem crédito.",
+          "network": "Não foi possível acessar o provedor. Verifique sua conexão.",
+          "not_configured": "Defina primeiro uma URL base e um nome de modelo.",
+          "other": "O teste falhou: {{detail}}"
+        },
+        "consent": {
+          "title": "Enviar áudio para {{provider}}?",
+          "body": "Ditar com {{model}} envia suas gravações para {{provider}} para transcrevê-las, conforme os termos de privacidade dele. Modelos locais nunca enviam nada.",
+          "meetingsLocal": "As reuniões ficam neste computador enquanto “{{setting}}” estiver ativado.",
+          "meetingsOnline": "As reuniões também são enviadas, porque “{{setting}}” está desativado.",
+          "confirm": "Usar {{provider}}",
+          "cancel": "Manter local"
+        }
       }
     },
     "languages": {
@@ -471,7 +574,8 @@
         "output": "Saída",
         "transcription": "Transcrição",
         "history": "Histórico",
-        "experimental": "Experimental"
+        "experimental": "Experimental",
+        "mcp": "MCP Server"
       },
       "experimentalToggle": {
         "label": "Recursos Experimentais",
@@ -500,11 +604,11 @@
       },
       "autostart": {
         "label": "Iniciar na Inicialização",
-        "description": "Iniciar automaticamente o Handy quando você fizer login no seu computador."
+        "description": "Iniciar automaticamente o Heed quando você fizer login no seu computador."
       },
       "showTrayIcon": {
         "label": "Mostrar ícone na bandeja",
-        "description": "Exibir o ícone do Handy na bandeja do sistema."
+        "description": "Exibir o ícone do Heed na bandeja do sistema."
       },
       "overlay": {
         "style": {
@@ -625,6 +729,49 @@
           "traditionalTw": "Tradicional (Taiwan)",
           "traditionalHk": "Tradicional (Hong Kong)"
         }
+      },
+      "mcp": {
+        "groupDescription": "Let AI agents like Claude Code, Claude Desktop or Cursor read your meetings, transcripts and tasks.",
+        "enable": {
+          "label": "MCP Server",
+          "description": "Serve your meetings, transcripts and tasks to AI agents over MCP. Every request needs the access token."
+        },
+        "status": {
+          "title": "Status",
+          "description": "Whether the server is listening, and where.",
+          "running": "Running at {{url}}",
+          "stopped": "Not running",
+          "error": "Couldn't start: {{error}}"
+        },
+        "port": {
+          "title": "Port",
+          "description": "The port the server listens on. Change it if another app already uses it."
+        },
+        "bindAll": {
+          "label": "Allow Other Devices",
+          "warning": "Anyone on your network with the token can read your meetings. Prefer Tailscale over an open network."
+        },
+        "token": {
+          "title": "Access Token",
+          "description": "Clients send this as a bearer token. Regenerating it disconnects every client until you update them.",
+          "show": "Show",
+          "hide": "Hide",
+          "regenerate": "Regenerate"
+        },
+        "connect": {
+          "title": "Connect a Client",
+          "description": "Add Heed to your AI agent with one of these.",
+          "claudeCode": "Claude Code",
+          "json": "JSON config (Claude Desktop, Cursor and others)"
+        },
+        "copy": "Copy",
+        "copied": "Copied",
+        "copyFailed": "Couldn't copy to the clipboard",
+        "updateFailed": "Couldn't update the MCP server"
+      },
+      "pasteWhenFocused": {
+        "label": "Aguardar um campo de texto",
+        "description": "Quando nenhum campo de texto está selecionado, o Heed espera você clicar em um antes de colar. Pressione Esc para cancelar."
       }
     },
     "postProcessing": {
@@ -688,6 +835,10 @@
         "cancel": "Cancelar",
         "selectToEdit": "Selecione um prompt acima para visualizar e editar seus detalhes.",
         "createFirst": "Clique em 'Criar Novo Prompt' acima para criar seu primeiro prompt de pós-processamento."
+      },
+      "appAware": {
+        "label": "Match the app you're in",
+        "description": "Writes formally in email, casually in chat, and exactly in code editors and terminals. Only the app's name is used, never what's on screen."
       }
     },
     "history": {
@@ -741,7 +892,7 @@
       },
       "updateChecks": {
         "label": "Verificar Atualizações",
-        "description": "Verificar automaticamente novas versões do Handy",
+        "description": "Verificar automaticamente novas versões do Heed",
         "lockedDescription": "Desativado pela configuração do sistema (HANDY_DISABLE_UPDATER)"
       },
       "whatsNewPreview": {
@@ -847,7 +998,7 @@
       },
       "keyboardDiagnostic": {
         "title": "Diagnóstico do teclado",
-        "description": "Verifica se os eventos de teclado chegam ao Handy. Apenas a contagem de eventos é registrada — nunca quais teclas você pressiona.",
+        "description": "Verifica se os eventos de teclado chegam ao Heed. Apenas a contagem de eventos é registrada — nunca quais teclas você pressiona.",
         "run": "Executar diagnóstico de 10 s",
         "running": "Ouvindo… pressione seu atalho algumas vezes (ex.: Option+Space)",
         "secureInputLabel": "Secure Input",
@@ -861,43 +1012,40 @@
         "mouse": "Mouse",
         "verdictBlocked": "O Secure Input está bloqueando os eventos de tecla — atalhos que incluem uma tecla normal não funcionam até que isso seja resolvido.",
         "verdictSuspicious": "Chegaram eventos de modificadores, mas nenhum evento de tecla — algo está suprimindo as teclas mesmo com o Secure Input indicando desativado. Por favor, relate isso no GitHub.",
-        "verdictOk": "Os eventos de tecla estão chegando normalmente ao Handy.",
+        "verdictOk": "Os eventos de tecla estão chegando normalmente ao Heed.",
         "verdictNoEvents": "Nenhum evento capturado — você pressionou alguma tecla durante o teste?",
         "failed": "Falha no diagnóstico: {{error}}"
       }
     },
     "about": {
       "title": "Sobre",
-      "version": {
-        "title": "Versão",
-        "description": "Versão atual do Handy"
-      },
       "whatsNewUpdates": {
         "label": "Mostrar novidades",
-        "description": "Mostrar notas de versão após atualizações do Handy"
+        "description": "Mostrar notas de versão após atualizações do Heed"
       },
       "appDataDirectory": {
         "title": "Diretório de Dados do App",
-        "description": "Local onde o Handy armazena seus dados"
+        "description": "Local onde o Heed armazena seus dados"
       },
       "sourceCode": {
         "title": "Código Fonte",
         "description": "Visualizar código fonte e contribuir",
         "button": "Ver no GitHub"
       },
-      "supportDevelopment": {
-        "title": "Apoiar o Desenvolvimento",
-        "description": "Ajude-nos a continuar construindo o Handy",
-        "button": "Doar"
+      "basedOn": {
+        "title": "Based on Handy",
+        "description": "Heed is built on Handy by CJ Pais, under the MIT license. Not affiliated with or endorsed by Handy.",
+        "button": "View Handy"
       },
       "acknowledgments": {
         "title": "Agradecimentos",
         "ggml": {
           "title": "ggml",
           "description": "Inferência de alto desempenho do modelo de reconhecimento automático de fala Whisper da OpenAI",
-          "details": "O Handy usa ggml para processamento rápido e local de fala para texto. Agradecemos ao incrível trabalho de Georgi Gerganov e colaboradores."
+          "details": "O Heed usa ggml para processamento rápido e local de fala para texto. Agradecemos ao incrível trabalho de Georgi Gerganov e colaboradores."
         }
-      }
+      },
+      "versionLine": "Heed v{{version}}"
     }
   },
   "footer": {
@@ -913,10 +1061,11 @@
     "portableUpdateMessage": "Instalações portáteis não podem ser atualizadas automaticamente. Baixe abaixo o instalador para o seu sistema, execute-o e instale na mesma pasta — a sua pasta Data/ (configurações, modelos, gravações) é mantida.",
     "portableUpdateButton": "Baixar instalador",
     "portableUpdateBrowseMessage": "Instalações portáteis não podem ser atualizadas automaticamente. Baixe a versão mais recente para o seu sistema no GitHub Releases e instale-a na mesma pasta — a sua pasta Data/ (configurações, modelos, gravações) é mantida.",
-    "portableUpdateBrowseButton": "Abrir GitHub Releases"
+    "portableUpdateBrowseButton": "Abrir GitHub Releases",
+    "version": "Heed v{{version}}"
   },
   "whatsNew": {
-    "title": "Novidades no Handy v{{version}}"
+    "title": "Novidades no Heed v{{version}}"
   },
   "common": {
     "playbackPosition": "Posição de reprodução",
@@ -927,7 +1076,9 @@
     "open": "Abrir",
     "copy": "Copiar",
     "clear": "Limpar",
-    "noOptionsFound": "Nenhuma opção encontrada"
+    "noOptionsFound": "Nenhuma opção encontrada",
+    "dismiss": "Dispensar",
+    "undo": "Desfazer"
   },
   "errors": {
     "loadDirectory": "Erro ao carregar diretório: {{error}}",
@@ -943,7 +1094,7 @@
     "microphoneSilentTitle": "O microfone está mudo",
     "microphoneSilent": "Seu microfone enviou apenas silêncio. Verifique se ele não está silenciado ou escolha outro microfone em Configurações.",
     "recordingFailedTitle": "Falha ao iniciar a gravação",
-    "modelLoadFailed": "O Handy não conseguiu carregar este modelo. Tente novamente ou escolha outro.",
+    "modelLoadFailed": "O Heed não conseguiu carregar este modelo. Tente novamente ou escolha outro.",
     "modelLoadFailedTitle": "Falha ao carregar o modelo",
     "noModelSelected": "Baixe ou escolha um modelo em Configurações > Modelos.",
     "noModelSelectedTitle": "Nenhum modelo selecionado",
@@ -951,13 +1102,31 @@
     "pasteFailedTitle": "Falha ao colar o texto",
     "pasteFailed": "Não foi possível colar o texto no aplicativo ativo.",
     "pasteBlockedElevatedTitle": "Colagem bloqueada por app admin",
-    "pasteBlockedElevated": "O aplicativo ativo está sendo executado como administrador, então o Handy não consegue colar nele. Você pode copiar a transcrição do Histórico.",
+    "pasteBlockedElevated": "O aplicativo ativo está sendo executado como administrador, então o Heed não consegue colar nele. Você pode copiar a transcrição do Histórico.",
     "postProcessFailedTitle": "Colado sem pós-processamento",
     "postProcessFailed": "O pós-processamento não terminou, então a transcrição foi colada como está.",
+    "pasteWaitExpiredTitle": "Copiado: nenhum campo de texto",
+    "pasteWaitExpired": "Nenhum campo de texto estava selecionado, então o Heed copiou a transcrição para a área de transferência. Cole onde precisar.",
     "filePostProcessFailedTitle": "Transcrito sem pós-processamento",
     "filePostProcessFailed": "O pós-processamento não terminou, então a transcrição foi salva como está.",
     "fileTranscriptionFailedTitle": "Falha na transcrição do arquivo",
-    "transcriptionFailedTitle": "Falha na transcrição"
+    "transcriptionFailedTitle": "Falha na transcrição",
+    "systemAudioUnavailableTitle": "Áudio da chamada não gravado",
+    "systemAudioUnavailable": "O Heed está gravando apenas o seu microfone. Para incluir as outras pessoas da chamada, permita o Heed em Privacidade e Segurança → Gravação de Tela e Áudio do Sistema. Requer macOS 14.2 ou posterior.",
+    "cloudKeyMissingTitle": "Modelo online não conectado",
+    "cloudKeyMissing": "Adicione a chave de API dele em Configurações > Modelos ou escolha um modelo local.",
+    "cloudKeyInvalidTitle": "Chave do modelo online recusada",
+    "cloudKeyInvalid": "O provedor não aceitou a chave de API. Substitua-a em Configurações > Modelos.",
+    "cloudRateLimitedTitle": "Modelo online limitando pedidos",
+    "cloudRateLimited": "O provedor está limitando os pedidos ou a conta ficou sem crédito. Tente novamente em breve ou escolha um modelo local.",
+    "cloudUnreachableTitle": "Não foi possível acessar o modelo online",
+    "cloudUnreachable": "Verifique sua conexão com a internet ou escolha um modelo local em Configurações > Modelos.",
+    "transformNoProviderTitle": "Sem provedor de IA",
+    "transformNoProvider": "As transformações usam o provedor de IA do Pós-Processamento. Configure lá um provedor e um modelo primeiro.",
+    "transformNothingToEditTitle": "Nada para editar",
+    "transformNothingToEdit": "Selecione um texto primeiro ou diga o que quer escrever.",
+    "transformFailedTitle": "Falha ao editar",
+    "transformFailed": "O provedor de IA não devolveu uma reescrita utilizável, então seu texto não mudou."
   },
   "notices": {
     "errorOne": "{{n}} erro",
@@ -968,11 +1137,11 @@
   },
   "appLanguage": {
     "title": "Idioma da Aplicação",
-    "description": "Alterar o idioma da interface do Handy"
+    "description": "Alterar o idioma da interface do Heed"
   },
   "theme": {
     "title": "Tema do aplicativo",
-    "description": "Escolha se o Handy segue o tema do sistema ou permanece claro ou escuro",
+    "description": "Escolha se o Heed segue o tema do sistema ou permanece claro ou escuro",
     "options": {
       "system": "Sistema",
       "light": "Claro",
@@ -982,7 +1151,10 @@
   "overlay": {
     "transcribing": "Transcrevendo...",
     "processing": "Processando...",
-    "loadingModel": "Carregando modelo..."
+    "loadingModel": "Carregando modelo...",
+    "editing": "Editar",
+    "rewriting": "Reescrevendo...",
+    "pasteWaiting": "Clique em um campo de texto"
   },
   "secureInput": {
     "blockedWithCulprit_one": "{{name}} pode estar bloqueando 1 atalho",
@@ -994,5 +1166,453 @@
     "learnMore": "Como resolver isso",
     "recorderBlocked": "Não é possível gravar atalhos agora — o Secure Input do macOS está bloqueando os eventos de tecla. Resolva primeiro o aviso do Secure Input.",
     "dismiss": "Dispensar"
+  },
+  "meetings": {
+    "untitled": "Untitled meeting",
+    "start": "Start",
+    "stop": "Stop",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "openTasks_one": "{{count}} open task",
+    "openTasks_other": "{{count}} open tasks",
+    "startFailed": "Couldn't Start the Meeting",
+    "stopFailed": "Couldn't Save the Meeting",
+    "deleteFailed": "Couldn't Delete the Meeting",
+    "duration": {
+      "underMinute": "Under a minute",
+      "minutes": "{{count}} min",
+      "hours": "{{hours}} h {{minutes}} min"
+    },
+    "recorder": {
+      "description": "Transcribed on this computer. Your Post Process provider writes the notes.",
+      "titlePlaceholder": "Meeting name"
+    },
+    "empty": {
+      "title": "No meetings yet",
+      "description": "Start one when your next call begins."
+    },
+    "status": {
+      "recording": "Recording",
+      "transcribing": "Transcribing",
+      "transcribingPercent": "Transcribing {{percent}}%",
+      "summarizing": "Writing notes",
+      "ready": "Ready",
+      "failed": "Failed",
+      "joining": "Joining"
+    },
+    "detail": {
+      "back": "Meetings",
+      "copy": "Copy",
+      "regenerate": "Write notes again",
+      "delete": "Delete meeting",
+      "confirmDelete": "Click again to delete",
+      "retry": "Retry",
+      "failed": "Couldn't transcribe this recording. Retry, or pick another model.",
+      "notesFailed": "Couldn't write notes: {{error}}",
+      "noTranscript": "No transcript yet.",
+      "actionItems": "Action items",
+      "keyPoints": "Key points",
+      "decisions": "Decisions",
+      "tabs": {
+        "notes": "Notes",
+        "transcript": "Transcript",
+        "tasks": "Tarefas"
+      },
+      "progress": {
+        "transcribing": "Transcribing the recording…",
+        "summarizing": "Writing notes…"
+      },
+      "errors": {
+        "interrupted": "The recording stopped when Heed quit",
+        "no_speech": "No speech was heard in this recording",
+        "bot_failed": "The bot couldn't join the meeting"
+      },
+      "noProvider": {
+        "title": "Choose a provider to get notes",
+        "description": "Turn on Post Process in Advanced, then pick a provider and model. A local model keeps everything on this computer."
+      },
+      "vocabulary": {
+        "title": "Words Heed heard",
+        "description": "Add names and terms to Custom Words so future transcripts spell them right.",
+        "add": "Add to Custom Words",
+        "addAll": "Add all",
+        "dismiss": "Dismiss",
+        "folded_one": "{{count}} adicionada ao dicionário",
+        "folded_other": "{{count}} adicionadas ao dicionário",
+        "unfolded_one": "{{count}} palavra de volta às sugestões",
+        "unfolded_other": "{{count}} palavras de volta às sugestões",
+        "saveFailed": "Não foi possível adicionar as palavras"
+      },
+      "openCount_one": "{{count}} open",
+      "openCount_other": "{{count}} open",
+      "noNotes": "Nenhuma nota para esta reunião."
+    },
+    "tasks": {
+      "title": "Tasks",
+      "openCount_one": "{{count}} open",
+      "openCount_other": "{{count}} open",
+      "add": "Add an action item",
+      "markDone": "Mark as done",
+      "markOpen": "Mark as not done",
+      "delete": "Delete task",
+      "empty": {
+        "open": {
+          "title": "Nothing open",
+          "description": "Action items from your meetings land here."
+        },
+        "done": {
+          "title": "Nada concluído ainda",
+          "description": "As tarefas que você marcar aparecem aqui."
+        }
+      },
+      "tabs": {
+        "open": "Abertas",
+        "done": "Concluídas"
+      }
+    },
+    "title": "Meetings",
+    "mode": {
+      "mic": "This computer",
+      "bot": "Enviar um bot",
+      "mac": "Este Mac"
+    },
+    "bot": {
+      "linkPlaceholder": "Paste a Teams, Meet or Zoom link",
+      "send": "Send bot",
+      "description": "A bot named Heed joins the call and transcribes everyone, with names. Tell people it's there.",
+      "needsSetup": "Connect Vexa to send a bot to Teams, Meet or Zoom calls.",
+      "settings": "Meeting bot settings",
+      "setupTitle": "Meeting bot, powered by Vexa",
+      "privacyHosted": "Hosted Vexa transcribes calls on Vexa's servers. Self-host Vexa to keep calls on your own machines.",
+      "privacySelfHosted": "Calls are transcribed on your own Vexa server.",
+      "url": "Vexa address",
+      "key": "API key",
+      "keySaved": "Saved. Paste a new key to replace it.",
+      "getKey": "Get a key at vexa.ai",
+      "save": "Save",
+      "saveFailed": "Couldn't Save Bot Settings",
+      "sendFailed": "Couldn't Send the Bot",
+      "stop": "Stop bot",
+      "state": {
+        "joining": "The bot is joining. It may wait in the lobby until someone lets it in.",
+        "recording": "The bot is in the call and transcribing."
+      }
+    },
+    "count_one": "{{count}} reunião",
+    "count_other": "{{count}} reuniões",
+    "hero": {
+      "title": "Notas de reunião, <em>privadas</em>",
+      "body": "O Heed grava e transcreve neste computador e depois transforma a chamada em notas e tarefas. Seu áudio fica aqui, a menos que você envie um bot."
+    },
+    "capture": {
+      "settings": "Ajustes de gravação",
+      "systemAudio": {
+        "label": "Gravar áudio da chamada",
+        "description": "Também grava o que o seu Mac reproduz, para incluir as outras pessoas da chamada quando você usa fones de ouvido. O macOS pede permissão uma vez."
+      },
+      "noiseSuppression": {
+        "label": "Reduzir ruído de fundo",
+        "description": "Filtra ventiladores, digitação e ruído do ambiente do microfone antes de transcrever."
+      }
+    }
+  },
+  "home": {
+    "greeting": {
+      "morning": "Good morning",
+      "afternoon": "Good afternoon",
+      "evening": "Good evening",
+      "night": "Working late"
+    },
+    "stats": {
+      "wpm": "wpm",
+      "measuring": "Dictate a little more to measure",
+      "minutes_one": "{{count}} min",
+      "minutes_other": "{{count}} min",
+      "hours": "{{hours}} h {{minutes}} min"
+    },
+    "today": "Today",
+    "todayEmpty": "Nothing dictated yet today.",
+    "copy": "Copy",
+    "latestMeeting": "Latest meeting",
+    "tasks": "Tasks",
+    "openTasks_one": "{{count}} open",
+    "openTasks_other": "{{count}} open",
+    "hero": {
+      "title": "Fale, e o Heed <em>escreve</em>.",
+      "body": "Use seu atalho em qualquer app. Tudo fica neste computador.",
+      "startMeeting": "Iniciar uma reunião"
+    },
+    "earlier": "Antes",
+    "earlierEmpty": "Nenhum ditado anterior.",
+    "emptyHint": "Os ditados aparecem aqui conforme você os faz.",
+    "start": "Nova reunião",
+    "rail": {
+      "words": "palavras no total",
+      "streak": "dias seguidos",
+      "saved": "{{time}} poupados em relação a digitar"
+    },
+    "activity": {
+      "title": "Atividade",
+      "label": "Palavras ditadas por dia nas últimas 20 semanas",
+      "cell": "{{date}} · Palavras: {{count}}",
+      "less": "Menos",
+      "more": "Mais"
+    },
+    "card": {
+      "week": "Esta semana",
+      "month": "Este mês",
+      "all": "Desde sempre",
+      "range": "Período",
+      "words": "palavras",
+      "since": "desde {{date}}",
+      "serial": "N.º {{id}}",
+      "serialTitle": "Ditados registrados"
+    },
+    "apps": {
+      "title": "Onde você dita",
+      "empty": "Os apps em que você dita aparecem aqui.",
+      "words": "Palavras: {{count}}"
+    }
+  },
+  "dictionary": {
+    "title": "Dicionário",
+    "count_one": "{{count}} palavra",
+    "count_other": "{{count}} palavras",
+    "addNew": "Adicionar",
+    "addPlaceholder": "Um nome, produto ou termo",
+    "addHint": "Enter para adicionar, Esc para fechar",
+    "duplicate": "Já está no seu dicionário",
+    "remove": "Remover {{word}}",
+    "search": "Buscar palavras",
+    "noMatches": "Nada corresponde a “{{query}}”",
+    "sort": {
+      "alpha": "Ordem: de A a Z",
+      "newest": "Ordem: mais recentes primeiro"
+    },
+    "tabs": {
+      "all": "Todas",
+      "recent": "Adicionadas recentemente"
+    },
+    "import": {
+      "action": "Importar",
+      "added_one": "{{count}} palavra adicionada",
+      "added_other": "{{count}} palavras adicionadas",
+      "none": "Nenhuma palavra nova nesse arquivo",
+      "failed": "Não foi possível ler esse arquivo"
+    },
+    "hero": {
+      "title": "O Heed escreve do <em>seu</em> jeito.",
+      "body": "Adicione os nomes, produtos e jargões que você usa, e o Heed os escreve certo em ditados e notas de reunião.",
+      "action": "Adicionar uma palavra",
+      "tryExample": "Adicionar “{{word}}”"
+    },
+    "empty": {
+      "title": "Nenhuma palavra ainda",
+      "description": "Adicione nomes que o Heed escreve errado ou importe uma lista. Palavras das suas reuniões também aparecem aqui."
+    },
+    "chipHint": "Vírgula ou Enter após cada palavra",
+    "addCount": "Adicionar {{count}}",
+    "undone_one": "{{count}} palavra removida",
+    "undone_other": "{{count}} palavras removidas"
+  },
+  "command": {
+    "label": "Go to",
+    "placeholder": "Search pages and meetings, or start a meeting",
+    "empty": "Nothing matches.",
+    "esc": "esc",
+    "startMeeting": "Start a meeting",
+    "groups": {
+      "actions": "Actions",
+      "pages": "Pages",
+      "meetings": "Meetings"
+    }
+  },
+  "snippets": {
+    "title": "Trechos",
+    "count_one": "{{count}} trecho",
+    "count_other": "{{count}} trechos",
+    "addNew": "Adicionar",
+    "trigger": "Frase-gatilho",
+    "triggerPlaceholder": "O que você vai dizer, como “meu link da agenda”",
+    "expansion": "Texto a inserir",
+    "expansionPlaceholder": "O texto que o Heed digita para você. Quebras de linha e links são mantidos.",
+    "editorHint": "Diga o gatilho sozinho ou no meio de uma frase",
+    "taken": "Outro trecho já usa esse gatilho",
+    "save": "Salvar",
+    "cancel": "Cancelar",
+    "edit": "Editar {{trigger}}",
+    "remove": "Remover {{trigger}}",
+    "removed": "“{{trigger}}” removido",
+    "saveFailed": "Não foi possível salvar o trecho",
+    "search": "Buscar trechos",
+    "noMatches": "Nada corresponde a “{{query}}”",
+    "quoted": "“{{text}}”",
+    "import": {
+      "action": "Importar",
+      "added_one": "{{count}} trecho adicionado",
+      "added_other": "{{count}} trechos adicionados",
+      "none": "Nenhum trecho novo nesse arquivo",
+      "invalid": "Esse arquivo não é uma exportação de trechos",
+      "failed": "Não foi possível ler esse arquivo"
+    },
+    "export": {
+      "action": "Exportar trechos",
+      "done_one": "{{count}} trecho exportado",
+      "done_other": "{{count}} trechos exportados",
+      "failed": "Não foi possível exportar os trechos"
+    },
+    "hero": {
+      "title": "Diga uma vez. O Heed <em>digita</em> o resto.",
+      "body": "Salve textos que você digita com frequência e diga o gatilho em qualquer app para inseri-los.",
+      "action": "Adicionar um trecho",
+      "tryExample": "Adicionar “{{trigger}}”",
+      "examples": {
+        "link": {
+          "trigger": "meu link da agenda",
+          "expansion": "https://cal.com/seu-nome"
+        },
+        "standup": {
+          "trigger": "notas da daily",
+          "expansion": "Ontem: … Hoje: … Bloqueios: nenhum"
+        },
+        "address": {
+          "trigger": "endereço do escritório",
+          "expansion": "Rua do Porto, 4, 2º andar"
+        }
+      }
+    },
+    "empty": {
+      "title": "Nenhum trecho ainda",
+      "description": "Adicione textos que você digita com frequência, como um link, um endereço ou uma despedida."
+    }
+  },
+  "style": {
+    "title": "Estilo",
+    "tabs": {
+      "personal": "Pessoal",
+      "work": "Trabalho",
+      "email": "E-mail",
+      "other": "Outros"
+    },
+    "apps": {
+      "personal": "Para Messages, WhatsApp, Telegram, Signal e outros apps de conversa.",
+      "work": "Para Slack, Teams, Discord, Linear e Zoom.",
+      "email": "Para Mail, Outlook, Superhuman, Spark e outros apps de e-mail.",
+      "other": "Para notas, documentos, navegadores e todo o resto. Editores de código sempre mantêm suas palavras exatas."
+    },
+    "presets": {
+      "formal": {
+        "title": "Formal",
+        "hint": "Maiúsculas e pontuação completa"
+      },
+      "casual": {
+        "title": "Casual",
+        "hint": "Maiúsculas, pontuação mais leve"
+      },
+      "veryCasual": {
+        "title": "Muito casual",
+        "hint": "Minúsculas, pontuação mínima"
+      },
+      "custom": {
+        "title": "Personalizado",
+        "hint": "Descreva o estilo com suas palavras"
+      }
+    },
+    "samples": {
+      "personal": "Oi, você está livre para jantar na sexta? Encontrei um lugar novo perto do rio.",
+      "work": "Oi, pessoal, a revisão mudou para quinta. Compartilho as notas depois.",
+      "email": "Oi, Dana, obrigado por enviar o rascunho. Vou ler hoje e respondo até sexta.",
+      "other": "O lançamento mudou para quinta, então a revisão agora é na quarta."
+    },
+    "customPlaceholder": "Por exemplo: use português de Portugal, seja breve, sem pontos de exclamação.",
+    "customEmpty": "Até você escrever algo, o Heed mantém suas palavras como estão.",
+    "hero": {
+      "title": "Escreva do jeito que cada app <em>espera</em>.",
+      "body": "Escolha o quão casual soar em mensagens, chat de trabalho e e-mail. O Heed se ajusta enquanto você dita."
+    },
+    "off": "Os estilos estão desativados porque a escrita adaptada a cada app está desativada.",
+    "turnOn": "Ativar",
+    "withoutCleanup": "Com a limpeza com IA ativada, o Heed reescreve o texto no estilo escolhido. Sem ela, Casual remove o ponto final e Muito casual também deixa a primeira palavra em minúscula."
+  },
+  "transforms": {
+    "title": "Transformações",
+    "on": "Ativadas",
+    "off": "Desativadas",
+    "toggle": "Ativar ou desativar as transformações",
+    "hero": {
+      "title": "Reescreva qualquer texto só de <em>falar</em>",
+      "body": "Selecione um texto em qualquer app, segure o atalho de edição e diga o que mudar. As transformações salvas têm suas próprias teclas, sem falar nada.",
+      "action": "Ativar",
+      "example1": "“Deixe mais simpático”",
+      "example2": "“Transforme em uma lista”"
+    },
+    "noProvider": "As transformações usam o provedor de IA configurado no Pós-Processamento. Adicione lá um provedor e um modelo primeiro.",
+    "noProviderAction": "Configurar provedor",
+    "command": {
+      "title": "Editar por voz",
+      "description": "Segure e diga o que mudar no texto selecionado. Sem seleção, o Heed escreve o que você pedir e cola."
+    },
+    "autoApply": {
+      "title": "Aplicar após ditar",
+      "description": "Aplica uma transformação a cada ditado, depois da limpeza. Se o resultado se afastar demais do que você disse, suas palavras são mantidas.",
+      "placeholder": "Escolha uma transformação"
+    },
+    "showChange": {
+      "title": "Mostrar última alteração",
+      "description": "Veja palavra por palavra o que a última transformação mudou.",
+      "view": "Ver"
+    },
+    "mine": "Minhas transformações",
+    "reset": "Restaurar padrões",
+    "resetConfirm": "Clique de novo para restaurar",
+    "hint": "Pressione <keys/> para ver o que a última transformação mudou.",
+    "shortcut": {
+      "add": "Adicionar atalho",
+      "remove": "Remover atalho",
+      "pressKeys": "Pressione as teclas"
+    },
+    "card": {
+      "edit": "Editar {{name}}",
+      "delete": "Excluir {{name}}",
+      "shortcut": "Atalho de {{name}}"
+    },
+    "create": {
+      "title": "Crie a sua",
+      "description": "Dê um nome e um atalho a um prompt."
+    },
+    "editor": {
+      "newTitle": "Nova transformação",
+      "editTitle": "Editar transformação",
+      "description": "Descreva como o texto selecionado deve mudar. O Heed envia isso com sua seleção ao seu provedor de IA.",
+      "name": "Nome",
+      "namePlaceholder": "Resposta simpática",
+      "prompt": "Prompt",
+      "promptPlaceholder": "Reescreva como uma resposta curta e calorosa. Mantenha todos os fatos.",
+      "shortcut": "Atalho",
+      "save": "Salvar",
+      "cancel": "Cancelar"
+    },
+    "presets": {
+      "polish": {
+        "name": "Polir",
+        "description": "Mais claro e conciso, com o mesmo sentido e a mesma voz."
+      },
+      "prompt_engineer": {
+        "name": "Engenheiro de prompts",
+        "description": "Transforma anotações soltas em um prompt claro para um modelo de IA."
+      }
+    },
+    "change": {
+      "title": "Última alteração",
+      "spoken": "Você disse: “{{instruction}}”",
+      "close": "Fechar",
+      "undoHint": "Copie o original e cole sobre a alteração para desfazê-la.",
+      "copyOriginal": "Copiar original",
+      "copied": "Original copiado. Cole sobre a alteração para desfazê-la.",
+      "empty": "Nenhuma alteração ainda. Rode uma transformação e o que ela mudou aparece aqui."
+    },
+    "errors": {
+      "generic": "Não foi possível atualizar as transformações: {{error}}"
+    }
   }
 }

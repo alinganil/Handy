@@ -3,6 +3,7 @@
     "settings": "Налаштування...",
     "checkUpdates": "Перевірити оновлення...",
     "copyLastTranscript": "Скопіювати останню транскрипцію",
+    "pasteLastTranscript": "Вставити останню транскрипцію",
     "unloadModel": "Вивантажити модель",
     "model": "Модель",
     "quit": "Вийти",
@@ -14,18 +15,35 @@
   },
   "sidebar": {
     "general": "Загальні",
+    "meetings": "Meetings",
+    "tasks": "Tasks",
     "models": "Моделі",
     "advanced": "Розширені",
     "postProcessing": "Постобробка",
     "history": "Історія",
     "debug": "Дебаг",
-    "about": "Інфо"
+    "about": "Інфо",
+    "settingsGroup": "Settings",
+    "home": "Home",
+    "dictionary": "Dictionary",
+    "search": "Search",
+    "setup": {
+      "title": "Налаштуйте Heed",
+      "progress": "Виконано {{done}} з {{total}}",
+      "dictate": "Продиктуйте один раз",
+      "dictionary": "Додайте слово",
+      "meeting": "Запишіть зустріч",
+      "cleanup": "Налаштуйте ШІ-очищення"
+    },
+    "snippets": "Фрагменти",
+    "style": "Стиль",
+    "transforms": "Перетворення"
   },
   "onboarding": {
     "customModelDescription": "Офіційно не підтримується",
     "migration": {
       "title": "Ваші моделі потребують оновлення",
-      "description": "Handy тепер використовує моделі нового типу. Завантажте нову версію, щоб і далі транскрибувати. Старі версії буде видалено.",
+      "description": "Heed тепер використовує моделі нового типу. Завантажте нову версію, щоб і далі транскрибувати. Старі версії буде видалено.",
       "replaces": "Замінює {{name}}",
       "oldFormat": "Старий формат",
       "failed": "Помилка завантаження",
@@ -62,11 +80,11 @@
     "permissions": {
       "microphone": {
         "name": "Мікрофон",
-        "why": "Щоб Handy міг вас чути. Звук перетворюється на текст на цьому комп'ютері й нікуди не надсилається."
+        "why": "Щоб Heed міг вас чути. Звук перетворюється на текст на цьому комп'ютері й нікуди не надсилається."
       },
       "accessibility": {
         "name": "Універсальний доступ",
-        "why": "Щоб ваша комбінація клавіш працювала в усіх програмах, а Handy міг вводити текст там, де стоїть курсор."
+        "why": "Щоб ваша комбінація клавіш працювала в усіх програмах, а Heed міг вводити текст там, де стоїть курсор."
       },
       "errors": {
         "checkFailed": "Не вдалося перевірити дозволи. Будь ласка, спробуйте ще раз.",
@@ -80,12 +98,12 @@
       "openSettings": "Відкрити налаштування",
       "allowed": "Дозволено",
       "waiting": "Очікування",
-      "turnOnMac": "Увімкніть Handy в Системних налаштуваннях і поверніться сюди.",
+      "turnOnMac": "Увімкніть Heed в Системних налаштуваннях і поверніться сюди.",
       "turnOnWindows": "Увімкніть доступ до мікрофона в Параметрах Windows і поверніться сюди.",
       "hintBoth": "Дозвольте обидва, щоб продовжити",
       "hintMicrophone": "Дозвольте мікрофон, щоб продовжити",
       "welcomeBack": "З поверненням. Продовжуємо з того місця, де ви зупинилися.",
-      "relaunch": "Комбінація клавіш після цього не реагує? <relaunch>Перезапустіть Handy</relaunch>, і ви повернетеся просто сюди."
+      "relaunch": "Комбінація клавіш після цього не реагує? <relaunch>Перезапустіть Heed</relaunch>, і ви повернетеся просто сюди."
     },
     "shell": {
       "back": "Назад",
@@ -96,11 +114,11 @@
       "title": "Говоріть замість друку, в будь-якій програмі",
       "subtitle": "Оберіть мови, якими ви диктуватимете",
       "languagesLabel": "Мови",
-      "noMatch": "Жодна мова не відповідає «{{query}}». Моделі Handy охоплюють близько 100 мов; решту можна знайти в налаштуваннях.",
+      "noMatch": "Жодна мова не відповідає «{{query}}». Моделі Heed охоплюють близько 100 мов; решту можна знайти в налаштуваннях.",
       "appLanguage": "Мова застосунку",
       "menusIn": "Меню мовою: <b>{{language}}</b>",
       "chinese": {
-        "question": "Ви говорите такими мовами: {{languages}}. Якими ієрогліфами Handy має писати?",
+        "question": "Ви говорите такими мовами: {{languages}}. Якими ієрогліфами Heed має писати?",
         "label": "Китайські ієрогліфи",
         "zh-Hans": "Спрощені",
         "zh-Hant": "Тайвань",
@@ -170,7 +188,7 @@
     },
     "try": {
       "title": "Спробуйте!",
-      "subtitle": "Handy в кутку допоможе вам пройти цей шлях",
+      "subtitle": "Heed в кутку допоможе вам пройти цей шлях",
       "noteLabel": "Нотатка",
       "placeholder": "Нова нотатка",
       "hold": "Утримуйте <keys/> і говоріть.",
@@ -198,14 +216,14 @@
     },
     "done": {
       "title": "Усе готово",
-      "subMac": "Handy тепер у рядку меню. Утримуйте або натискайте <keys/> у будь-якій програмі, щоб говорити.",
-      "subTray": "Handy тепер у системному треї. Утримуйте або натискайте <keys/> у будь-якій програмі, щоб говорити.",
+      "subMac": "Heed тепер у рядку меню. Утримуйте або натискайте <keys/> у будь-якій програмі, щоб говорити.",
+      "subTray": "Heed тепер у системному треї. Утримуйте або натискайте <keys/> у будь-якій програмі, щоб говорити.",
       "hint": "Ви можете змінити це пізніше в налаштуваннях",
       "highFiveLabel": "Дай п'ять",
-      "atLogin": "Запускати Handy під час входу в систему",
+      "atLogin": "Запускати Heed під час входу в систему",
       "finish": "Готово",
       "panel": {
-        "name": "Handy",
+        "name": "Heed",
         "ready": "Готово",
         "languages": "Мови",
         "model": "Модель розпізнавання мовлення",
@@ -217,6 +235,24 @@
     "linux": {
       "tryIt": "Не працює? <guide>Посібник із налаштування для Linux</guide>",
       "done": "Не працює в інших програмах? <guide>Посібник із налаштування для Linux</guide>"
+    },
+    "intro": {
+      "title": "Налаштуймо <em>Heed</em>",
+      "subtitle": "Кілька хвилин — і в будь-якому застосунку можна говорити замість друкувати. Ваш голос залишається на цьому комп'ютері.",
+      "start": "Налаштувати"
+    },
+    "goals": {
+      "title": "What will you use Heed for?",
+      "subtitle": "Pick any. Heed writes the way each one needs.",
+      "hint": "You can skip this.",
+      "skip": "Skip",
+      "options": {
+        "email": "Writing email",
+        "chat": "Messages and chat",
+        "notes": "Notes and documents",
+        "code": "Code and terminals",
+        "meetings": "Meeting notes"
+      }
     }
   },
   "modelTable": {
@@ -321,7 +357,26 @@
     "modelUnloaded": "Модель вивантажена",
     "noModelDownloadRequired": "Немає моделі - потрібно завантажити",
     "downloadSpeed": "{{speed}} MB/s",
-    "lockedWhileTranscribing": "Модель можна буде змінити, коли завершиться розшифрування в Історії."
+    "lockedWhileTranscribing": "Модель можна буде змінити, коли завершиться розшифрування в Історії.",
+    "title": "Мовленнєва модель",
+    "downloaded": "Завантажені",
+    "available": "Доступні",
+    "inUse": "Використовується",
+    "use": "Використати",
+    "noneDownloaded": "Ще немає завантажених моделей",
+    "manage": "Керування моделями",
+    "downloadModel": "Завантажити {{name}}",
+    "chooseModel": "Виберіть модель",
+    "languageCount": "Мов: {{n}}",
+    "hint": {
+      "fast": "Швидка",
+      "balanced": "Збалансована",
+      "slower": "Повільніша",
+      "veryAccurate": "Дуже точна",
+      "accurate": "Точна",
+      "lessAccurate": "Менш точна"
+    },
+    "online": "Онлайн"
   },
   "settings": {
     "modelSettings": {
@@ -348,6 +403,10 @@
           "transcribe_with_post_process": {
             "name": "Гаряча клавіша постобробки",
             "description": "Необов'язково: Спеціальна гаряча клавіша, яка завжди застосовує AI-постобробку до вашої транскрипції."
+          },
+          "paste_last_transcript": {
+            "name": "Вставити останню транскрипцію",
+            "description": "Вставляє останню транскрипцію в активну програму."
           }
         },
         "errors": {
@@ -372,7 +431,7 @@
       },
       "preferredLanguages": {
         "title": "Бажані мови",
-        "description": "Мови, якими ви говорите. Handy використовує їх, щоб рекомендувати моделі.",
+        "description": "Мови, якими ви говорите. Heed використовує їх, щоб рекомендувати моделі.",
         "noMatch": "Жодна мова не відповідає «{{query}}»",
         "weak": "Жодна модель поки що не розпізнає добре: {{languages}}."
       },
@@ -389,6 +448,10 @@
           "push_to_talk": "Записує, поки комбінація клавіш утримується",
           "toggle": "Натисніть комбінацію клавіш, щоб почати запис, натисніть ще раз, щоб зупинити"
         }
+      },
+      "meetingTimer": {
+        "label": "Таймер зустрічі в рядку меню",
+        "description": "Показує біля значка в рядку меню, скільки вже триває запис зустрічі."
       }
     },
     "models": {
@@ -399,17 +462,17 @@
         "fits": "Для ваших мов",
         "untested": "Не перевірені"
       },
-      "untestedNote": "Не перевірені з Handy. Вони можуть працювати повільніше або робити більше помилок.",
+      "untestedNote": "Не перевірені з Heed. Вони можуть працювати повільніше або робити більше помилок.",
       "untestedHidden_one": "Ще {{count}} модель не налаштована для диктування. Скористайтеся пошуком, щоб її знайти.",
       "untestedHidden_other": "Ще {{count}} моделей не налаштовано для диктування. Скористайтеся пошуком, щоб знайти потрібну.",
-      "emptyYours": "Моделей поки немає. Оберіть одну нижче: вона завантажиться, і Handy її використає.",
+      "emptyYours": "Моделей поки немає. Оберіть одну нижче: вона завантажиться, і Heed її використає.",
       "showMore": "Показати ще {{count}}",
       "showFewer": "Показати менше",
       "download": "Завантажити й використовувати",
       "downloadingThenUse": "{{percent}}% з {{total}}, потім перемкнеться",
       "loading": "Завантаження…",
       "deleteAsk": "Видалити {{name}}? Це звільнить {{size}}.",
-      "deleteAskActive": "Видалити {{name}}? Handy не зможе транскрибувати, доки ви не оберете іншу модель.",
+      "deleteAskActive": "Видалити {{name}}? Heed не зможе транскрибувати, доки ви не оберете іншу модель.",
       "cancel": "Скасувати",
       "deleteModel": "Видалити {{name}}",
       "cancelDownload": "Зупинити завантаження {{name}}",
@@ -423,14 +486,54 @@
         "marks": "? ще не виміряно. — не розпізнає цю мову."
       },
       "retiredNotice": {
-        "title": "Старі моделі більше не працюють з Handy",
+        "title": "Старі моделі більше не працюють з Heed",
         "description": "Вони займають {{size}} на вашому комп'ютері.",
         "delete": "Видалити моделі",
         "deleteFailed": "Не вдалося видалити деякі старі моделі. Подробиці дивіться в журналі."
       },
       "rescan": {
         "label": "Пересканувати",
-        "tooltip": "Пересканувати моделі, додані до папки моделей або кешу Hugging Face поза межами Handy"
+        "tooltip": "Пересканувати моделі, додані до папки моделей або кешу Hugging Face поза межами Heed"
+      },
+      "online": {
+        "description": "Використовуйте мовну модель провайдера з власним API-ключем. Аудіо завантажується до вибраного провайдера; локальні моделі ніколи не залишають цей комп'ютер.",
+        "connected": "Під'єднано",
+        "notConnected": "Не під'єднано",
+        "keyPlaceholder": "Вставте API-ключ",
+        "keySaved": "Ключ збережено",
+        "save": "Зберегти",
+        "replace": "Замінити",
+        "remove": "Вилучити",
+        "test": "Перевірити",
+        "testing": "Перевірка…",
+        "testOk": "З'єднання працює",
+        "baseUrl": "Базова URL-адреса",
+        "modelName": "Назва моделі",
+        "keyOptional": "API-ключ (необов'язково)",
+        "customName": "Власна кінцева точка",
+        "customDescription": "Будь-який сервер з OpenAI-сумісною кінцевою точкою /audio/transcriptions.",
+        "noVocabulary": "Не використовує ваші слова",
+        "insecureStorage": "Системна в'язка ключів не запущена, тому API-ключі зберігаються в теці даних Heed. Запустіть в'язку ключів, як-от GNOME Keyring або KWallet, щоб зберігати їх там.",
+        "meetingsLocal": "Локальна модель для зустрічей",
+        "meetingsLocalDescription": "Зустрічі розшифровуються на цьому комп'ютері, навіть якщо диктування використовує онлайн-модель.",
+        "saveFailed": "Не вдалося зберегти ключ",
+        "errors": {
+          "missing_key": "API-ключ не збережено.",
+          "invalid_key": "Провайдер відхилив цей ключ.",
+          "forbidden": "Цьому ключу не дозволено розпізнавання мовлення.",
+          "rate_limited": "Забагато запитів, або на рахунку закінчилися кошти.",
+          "network": "Провайдер недоступний. Перевірте підключення.",
+          "not_configured": "Спершу вкажіть базову URL-адресу й назву моделі.",
+          "other": "Перевірка не вдалася: {{detail}}"
+        },
+        "consent": {
+          "title": "Надсилати аудіо до {{provider}}?",
+          "body": "Під час диктування з {{model}} ваші записи завантажуються до {{provider}} для розшифрування на умовах його політики конфіденційності. Локальні моделі ніколи нічого не завантажують.",
+          "meetingsLocal": "Зустрічі залишаються на цьому комп'ютері, поки ввімкнено «{{setting}}».",
+          "meetingsOnline": "Зустрічі теж завантажуються, бо «{{setting}}» вимкнено.",
+          "confirm": "Використати {{provider}}",
+          "cancel": "Залишити локально"
+        }
       }
     },
     "languages": {
@@ -471,7 +574,8 @@
         "output": "Вивід",
         "transcription": "Транскрипція",
         "history": "Історія",
-        "experimental": "Експериментальне"
+        "experimental": "Експериментальне",
+        "mcp": "MCP Server"
       },
       "experimentalToggle": {
         "label": "Експериментальні функції",
@@ -500,11 +604,11 @@
       },
       "autostart": {
         "label": "Запуск при старті системи",
-        "description": "Автоматично запускати Handy при вході в систему"
+        "description": "Автоматично запускати Heed при вході в систему"
       },
       "showTrayIcon": {
         "label": "Показати значок у треї",
-        "description": "Відображати значок Handy у системному треї."
+        "description": "Відображати значок Heed у системному треї."
       },
       "overlay": {
         "style": {
@@ -625,6 +729,49 @@
           "traditionalTw": "Традиційні (Тайвань)",
           "traditionalHk": "Традиційні (Гонконг)"
         }
+      },
+      "mcp": {
+        "groupDescription": "Let AI agents like Claude Code, Claude Desktop or Cursor read your meetings, transcripts and tasks.",
+        "enable": {
+          "label": "MCP Server",
+          "description": "Serve your meetings, transcripts and tasks to AI agents over MCP. Every request needs the access token."
+        },
+        "status": {
+          "title": "Status",
+          "description": "Whether the server is listening, and where.",
+          "running": "Running at {{url}}",
+          "stopped": "Not running",
+          "error": "Couldn't start: {{error}}"
+        },
+        "port": {
+          "title": "Port",
+          "description": "The port the server listens on. Change it if another app already uses it."
+        },
+        "bindAll": {
+          "label": "Allow Other Devices",
+          "warning": "Anyone on your network with the token can read your meetings. Prefer Tailscale over an open network."
+        },
+        "token": {
+          "title": "Access Token",
+          "description": "Clients send this as a bearer token. Regenerating it disconnects every client until you update them.",
+          "show": "Show",
+          "hide": "Hide",
+          "regenerate": "Regenerate"
+        },
+        "connect": {
+          "title": "Connect a Client",
+          "description": "Add Heed to your AI agent with one of these.",
+          "claudeCode": "Claude Code",
+          "json": "JSON config (Claude Desktop, Cursor and others)"
+        },
+        "copy": "Copy",
+        "copied": "Copied",
+        "copyFailed": "Couldn't copy to the clipboard",
+        "updateFailed": "Couldn't update the MCP server"
+      },
+      "pasteWhenFocused": {
+        "label": "Чекати на поле введення",
+        "description": "Якщо жодне поле введення не вибране, Heed чекає, доки ви клацнете поле, і лише тоді вставляє. Esc скасовує."
       }
     },
     "postProcessing": {
@@ -688,6 +835,10 @@
         "cancel": "Скасувати",
         "selectToEdit": "Оберіть промпт вище для перегляду та редагування його деталей.",
         "createFirst": "Натисніть «Створити новий промпт» вище, щоб створити ваш перший промпт постобробки."
+      },
+      "appAware": {
+        "label": "Match the app you're in",
+        "description": "Writes formally in email, casually in chat, and exactly in code editors and terminals. Only the app's name is used, never what's on screen."
       }
     },
     "history": {
@@ -741,7 +892,7 @@
       },
       "updateChecks": {
         "label": "Перевірка оновлень",
-        "description": "Автоматично перевіряти наявність нових версій Handy",
+        "description": "Автоматично перевіряти наявність нових версій Heed",
         "lockedDescription": "Вимкнено системною конфігурацією (HANDY_DISABLE_UPDATER)"
       },
       "whatsNewPreview": {
@@ -847,7 +998,7 @@
       },
       "keyboardDiagnostic": {
         "title": "Діагностика клавіатури",
-        "description": "Перевіряє, чи доходять події клавіатури до Handy. Записується лише кількість подій — ніколи те, які клавіші ви натискаєте.",
+        "description": "Перевіряє, чи доходять події клавіатури до Heed. Записується лише кількість подій — ніколи те, які клавіші ви натискаєте.",
         "run": "Запустити 10-секундну діагностику",
         "running": "Прослуховування… натисніть свою комбінацію кілька разів (наприклад, Option+Space)",
         "secureInputLabel": "Secure Input",
@@ -861,43 +1012,40 @@
         "mouse": "Миша",
         "verdictBlocked": "Secure Input блокує події клавіш — комбінації зі звичайною клавішею не працюватимуть, доки це не буде усунуто.",
         "verdictSuspicious": "Події модифікаторів надходять, а події клавіш — ні: щось пригнічує клавіші, хоча Secure Input позначено як вимкнений. Будь ласка, повідомте про це на GitHub.",
-        "verdictOk": "Події клавіш надходять до Handy нормально.",
+        "verdictOk": "Події клавіш надходять до Heed нормально.",
         "verdictNoEvents": "Подій не зафіксовано — ви натискали клавіші під час тесту?",
         "failed": "Не вдалося виконати діагностику: {{error}}"
       }
     },
     "about": {
       "title": "Інфо",
-      "version": {
-        "title": "Версія",
-        "description": "Поточна версія Handy"
-      },
       "whatsNewUpdates": {
         "label": "Показувати новини",
-        "description": "Показувати примітки до випуску після оновлень Handy"
+        "description": "Показувати примітки до випуску після оновлень Heed"
       },
       "appDataDirectory": {
         "title": "Папка даних програми",
-        "description": "Розташування даних Handy"
+        "description": "Розташування даних Heed"
       },
       "sourceCode": {
         "title": "Вихідний код",
         "description": "Переглянути вихідний код та зробити внесок",
         "button": "Переглянути на GitHub"
       },
-      "supportDevelopment": {
-        "title": "Підтримати розробку",
-        "description": "Допоможіть нам продовжувати розвивати Handy",
-        "button": "Підтримати"
+      "basedOn": {
+        "title": "Based on Handy",
+        "description": "Heed is built on Handy by CJ Pais, under the MIT license. Not affiliated with or endorsed by Handy.",
+        "button": "View Handy"
       },
       "acknowledgments": {
         "title": "Подяки",
         "ggml": {
           "title": "ggml",
           "description": "Високопродуктивний інференс моделі автоматичного розпізнавання мовлення Whisper від OpenAI",
-          "details": "Handy використовує ggml для швидкої локальної обробки мовлення в текст. Дякуємо за чудову роботу Георгію Герганову та контриб'юторам."
+          "details": "Heed використовує ggml для швидкої локальної обробки мовлення в текст. Дякуємо за чудову роботу Георгію Герганову та контриб'юторам."
         }
-      }
+      },
+      "versionLine": "Heed v{{version}}"
     }
   },
   "footer": {
@@ -913,10 +1061,11 @@
     "portableUpdateMessage": "Портативні встановлення не можна оновити автоматично. Завантажте нижче інсталятор для вашої системи, запустіть його та встановіть у ту саму теку — ваша тека Data/ (налаштування, моделі, записи) залишиться на місці.",
     "portableUpdateButton": "Завантажити інсталятор",
     "portableUpdateBrowseMessage": "Портативні встановлення не можна оновити автоматично. Завантажте найновішу версію для вашої системи зі сторінки GitHub Releases та встановіть її в ту саму теку — ваша тека Data/ (налаштування, моделі, записи) залишиться на місці.",
-    "portableUpdateBrowseButton": "Відкрити GitHub Releases"
+    "portableUpdateBrowseButton": "Відкрити GitHub Releases",
+    "version": "Heed v{{version}}"
   },
   "whatsNew": {
-    "title": "Нове в Handy v{{version}}"
+    "title": "Нове в Heed v{{version}}"
   },
   "common": {
     "playbackPosition": "Позиція відтворення",
@@ -927,7 +1076,9 @@
     "open": "Відкрити",
     "copy": "Копіювати",
     "clear": "Очистити",
-    "noOptionsFound": "Опцій не знайдено"
+    "noOptionsFound": "Опцій не знайдено",
+    "dismiss": "Приховати",
+    "undo": "Скасувати"
   },
   "errors": {
     "loadDirectory": "Помилка завантаження папки: {{error}}",
@@ -943,7 +1094,7 @@
     "microphoneSilentTitle": "Мікрофон мовчить",
     "microphoneSilent": "Мікрофон передає лише тишу. Перевірте, чи не вимкнено звук, або виберіть інший мікрофон у Налаштуваннях.",
     "recordingFailedTitle": "Не вдалося розпочати запис",
-    "modelLoadFailed": "Handy не вдалося завантажити цю модель. Спробуйте ще раз або виберіть іншу.",
+    "modelLoadFailed": "Heed не вдалося завантажити цю модель. Спробуйте ще раз або виберіть іншу.",
     "modelLoadFailedTitle": "Не вдалося завантажити модель",
     "noModelSelected": "Завантажте або виберіть модель у розділі Налаштування > Моделі.",
     "noModelSelectedTitle": "Модель не вибрано",
@@ -951,13 +1102,31 @@
     "pasteFailedTitle": "Не вдалося вставити текст",
     "pasteFailed": "Не вдалося вставити текст до активної програми.",
     "pasteBlockedElevatedTitle": "Вставлення заблоковано",
-    "pasteBlockedElevated": "Активна програма запущена від імені адміністратора, тому Handy не може вставити в неї текст. Розшифровку можна скопіювати з Історії.",
+    "pasteBlockedElevated": "Активна програма запущена від імені адміністратора, тому Heed не може вставити в неї текст. Розшифровку можна скопіювати з Історії.",
     "postProcessFailedTitle": "Вставлено без постобробки",
     "postProcessFailed": "Постобробка не завершилася, тому розшифровку вставлено як є.",
+    "pasteWaitExpiredTitle": "Скопійовано: немає поля введення",
+    "pasteWaitExpired": "Жодне поле введення не було вибране, тому Heed скопіював транскрипцію в буфер обміну. Вставте її, куди потрібно.",
     "filePostProcessFailedTitle": "Розшифровано без постобробки",
     "filePostProcessFailed": "Постобробка не завершилася, тому розшифровку збережено як є.",
     "fileTranscriptionFailedTitle": "Помилка транскрипції файлу",
-    "transcriptionFailedTitle": "Помилка транскрипції"
+    "transcriptionFailedTitle": "Помилка транскрипції",
+    "systemAudioUnavailableTitle": "Звук дзвінка не записано",
+    "systemAudioUnavailable": "Heed записує лише ваш мікрофон. Щоб додати інших учасників дзвінка, дозвольте Heed у розділі «Приватність і безпека» → «Запис екрана й системного звуку». Потрібна macOS 14.2 або новіша.",
+    "cloudKeyMissingTitle": "Онлайн-модель не під'єднано",
+    "cloudKeyMissing": "Додайте її API-ключ у розділі Налаштування > Моделі або виберіть локальну модель.",
+    "cloudKeyInvalidTitle": "Ключ онлайн-моделі відхилено",
+    "cloudKeyInvalid": "Провайдер не прийняв API-ключ. Замініть його в розділі Налаштування > Моделі.",
+    "cloudRateLimitedTitle": "Онлайн-модель обмежує запити",
+    "cloudRateLimited": "Провайдер обмежує запити, або на рахунку закінчилися кошти. Спробуйте трохи згодом або виберіть локальну модель.",
+    "cloudUnreachableTitle": "Онлайн-модель недоступна",
+    "cloudUnreachable": "Перевірте підключення до інтернету або виберіть локальну модель у розділі Налаштування > Моделі.",
+    "transformNoProviderTitle": "Немає ШІ-провайдера",
+    "transformNoProvider": "Перетворення використовують ШІ-провайдера з розділу «Постобробка». Спершу додайте там провайдера й модель.",
+    "transformNothingToEditTitle": "Нічого редагувати",
+    "transformNothingToEdit": "Спершу виділіть текст або скажіть, що треба написати.",
+    "transformFailedTitle": "Не вдалося змінити",
+    "transformFailed": "ШІ-провайдер не повернув придатного варіанта, тож текст не змінився."
   },
   "notices": {
     "errorOne": "{{n}} помилка",
@@ -968,11 +1137,11 @@
   },
   "appLanguage": {
     "title": "Мова інтерфейсу",
-    "description": "Змінити мову інтерфейсу Handy"
+    "description": "Змінити мову інтерфейсу Heed"
   },
   "theme": {
     "title": "Тема застосунку",
-    "description": "Виберіть, чи має Handy слідувати темі системи, чи залишатися світлою або темною",
+    "description": "Виберіть, чи має Heed слідувати темі системи, чи залишатися світлою або темною",
     "options": {
       "system": "Системна",
       "light": "Світла",
@@ -982,7 +1151,10 @@
   "overlay": {
     "transcribing": "Обробка...",
     "processing": "Постобробка...",
-    "loadingModel": "Завантаження моделі..."
+    "loadingModel": "Завантаження моделі...",
+    "editing": "Правка",
+    "rewriting": "Переписую...",
+    "pasteWaiting": "Клацніть поле введення"
   },
   "secureInput": {
     "blockedWithCulprit_one": "{{name}} може блокувати 1 комбінацію клавіш",
@@ -994,5 +1166,453 @@
     "learnMore": "Як це виправити",
     "recorderBlocked": "Зараз неможливо записати комбінацію — Secure Input у macOS блокує події клавіш. Спершу усуньте попередження про Secure Input.",
     "dismiss": "Приховати"
+  },
+  "meetings": {
+    "untitled": "Untitled meeting",
+    "start": "Start",
+    "stop": "Stop",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "openTasks_one": "{{count}} open task",
+    "openTasks_other": "{{count}} open tasks",
+    "startFailed": "Couldn't Start the Meeting",
+    "stopFailed": "Couldn't Save the Meeting",
+    "deleteFailed": "Couldn't Delete the Meeting",
+    "duration": {
+      "underMinute": "Under a minute",
+      "minutes": "{{count}} min",
+      "hours": "{{hours}} h {{minutes}} min"
+    },
+    "recorder": {
+      "description": "Transcribed on this computer. Your Post Process provider writes the notes.",
+      "titlePlaceholder": "Meeting name"
+    },
+    "empty": {
+      "title": "No meetings yet",
+      "description": "Start one when your next call begins."
+    },
+    "status": {
+      "recording": "Recording",
+      "transcribing": "Transcribing",
+      "transcribingPercent": "Transcribing {{percent}}%",
+      "summarizing": "Writing notes",
+      "ready": "Ready",
+      "failed": "Failed",
+      "joining": "Joining"
+    },
+    "detail": {
+      "back": "Meetings",
+      "copy": "Copy",
+      "regenerate": "Write notes again",
+      "delete": "Delete meeting",
+      "confirmDelete": "Click again to delete",
+      "retry": "Retry",
+      "failed": "Couldn't transcribe this recording. Retry, or pick another model.",
+      "notesFailed": "Couldn't write notes: {{error}}",
+      "noTranscript": "No transcript yet.",
+      "actionItems": "Action items",
+      "keyPoints": "Key points",
+      "decisions": "Decisions",
+      "tabs": {
+        "notes": "Notes",
+        "transcript": "Transcript",
+        "tasks": "Завдання"
+      },
+      "progress": {
+        "transcribing": "Transcribing the recording…",
+        "summarizing": "Writing notes…"
+      },
+      "errors": {
+        "interrupted": "The recording stopped when Heed quit",
+        "no_speech": "No speech was heard in this recording",
+        "bot_failed": "The bot couldn't join the meeting"
+      },
+      "noProvider": {
+        "title": "Choose a provider to get notes",
+        "description": "Turn on Post Process in Advanced, then pick a provider and model. A local model keeps everything on this computer."
+      },
+      "vocabulary": {
+        "title": "Words Heed heard",
+        "description": "Add names and terms to Custom Words so future transcripts spell them right.",
+        "add": "Add to Custom Words",
+        "addAll": "Add all",
+        "dismiss": "Dismiss",
+        "folded_one": "Додано до словника: {{count}}",
+        "folded_other": "Додано до словника: {{count}}",
+        "unfolded_one": "Повернуто до підказок: {{count}}",
+        "unfolded_other": "Повернуто до підказок: {{count}}",
+        "saveFailed": "Не вдалося додати слова"
+      },
+      "openCount_one": "{{count}} open",
+      "openCount_other": "{{count}} open",
+      "noNotes": "Для цієї зустрічі немає нотаток."
+    },
+    "tasks": {
+      "title": "Tasks",
+      "openCount_one": "{{count}} open",
+      "openCount_other": "{{count}} open",
+      "add": "Add an action item",
+      "markDone": "Mark as done",
+      "markOpen": "Mark as not done",
+      "delete": "Delete task",
+      "empty": {
+        "open": {
+          "title": "Nothing open",
+          "description": "Action items from your meetings land here."
+        },
+        "done": {
+          "title": "Поки нічого не виконано",
+          "description": "Завдання, які ви позначите, з'являться тут."
+        }
+      },
+      "tabs": {
+        "open": "Відкриті",
+        "done": "Виконані"
+      }
+    },
+    "title": "Meetings",
+    "mode": {
+      "mic": "This computer",
+      "bot": "Надіслати бота",
+      "mac": "Цей Mac"
+    },
+    "bot": {
+      "linkPlaceholder": "Paste a Teams, Meet or Zoom link",
+      "send": "Send bot",
+      "description": "A bot named Heed joins the call and transcribes everyone, with names. Tell people it's there.",
+      "needsSetup": "Connect Vexa to send a bot to Teams, Meet or Zoom calls.",
+      "settings": "Meeting bot settings",
+      "setupTitle": "Meeting bot, powered by Vexa",
+      "privacyHosted": "Hosted Vexa transcribes calls on Vexa's servers. Self-host Vexa to keep calls on your own machines.",
+      "privacySelfHosted": "Calls are transcribed on your own Vexa server.",
+      "url": "Vexa address",
+      "key": "API key",
+      "keySaved": "Saved. Paste a new key to replace it.",
+      "getKey": "Get a key at vexa.ai",
+      "save": "Save",
+      "saveFailed": "Couldn't Save Bot Settings",
+      "sendFailed": "Couldn't Send the Bot",
+      "stop": "Stop bot",
+      "state": {
+        "joining": "The bot is joining. It may wait in the lobby until someone lets it in.",
+        "recording": "The bot is in the call and transcribing."
+      }
+    },
+    "count_one": "{{count}} зустріч",
+    "count_other": "{{count}} зустрічей",
+    "hero": {
+      "title": "Нотатки зустрічей — <em>приватно</em>",
+      "body": "Heed записує й розшифровує на цьому комп'ютері, а потім перетворює дзвінок на нотатки й завдання. Аудіо залишається тут, якщо ви не надішлете бота."
+    },
+    "capture": {
+      "settings": "Налаштування запису",
+      "systemAudio": {
+        "label": "Записувати звук дзвінка",
+        "description": "Також записує те, що відтворює Mac, щоб інших учасників дзвінка було чути, навіть коли ви в навушниках. macOS один раз попросить дозвіл."
+      },
+      "noiseSuppression": {
+        "label": "Зменшувати фоновий шум",
+        "description": "Прибирає з мікрофона шум вентиляторів, клавіатури й кімнати перед розшифруванням."
+      }
+    }
+  },
+  "home": {
+    "greeting": {
+      "morning": "Good morning",
+      "afternoon": "Good afternoon",
+      "evening": "Good evening",
+      "night": "Working late"
+    },
+    "stats": {
+      "wpm": "wpm",
+      "measuring": "Dictate a little more to measure",
+      "minutes_one": "{{count}} min",
+      "minutes_other": "{{count}} min",
+      "hours": "{{hours}} h {{minutes}} min"
+    },
+    "today": "Today",
+    "todayEmpty": "Nothing dictated yet today.",
+    "copy": "Copy",
+    "latestMeeting": "Latest meeting",
+    "tasks": "Tasks",
+    "openTasks_one": "{{count}} open",
+    "openTasks_other": "{{count}} open",
+    "hero": {
+      "title": "Говоріть, а Heed <em>пише</em>.",
+      "body": "Використовуйте комбінацію клавіш у будь-якому застосунку. Усе залишається на цьому комп'ютері.",
+      "startMeeting": "Почати зустріч"
+    },
+    "earlier": "Раніше",
+    "earlierEmpty": "Раніших диктувань немає.",
+    "emptyHint": "Диктування з'являються тут, щойно ви їх робите.",
+    "start": "Нова зустріч",
+    "rail": {
+      "words": "слів загалом",
+      "streak": "днів поспіль",
+      "saved": "Заощаджено {{time}} порівняно з набором"
+    },
+    "activity": {
+      "title": "Активність",
+      "label": "Продиктовані слова за день за останні 20 тижнів",
+      "cell": "{{date}} · Слів: {{count}}",
+      "less": "Менше",
+      "more": "Більше"
+    },
+    "card": {
+      "week": "Цей тиждень",
+      "month": "Цей місяць",
+      "all": "Увесь час",
+      "range": "Період",
+      "words": "слів",
+      "since": "з {{date}}",
+      "serial": "№ {{id}}",
+      "serialTitle": "Записані диктування"
+    },
+    "apps": {
+      "title": "Де ви диктуєте",
+      "empty": "Тут з’являться застосунки, у які ви диктуєте.",
+      "words": "Слова: {{count}}"
+    }
+  },
+  "dictionary": {
+    "title": "Словник",
+    "count_one": "{{count}} слово",
+    "count_other": "Слів: {{count}}",
+    "addNew": "Додати",
+    "addPlaceholder": "Ім'я, продукт або термін",
+    "addHint": "Enter — додати, Esc — закрити",
+    "duplicate": "Вже є у словнику",
+    "remove": "Видалити {{word}}",
+    "search": "Шукати слова",
+    "noMatches": "Нічого не знайдено за запитом «{{query}}»",
+    "sort": {
+      "alpha": "Сортування: від А до Я",
+      "newest": "Сортування: спершу нові"
+    },
+    "tabs": {
+      "all": "Усі",
+      "recent": "Нещодавно додані"
+    },
+    "import": {
+      "action": "Імпорт",
+      "added_one": "Додано {{count}} слово",
+      "added_other": "Додано слів: {{count}}",
+      "none": "У файлі немає нових слів",
+      "failed": "Не вдалося прочитати файл"
+    },
+    "hero": {
+      "title": "Heed пише <em>по-вашому</em>.",
+      "body": "Додайте імена, продукти й терміни, якими ви користуєтеся, і Heed писатиме їх правильно в диктуванні та нотатках зустрічей.",
+      "action": "Додати слово",
+      "tryExample": "Додати «{{word}}»"
+    },
+    "empty": {
+      "title": "Слів поки немає",
+      "description": "Додайте імена, які Heed пише неправильно, або імпортуйте список. Слова з ваших зустрічей теж з'являться тут."
+    },
+    "chipHint": "Кома або Enter після кожного слова",
+    "addCount": "Додати {{count}}",
+    "undone_one": "Вилучено слів: {{count}}",
+    "undone_other": "Вилучено слів: {{count}}"
+  },
+  "command": {
+    "label": "Go to",
+    "placeholder": "Search pages and meetings, or start a meeting",
+    "empty": "Nothing matches.",
+    "esc": "esc",
+    "startMeeting": "Start a meeting",
+    "groups": {
+      "actions": "Actions",
+      "pages": "Pages",
+      "meetings": "Meetings"
+    }
+  },
+  "snippets": {
+    "title": "Фрагменти",
+    "count_one": "{{count}} фрагмент",
+    "count_other": "Фрагментів: {{count}}",
+    "addNew": "Додати",
+    "trigger": "Фраза-тригер",
+    "triggerPlaceholder": "Що ви скажете, наприклад «моє посилання на календар»",
+    "expansion": "Текст для вставлення",
+    "expansionPlaceholder": "Текст, який Heed надрукує за вас. Розриви рядків і посилання зберігаються.",
+    "editorHint": "Скажіть тригер окремо або посеред речення",
+    "taken": "Цей тригер уже використовує інший фрагмент",
+    "save": "Зберегти",
+    "cancel": "Скасувати",
+    "edit": "Редагувати {{trigger}}",
+    "remove": "Видалити {{trigger}}",
+    "removed": "Видалено «{{trigger}}»",
+    "saveFailed": "Не вдалося зберегти фрагмент",
+    "search": "Шукати фрагменти",
+    "noMatches": "Нічого не знайдено за запитом «{{query}}»",
+    "quoted": "«{{text}}»",
+    "import": {
+      "action": "Імпорт",
+      "added_one": "Додано {{count}} фрагмент",
+      "added_other": "Додано фрагментів: {{count}}",
+      "none": "У файлі немає нових фрагментів",
+      "invalid": "Цей файл не є експортом фрагментів",
+      "failed": "Не вдалося прочитати файл"
+    },
+    "export": {
+      "action": "Експортувати фрагменти",
+      "done_one": "Експортовано {{count}} фрагмент",
+      "done_other": "Експортовано фрагментів: {{count}}",
+      "failed": "Не вдалося експортувати фрагменти"
+    },
+    "hero": {
+      "title": "Скажіть один раз. Решту Heed <em>надрукує</em>.",
+      "body": "Збережіть текст, який часто вводите, а потім скажіть його тригер у будь-якому застосунку, щоб вставити його.",
+      "action": "Додати фрагмент",
+      "tryExample": "Додати «{{trigger}}»",
+      "examples": {
+        "link": {
+          "trigger": "моє посилання на календар",
+          "expansion": "https://cal.com/vashe-imia"
+        },
+        "standup": {
+          "trigger": "нотатки до стендапу",
+          "expansion": "Учора: … Сьогодні: … Перешкоди: немає"
+        },
+        "address": {
+          "trigger": "адреса офісу",
+          "expansion": "вул. Портова, 4, поверх 2"
+        }
+      }
+    },
+    "empty": {
+      "title": "Фрагментів поки немає",
+      "description": "Додайте текст, який часто вводите, як-от посилання, адресу чи підпис."
+    }
+  },
+  "style": {
+    "title": "Стиль",
+    "tabs": {
+      "personal": "Особисті",
+      "work": "Робочі",
+      "email": "Пошта",
+      "other": "Інше"
+    },
+    "apps": {
+      "personal": "Для Messages, WhatsApp, Telegram, Signal та інших месенджерів.",
+      "work": "Для Slack, Teams, Discord, Linear і Zoom.",
+      "email": "Для Mail, Outlook, Superhuman, Spark та інших поштових застосунків.",
+      "other": "Для нотаток, документів, браузерів і всього іншого. У редакторах коду ваші слова завжди зберігаються точно."
+    },
+    "presets": {
+      "formal": {
+        "title": "Офіційний",
+        "hint": "Великі літери й повна пунктуація"
+      },
+      "casual": {
+        "title": "Невимушений",
+        "hint": "Великі літери, легша пунктуація"
+      },
+      "veryCasual": {
+        "title": "Дуже невимушений",
+        "hint": "Малі літери, мінімум пунктуації"
+      },
+      "custom": {
+        "title": "Власний",
+        "hint": "Опишіть стиль своїми словами"
+      }
+    },
+    "samples": {
+      "personal": "Привіт, ти вільний у п'ятницю на вечерю? Я знайшов нове місце біля річки.",
+      "work": "Привіт, команда, рев'ю перенесли на четвер. Я поділюся нотатками після нього.",
+      "email": "Добрий день, Дано, дякую, що надіслали чернетку. Я прочитаю її сьогодні й відповім до п'ятниці.",
+      "other": "Запуск перенесли на четвер, тож рев'ю тепер у середу."
+    },
+    "customPlaceholder": "Наприклад: пишіть коротко, без знаків оклику, з британським правописом для англійської.",
+    "customEmpty": "Поки ви нічого не напишете, Heed залишає ваші слова як є.",
+    "hero": {
+      "title": "Пишіть так, як <em>очікує</em> кожен застосунок.",
+      "body": "Виберіть, наскільки невимушено звучати в повідомленнях, робочих чатах і пошті. Heed підлаштовується, поки ви диктуєте."
+    },
+    "off": "Стилі вимкнено, бо письмо з урахуванням застосунку вимкнено.",
+    "turnOn": "Увімкнути",
+    "withoutCleanup": "Коли ШІ-очищення ввімкнено, Heed переписує текст відповідно до стилю. Без нього Невимушений прибирає останню крапку, а Дуже невимушений ще й пише перше слово з малої літери."
+  },
+  "transforms": {
+    "title": "Перетворення",
+    "on": "Увімк.",
+    "off": "Вимк.",
+    "toggle": "Увімкнути або вимкнути перетворення",
+    "hero": {
+      "title": "Переписуйте будь-який текст, просто <em>сказавши</em> про це",
+      "body": "Виділіть текст у будь-якому застосунку, утримуйте сполучення правки й скажіть, що змінити. Збережені перетворення запускаються власними клавішами, без слів.",
+      "action": "Увімкнути",
+      "example1": "«Зроби привітніше»",
+      "example2": "«Перетвори на список»"
+    },
+    "noProvider": "Перетворення використовують ШІ-провайдера, налаштованого в розділі «Постобробка». Спершу додайте там провайдера й модель.",
+    "noProviderAction": "Налаштувати провайдера",
+    "command": {
+      "title": "Правка голосом",
+      "description": "Утримуйте й скажіть, що змінити у виділеному тексті. Якщо нічого не виділено, Heed напише те, що ви просите, і вставить."
+    },
+    "autoApply": {
+      "title": "Застосовувати після диктування",
+      "description": "Застосовує перетворення до кожного диктування після очищення. Якщо результат надто далекий від сказаного, залишаються ваші слова.",
+      "placeholder": "Виберіть перетворення"
+    },
+    "showChange": {
+      "title": "Остання зміна",
+      "description": "Подивіться слово за словом, що змінило останнє перетворення.",
+      "view": "Відкрити"
+    },
+    "mine": "Мої перетворення",
+    "reset": "Скинути до типових",
+    "resetConfirm": "Натисніть ще раз, щоб скинути",
+    "hint": "Натисніть <keys/>, щоб побачити, що змінило останнє перетворення.",
+    "shortcut": {
+      "add": "Додати сполучення",
+      "remove": "Видалити сполучення",
+      "pressKeys": "Натисніть клавіші"
+    },
+    "card": {
+      "edit": "Змінити «{{name}}»",
+      "delete": "Видалити «{{name}}»",
+      "shortcut": "Сполучення для «{{name}}»"
+    },
+    "create": {
+      "title": "Створити своє",
+      "description": "Дайте промпту назву й сполучення клавіш."
+    },
+    "editor": {
+      "newTitle": "Нове перетворення",
+      "editTitle": "Змінити перетворення",
+      "description": "Опишіть, як має змінитися виділений текст. Heed надішле це разом із виділенням вашому ШІ-провайдеру.",
+      "name": "Назва",
+      "namePlaceholder": "Привітна відповідь",
+      "prompt": "Промпт",
+      "promptPlaceholder": "Перепиши це як коротку теплу відповідь. Збережи всі факти.",
+      "shortcut": "Сполучення клавіш",
+      "save": "Зберегти",
+      "cancel": "Скасувати"
+    },
+    "presets": {
+      "polish": {
+        "name": "Шліфування",
+        "description": "Ясніше й стисліше, з тим самим змістом і голосом."
+      },
+      "prompt_engineer": {
+        "name": "Промпт-інженер",
+        "description": "Перетворює чорнові нотатки на чіткий промпт для ШІ-моделі."
+      }
+    },
+    "change": {
+      "title": "Остання зміна",
+      "spoken": "Ви сказали: «{{instruction}}»",
+      "close": "Закрити",
+      "undoHint": "Скопіюйте оригінал і вставте його поверх зміни, щоб скасувати її.",
+      "copyOriginal": "Копіювати оригінал",
+      "copied": "Оригінал скопійовано. Вставте його поверх зміни, щоб скасувати її.",
+      "empty": "Змін поки немає. Запустіть перетворення, і тут з'явиться те, що воно змінило."
+    },
+    "errors": {
+      "generic": "Не вдалося оновити перетворення: {{error}}"
+    }
   }
 }

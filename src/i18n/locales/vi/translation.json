@@ -3,6 +3,7 @@
     "settings": "Cài đặt...",
     "checkUpdates": "Kiểm tra cập nhật...",
     "copyLastTranscript": "Sao chép bản chép lời mới nhất",
+    "pasteLastTranscript": "Dán bản chép lời mới nhất",
     "unloadModel": "Dỡ mô hình",
     "model": "Mô hình",
     "quit": "Thoát",
@@ -14,18 +15,35 @@
   },
   "sidebar": {
     "general": "Chung",
+    "meetings": "Meetings",
+    "tasks": "Tasks",
     "models": "Mô hình",
     "advanced": "Nâng cao",
     "postProcessing": "Xử lý sau",
     "history": "Lịch sử",
     "debug": "Gỡ lỗi",
-    "about": "Giới thiệu"
+    "about": "Giới thiệu",
+    "settingsGroup": "Settings",
+    "home": "Home",
+    "dictionary": "Dictionary",
+    "search": "Search",
+    "setup": {
+      "title": "Thiết lập Heed",
+      "progress": "Đã xong {{done}}/{{total}}",
+      "dictate": "Đọc chính tả một lần",
+      "dictionary": "Thêm một từ",
+      "meeting": "Ghi âm một cuộc họp",
+      "cleanup": "Thiết lập dọn dẹp bằng AI"
+    },
+    "snippets": "Đoạn mẫu",
+    "style": "Văn phong",
+    "transforms": "Biến đổi"
   },
   "onboarding": {
     "customModelDescription": "Không được hỗ trợ chính thức",
     "migration": {
       "title": "Các mô hình của bạn cần được cập nhật",
-      "description": "Handy hiện sử dụng loại mô hình mới hơn. Hãy tải phiên bản mới để tiếp tục chuyển đổi giọng nói. Các phiên bản cũ sẽ bị xóa.",
+      "description": "Heed hiện sử dụng loại mô hình mới hơn. Hãy tải phiên bản mới để tiếp tục chuyển đổi giọng nói. Các phiên bản cũ sẽ bị xóa.",
       "replaces": "Thay thế {{name}}",
       "oldFormat": "Định dạng cũ",
       "failed": "Tải xuống thất bại",
@@ -62,11 +80,11 @@
     "permissions": {
       "microphone": {
         "name": "Micrô",
-        "why": "Để Handy nghe được bạn. Âm thanh được chuyển thành văn bản ngay trên máy tính này và không bao giờ được tải lên."
+        "why": "Để Heed nghe được bạn. Âm thanh được chuyển thành văn bản ngay trên máy tính này và không bao giờ được tải lên."
       },
       "accessibility": {
         "name": "Trợ năng",
-        "why": "Để phím tắt của bạn hoạt động trong mọi ứng dụng, và Handy có thể gõ văn bản vào nơi con trỏ của bạn đang đứng."
+        "why": "Để phím tắt của bạn hoạt động trong mọi ứng dụng, và Heed có thể gõ văn bản vào nơi con trỏ của bạn đang đứng."
       },
       "errors": {
         "checkFailed": "Không thể kiểm tra quyền. Vui lòng thử lại.",
@@ -80,12 +98,12 @@
       "openSettings": "Mở cài đặt",
       "allowed": "Đã cho phép",
       "waiting": "Đang chờ",
-      "turnOnMac": "Bật Handy trong Cài đặt Hệ thống, rồi quay lại đây.",
+      "turnOnMac": "Bật Heed trong Cài đặt Hệ thống, rồi quay lại đây.",
       "turnOnWindows": "Bật quyền truy cập micrô trong Cài đặt Windows, rồi quay lại đây.",
       "hintBoth": "Hãy cho phép cả hai để tiếp tục",
       "hintMicrophone": "Hãy cho phép micrô để tiếp tục",
       "welcomeBack": "Chào mừng bạn quay lại. Tiếp tục từ chỗ bạn đã dừng.",
-      "relaunch": "Phím tắt không phản hồi sau bước này? <relaunch>Khởi chạy lại Handy</relaunch> và bạn sẽ quay lại đúng chỗ này."
+      "relaunch": "Phím tắt không phản hồi sau bước này? <relaunch>Khởi chạy lại Heed</relaunch> và bạn sẽ quay lại đúng chỗ này."
     },
     "shell": {
       "back": "Quay lại",
@@ -96,11 +114,11 @@
       "title": "Nói thay vì gõ, trong mọi ứng dụng",
       "subtitle": "Chọn các ngôn ngữ bạn sẽ dùng để đọc chính tả",
       "languagesLabel": "Ngôn ngữ",
-      "noMatch": "Không có ngôn ngữ nào khớp với “{{query}}”. Các mô hình của Handy hỗ trợ khoảng 100 ngôn ngữ; còn nhiều ngôn ngữ khác trong cài đặt.",
+      "noMatch": "Không có ngôn ngữ nào khớp với “{{query}}”. Các mô hình của Heed hỗ trợ khoảng 100 ngôn ngữ; còn nhiều ngôn ngữ khác trong cài đặt.",
       "appLanguage": "Ngôn ngữ ứng dụng",
       "menusIn": "Menu bằng <b>{{language}}</b>",
       "chinese": {
-        "question": "Bạn nói {{languages}}. Handy nên viết bằng chữ nào?",
+        "question": "Bạn nói {{languages}}. Heed nên viết bằng chữ nào?",
         "label": "Chữ Hán",
         "zh-Hans": "Giản thể",
         "zh-Hant": "Đài Loan",
@@ -170,7 +188,7 @@
     },
     "try": {
       "title": "Thử xem nào!",
-      "subtitle": "Handy ở ngay góc màn hình để hướng dẫn bạn",
+      "subtitle": "Heed ở ngay góc màn hình để hướng dẫn bạn",
       "noteLabel": "Ghi chú",
       "placeholder": "Ghi chú mới",
       "hold": "Giữ <keys/> và nói.",
@@ -198,14 +216,14 @@
     },
     "done": {
       "title": "Mọi thứ đã sẵn sàng",
-      "subMac": "Handy giờ đã ở trên thanh menu. Giữ hoặc nhấn <keys/> trong bất kỳ ứng dụng nào để nói.",
-      "subTray": "Handy giờ đã ở trong khay hệ thống. Giữ hoặc nhấn <keys/> trong bất kỳ ứng dụng nào để nói.",
+      "subMac": "Heed giờ đã ở trên thanh menu. Giữ hoặc nhấn <keys/> trong bất kỳ ứng dụng nào để nói.",
+      "subTray": "Heed giờ đã ở trong khay hệ thống. Giữ hoặc nhấn <keys/> trong bất kỳ ứng dụng nào để nói.",
       "hint": "Bạn có thể thay đổi những mục này sau trong Cài đặt",
       "highFiveLabel": "Đập tay",
-      "atLogin": "Khởi động Handy khi tôi đăng nhập",
+      "atLogin": "Khởi động Heed khi tôi đăng nhập",
       "finish": "Xong",
       "panel": {
-        "name": "Handy",
+        "name": "Heed",
         "ready": "Sẵn sàng",
         "languages": "Ngôn ngữ",
         "model": "Mô hình giọng nói",
@@ -217,6 +235,24 @@
     "linux": {
       "tryIt": "Không hoạt động? <guide>Hướng dẫn thiết lập Linux</guide>",
       "done": "Không hoạt động trong các ứng dụng khác? <guide>Hướng dẫn thiết lập Linux</guide>"
+    },
+    "intro": {
+      "title": "Cùng thiết lập <em>Heed</em>",
+      "subtitle": "Chỉ vài phút, bạn có thể nói thay vì gõ trong mọi ứng dụng. Giọng nói của bạn ở lại trên máy tính này.",
+      "start": "Thiết lập"
+    },
+    "goals": {
+      "title": "What will you use Heed for?",
+      "subtitle": "Pick any. Heed writes the way each one needs.",
+      "hint": "You can skip this.",
+      "skip": "Skip",
+      "options": {
+        "email": "Writing email",
+        "chat": "Messages and chat",
+        "notes": "Notes and documents",
+        "code": "Code and terminals",
+        "meetings": "Meeting notes"
+      }
     }
   },
   "modelTable": {
@@ -321,7 +357,26 @@
     "modelUnloaded": "Mô Hình Đã Gỡ",
     "noModelDownloadRequired": "Chưa Có Mô Hình - Cần Tải Xuống",
     "downloadSpeed": "{{speed}} MB/s",
-    "lockedWhileTranscribing": "Bạn có thể đổi mô hình sau khi việc chép lời trong Lịch sử hoàn tất."
+    "lockedWhileTranscribing": "Bạn có thể đổi mô hình sau khi việc chép lời trong Lịch sử hoàn tất.",
+    "title": "Mô hình giọng nói",
+    "downloaded": "Đã tải xuống",
+    "available": "Có sẵn",
+    "inUse": "Đang dùng",
+    "use": "Dùng",
+    "noneDownloaded": "Chưa tải xuống mô hình nào",
+    "manage": "Quản lý mô hình",
+    "downloadModel": "Tải xuống {{name}}",
+    "chooseModel": "Chọn mô hình",
+    "languageCount": "{{n}} ngôn ngữ",
+    "hint": {
+      "fast": "Nhanh",
+      "balanced": "Cân bằng",
+      "slower": "Chậm hơn",
+      "veryAccurate": "Rất chính xác",
+      "accurate": "Chính xác",
+      "lessAccurate": "Kém chính xác hơn"
+    },
+    "online": "Trực tuyến"
   },
   "settings": {
     "modelSettings": {
@@ -330,7 +385,7 @@
     "general": {
       "title": "Chung",
       "shortcut": {
-        "title": "Phím tắt Handy",
+        "title": "Phím tắt Heed",
         "description": "Cấu hình phím tắt để kích hoạt ghi âm chuyển đổi giọng nói thành văn bản",
         "loading": "Đang tải phím tắt...",
         "none": "Chưa cấu hình phím tắt",
@@ -348,6 +403,10 @@
           "transcribe_with_post_process": {
             "name": "Phím tắt xử lý sau",
             "description": "Tùy chọn: Phím tắt chuyên dụng luôn áp dụng xử lý sau bằng AI cho bản chuyển đổi của bạn."
+          },
+          "paste_last_transcript": {
+            "name": "Dán bản chép lời mới nhất",
+            "description": "Dán bản chép lời mới nhất vào ứng dụng đang dùng."
           }
         },
         "errors": {
@@ -372,7 +431,7 @@
       },
       "preferredLanguages": {
         "title": "Ngôn ngữ ưa thích",
-        "description": "Các ngôn ngữ bạn nói. Handy dùng chúng để đề xuất mô hình.",
+        "description": "Các ngôn ngữ bạn nói. Heed dùng chúng để đề xuất mô hình.",
         "noMatch": "Không có ngôn ngữ nào khớp với “{{query}}”",
         "weak": "Chưa có mô hình nào nhận dạng tốt {{languages}}."
       },
@@ -389,6 +448,10 @@
           "push_to_talk": "Ghi âm trong lúc bạn giữ phím tắt",
           "toggle": "Nhấn phím tắt để bắt đầu ghi âm, nhấn lại để dừng"
         }
+      },
+      "meetingTimer": {
+        "label": "Đồng hồ cuộc họp trên thanh menu",
+        "description": "Hiển thị thời gian cuộc họp đã được ghi bên cạnh biểu tượng trên thanh menu."
       }
     },
     "models": {
@@ -399,17 +462,17 @@
         "fits": "Cho các ngôn ngữ của bạn",
         "untested": "Chưa kiểm thử"
       },
-      "untestedNote": "Chưa được kiểm thử với Handy. Chúng có thể chậm hơn hoặc mắc nhiều lỗi hơn.",
+      "untestedNote": "Chưa được kiểm thử với Heed. Chúng có thể chậm hơn hoặc mắc nhiều lỗi hơn.",
       "untestedHidden_one": "{{count}} mô hình khác chưa được tinh chỉnh cho việc đọc chính tả. Hãy tìm kiếm để thấy nó.",
       "untestedHidden_other": "{{count}} mô hình khác chưa được tinh chỉnh cho việc đọc chính tả. Hãy tìm kiếm để thấy chúng.",
-      "emptyYours": "Chưa có mô hình nào. Hãy chọn một mô hình bên dưới: nó sẽ được tải xuống, rồi Handy sẽ dùng nó.",
+      "emptyYours": "Chưa có mô hình nào. Hãy chọn một mô hình bên dưới: nó sẽ được tải xuống, rồi Heed sẽ dùng nó.",
       "showMore": "Hiển thị thêm {{count}}",
       "showFewer": "Hiển thị ít hơn",
       "download": "Tải xuống và dùng",
       "downloadingThenUse": "{{percent}}% của {{total}}, rồi tự chuyển sang",
       "loading": "Đang tải…",
       "deleteAsk": "Xóa {{name}}? Việc này giải phóng {{size}}.",
-      "deleteAskActive": "Xóa {{name}}? Handy không thể chuyển đổi giọng nói cho đến khi bạn chọn mô hình khác.",
+      "deleteAskActive": "Xóa {{name}}? Heed không thể chuyển đổi giọng nói cho đến khi bạn chọn mô hình khác.",
       "cancel": "Hủy",
       "deleteModel": "Xóa {{name}}",
       "cancelDownload": "Dừng tải xuống {{name}}",
@@ -423,14 +486,54 @@
         "marks": "? chưa được đo. — không nghe được ngôn ngữ đó."
       },
       "retiredNotice": {
-        "title": "Các mô hình cũ không còn hoạt động với Handy",
+        "title": "Các mô hình cũ không còn hoạt động với Heed",
         "description": "Chúng đang chiếm {{size}} trên máy tính của bạn.",
         "delete": "Xóa mô hình",
         "deleteFailed": "Không thể xóa một số mô hình cũ. Hãy kiểm tra nhật ký để biết chi tiết."
       },
       "rescan": {
         "label": "Quét lại",
-        "tooltip": "Quét lại các mô hình được thêm vào thư mục mô hình hoặc bộ nhớ đệm Hugging Face bên ngoài Handy"
+        "tooltip": "Quét lại các mô hình được thêm vào thư mục mô hình hoặc bộ nhớ đệm Hugging Face bên ngoài Heed"
+      },
+      "online": {
+        "description": "Dùng mô hình giọng nói của nhà cung cấp bằng khóa API của riêng bạn. Âm thanh được tải lên nhà cung cấp bạn chọn; mô hình cục bộ không bao giờ rời khỏi máy tính này.",
+        "connected": "Đã kết nối",
+        "notConnected": "Chưa kết nối",
+        "keyPlaceholder": "Dán khóa API",
+        "keySaved": "Đã lưu khóa",
+        "save": "Lưu",
+        "replace": "Thay",
+        "remove": "Xóa",
+        "test": "Kiểm tra",
+        "testing": "Đang kiểm tra…",
+        "testOk": "Kết nối hoạt động",
+        "baseUrl": "URL gốc",
+        "modelName": "Tên mô hình",
+        "keyOptional": "Khóa API (không bắt buộc)",
+        "customName": "Endpoint tùy chỉnh",
+        "customDescription": "Bất kỳ máy chủ nào có endpoint /audio/transcriptions tương thích OpenAI.",
+        "noVocabulary": "Không dùng các từ tùy chỉnh của bạn",
+        "insecureStorage": "Không có chuỗi khóa hệ thống nào đang chạy, nên khóa API được lưu trong thư mục dữ liệu của Heed. Hãy khởi động một chuỗi khóa như GNOME Keyring hoặc KWallet để lưu khóa ở đó.",
+        "meetingsLocal": "Dùng mô hình cục bộ cho cuộc họp",
+        "meetingsLocalDescription": "Cuộc họp được chép lời trên máy tính này, ngay cả khi đọc chính tả dùng mô hình trực tuyến.",
+        "saveFailed": "Không lưu được khóa",
+        "errors": {
+          "missing_key": "Chưa lưu khóa API nào.",
+          "invalid_key": "Nhà cung cấp đã từ chối khóa này.",
+          "forbidden": "Khóa này không được phép dùng chuyển giọng nói thành văn bản.",
+          "rate_limited": "Quá nhiều yêu cầu, hoặc tài khoản đã hết tín dụng.",
+          "network": "Không kết nối được nhà cung cấp. Hãy kiểm tra kết nối.",
+          "not_configured": "Hãy đặt URL gốc và tên mô hình trước.",
+          "other": "Kiểm tra thất bại: {{detail}}"
+        },
+        "consent": {
+          "title": "Gửi âm thanh tới {{provider}}?",
+          "body": "Đọc chính tả với {{model}} sẽ tải bản ghi của bạn lên {{provider}} để chép lời, theo điều khoản quyền riêng tư của họ. Mô hình cục bộ không bao giờ tải lên bất cứ thứ gì.",
+          "meetingsLocal": "Cuộc họp ở lại trên máy tính này khi “{{setting}}” đang bật.",
+          "meetingsOnline": "Cuộc họp cũng được tải lên vì “{{setting}}” đang tắt.",
+          "confirm": "Dùng {{provider}}",
+          "cancel": "Giữ cục bộ"
+        }
       }
     },
     "languages": {
@@ -471,7 +574,8 @@
         "output": "Đầu ra",
         "transcription": "Chuyển đổi",
         "history": "Lịch sử",
-        "experimental": "Thử nghiệm"
+        "experimental": "Thử nghiệm",
+        "mcp": "MCP Server"
       },
       "experimentalToggle": {
         "label": "Tính năng thử nghiệm",
@@ -500,11 +604,11 @@
       },
       "autostart": {
         "label": "Khởi động cùng hệ thống",
-        "description": "Tự động khởi động Handy khi bạn đăng nhập vào máy tính."
+        "description": "Tự động khởi động Heed khi bạn đăng nhập vào máy tính."
       },
       "showTrayIcon": {
         "label": "Hiển thị biểu tượng khay",
-        "description": "Hiển thị biểu tượng Handy trong khay hệ thống."
+        "description": "Hiển thị biểu tượng Heed trong khay hệ thống."
       },
       "overlay": {
         "style": {
@@ -625,6 +729,49 @@
           "traditionalTw": "Phồn thể (Đài Loan)",
           "traditionalHk": "Phồn thể (Hồng Kông)"
         }
+      },
+      "mcp": {
+        "groupDescription": "Let AI agents like Claude Code, Claude Desktop or Cursor read your meetings, transcripts and tasks.",
+        "enable": {
+          "label": "MCP Server",
+          "description": "Serve your meetings, transcripts and tasks to AI agents over MCP. Every request needs the access token."
+        },
+        "status": {
+          "title": "Status",
+          "description": "Whether the server is listening, and where.",
+          "running": "Running at {{url}}",
+          "stopped": "Not running",
+          "error": "Couldn't start: {{error}}"
+        },
+        "port": {
+          "title": "Port",
+          "description": "The port the server listens on. Change it if another app already uses it."
+        },
+        "bindAll": {
+          "label": "Allow Other Devices",
+          "warning": "Anyone on your network with the token can read your meetings. Prefer Tailscale over an open network."
+        },
+        "token": {
+          "title": "Access Token",
+          "description": "Clients send this as a bearer token. Regenerating it disconnects every client until you update them.",
+          "show": "Show",
+          "hide": "Hide",
+          "regenerate": "Regenerate"
+        },
+        "connect": {
+          "title": "Connect a Client",
+          "description": "Add Heed to your AI agent with one of these.",
+          "claudeCode": "Claude Code",
+          "json": "JSON config (Claude Desktop, Cursor and others)"
+        },
+        "copy": "Copy",
+        "copied": "Copied",
+        "copyFailed": "Couldn't copy to the clipboard",
+        "updateFailed": "Couldn't update the MCP server"
+      },
+      "pasteWhenFocused": {
+        "label": "Chờ ô nhập văn bản",
+        "description": "Khi không có ô nhập nào được chọn, Heed chờ bạn nhấp vào một ô rồi mới dán. Nhấn Esc để hủy."
       }
     },
     "postProcessing": {
@@ -688,6 +835,10 @@
         "cancel": "Hủy",
         "selectToEdit": "Chọn một prompt ở trên để xem và chỉnh sửa chi tiết.",
         "createFirst": "Nhấn 'Tạo Prompt mới' ở trên để tạo prompt xử lý sau đầu tiên của bạn."
+      },
+      "appAware": {
+        "label": "Match the app you're in",
+        "description": "Writes formally in email, casually in chat, and exactly in code editors and terminals. Only the app's name is used, never what's on screen."
       }
     },
     "history": {
@@ -741,7 +892,7 @@
       },
       "updateChecks": {
         "label": "Kiểm tra cập nhật",
-        "description": "Tự động kiểm tra phiên bản mới của Handy",
+        "description": "Tự động kiểm tra phiên bản mới của Heed",
         "lockedDescription": "Đã bị vô hiệu hóa bởi cấu hình hệ thống (HANDY_DISABLE_UPDATER)"
       },
       "whatsNewPreview": {
@@ -847,7 +998,7 @@
       },
       "keyboardDiagnostic": {
         "title": "Chẩn đoán bàn phím",
-        "description": "Kiểm tra xem các sự kiện bàn phím có đến được Handy hay không. Chỉ số lượng sự kiện được ghi lại — không bao giờ ghi lại bạn bấm phím nào.",
+        "description": "Kiểm tra xem các sự kiện bàn phím có đến được Heed hay không. Chỉ số lượng sự kiện được ghi lại — không bao giờ ghi lại bạn bấm phím nào.",
         "run": "Chạy chẩn đoán 10 giây",
         "running": "Đang lắng nghe… hãy bấm phím tắt của bạn vài lần (ví dụ: Option+Space)",
         "secureInputLabel": "Secure Input",
@@ -861,43 +1012,40 @@
         "mouse": "Chuột",
         "verdictBlocked": "Secure Input đang chặn các sự kiện phím — phím tắt có chứa phím thường không thể hoạt động cho đến khi vấn đề này được xử lý.",
         "verdictSuspicious": "Có sự kiện phím bổ trợ nhưng không có sự kiện phím nào — thứ gì đó đang chặn phím dù Secure Input báo là đang tắt. Vui lòng báo cáo việc này trên GitHub.",
-        "verdictOk": "Các sự kiện phím đang đến Handy bình thường.",
+        "verdictOk": "Các sự kiện phím đang đến Heed bình thường.",
         "verdictNoEvents": "Không ghi nhận sự kiện nào — bạn có bấm phím nào trong lúc kiểm tra không?",
         "failed": "Chẩn đoán thất bại: {{error}}"
       }
     },
     "about": {
       "title": "Giới thiệu",
-      "version": {
-        "title": "Phiên bản",
-        "description": "Phiên bản hiện tại của Handy"
-      },
       "whatsNewUpdates": {
         "label": "Hiển thị điểm mới",
-        "description": "Hiển thị ghi chú phát hành sau khi Handy cập nhật"
+        "description": "Hiển thị ghi chú phát hành sau khi Heed cập nhật"
       },
       "appDataDirectory": {
         "title": "Thư mục dữ liệu ứng dụng",
-        "description": "Vị trí Handy lưu trữ dữ liệu"
+        "description": "Vị trí Heed lưu trữ dữ liệu"
       },
       "sourceCode": {
         "title": "Mã nguồn",
         "description": "Xem mã nguồn và đóng góp",
         "button": "Xem trên GitHub"
       },
-      "supportDevelopment": {
-        "title": "Hỗ trợ phát triển",
-        "description": "Giúp chúng tôi tiếp tục xây dựng Handy",
-        "button": "Quyên góp"
+      "basedOn": {
+        "title": "Based on Handy",
+        "description": "Heed is built on Handy by CJ Pais, under the MIT license. Not affiliated with or endorsed by Handy.",
+        "button": "View Handy"
       },
       "acknowledgments": {
         "title": "Lời cảm ơn",
         "ggml": {
           "title": "ggml",
           "description": "Suy luận hiệu suất cao của mô hình nhận dạng giọng nói tự động Whisper của OpenAI",
-          "details": "Handy sử dụng ggml để xử lý chuyển đổi giọng nói thành văn bản nhanh, cục bộ. Cảm ơn công việc tuyệt vời của Georgi Gerganov và các cộng tác viên."
+          "details": "Heed sử dụng ggml để xử lý chuyển đổi giọng nói thành văn bản nhanh, cục bộ. Cảm ơn công việc tuyệt vời của Georgi Gerganov và các cộng tác viên."
         }
-      }
+      },
+      "versionLine": "Heed v{{version}}"
     }
   },
   "footer": {
@@ -913,10 +1061,11 @@
     "portableUpdateMessage": "Bản cài đặt di động không thể cập nhật tự động. Hãy tải trình cài đặt phù hợp với hệ thống của bạn bên dưới, chạy nó và cài vào cùng thư mục — thư mục Data/ (cài đặt, mô hình, bản ghi) của bạn được giữ nguyên.",
     "portableUpdateButton": "Tải trình cài đặt",
     "portableUpdateBrowseMessage": "Bản cài đặt di động không thể cập nhật tự động. Hãy tải phiên bản mới nhất phù hợp với hệ thống của bạn từ GitHub Releases và cài vào cùng thư mục — thư mục Data/ (cài đặt, mô hình, bản ghi) của bạn được giữ nguyên.",
-    "portableUpdateBrowseButton": "Mở GitHub Releases"
+    "portableUpdateBrowseButton": "Mở GitHub Releases",
+    "version": "Heed v{{version}}"
   },
   "whatsNew": {
-    "title": "Điểm mới trong Handy v{{version}}"
+    "title": "Điểm mới trong Heed v{{version}}"
   },
   "common": {
     "playbackPosition": "Vị trí phát",
@@ -927,7 +1076,9 @@
     "open": "Mở",
     "copy": "Sao chép",
     "clear": "Xóa",
-    "noOptionsFound": "Không tìm thấy tùy chọn"
+    "noOptionsFound": "Không tìm thấy tùy chọn",
+    "dismiss": "Bỏ qua",
+    "undo": "Hoàn tác"
   },
   "errors": {
     "loadDirectory": "Lỗi khi tải thư mục: {{error}}",
@@ -943,7 +1094,7 @@
     "microphoneSilentTitle": "Micrô không có âm thanh",
     "microphoneSilent": "Micrô chỉ gửi về khoảng lặng. Hãy kiểm tra xem micrô có bị tắt tiếng không, hoặc chọn micrô khác trong Cài đặt.",
     "recordingFailedTitle": "Không thể bắt đầu ghi âm",
-    "modelLoadFailed": "Handy không thể tải mô hình này. Hãy thử lại hoặc chọn mô hình khác.",
+    "modelLoadFailed": "Heed không thể tải mô hình này. Hãy thử lại hoặc chọn mô hình khác.",
     "modelLoadFailedTitle": "Không thể tải mô hình",
     "noModelSelected": "Tải xuống hoặc chọn một mô hình trong Cài đặt > Mô hình.",
     "noModelSelectedTitle": "Chưa chọn mô hình",
@@ -951,13 +1102,31 @@
     "pasteFailedTitle": "Không thể dán văn bản",
     "pasteFailed": "Không thể dán văn bản vào ứng dụng đang hoạt động.",
     "pasteBlockedElevatedTitle": "Không thể dán vào ứng dụng admin",
-    "pasteBlockedElevated": "Ứng dụng đang hoạt động chạy với quyền quản trị viên nên Handy không thể dán vào đó. Bạn có thể sao chép bản chép lời từ Lịch sử.",
+    "pasteBlockedElevated": "Ứng dụng đang hoạt động chạy với quyền quản trị viên nên Heed không thể dán vào đó. Bạn có thể sao chép bản chép lời từ Lịch sử.",
     "postProcessFailedTitle": "Đã dán không qua xử lý sau",
     "postProcessFailed": "Xử lý sau chưa hoàn tất nên bản chép lời được dán nguyên trạng.",
+    "pasteWaitExpiredTitle": "Đã sao chép: không có ô nhập",
+    "pasteWaitExpired": "Không có ô nhập văn bản nào được chọn, nên Heed đã sao chép bản chép lời vào bộ nhớ tạm. Hãy dán vào nơi bạn cần.",
     "filePostProcessFailedTitle": "Đã chép lời không qua xử lý sau",
     "filePostProcessFailed": "Xử lý sau chưa hoàn tất nên bản chép lời được lưu nguyên trạng.",
     "fileTranscriptionFailedTitle": "Phiên âm tệp thất bại",
-    "transcriptionFailedTitle": "Phiên âm thất bại"
+    "transcriptionFailedTitle": "Phiên âm thất bại",
+    "systemAudioUnavailableTitle": "Không ghi được âm thanh cuộc gọi",
+    "systemAudioUnavailable": "Heed chỉ đang ghi micrô của bạn. Để ghi cả những người khác trong cuộc gọi, hãy cho phép Heed trong Quyền riêng tư & Bảo mật → Ghi màn hình & âm thanh hệ thống. Cần macOS 14.2 trở lên.",
+    "cloudKeyMissingTitle": "Chưa kết nối mô hình trực tuyến",
+    "cloudKeyMissing": "Thêm khóa API của mô hình trong Cài đặt > Mô hình, hoặc chọn một mô hình cục bộ.",
+    "cloudKeyInvalidTitle": "Khóa mô hình trực tuyến bị từ chối",
+    "cloudKeyInvalid": "Nhà cung cấp không chấp nhận khóa API. Hãy thay khóa trong Cài đặt > Mô hình.",
+    "cloudRateLimitedTitle": "Mô hình trực tuyến đang giới hạn yêu cầu",
+    "cloudRateLimited": "Nhà cung cấp đang giới hạn yêu cầu hoặc tài khoản đã hết tín dụng. Hãy thử lại sau ít phút, hoặc chọn một mô hình cục bộ.",
+    "cloudUnreachableTitle": "Không kết nối được mô hình trực tuyến",
+    "cloudUnreachable": "Kiểm tra kết nối internet, hoặc chọn một mô hình cục bộ trong Cài đặt > Mô hình.",
+    "transformNoProviderTitle": "Chưa Có Nhà Cung Cấp AI",
+    "transformNoProvider": "Biến đổi dùng nhà cung cấp AI trong Xử lý sau. Hãy thêm nhà cung cấp và mô hình ở đó trước.",
+    "transformNothingToEditTitle": "Không Có Gì Để Sửa",
+    "transformNothingToEdit": "Hãy chọn văn bản trước, hoặc nói điều bạn muốn viết.",
+    "transformFailedTitle": "Sửa Thất Bại",
+    "transformFailed": "Nhà cung cấp AI không trả về bản viết lại dùng được, nên văn bản của bạn vẫn giữ nguyên."
   },
   "notices": {
     "errorOne": "{{n}} lỗi",
@@ -968,11 +1137,11 @@
   },
   "appLanguage": {
     "title": "Ngôn ngữ ứng dụng",
-    "description": "Thay đổi ngôn ngữ giao diện của Handy"
+    "description": "Thay đổi ngôn ngữ giao diện của Heed"
   },
   "theme": {
     "title": "Giao diện ứng dụng",
-    "description": "Chọn xem Handy theo chủ đề hệ thống hay giữ ở chế độ sáng hoặc tối",
+    "description": "Chọn xem Heed theo chủ đề hệ thống hay giữ ở chế độ sáng hoặc tối",
     "options": {
       "system": "Hệ thống",
       "light": "Sáng",
@@ -982,7 +1151,10 @@
   "overlay": {
     "transcribing": "Đang chuyển đổi...",
     "processing": "Đang xử lý...",
-    "loadingModel": "Đang tải mô hình..."
+    "loadingModel": "Đang tải mô hình...",
+    "editing": "Sửa",
+    "rewriting": "Đang viết lại...",
+    "pasteWaiting": "Nhấp vào ô nhập để dán"
   },
   "secureInput": {
     "blockedWithCulprit_one": "{{name}} có thể đang chặn 1 phím tắt",
@@ -994,5 +1166,453 @@
     "learnMore": "Cách khắc phục",
     "recorderBlocked": "Hiện không thể ghi phím tắt — Secure Input của macOS đang chặn các sự kiện phím. Hãy xử lý cảnh báo Secure Input trước.",
     "dismiss": "Bỏ qua"
+  },
+  "meetings": {
+    "untitled": "Untitled meeting",
+    "start": "Start",
+    "stop": "Stop",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "openTasks_one": "{{count}} open task",
+    "openTasks_other": "{{count}} open tasks",
+    "startFailed": "Couldn't Start the Meeting",
+    "stopFailed": "Couldn't Save the Meeting",
+    "deleteFailed": "Couldn't Delete the Meeting",
+    "duration": {
+      "underMinute": "Under a minute",
+      "minutes": "{{count}} min",
+      "hours": "{{hours}} h {{minutes}} min"
+    },
+    "recorder": {
+      "description": "Transcribed on this computer. Your Post Process provider writes the notes.",
+      "titlePlaceholder": "Meeting name"
+    },
+    "empty": {
+      "title": "No meetings yet",
+      "description": "Start one when your next call begins."
+    },
+    "status": {
+      "recording": "Recording",
+      "transcribing": "Transcribing",
+      "transcribingPercent": "Transcribing {{percent}}%",
+      "summarizing": "Writing notes",
+      "ready": "Ready",
+      "failed": "Failed",
+      "joining": "Joining"
+    },
+    "detail": {
+      "back": "Meetings",
+      "copy": "Copy",
+      "regenerate": "Write notes again",
+      "delete": "Delete meeting",
+      "confirmDelete": "Click again to delete",
+      "retry": "Retry",
+      "failed": "Couldn't transcribe this recording. Retry, or pick another model.",
+      "notesFailed": "Couldn't write notes: {{error}}",
+      "noTranscript": "No transcript yet.",
+      "actionItems": "Action items",
+      "keyPoints": "Key points",
+      "decisions": "Decisions",
+      "tabs": {
+        "notes": "Notes",
+        "transcript": "Transcript",
+        "tasks": "Việc cần làm"
+      },
+      "progress": {
+        "transcribing": "Transcribing the recording…",
+        "summarizing": "Writing notes…"
+      },
+      "errors": {
+        "interrupted": "The recording stopped when Heed quit",
+        "no_speech": "No speech was heard in this recording",
+        "bot_failed": "The bot couldn't join the meeting"
+      },
+      "noProvider": {
+        "title": "Choose a provider to get notes",
+        "description": "Turn on Post Process in Advanced, then pick a provider and model. A local model keeps everything on this computer."
+      },
+      "vocabulary": {
+        "title": "Words Heed heard",
+        "description": "Add names and terms to Custom Words so future transcripts spell them right.",
+        "add": "Add to Custom Words",
+        "addAll": "Add all",
+        "dismiss": "Dismiss",
+        "folded_one": "Đã thêm {{count}} vào Từ điển",
+        "folded_other": "Đã thêm {{count}} vào Từ điển",
+        "unfolded_one": "{{count}} từ đã quay lại gợi ý",
+        "unfolded_other": "{{count}} từ đã quay lại gợi ý",
+        "saveFailed": "Không thể thêm các từ"
+      },
+      "openCount_one": "{{count}} open",
+      "openCount_other": "{{count}} open",
+      "noNotes": "Không có ghi chú cho cuộc họp này."
+    },
+    "tasks": {
+      "title": "Tasks",
+      "openCount_one": "{{count}} open",
+      "openCount_other": "{{count}} open",
+      "add": "Add an action item",
+      "markDone": "Mark as done",
+      "markOpen": "Mark as not done",
+      "delete": "Delete task",
+      "empty": {
+        "open": {
+          "title": "Nothing open",
+          "description": "Action items from your meetings land here."
+        },
+        "done": {
+          "title": "Chưa có việc nào xong",
+          "description": "Những việc bạn đánh dấu sẽ hiện ở đây."
+        }
+      },
+      "tabs": {
+        "open": "Đang mở",
+        "done": "Đã xong"
+      }
+    },
+    "title": "Meetings",
+    "mode": {
+      "mic": "This computer",
+      "bot": "Gửi bot",
+      "mac": "Máy Mac này"
+    },
+    "bot": {
+      "linkPlaceholder": "Paste a Teams, Meet or Zoom link",
+      "send": "Send bot",
+      "description": "A bot named Heed joins the call and transcribes everyone, with names. Tell people it's there.",
+      "needsSetup": "Connect Vexa to send a bot to Teams, Meet or Zoom calls.",
+      "settings": "Meeting bot settings",
+      "setupTitle": "Meeting bot, powered by Vexa",
+      "privacyHosted": "Hosted Vexa transcribes calls on Vexa's servers. Self-host Vexa to keep calls on your own machines.",
+      "privacySelfHosted": "Calls are transcribed on your own Vexa server.",
+      "url": "Vexa address",
+      "key": "API key",
+      "keySaved": "Saved. Paste a new key to replace it.",
+      "getKey": "Get a key at vexa.ai",
+      "save": "Save",
+      "saveFailed": "Couldn't Save Bot Settings",
+      "sendFailed": "Couldn't Send the Bot",
+      "stop": "Stop bot",
+      "state": {
+        "joining": "The bot is joining. It may wait in the lobby until someone lets it in.",
+        "recording": "The bot is in the call and transcribing."
+      }
+    },
+    "count_one": "{{count}} cuộc họp",
+    "count_other": "{{count}} cuộc họp",
+    "hero": {
+      "title": "Ghi chú cuộc họp, luôn <em>riêng tư</em>",
+      "body": "Heed ghi âm và chép lời ngay trên máy tính này, rồi biến cuộc gọi thành ghi chú và việc cần làm. Âm thanh ở lại đây trừ khi bạn gửi bot."
+    },
+    "capture": {
+      "settings": "Cài đặt ghi âm",
+      "systemAudio": {
+        "label": "Ghi âm thanh cuộc gọi",
+        "description": "Ghi cả âm thanh mà Mac phát ra, để những người khác trong cuộc gọi vẫn được ghi khi bạn đeo tai nghe. macOS sẽ hỏi quyền một lần."
+      },
+      "noiseSuppression": {
+        "label": "Giảm tiếng ồn nền",
+        "description": "Lọc tiếng quạt, tiếng gõ phím và tiếng ồn trong phòng khỏi micrô trước khi chép lời."
+      }
+    }
+  },
+  "home": {
+    "greeting": {
+      "morning": "Good morning",
+      "afternoon": "Good afternoon",
+      "evening": "Good evening",
+      "night": "Working late"
+    },
+    "stats": {
+      "wpm": "wpm",
+      "measuring": "Dictate a little more to measure",
+      "minutes_one": "{{count}} min",
+      "minutes_other": "{{count}} min",
+      "hours": "{{hours}} h {{minutes}} min"
+    },
+    "today": "Today",
+    "todayEmpty": "Nothing dictated yet today.",
+    "copy": "Copy",
+    "latestMeeting": "Latest meeting",
+    "tasks": "Tasks",
+    "openTasks_one": "{{count}} open",
+    "openTasks_other": "{{count}} open",
+    "hero": {
+      "title": "Hãy nói, và Heed sẽ <em>gõ</em>.",
+      "body": "Dùng phím tắt trong bất kỳ ứng dụng nào. Mọi thứ đều ở lại trên máy tính này.",
+      "startMeeting": "Bắt đầu cuộc họp"
+    },
+    "earlier": "Trước đó",
+    "earlierEmpty": "Không có bản đọc chính tả nào trước đó.",
+    "emptyHint": "Các bản đọc chính tả sẽ hiện ở đây khi bạn tạo.",
+    "start": "Cuộc họp mới",
+    "rail": {
+      "words": "tổng số từ",
+      "streak": "ngày liên tiếp",
+      "saved": "Tiết kiệm {{time}} so với gõ phím"
+    },
+    "activity": {
+      "title": "Hoạt động",
+      "label": "Số từ đọc chính tả mỗi ngày trong 20 tuần qua",
+      "cell": "{{date}} · Số từ: {{count}}",
+      "less": "Ít",
+      "more": "Nhiều"
+    },
+    "card": {
+      "week": "Tuần này",
+      "month": "Tháng này",
+      "all": "Mọi lúc",
+      "range": "Khoảng thời gian",
+      "words": "từ",
+      "since": "từ {{date}}",
+      "serial": "Số {{id}}",
+      "serialTitle": "Số lần đọc chính tả đã ghi"
+    },
+    "apps": {
+      "title": "Nơi bạn đọc chính tả",
+      "empty": "Các ứng dụng bạn đọc chính tả vào sẽ hiện ở đây.",
+      "words": "Số từ: {{count}}"
+    }
+  },
+  "dictionary": {
+    "title": "Từ điển",
+    "count_one": "{{count}} từ",
+    "count_other": "{{count}} từ",
+    "addNew": "Thêm mới",
+    "addPlaceholder": "Tên người, sản phẩm hoặc thuật ngữ",
+    "addHint": "Enter để thêm, Esc để đóng",
+    "duplicate": "Đã có trong từ điển",
+    "remove": "Xóa {{word}}",
+    "search": "Tìm từ",
+    "noMatches": "Không có kết quả cho “{{query}}”",
+    "sort": {
+      "alpha": "Sắp xếp: A đến Z",
+      "newest": "Sắp xếp: mới nhất trước"
+    },
+    "tabs": {
+      "all": "Tất cả",
+      "recent": "Mới thêm"
+    },
+    "import": {
+      "action": "Nhập",
+      "added_one": "Đã thêm {{count}} từ",
+      "added_other": "Đã thêm {{count}} từ",
+      "none": "Không có từ mới trong tệp đó",
+      "failed": "Không đọc được tệp đó"
+    },
+    "hero": {
+      "title": "Heed viết theo cách của <em>bạn</em>.",
+      "body": "Thêm tên, sản phẩm và thuật ngữ bạn dùng, Heed sẽ viết đúng trong đọc chính tả và ghi chú cuộc họp.",
+      "action": "Thêm một từ",
+      "tryExample": "Thêm “{{word}}”"
+    },
+    "empty": {
+      "title": "Chưa có từ nào",
+      "description": "Thêm những tên Heed viết sai, hoặc nhập một danh sách. Từ trong các cuộc họp của bạn cũng hiện ở đây."
+    },
+    "chipHint": "Dấu phẩy hoặc Enter sau mỗi từ",
+    "addCount": "Thêm {{count}}",
+    "undone_one": "Đã xóa {{count}} từ",
+    "undone_other": "Đã xóa {{count}} từ"
+  },
+  "command": {
+    "label": "Go to",
+    "placeholder": "Search pages and meetings, or start a meeting",
+    "empty": "Nothing matches.",
+    "esc": "esc",
+    "startMeeting": "Start a meeting",
+    "groups": {
+      "actions": "Actions",
+      "pages": "Pages",
+      "meetings": "Meetings"
+    }
+  },
+  "snippets": {
+    "title": "Đoạn mẫu",
+    "count_one": "{{count}} đoạn mẫu",
+    "count_other": "{{count}} đoạn mẫu",
+    "addNew": "Thêm mới",
+    "trigger": "Cụm từ kích hoạt",
+    "triggerPlaceholder": "Điều bạn sẽ nói, ví dụ “link lịch của tôi”",
+    "expansion": "Văn bản sẽ chèn",
+    "expansionPlaceholder": "Văn bản Heed gõ giúp bạn. Xuống dòng và liên kết được giữ nguyên.",
+    "editorHint": "Nói cụm từ kích hoạt riêng lẻ hoặc giữa câu",
+    "taken": "Một đoạn mẫu khác đã dùng cụm từ này",
+    "save": "Lưu",
+    "cancel": "Hủy",
+    "edit": "Sửa {{trigger}}",
+    "remove": "Xóa {{trigger}}",
+    "removed": "Đã xóa “{{trigger}}”",
+    "saveFailed": "Không lưu được đoạn mẫu",
+    "search": "Tìm đoạn mẫu",
+    "noMatches": "Không có kết quả cho “{{query}}”",
+    "quoted": "“{{text}}”",
+    "import": {
+      "action": "Nhập",
+      "added_one": "Đã thêm {{count}} đoạn mẫu",
+      "added_other": "Đã thêm {{count}} đoạn mẫu",
+      "none": "Không có đoạn mẫu mới trong tệp đó",
+      "invalid": "Tệp đó không phải bản xuất đoạn mẫu",
+      "failed": "Không đọc được tệp đó"
+    },
+    "export": {
+      "action": "Xuất đoạn mẫu",
+      "done_one": "Đã xuất {{count}} đoạn mẫu",
+      "done_other": "Đã xuất {{count}} đoạn mẫu",
+      "failed": "Không xuất được đoạn mẫu"
+    },
+    "hero": {
+      "title": "Nói một lần. Heed <em>gõ</em> phần còn lại.",
+      "body": "Lưu văn bản bạn hay gõ, rồi nói cụm từ kích hoạt trong bất kỳ ứng dụng nào để chèn vào.",
+      "action": "Thêm đoạn mẫu",
+      "tryExample": "Thêm “{{trigger}}”",
+      "examples": {
+        "link": {
+          "trigger": "link lịch của tôi",
+          "expansion": "https://cal.com/ten-ban"
+        },
+        "standup": {
+          "trigger": "ghi chú họp đầu ngày",
+          "expansion": "Hôm qua: … Hôm nay: … Vướng mắc: không có"
+        },
+        "address": {
+          "trigger": "địa chỉ văn phòng",
+          "expansion": "4 Phố Bến Cảng, Tầng 2"
+        }
+      }
+    },
+    "empty": {
+      "title": "Chưa có đoạn mẫu nào",
+      "description": "Thêm văn bản bạn hay gõ, như một liên kết, một địa chỉ hay lời chào cuối thư."
+    }
+  },
+  "style": {
+    "title": "Văn phong",
+    "tabs": {
+      "personal": "Tin nhắn cá nhân",
+      "work": "Tin nhắn công việc",
+      "email": "Email",
+      "other": "Khác"
+    },
+    "apps": {
+      "personal": "Cho Messages, WhatsApp, Telegram, Signal và các ứng dụng nhắn tin khác.",
+      "work": "Cho Slack, Teams, Discord, Linear và Zoom.",
+      "email": "Cho Mail, Outlook, Superhuman, Spark và các ứng dụng email khác.",
+      "other": "Cho ghi chú, tài liệu, trình duyệt và mọi thứ khác. Trình soạn mã luôn giữ nguyên lời bạn nói."
+    },
+    "presets": {
+      "formal": {
+        "title": "Trang trọng",
+        "hint": "Viết hoa và dấu câu đầy đủ"
+      },
+      "casual": {
+        "title": "Thoải mái",
+        "hint": "Viết hoa, ít dấu câu hơn"
+      },
+      "veryCasual": {
+        "title": "Rất thoải mái",
+        "hint": "Chữ thường, tối thiểu dấu câu"
+      },
+      "custom": {
+        "title": "Tùy chỉnh",
+        "hint": "Mô tả văn phong bằng lời của bạn"
+      }
+    },
+    "samples": {
+      "personal": "Này, tối thứ Sáu bạn rảnh đi ăn không? Mình mới tìm được một quán gần bờ sông.",
+      "work": "Chào cả nhóm, buổi review đã dời sang thứ Năm. Mình sẽ chia sẻ ghi chú sau đó.",
+      "email": "Chào Dana, cảm ơn bạn đã gửi bản nháp. Mình sẽ đọc trong hôm nay và trả lời trước thứ Sáu.",
+      "other": "Buổi ra mắt dời sang thứ Năm, nên buổi review giờ là thứ Tư."
+    },
+    "customPlaceholder": "Ví dụ: dùng chính tả Anh-Anh, viết ngắn gọn, không dùng dấu chấm than.",
+    "customEmpty": "Cho đến khi bạn viết gì đó, Heed giữ nguyên lời của bạn.",
+    "hero": {
+      "title": "Viết theo cách mỗi ứng dụng <em>cần</em>.",
+      "body": "Chọn mức độ thoải mái cho tin nhắn, chat công việc và email. Heed điều chỉnh theo khi bạn đọc."
+    },
+    "off": "Văn phong đang tắt vì viết theo ứng dụng đang tắt.",
+    "turnOn": "Bật",
+    "withoutCleanup": "Khi bật dọn dẹp bằng AI, Heed viết lại cho khớp văn phong. Khi tắt, Thoải mái bỏ dấu chấm cuối và Rất thoải mái còn viết thường chữ đầu tiên."
+  },
+  "transforms": {
+    "title": "Biến đổi",
+    "on": "Bật",
+    "off": "Tắt",
+    "toggle": "Bật hoặc tắt biến đổi",
+    "hero": {
+      "title": "Viết lại bất kỳ văn bản nào chỉ bằng cách <em>nói</em> ra",
+      "body": "Chọn văn bản trong bất kỳ ứng dụng nào, giữ phím tắt sửa và nói điều cần thay đổi. Các biến đổi đã lưu có phím riêng, không cần nói.",
+      "action": "Bật",
+      "example1": "“Viết thân thiện hơn”",
+      "example2": "“Chuyển thành danh sách”"
+    },
+    "noProvider": "Biến đổi dùng nhà cung cấp AI được thiết lập trong Xử lý sau. Hãy thêm nhà cung cấp và mô hình ở đó trước.",
+    "noProviderAction": "Thiết lập nhà cung cấp",
+    "command": {
+      "title": "Sửa bằng giọng nói",
+      "description": "Giữ phím và nói điều cần đổi trong văn bản đã chọn. Nếu không chọn gì, Heed sẽ viết điều bạn yêu cầu rồi dán vào."
+    },
+    "autoApply": {
+      "title": "Tự áp dụng sau khi đọc",
+      "description": "Chạy một biến đổi cho mỗi lần đọc, sau bước dọn dẹp. Nếu kết quả khác quá xa lời bạn nói, lời của bạn được giữ nguyên.",
+      "placeholder": "Chọn một biến đổi"
+    },
+    "showChange": {
+      "title": "Xem thay đổi gần nhất",
+      "description": "Xem từng từ mà biến đổi gần nhất đã thay đổi.",
+      "view": "Xem"
+    },
+    "mine": "Biến đổi của tôi",
+    "reset": "Khôi phục mặc định",
+    "resetConfirm": "Nhấn lần nữa để khôi phục",
+    "hint": "Nhấn <keys/> để xem biến đổi gần nhất đã thay đổi gì.",
+    "shortcut": {
+      "add": "Thêm phím tắt",
+      "remove": "Xóa phím tắt",
+      "pressKeys": "Nhấn phím"
+    },
+    "card": {
+      "edit": "Sửa {{name}}",
+      "delete": "Xóa {{name}}",
+      "shortcut": "Phím tắt cho {{name}}"
+    },
+    "create": {
+      "title": "Tự tạo",
+      "description": "Đặt tên và phím tắt cho một prompt."
+    },
+    "editor": {
+      "newTitle": "Biến đổi mới",
+      "editTitle": "Sửa biến đổi",
+      "description": "Mô tả cách văn bản đã chọn cần thay đổi. Heed gửi mô tả này cùng phần bạn chọn tới nhà cung cấp AI của bạn.",
+      "name": "Tên",
+      "namePlaceholder": "Trả lời thân thiện",
+      "prompt": "Prompt",
+      "promptPlaceholder": "Viết lại thành một câu trả lời ngắn, ấm áp. Giữ nguyên mọi dữ kiện.",
+      "shortcut": "Phím tắt",
+      "save": "Lưu",
+      "cancel": "Hủy"
+    },
+    "presets": {
+      "polish": {
+        "name": "Trau chuốt",
+        "description": "Rõ ràng và ngắn gọn hơn, giữ nguyên ý và giọng văn."
+      },
+      "prompt_engineer": {
+        "name": "Kỹ sư prompt",
+        "description": "Biến ghi chú thô thành một prompt rõ ràng cho mô hình AI."
+      }
+    },
+    "change": {
+      "title": "Thay đổi gần nhất",
+      "spoken": "Bạn đã nói: “{{instruction}}”",
+      "close": "Đóng",
+      "undoHint": "Sao chép bản gốc rồi dán đè lên thay đổi để hoàn tác.",
+      "copyOriginal": "Sao chép bản gốc",
+      "copied": "Đã sao chép bản gốc. Dán đè lên thay đổi để hoàn tác.",
+      "empty": "Chưa có thay đổi nào. Hãy chạy một biến đổi và những gì nó thay đổi sẽ hiện ở đây."
+    },
+    "errors": {
+      "generic": "Không thể cập nhật biến đổi: {{error}}"
+    }
   }
 }

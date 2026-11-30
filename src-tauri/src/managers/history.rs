@@ -10,6 +10,7 @@ use std::path::PathBuf;
 use tauri::AppHandle;
 use tauri_specta::Event;
 
+use crate::app_context::AppContext;
 use crate::language_detection::{LanguageDecision, LanguageSource};
 
 /// Database migrations for transcription history.
@@ -37,12 +38,18 @@ static MIGRATIONS: &[M] = &[
 
 /// Nullable columns added outside [`MIGRATIONS`]; see
 /// [`HistoryManager::apply_migrations`].
-const ADDED_COLUMNS: &[&str] = &["source_name", "language", "language_source"];
+const ADDED_COLUMNS: &[&str] = &[
+    "source_name",
+    "language",
+    "language_source",
+    "app_id",
+    "app_name",
+];
 
 /// Every column a [`HistoryEntry`] is read from.
 const ENTRY_COLUMNS: &str = "id, file_name, timestamp, saved, title, transcription_text, \
     post_processed_text, post_process_prompt, post_process_requested, source_name, language, \
-    language_source";
+    language_source, app_id, app_name";
 
 #[derive(Clone, Debug, Serialize, Deserialize, Type)]
 pub struct PaginatedHistory {
@@ -81,6 +88,90 @@ pub struct HistoryEntry {
     pub language: Option<String>,
     /// How that language was chosen; `None` before it was recorded.
     pub language_source: Option<LanguageSource>,
+    /// The app dictated into: its bundle id on macOS, executable on Windows.
+    pub app_id: Option<String>,
+    /// That app's display name when the entry was saved.
+    pub app_name: Option<String>,
+}
+
+/// Running totals of dictation, kept apart from History so they survive its
+/// retention limit. Counts only; no text.
+#[derive(Clone, Debug, Default, Serialize, Deserialize, Type)]
+pub struct DictationStats {
+    pub total_words: i64,
+    pub words_today: i64,
+    /// Words per minute of speech, once there's enough to measure.
+    pub words_per_minute: Option<f64>,
+    /// Typing the same words at 40 wpm, minus the time spent speaking them.
+    pub minutes_saved: f64,
+    /// Days in a row with at least one dictation, up to today or yesterday.
+    pub streak_days: i64,
+    /// Dictations counted in these totals.
+    pub dictations: i64,
+    /// Oldest day with a dictation, as `YYYY-MM-DD`.
+    pub first_day: Option<String>,
+}
+
+/// Words dictated into one app, for the Home page's "Where you dictate" panel.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, Type)]
+pub struct AppUsage {
+    pub app_id: String,
+    /// The name last seen for the app.
+    pub app_name: String,
+    pub words: i64,
+}
+
+/// Words dictated on one local day, for the Home page's activity grid.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, Type)]
+pub struct DayActivity {
+    /// Local date as `YYYY-MM-DD`.
+    pub day: String,
+    pub words: u32,
+}
+
+const STATS_TABLE: &str = "CREATE TABLE IF NOT EXISTS dictation_days (
+    day TEXT PRIMARY KEY,
+    words INTEGER NOT NULL DEFAULT 0,
+    seconds REAL NOT NULL DEFAULT 0,
+    sessions INTEGER NOT NULL DEFAULT 0
+)";
+/// Words per app per day. Like `dictation_days`, it outlives History's
+/// retention limit and holds no text.
+const APPS_TABLE: &str = "CREATE TABLE IF NOT EXISTS dictation_apps (
+    day TEXT NOT NULL,
+    app_id TEXT NOT NULL,
+    app_name TEXT NOT NULL,
+    words INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (day, app_id)
+)";
+const TYPING_WPM: f64 = 40.0;
+/// Below this much speech, a words-per-minute figure is noise.
+const MIN_MEASURED_SECONDS: f64 = 30.0;
+
+fn count_words(text: &str) -> i64 {
+    text.split_whitespace().count() as i64
+}
+
+/// Streak of consecutive days ending today, or yesterday if today has none.
+fn streak(days: &[chrono::NaiveDate], today: chrono::NaiveDate) -> i64 {
+    let has = |d: chrono::NaiveDate| days.contains(&d);
+    let mut day = if has(today) {
+        today
+    } else {
+        match today.pred_opt() {
+            Some(yesterday) if has(yesterday) => yesterday,
+            _ => return 0,
+        }
+    };
+    let mut count = 0;
+    while has(day) {
+        count += 1;
+        match day.pred_opt() {
+            Some(previous) => day = previous,
+            None => break,
+        }
+    }
+    count
 }
 
 pub struct HistoryManager {
@@ -272,6 +363,8 @@ impl HistoryManager {
                 .get::<_, Option<String>>("language_source")?
                 .as_deref()
                 .and_then(LanguageSource::parse),
+            app_id: row.get("app_id")?,
+            app_name: row.get("app_name")?,
         })
     }
 
@@ -289,6 +382,7 @@ impl HistoryManager {
         post_processed_text: Option<String>,
         post_process_prompt: Option<String>,
         language: Option<LanguageDecision>,
+        app: Option<&AppContext>,
     ) -> Result<HistoryEntry> {
         let (language, language_source) = split_language(language);
         let entry = self.insert_entry(HistoryEntry {
@@ -304,11 +398,211 @@ impl HistoryManager {
             source_name: None,
             language,
             language_source,
+            app_id: app.map(|a| a.id.clone()).filter(|id| !id.is_empty()),
+            app_name: app.map(|a| a.name.clone()),
         })?;
 
+        if let Err(e) = self.record_dictation(&entry) {
+            warn!("Failed to update dictation stats: {e}");
+        }
         self.cleanup_old_entries()?;
 
         Ok(entry)
+    }
+
+    /// Adds a dictation's words and speaking time to today's totals.
+    fn record_dictation(&self, entry: &HistoryEntry) -> Result<()> {
+        let text = entry
+            .post_processed_text
+            .as_deref()
+            .unwrap_or(&entry.transcription_text);
+        let words = count_words(text);
+        if words == 0 {
+            return Ok(());
+        }
+        // 16 kHz mono 16-bit WAV: 32000 bytes a second after the header.
+        let seconds = fs::metadata(self.get_audio_file_path(&entry.file_name))
+            .map(|m| m.len().saturating_sub(44) as f64 / 32_000.0)
+            .unwrap_or(0.0);
+        let day = Local::now().format("%Y-%m-%d").to_string();
+
+        let conn = self.get_connection()?;
+        conn.execute(STATS_TABLE, [])?;
+        conn.execute(
+            "INSERT INTO dictation_days (day, words, seconds, sessions) VALUES (?1, ?2, ?3, 1)
+             ON CONFLICT(day) DO UPDATE SET words = words + ?2, seconds = seconds + ?3,
+                 sessions = sessions + 1",
+            params![day, words, seconds],
+        )?;
+        if let (Some(app_id), Some(app_name)) = (&entry.app_id, &entry.app_name) {
+            conn.execute(APPS_TABLE, [])?;
+            conn.execute(
+                "INSERT INTO dictation_apps (day, app_id, app_name, words) VALUES (?1, ?2, ?3, ?4)
+                 ON CONFLICT(day, app_id) DO UPDATE SET words = words + ?4, app_name = ?3",
+                params![day, app_id, app_name, words],
+            )?;
+        }
+        Ok(())
+    }
+
+    /// The apps with the most words over the last `days` days, today
+    /// included, or all time for `None`. Most words first.
+    pub fn app_usage(&self, days: Option<u32>, limit: u32) -> Result<Vec<AppUsage>> {
+        let conn = self.get_connection()?;
+        conn.execute(APPS_TABLE, [])?;
+        Self::app_usage_with_conn(&conn, Local::now().date_naive(), days, limit)
+    }
+
+    fn app_usage_with_conn(
+        conn: &Connection,
+        today: chrono::NaiveDate,
+        days: Option<u32>,
+        limit: u32,
+    ) -> Result<Vec<AppUsage>> {
+        let first = match days {
+            Some(0) => return Ok(Vec::new()),
+            Some(n) => today
+                .checked_sub_days(chrono::Days::new(u64::from(n - 1)))
+                .map(|d| d.format("%Y-%m-%d").to_string())
+                .unwrap_or_default(),
+            // Every key sorts after the empty string.
+            None => String::new(),
+        };
+        let mut stmt = conn.prepare(
+            "SELECT app_id, SUM(words) AS total,
+                 (SELECT app_name FROM dictation_apps latest
+                  WHERE latest.app_id = d.app_id ORDER BY latest.day DESC LIMIT 1)
+             FROM dictation_apps d
+             WHERE day >= ?1 AND day <= ?2
+             GROUP BY app_id
+             HAVING total > 0
+             ORDER BY total DESC, app_id
+             LIMIT ?3",
+        )?;
+        let rows = stmt
+            .query_map(
+                params![first, today.format("%Y-%m-%d").to_string(), limit],
+                |row| {
+                    Ok(AppUsage {
+                        app_id: row.get(0)?,
+                        words: row.get(1)?,
+                        app_name: row.get(2)?,
+                    })
+                },
+            )?
+            .collect::<rusqlite::Result<_>>()?;
+        Ok(rows)
+    }
+
+    /// All-time totals.
+    pub fn dictation_stats(&self) -> Result<DictationStats> {
+        self.dictation_stats_for(None)
+    }
+
+    /// Totals over the last `days` days, today included, or all time for
+    /// `None`. The streak counts only days inside the window.
+    pub fn dictation_stats_for(&self, days: Option<u32>) -> Result<DictationStats> {
+        let conn = self.get_connection()?;
+        conn.execute(STATS_TABLE, [])?;
+        Self::dictation_stats_with_conn(&conn, Local::now().date_naive(), days)
+    }
+
+    fn dictation_stats_with_conn(
+        conn: &Connection,
+        today: chrono::NaiveDate,
+        days: Option<u32>,
+    ) -> Result<DictationStats> {
+        let first = match days {
+            Some(0) => return Ok(DictationStats::default()),
+            Some(n) => today
+                .checked_sub_days(chrono::Days::new(u64::from(n - 1)))
+                .unwrap_or(chrono::NaiveDate::MIN),
+            None => chrono::NaiveDate::MIN,
+        };
+        let mut stmt = conn.prepare(
+            "SELECT day, words, seconds, sessions FROM dictation_days
+             WHERE words > 0 ORDER BY day",
+        )?;
+        let rows: Vec<(String, i64, f64, i64)> = stmt
+            .query_map([], |row| {
+                Ok((row.get(0)?, row.get(1)?, row.get(2)?, row.get(3)?))
+            })?
+            .collect::<rusqlite::Result<_>>()?;
+
+        let mut stats = DictationStats::default();
+        let mut seconds = 0.0;
+        let mut timed_words = 0;
+        let mut dates = Vec::new();
+        for (day, words, day_seconds, sessions) in rows {
+            // Unparseable keys can't be placed in a window, so only all-time counts them.
+            let date = chrono::NaiveDate::parse_from_str(&day, "%Y-%m-%d").ok();
+            match date {
+                Some(d) if d < first || d > today => continue,
+                None if days.is_some() => continue,
+                _ => {}
+            }
+            stats.total_words += words;
+            stats.dictations += sessions;
+            if day_seconds > 0.0 {
+                seconds += day_seconds;
+                timed_words += words;
+            }
+            if let Some(date) = date {
+                if date == today {
+                    stats.words_today = words;
+                }
+                if stats.first_day.is_none() {
+                    stats.first_day = Some(day);
+                }
+                dates.push(date);
+            }
+        }
+        if seconds >= MIN_MEASURED_SECONDS {
+            stats.words_per_minute = Some(timed_words as f64 / (seconds / 60.0));
+        }
+        stats.minutes_saved = (stats.total_words as f64 / TYPING_WPM - seconds / 60.0).max(0.0);
+        stats.streak_days = streak(&dates, today);
+        Ok(stats)
+    }
+
+    /// Words per day over the last `days` days, today included, oldest first.
+    /// Days with no dictation are left out.
+    pub fn dictation_activity(&self, days: u32) -> Result<Vec<DayActivity>> {
+        let conn = self.get_connection()?;
+        conn.execute(STATS_TABLE, [])?;
+        Self::dictation_activity_with_conn(&conn, Local::now().date_naive(), days)
+    }
+
+    fn dictation_activity_with_conn(
+        conn: &Connection,
+        today: chrono::NaiveDate,
+        days: u32,
+    ) -> Result<Vec<DayActivity>> {
+        if days == 0 {
+            return Ok(Vec::new());
+        }
+        let first = today
+            .checked_sub_days(chrono::Days::new(u64::from(days - 1)))
+            .unwrap_or(chrono::NaiveDate::MIN);
+        let mut stmt = conn.prepare(
+            "SELECT day, words FROM dictation_days
+             WHERE day >= ?1 AND day <= ?2 AND words > 0 ORDER BY day",
+        )?;
+        let rows = stmt
+            .query_map(
+                params![
+                    first.format("%Y-%m-%d").to_string(),
+                    today.format("%Y-%m-%d").to_string()
+                ],
+                |row| {
+                    Ok(DayActivity {
+                        day: row.get(0)?,
+                        words: row.get::<_, i64>(1)?.clamp(0, u32::MAX as i64) as u32,
+                    })
+                },
+            )?
+            .collect::<rusqlite::Result<_>>()?;
+        Ok(rows)
     }
 
     /// Save the entry for a file whose audio is already at `file_name`.
@@ -328,6 +622,8 @@ impl HistoryManager {
             source_name: Some(source_name),
             language: None,
             language_source: None,
+            app_id: None,
+            app_name: None,
         })
     }
 
@@ -348,8 +644,10 @@ impl HistoryManager {
                 post_process_requested,
                 source_name,
                 language,
-                language_source
-            ) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11)",
+                language_source,
+                app_id,
+                app_name
+            ) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13)",
             params![
                 &entry.file_name,
                 entry.timestamp,
@@ -362,6 +660,8 @@ impl HistoryManager {
                 &entry.source_name,
                 &entry.language,
                 entry.language_source.map(LanguageSource::as_str),
+                &entry.app_id,
+                &entry.app_name,
             ],
         )?;
         entry.id = conn.last_insert_rowid();
@@ -644,6 +944,45 @@ impl HistoryManager {
         Ok(entry)
     }
 
+    /// The newest dictations (files left out) whose text matches `pattern`.
+    pub fn search_dictations(
+        &self,
+        pattern: &regex::Regex,
+        limit: usize,
+    ) -> Result<Vec<HistoryEntry>> {
+        let conn = self.get_connection()?;
+        Self::search_dictations_with_conn(&conn, pattern, limit)
+    }
+
+    fn search_dictations_with_conn(
+        conn: &Connection,
+        pattern: &regex::Regex,
+        limit: usize,
+    ) -> Result<Vec<HistoryEntry>> {
+        let mut stmt = conn.prepare(&format!(
+            "SELECT {ENTRY_COLUMNS}
+             FROM transcription_history
+             WHERE source_name IS NULL AND transcription_text != ''
+             ORDER BY id DESC"
+        ))?;
+        let mut found = Vec::new();
+        for entry in stmt.query_map([], Self::map_history_entry)? {
+            let entry = entry?;
+            let matches = pattern.is_match(&entry.transcription_text)
+                || entry
+                    .post_processed_text
+                    .as_deref()
+                    .is_some_and(|t| pattern.is_match(t));
+            if matches {
+                found.push(entry);
+                if found.len() >= limit {
+                    break;
+                }
+            }
+        }
+        Ok(found)
+    }
+
     pub async fn toggle_saved_status(&self, id: i64) -> Result<()> {
         let conn = self.get_connection()?;
 
@@ -731,6 +1070,136 @@ impl HistoryManager {
 }
 
 #[cfg(test)]
+mod stats_tests {
+    use super::*;
+    use chrono::NaiveDate;
+
+    #[test]
+    fn streak_counts_back_from_today_or_yesterday() {
+        let d = |n| NaiveDate::from_ymd_opt(2026, 11, n).unwrap();
+        assert_eq!(streak(&[d(25), d(26), d(27)], d(27)), 3);
+        assert_eq!(streak(&[d(25), d(26)], d(27)), 2);
+        assert_eq!(streak(&[d(24)], d(27)), 0);
+        assert_eq!(streak(&[], d(27)), 0);
+    }
+
+    #[test]
+    fn activity_covers_the_window_oldest_first() {
+        let conn = Connection::open_in_memory().unwrap();
+        conn.execute(STATS_TABLE, []).unwrap();
+        for (day, words) in [
+            ("2026-11-01", 5),
+            ("2026-11-20", 0),
+            ("2026-11-26", 40),
+            ("2026-11-21", 12),
+            ("2026-11-28", 3),
+        ] {
+            conn.execute(
+                "INSERT INTO dictation_days (day, words) VALUES (?1, ?2)",
+                params![day, words],
+            )
+            .unwrap();
+        }
+        let today = NaiveDate::from_ymd_opt(2026, 11, 27).unwrap();
+        let activity = HistoryManager::dictation_activity_with_conn(&conn, today, 7).unwrap();
+        let days: Vec<_> = activity.iter().map(|a| (a.day.as_str(), a.words)).collect();
+        assert_eq!(days, [("2026-11-21", 12), ("2026-11-26", 40)]);
+        assert!(
+            HistoryManager::dictation_activity_with_conn(&conn, today, 0)
+                .unwrap()
+                .is_empty()
+        );
+    }
+
+    #[test]
+    fn stats_cover_the_window() {
+        let conn = Connection::open_in_memory().unwrap();
+        conn.execute(STATS_TABLE, []).unwrap();
+        for (day, words, seconds, sessions) in [
+            ("2026-10-02", 100, 0.0, 4),
+            ("2026-11-20", 0, 0.0, 0),
+            ("2026-11-21", 60, 20.0, 2),
+            ("2026-11-26", 90, 30.0, 3),
+            ("2026-11-27", 30, 10.0, 1),
+            ("2026-11-28", 999, 60.0, 9),
+        ] {
+            conn.execute(
+                "INSERT INTO dictation_days (day, words, seconds, sessions)
+                 VALUES (?1, ?2, ?3, ?4)",
+                params![day, words, seconds, sessions],
+            )
+            .unwrap();
+        }
+        let today = NaiveDate::from_ymd_opt(2026, 11, 27).unwrap();
+
+        let week = HistoryManager::dictation_stats_with_conn(&conn, today, Some(7)).unwrap();
+        assert_eq!(week.total_words, 180);
+        assert_eq!(week.words_today, 30);
+        assert_eq!(week.dictations, 6);
+        assert_eq!(week.streak_days, 2);
+        assert_eq!(week.first_day.as_deref(), Some("2026-11-21"));
+        assert_eq!(week.words_per_minute, Some(180.0));
+
+        let all = HistoryManager::dictation_stats_with_conn(&conn, today, None).unwrap();
+        assert_eq!(all.total_words, 280);
+        assert_eq!(all.dictations, 10);
+        assert_eq!(all.first_day.as_deref(), Some("2026-10-02"));
+
+        let none = HistoryManager::dictation_stats_with_conn(&conn, today, Some(0)).unwrap();
+        assert_eq!(none.total_words, 0);
+    }
+
+    #[test]
+    fn app_usage_ranks_apps_in_the_window() {
+        let conn = Connection::open_in_memory().unwrap();
+        conn.execute(APPS_TABLE, []).unwrap();
+        for (day, id, name, words) in [
+            ("2026-10-01", "com.apple.mail", "Mail", 500),
+            ("2026-11-21", "com.tinyspeck.slackmacgap", "Slack", 40),
+            ("2026-11-26", "com.tinyspeck.slackmacgap", "Slack Beta", 30),
+            ("2026-11-26", "com.apple.mail", "Mail", 20),
+            ("2026-11-27", "notion.id", "Notion", 50),
+            ("2026-11-27", "com.apple.notes", "Notes", 0),
+            ("2026-11-28", "com.microsoft.vscode", "Code", 999),
+        ] {
+            conn.execute(
+                "INSERT INTO dictation_apps (day, app_id, app_name, words)
+                 VALUES (?1, ?2, ?3, ?4)",
+                params![day, id, name, words],
+            )
+            .unwrap();
+        }
+        let today = NaiveDate::from_ymd_opt(2026, 11, 27).unwrap();
+        let ranked = |days, limit| {
+            HistoryManager::app_usage_with_conn(&conn, today, days, limit)
+                .unwrap()
+                .into_iter()
+                .map(|a| (a.app_name, a.words))
+                .collect::<Vec<_>>()
+        };
+
+        // Slack's newest name wins; Notes has no words; tomorrow is out.
+        assert_eq!(
+            ranked(Some(7), 5),
+            [
+                ("Slack Beta".to_string(), 70),
+                ("Notion".to_string(), 50),
+                ("Mail".to_string(), 20),
+            ]
+        );
+        assert_eq!(ranked(Some(7), 1), [("Slack Beta".to_string(), 70)]);
+        assert_eq!(ranked(None, 1), [("Mail".to_string(), 520)]);
+        assert!(ranked(Some(0), 5).is_empty());
+    }
+
+    #[test]
+    fn counts_words_on_whitespace() {
+        assert_eq!(count_words("  hello   there\nfriend "), 3);
+        assert_eq!(count_words(""), 0);
+    }
+}
+
+#[cfg(test)]
 mod tests {
     use super::*;
     use rusqlite::{params, Connection};
@@ -750,7 +1219,9 @@ mod tests {
                 post_process_requested BOOLEAN NOT NULL DEFAULT 0,
                 source_name TEXT,
                 language TEXT,
-                language_source TEXT
+                language_source TEXT,
+                app_id TEXT,
+                app_name TEXT
             );",
         )
         .expect("create transcription_history table");
@@ -786,6 +1257,39 @@ mod tests {
     fn user_version(conn: &Connection) -> i32 {
         conn.pragma_query_value(None, "user_version", |row| row.get(0))
             .expect("read user_version")
+    }
+
+    #[test]
+    fn search_finds_dictations_newest_first_ignoring_case() {
+        let conn = setup_conn();
+        insert_entry(&conn, 1, "Ship the Roadmap", None);
+        insert_entry(&conn, 2, "lunch", Some("Roadmap review"));
+        insert_entry(&conn, 3, "nothing here", None);
+        conn.execute(
+            "UPDATE transcription_history SET source_name = 'call.m4a' WHERE id = 3",
+            [],
+        )
+        .unwrap();
+        insert_entry(&conn, 4, "the roadmap again", None);
+        conn.execute(
+            "UPDATE transcription_history SET source_name = 'roadmap.m4a',
+                 transcription_text = 'roadmap file' WHERE id = 4",
+            [],
+        )
+        .unwrap();
+
+        let pattern = regex::RegexBuilder::new("roadmap")
+            .case_insensitive(true)
+            .build()
+            .unwrap();
+        let ids: Vec<_> = HistoryManager::search_dictations_with_conn(&conn, &pattern, 10)
+            .unwrap()
+            .into_iter()
+            .map(|e| e.id)
+            .collect();
+        assert_eq!(ids, vec![2, 1]);
+        let first = HistoryManager::search_dictations_with_conn(&conn, &pattern, 1).unwrap();
+        assert_eq!(first.len(), 1);
     }
 
     #[test]

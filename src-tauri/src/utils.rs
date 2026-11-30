@@ -22,20 +22,17 @@ pub fn redact_text(text: &str) -> &str {
     }
 }
 
-/// Main window's opening and minimum page size, in logical pixels.
-pub const MAIN_WINDOW_SIZE: (f64, f64) = (720.0, 600.0);
+/// Main window's size on first launch, in logical pixels: room for the
+/// sidebar, a page and its side rail, like other desktop work apps.
+pub const MAIN_WINDOW_SIZE: (f64, f64) = (1180.0, 780.0);
 
-/// Title bar height in logical pixels (macOS draws it inside the inner size).
-/// Call on the main thread.
-#[cfg(target_os = "macos")]
-pub fn measure_title_bar(window: &tauri::WebviewWindow) -> f64 {
-    let Ok(ptr) = window.ns_window() else {
-        return 0.0;
-    };
-    // SAFETY: `ns_window` is the live NSWindow behind `window`, and this runs
-    // on the main thread.
-    let ns_window = unsafe { &*(ptr as *const objc2_app_kit::NSWindow) };
-    (ns_window.frame().size.height - ns_window.contentLayoutRect().size.height).max(0.0)
+/// Smallest the main window can be made: the sidebar plus a one-column page.
+pub const MAIN_WINDOW_MIN_SIZE: (f64, f64) = (880.0, 600.0);
+
+/// Shrinks `size` to at most 90% of a `screen`, never below `min`.
+pub fn fit_window_size(size: (f64, f64), min: (f64, f64), screen: (f64, f64)) -> (f64, f64) {
+    let fit = |want: f64, floor: f64, room: f64| (want.min(room * 0.9)).max(floor);
+    (fit(size.0, min.0, screen.0), fit(size.1, min.1, screen.1))
 }
 
 #[cfg(any(test, all(target_os = "windows", target_arch = "x86_64")))]
@@ -224,6 +221,9 @@ pub fn cancel_current_operation(app: &AppHandle) {
     // Unregister the cancel shortcut asynchronously
     shortcut::unregister_cancel_shortcut(app);
 
+    // Drop a dictation waiting for a text field; it stays in history.
+    crate::paste_wait::cancel();
+
     // Cancel any ongoing recording
     let audio_manager = app.state::<Arc<AudioRecordingManager>>();
     let recording_was_active = audio_manager.is_recording();
@@ -356,6 +356,15 @@ pub fn apply_handy_gdk_backend() {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn window_size_fits_small_screens() {
+        use super::fit_window_size;
+        let (size, min) = ((1180.0, 780.0), (880.0, 600.0));
+        assert_eq!(fit_window_size(size, min, (1920.0, 1080.0)), size);
+        assert_eq!(fit_window_size(size, min, (1280.0, 800.0)), (1152.0, 720.0));
+        assert_eq!(fit_window_size(size, min, (800.0, 600.0)), min);
+    }
+
     use super::*;
 
     #[test]

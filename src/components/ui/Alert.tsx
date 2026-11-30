@@ -18,12 +18,12 @@ const variantStyles: Record<
   error: {
     container: "bg-error-wash",
     icon: "text-error",
-    text: "text-error",
+    text: "text-text",
   },
   warning: {
     container: "bg-warning-wash",
     icon: "text-warning",
-    text: "text-warning",
+    text: "text-text",
   },
   info: {
     container: "bg-wash",
@@ -33,7 +33,7 @@ const variantStyles: Record<
   success: {
     container: "bg-moss-wash",
     icon: "text-moss",
-    text: "text-moss",
+    text: "text-text",
   },
 };
 
@@ -55,10 +55,10 @@ export const Alert: React.FC<AlertProps> = ({
 
   return (
     <div
-      className={`flex items-start gap-3 p-4 ${styles.container} ${contained ? "" : "rounded-lg"} ${className}`}
+      className={`flex items-start gap-2.5 px-3.5 py-3 ${styles.container} ${contained ? "" : "rounded-lg"} ${className}`}
     >
-      <Icon className={`w-5 h-5 shrink-0 mt-0.5 ${styles.icon}`} />
-      <p className={`text-sm ${styles.text}`}>{children}</p>
+      <Icon className={`size-4 shrink-0 mt-px ${styles.icon}`} />
+      <p className={`text-[13px] leading-[1.45] ${styles.text}`}>{children}</p>
     </div>
   );
 };

@@ -72,7 +72,6 @@ export const CustomWords: React.FC<CustomWordsProps> = React.memo(
               onChange={(e) => setNewWord(e.target.value)}
               onKeyDown={handleKeyPress}
               placeholder={t("settings.advanced.customWords.placeholder")}
-              variant="compact"
               disabled={isUpdating("custom_words")}
             />
             <Button
@@ -82,7 +81,7 @@ export const CustomWords: React.FC<CustomWordsProps> = React.memo(
                 normalizedWord.length > 50 ||
                 isUpdating("custom_words")
               }
-              variant="primary"
+              variant="secondary"
               size="md"
             >
               {t("settings.advanced.customWords.add")}
@@ -91,7 +90,7 @@ export const CustomWords: React.FC<CustomWordsProps> = React.memo(
         </SettingContainer>
         {customWords.length > 0 && (
           <div
-            className={`px-4 p-2 ${grouped ? "" : "rounded-lg border border-line"} flex flex-wrap gap-1`}
+            className={`flex flex-wrap gap-1.5 py-4 ${grouped ? "" : "rounded-[14px] bg-wash/60 px-5"}`}
           >
             {customWords.map((word) => (
               <Button
@@ -100,7 +99,6 @@ export const CustomWords: React.FC<CustomWordsProps> = React.memo(
                 disabled={isUpdating("custom_words")}
                 variant="secondary"
                 size="sm"
-                className="inline-flex items-center gap-1 cursor-pointer"
                 aria-label={t("settings.advanced.customWords.remove", { word })}
               >
                 <span>{word}</span>

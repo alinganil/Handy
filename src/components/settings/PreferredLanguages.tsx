@@ -129,7 +129,7 @@ const LanguageMenu: React.FC<{
       onMouseDown={(e) => {
         if (e.target !== inputRef.current) e.preventDefault();
       }}
-      className="absolute end-0 top-full z-50 mt-1 w-[248px] overflow-hidden rounded-lg border border-line bg-background text-start shadow-lg"
+      className="absolute end-0 top-full z-50 mt-1.5 w-[248px] overflow-hidden rounded-[12px] border border-line bg-background text-start shadow-2"
     >
       <label className="flex items-center gap-2 border-b border-line px-3 text-ink-3">
         <SearchIcon />
@@ -166,7 +166,7 @@ const LanguageMenu: React.FC<{
               onClick={() => picker.toggle(l.code)}
               // Picked rows are only ticked: unlike Dropdown's one choice,
               // several fills would stack into stripes.
-              className={`flex w-full cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-start text-sm transition-colors disabled:cursor-default ${
+              className={`flex w-full cursor-pointer items-center gap-2 rounded-[8px] px-2.5 py-1.5 text-start text-[13.5px] transition-colors disabled:cursor-default ${
                 highlighted
                   ? "bg-wash"
                   : "hover:bg-wash disabled:hover:bg-transparent"
@@ -320,7 +320,7 @@ export const PreferredLanguages: React.FC<PreferredLanguagesProps> = ({
                 onMouseDown={(e) => e.preventDefault()}
                 onClick={toggleMenu}
                 className={`${moreClasses} cursor-pointer transition-colors hover:bg-line hover:text-text ${
-                  open ? "bg-line text-text" : "bg-wash text-ink-2"
+                  open ? "bg-line text-text" : "bg-line/60 text-ink-2"
                 }`}
               >
                 {`+${hidden.length}`}
@@ -338,9 +338,9 @@ export const PreferredLanguages: React.FC<PreferredLanguagesProps> = ({
             aria-expanded={open}
             onMouseDown={(e) => e.preventDefault()}
             onClick={toggleMenu}
-            className={`inline-flex h-[26px] shrink-0 cursor-pointer items-center justify-center gap-1 whitespace-nowrap rounded-md text-xs font-medium transition-colors hover:bg-wash hover:text-text ${
+            className={`inline-flex h-[26px] shrink-0 cursor-pointer items-center justify-center gap-1 whitespace-nowrap rounded-md text-xs font-medium transition-colors hover:bg-line/70 hover:text-text ${
               languages.length ? "w-[26px]" : "px-2"
-            } ${open ? "bg-wash text-text" : "text-ink-2"}`}
+            } ${open ? "bg-line/70 text-text" : "text-ink-2"}`}
           >
             <PlusIcon />
             {/* With nothing picked, + alone would say too little. */}
@@ -357,7 +357,7 @@ export const PreferredLanguages: React.FC<PreferredLanguagesProps> = ({
       </SettingContainer>
 
       {weak.length > 0 && (
-        <p className="-mt-1 mb-0 px-4 pb-2 text-end text-xs text-ink-3">
+        <p className="-mt-2 pb-3 text-end text-xs text-ink-3">
           {t("settings.general.preferredLanguages.weak", {
             languages: languageList(weak, ui),
           })}

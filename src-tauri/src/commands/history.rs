@@ -1,5 +1,7 @@
 use crate::managers::{
-    history::{HistoryEntry, HistoryManager, PaginatedHistory},
+    history::{
+        AppUsage, DayActivity, DictationStats, HistoryEntry, HistoryManager, PaginatedHistory,
+    },
     transcription_jobs::TranscriptionJobManager,
 };
 use std::path::PathBuf;
@@ -138,4 +140,43 @@ pub async fn update_recording_retention_period(
         .map_err(|e| e.to_string())?;
 
     Ok(())
+}
+
+/// Totals for the Home page: words, speed, time saved and streak, over the
+/// last `days` days or all time.
+#[tauri::command]
+#[specta::specta]
+pub fn get_dictation_stats(
+    history_manager: State<'_, Arc<HistoryManager>>,
+    days: Option<u32>,
+) -> Result<DictationStats, String> {
+    history_manager
+        .dictation_stats_for(days)
+        .map_err(|e| e.to_string())
+}
+
+/// The `limit` apps dictated into most over the last `days` days, or all
+/// time, for the Home page.
+#[tauri::command]
+#[specta::specta]
+pub fn get_app_usage(
+    history_manager: State<'_, Arc<HistoryManager>>,
+    days: Option<u32>,
+    limit: u32,
+) -> Result<Vec<AppUsage>, String> {
+    history_manager
+        .app_usage(days, limit)
+        .map_err(|e| e.to_string())
+}
+
+/// Words per day over the last `days` days, for the Home page's activity grid.
+#[tauri::command]
+#[specta::specta]
+pub fn get_dictation_activity(
+    history_manager: State<'_, Arc<HistoryManager>>,
+    days: u32,
+) -> Result<Vec<DayActivity>, String> {
+    history_manager
+        .dictation_activity(days)
+        .map_err(|e| e.to_string())
 }

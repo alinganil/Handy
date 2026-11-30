@@ -1,0 +1,27 @@
+# Custom words a user of this corpus would add, oldest first (the app sends them newest first).
+Siobhán
+Aoife
+Priya
+Raghavan
+Nguyen
+Saoirse
+Oluwaseun
+Dhruv
+Ximena
+Joaquin
+Niamh
+Kubernetes
+Terraform
+Tauri
+PostgreSQL
+pgvector
+gRPC
+OKRs
+Grafana
+kubectl
+Supabase
+Heed
+Parakeet
+Anthropic
+Figma
+Xcode

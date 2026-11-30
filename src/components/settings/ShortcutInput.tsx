@@ -105,11 +105,11 @@ export const ShortcutInput: React.FC<ShortcutInputProps> = ({
       disabled={disabled}
       layout="horizontal"
     >
-      <div className="flex items-center space-x-1">
+      <div className="flex items-center gap-1.5">
         {capturing ? (
           <div
             ref={shortcutRef}
-            className="px-2 py-1 text-sm font-semibold border border-logo-primary bg-logo-primary/20 rounded-md"
+            className="flex h-9 items-center rounded-[10px] border border-logo-primary bg-background px-3 text-[13.5px] font-medium text-text shadow-[0_0_0_3px_var(--color-accent-wash)]"
           >
             {partial
               ? formatKeyCombination(partial, osType)
@@ -117,7 +117,7 @@ export const ShortcutInput: React.FC<ShortcutInputProps> = ({
           </div>
         ) : (
           <div
-            className="px-2 py-1 text-sm font-semibold bg-wash border border-line-strong hover:bg-logo-primary/10 rounded-md cursor-pointer hover:border-logo-primary"
+            className="flex h-9 cursor-pointer items-center rounded-[10px] border border-line bg-background px-3 text-[13.5px] font-medium text-text shadow-[0_1px_1px_rgb(0_0_0/0.03)] transition-colors duration-100 hover:border-line-strong"
             onClick={start}
           >
             {formatKeyCombination(binding.current_binding, osType)}

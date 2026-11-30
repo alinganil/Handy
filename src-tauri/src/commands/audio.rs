@@ -407,3 +407,45 @@ pub async fn change_airpods_mode_setting(app: AppHandle, enabled: bool) -> Resul
     write_settings(&app, settings);
     Ok(())
 }
+
+/// A macOS privacy permission Heed can ask for again.
+#[derive(Clone, Copy, Debug, serde::Deserialize, specta::Type)]
+pub enum PrivacyService {
+    Accessibility,
+    Microphone,
+}
+
+/// Clears Heed's entry for `service` in macOS's privacy database, so the next
+/// request shows the system prompt again.
+///
+/// macOS ties a grant to the app's code signature. After an update signed
+/// differently, System Settings can still show Heed as allowed while the new
+/// build isn't trusted, and asking again does nothing until the old entry is
+/// gone. Resetting only touches Heed's own bundle id. Elsewhere this is a
+/// no-op.
+#[tauri::command]
+#[specta::specta]
+pub fn reset_privacy_permission(app: AppHandle, service: PrivacyService) -> Result<(), String> {
+    #[cfg(target_os = "macos")]
+    {
+        let service = match service {
+            PrivacyService::Accessibility => "Accessibility",
+            PrivacyService::Microphone => "Microphone",
+        };
+        let bundle_id = &app.config().identifier;
+        let status = std::process::Command::new("/usr/bin/tccutil")
+            .args(["reset", service, bundle_id])
+            .status()
+            .map_err(|e| format!("Failed to run tccutil: {e}"))?;
+        if !status.success() {
+            return Err(format!("tccutil reset {service} exited with {status}"));
+        }
+        Ok(())
+    }
+
+    #[cfg(not(target_os = "macos"))]
+    {
+        let _ = (app, service);
+        Ok(())
+    }
+}

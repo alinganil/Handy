@@ -1,256 +1,294 @@
-import React, { useState, useRef, useEffect } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { listen } from "@tauri-apps/api/event";
+import { ArrowDown } from "lucide-react";
 import { commands } from "@/bindings";
-import { getTranslatedModelName } from "../../lib/utils/modelTranslation";
-import { useModelStore } from "../../stores/modelStore";
-import { LANGUAGE_DETECTOR_ID } from "../../hooks/useLanguageDetector";
+import { getTranslatedModelName } from "@/lib/utils/modelTranslation";
+import { navigateTo } from "@/lib/navigation";
+import { useModelStore } from "@/stores/modelStore";
+import {
+  connectedCloudModels,
+  findCloudModel,
+  isCloudModelId,
+  useCloudSttStore,
+} from "@/stores/cloudSttStore";
+import { LANGUAGE_DETECTOR_ID } from "@/hooks/useLanguageDetector";
 import {
   areModelsLocked,
   useModelsLocked,
-} from "../../stores/transcriptionJobsStore";
-import ModelStatusButton from "./ModelStatusButton";
-import ModelDropdown from "./ModelDropdown";
-import DownloadProgressDisplay from "./DownloadProgressDisplay";
-
+} from "@/stores/transcriptionJobsStore";
 import { ModelStateEvent } from "@/lib/types/events";
+import ModelStatusButton, { type ModelStatus } from "./ModelStatusButton";
+import ModelDropdown from "./ModelDropdown";
+import type { ActiveDownload } from "./DownloadProgressDisplay";
+import { useRecommendedModel } from "./useRecommendedModel";
+import { useCloudModelSelect } from "./CloudConsentDialog";
 
-type ModelStatus =
-  | "ready"
-  | "loading"
-  | "downloading"
-  | "verifying"
-  | "error"
-  | "unloaded"
-  | "none";
+const percentFormat = new Intl.NumberFormat(undefined, { style: "percent" });
 
-interface ModelSelectorProps {
-  onError?: (error: string) => void;
-}
-
-const ModelSelector: React.FC<ModelSelectorProps> = ({ onError }) => {
+/** The footer's model chip and picker. With no model on disk it offers the
+ * recommended one as a single click. */
+const ModelSelector: React.FC = () => {
   const { t } = useTranslation();
   const {
     models,
     currentModel,
+    downloadingModels,
     downloadProgress,
     verifyingModels,
     selectModel,
+    downloadModel,
+    cancelDownload,
   } = useModelStore();
   const modelsLocked = useModelsLocked();
+  const recommended = useRecommendedModel();
+  const cloudOverview = useCloudSttStore((s) => s.overview);
+  const loadCloud = useCloudSttStore((s) => s.load);
 
-  const [modelStatus, setModelStatus] = useState<ModelStatus>("unloaded");
-  const [modelError, setModelError] = useState<string | null>(null);
-  const [showModelDropdown, setShowModelDropdown] = useState(false);
-  // Track pending model switch for optimistic display
+  const [loadState, setLoadState] = useState<ModelStatus>("unloaded");
+  const [open, setOpen] = useState(false);
+  // Shown while a switch loads, before the store catches up.
   const [pendingModelId, setPendingModelId] = useState<string | null>(null);
 
-  const dropdownRef = useRef<HTMLDivElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const chipRef = useRef<HTMLButtonElement>(null);
 
   const displayModelId = pendingModelId || currentModel;
+  const cloud = useCloudModelSelect((ok) => {
+    if (!ok) setPendingModelId(null);
+  });
 
-  // Check model status when currentModel changes
+  // Online models change as keys are added; refresh whenever the picker opens.
   useEffect(() => {
-    const checkStatus = async () => {
-      if (currentModel) {
-        try {
-          const statusResult = await commands.getTranscriptionModelStatus();
-          if (statusResult.status === "ok") {
-            setModelStatus(
-              statusResult.data === currentModel ? "ready" : "unloaded",
-            );
-          }
-        } catch {
-          setModelStatus("error");
-          setModelError("Failed to check model status");
-        }
-      } else {
-        setModelStatus("none");
-      }
-    };
-    checkStatus();
+    void loadCloud();
+  }, [loadCloud, open]);
+
+  useEffect(() => {
+    if (!currentModel) return;
+    commands
+      .getTranscriptionModelStatus()
+      .then((result) => {
+        if (result.status === "ok")
+          setLoadState(result.data === currentModel ? "ready" : "unloaded");
+      })
+      .catch(() => setLoadState("error"));
   }, [currentModel]);
 
   useEffect(() => {
-    // Listen for model loading lifecycle events
-    const modelStateUnlisten = listen<ModelStateEvent>(
+    const modelState = listen<ModelStateEvent>(
       "model-state-changed",
-      (event) => {
-        const { event_type, error } = event.payload;
-        switch (event_type) {
+      ({ payload }) => {
+        switch (payload.event_type) {
           case "loading_started":
-            setModelStatus("loading");
-            setModelError(null);
+            setLoadState("loading");
             break;
           case "loading_completed":
-            setModelStatus("ready");
-            setModelError(null);
+            setLoadState("ready");
             setPendingModelId(null);
             break;
           case "loading_failed":
-            setModelStatus("error");
-            setModelError(error || "Failed to load model");
+            setLoadState("error");
             setPendingModelId(null);
             break;
           case "unloaded":
-            setModelStatus("unloaded");
-            setModelError(null);
+            setLoadState("unloaded");
             break;
         }
       },
     );
 
-    // Auto-select model when download completes
-    const downloadCompleteUnlisten = listen<string>(
+    // A finished download becomes the model in use, unless something is
+    // recording or a file job holds the current model.
+    const downloadComplete = listen<string>(
       "model-download-complete",
-      (event) => {
-        const modelId = event.payload;
+      ({ payload: modelId }) => {
         // The language detector downloads like a model but isn't one.
         if (modelId === LANGUAGE_DETECTOR_ID) return;
         setTimeout(async () => {
           try {
-            const isRecording = await commands.isRecording();
-            // A file job holds the current model until it's done.
-            if (!isRecording && !areModelsLocked()) {
-              setPendingModelId(modelId);
-              setModelError(null);
-              setShowModelDropdown(false);
-              const success = await selectModel(modelId);
-              if (!success) {
-                setPendingModelId(null);
-              }
-            }
+            if ((await commands.isRecording()) || areModelsLocked()) return;
+            setPendingModelId(modelId);
+            if (!(await selectModel(modelId))) setPendingModelId(null);
           } catch {
-            // Ignore errors in auto-select
+            // Auto-select is a convenience; the user can still pick it.
           }
         }, 500);
       },
     );
 
-    // Click outside to close dropdown
-    const handleClickOutside = (event: MouseEvent) => {
-      if (
-        dropdownRef.current &&
-        !dropdownRef.current.contains(event.target as Node)
-      ) {
-        setShowModelDropdown(false);
-      }
-    };
-
-    document.addEventListener("mousedown", handleClickOutside);
-
     return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-      modelStateUnlisten.then((fn) => fn());
-      downloadCompleteUnlisten.then((fn) => fn());
+      modelState.then((off) => off());
+      downloadComplete.then((off) => off());
     };
   }, [selectModel]);
 
-  const handleModelSelect = async (modelId: string) => {
+  useEffect(() => {
+    if (!open) return;
+    const onPointerDown = (event: MouseEvent) => {
+      if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
+    };
+    document.addEventListener("mousedown", onPointerDown);
+    return () => document.removeEventListener("mousedown", onPointerDown);
+  }, [open]);
+
+  const close = () => {
+    setOpen(false);
+    chipRef.current?.focus();
+  };
+
+  const handleSelect = async (modelId: string) => {
     setPendingModelId(modelId);
-    setModelError(null);
-    setShowModelDropdown(false);
-    const success = await selectModel(modelId);
-    if (!success) {
+    close();
+    if (!(await selectModel(modelId))) {
       setPendingModelId(null);
-      setModelStatus("error");
-      setModelError("Failed to switch model");
-      onError?.("Failed to switch model");
+      setLoadState("error");
     }
   };
 
-  const getModelDisplayText = (): string => {
-    const verifyingKeys = Object.keys(verifyingModels);
-    if (verifyingKeys.length > 0) {
-      if (verifyingKeys.length === 1) {
-        const modelId = verifyingKeys[0];
-        const model = models.find((m) => m.id === modelId);
-        const modelName = model
-          ? getTranslatedModelName(model, t)
-          : t("modelSelector.verifyingGeneric").replace("...", "");
-        return t("modelSelector.verifying", { modelName });
-      } else {
+  const handleDownload = (modelId: string) => {
+    void downloadModel(modelId);
+  };
+
+  const openModelsPage = () => {
+    setOpen(false);
+    navigateTo("models");
+  };
+
+  const downloads: ActiveDownload[] = [
+    ...new Set([
+      ...Object.keys(downloadingModels),
+      ...Object.keys(verifyingModels),
+    ]),
+  ]
+    .filter((id) => id !== LANGUAGE_DETECTOR_ID)
+    .map((id) => ({
+      id,
+      model: models.find((m) => m.id === id),
+      progress: downloadProgress[id],
+      verifying: !!verifyingModels[id],
+    }));
+
+  const current = models.find((m) => m.id === displayModelId);
+  const online = isCloudModelId(displayModelId);
+  const currentCloud = online
+    ? findCloudModel(cloudOverview, displayModelId)
+    : null;
+  // The list loads after first paint; don't flash "no model" before it does.
+  const hasModel = online || models.length === 0 || !!current?.is_downloaded;
+  const first = downloads[0];
+
+  // An online model has nothing to load: it's ready once selected.
+  const status: ModelStatus = first
+    ? first.verifying
+      ? "verifying"
+      : "downloading"
+    : !hasModel
+      ? "none"
+      : online
+        ? "ready"
+        : loadState;
+
+  const name = (() => {
+    if (first && (!hasModel || downloads.length === 1) && first.model)
+      return getTranslatedModelName(first.model, t);
+    if (current) return getTranslatedModelName(current, t);
+    if (currentCloud) return currentCloud.model.name;
+    return null;
+  })();
+
+  const detail = (() => {
+    switch (status) {
+      case "verifying":
         return t("modelSelector.verifyingGeneric");
-      }
-    }
-
-    const progressValues = Object.values(downloadProgress);
-    if (progressValues.length > 0) {
-      if (progressValues.length === 1) {
-        const progress = progressValues[0];
-        const percentage = Math.max(
-          0,
-          Math.min(100, Math.round(progress.percentage)),
-        );
-        return t("modelSelector.downloading", { percentage });
-      } else {
-        return t("modelSelector.downloadingMultiple", {
-          count: progressValues.length,
-        });
-      }
-    }
-
-    const currentModelInfo = models.find((m) => m.id === displayModelId);
-
-    switch (modelStatus) {
-      case "ready":
-        return currentModelInfo
-          ? getTranslatedModelName(currentModelInfo, t)
-          : t("modelSelector.modelReady");
+      case "downloading":
+        return downloads.length > 1
+          ? t("modelSelector.downloadingMultiple", { count: downloads.length })
+          : percentFormat.format((first?.progress?.percentage ?? 0) / 100);
       case "loading":
-        return currentModelInfo
-          ? t("modelSelector.loading", {
-              modelName: getTranslatedModelName(currentModelInfo, t),
-            })
-          : t("modelSelector.loadingGeneric");
+        return t("settings.models.loading");
       case "error":
-        return modelError || t("modelSelector.modelError");
-      case "unloaded":
-        return currentModelInfo
-          ? getTranslatedModelName(currentModelInfo, t)
-          : t("modelSelector.modelUnloaded");
-      case "none":
-        return t("modelSelector.noModelDownloadRequired");
+        return t("modelSelector.modelError");
       default:
-        return currentModelInfo
-          ? getTranslatedModelName(currentModelInfo, t)
-          : t("modelSelector.modelUnloaded");
+        return null;
     }
-  };
+  })();
 
-  // Derive display status from model status + store state
-  const getDisplayStatus = (): ModelStatus => {
-    if (Object.keys(verifyingModels).length > 0) return "verifying";
-    if (Object.keys(downloadProgress).length > 0) return "downloading";
-    return modelStatus;
-  };
+  const dropdown = open && (
+    <ModelDropdown
+      models={models}
+      currentModelId={displayModelId}
+      recommendedId={recommended?.id ?? null}
+      downloads={downloads}
+      cloudModels={connectedCloudModels(cloudOverview)}
+      locked={modelsLocked}
+      onModelSelect={handleSelect}
+      onCloudSelect={(model) => {
+        setPendingModelId(model.id);
+        close();
+        void cloud.select(model);
+      }}
+      onDownload={handleDownload}
+      onCancelDownload={(id) => void cancelDownload(id)}
+      onManage={openModelsPage}
+      onClose={close}
+    />
+  );
+
+  // Nothing to transcribe with: one click gets the recommended model.
+  if (status === "none") {
+    // With models on disk but none selected, picking beats downloading.
+    const offer = models.some((m) => m.is_downloaded) ? null : recommended;
+    const label = offer
+      ? t("modelSelector.downloadModel", {
+          name: getTranslatedModelName(offer, t),
+        })
+      : t("modelSelector.chooseModel");
+    return (
+      <div className="relative flex min-w-0 items-center" ref={rootRef}>
+        <button
+          type="button"
+          onClick={() => {
+            if (offer) handleDownload(offer.id);
+            else if (models.some((m) => m.is_downloaded)) setOpen(true);
+            else openModelsPage();
+          }}
+          className="flex h-6 min-w-0 cursor-pointer items-center gap-1.5 rounded-[8px] px-2 font-medium text-logo-primary transition-colors duration-100 hover:bg-accent-wash focus:outline-none focus-visible:ring-1 focus-visible:ring-logo-primary"
+        >
+          {offer && (
+            <ArrowDown className="size-3 shrink-0" aria-hidden="true" />
+          )}
+          <span className="truncate">{label}</span>
+        </button>
+        <ModelStatusButton
+          ref={chipRef}
+          status="none"
+          isDropdownOpen={open}
+          onClick={() => setOpen((o) => !o)}
+          aria-label={t("modelSelector.title")}
+          className="px-1.5"
+        />
+        {dropdown}
+        {cloud.dialog}
+      </div>
+    );
+  }
 
   return (
-    <>
-      {/* Model Status and Switcher */}
-      <div className="relative" ref={dropdownRef}>
-        <ModelStatusButton
-          status={getDisplayStatus()}
-          displayText={getModelDisplayText()}
-          isDropdownOpen={showModelDropdown}
-          busy={modelsLocked}
-          onClick={() => setShowModelDropdown(!showModelDropdown)}
-        />
-
-        {/* Model Dropdown */}
-        {showModelDropdown && (
-          <ModelDropdown
-            models={models}
-            currentModelId={displayModelId}
-            locked={modelsLocked}
-            onModelSelect={handleModelSelect}
-          />
-        )}
-      </div>
-
-      {/* Download Progress Bar for Models */}
-      <DownloadProgressDisplay downloadProgress={downloadProgress} />
-    </>
+    <div className="relative min-w-0" ref={rootRef}>
+      <ModelStatusButton
+        ref={chipRef}
+        status={status}
+        modelName={name}
+        detail={detail}
+        isDropdownOpen={open}
+        busy={modelsLocked}
+        onlineLabel={online ? t("modelSelector.online") : null}
+        onClick={() => setOpen((o) => !o)}
+        title={[name, detail].filter(Boolean).join(" · ")}
+      />
+      {dropdown}
+      {cloud.dialog}
+    </div>
   );
 };
 

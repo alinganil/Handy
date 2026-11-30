@@ -3,6 +3,7 @@
     "settings": "設定...",
     "checkUpdates": "檢查更新...",
     "copyLastTranscript": "複製最新轉錄",
+    "pasteLastTranscript": "貼上最新轉錄",
     "unloadModel": "卸載模型",
     "model": "模型",
     "quit": "結束",
@@ -14,18 +15,35 @@
   },
   "sidebar": {
     "general": "一般",
+    "meetings": "Meetings",
+    "tasks": "Tasks",
     "models": "模型",
     "advanced": "進階",
     "postProcessing": "後處理",
     "history": "歷史紀錄",
     "debug": "偵錯",
-    "about": "關於"
+    "about": "關於",
+    "settingsGroup": "Settings",
+    "home": "Home",
+    "dictionary": "Dictionary",
+    "search": "Search",
+    "setup": {
+      "title": "設定 Heed",
+      "progress": "已完成 {{done}}/{{total}}",
+      "dictate": "聽寫一次",
+      "dictionary": "新增一個詞",
+      "meeting": "錄製一次會議",
+      "cleanup": "設定 AI 整理"
+    },
+    "snippets": "文字片段",
+    "style": "風格",
+    "transforms": "轉換"
   },
   "onboarding": {
     "customModelDescription": "官方不支援",
     "migration": {
       "title": "您的模型需要更新",
-      "description": "Handy 現在使用更新的模型類型。請下載新版本以繼續轉錄。舊版本將會移除。",
+      "description": "Heed 現在使用更新的模型類型。請下載新版本以繼續轉錄。舊版本將會移除。",
       "replaces": "取代 {{name}}",
       "oldFormat": "舊格式",
       "failed": "下載失敗",
@@ -62,11 +80,11 @@
     "permissions": {
       "microphone": {
         "name": "麥克風",
-        "why": "讓 Handy 聽得到您說話。音訊只會在這台電腦上轉成文字，絕不會上傳。"
+        "why": "讓 Heed 聽得到您說話。音訊只會在這台電腦上轉成文字，絕不會上傳。"
       },
       "accessibility": {
         "name": "輔助使用",
-        "why": "讓快捷鍵在每個應用程式中都能使用，也讓 Handy 能把文字打在游標所在的位置。"
+        "why": "讓快捷鍵在每個應用程式中都能使用，也讓 Heed 能把文字打在游標所在的位置。"
       },
       "errors": {
         "checkFailed": "檢查權限失敗，請重試",
@@ -80,12 +98,12 @@
       "openSettings": "開啟設定",
       "allowed": "已允許",
       "waiting": "等待中",
-      "turnOnMac": "請在「系統設定」中開啟 Handy，然後回到這裡。",
+      "turnOnMac": "請在「系統設定」中開啟 Heed，然後回到這裡。",
       "turnOnWindows": "請在「Windows 設定」中開啟麥克風存取權，然後回到這裡。",
       "hintBoth": "請允許兩項權限以繼續",
       "hintMicrophone": "請允許麥克風以繼續",
       "welcomeBack": "歡迎回來，我們從上次中斷的地方繼續。",
-      "relaunch": "之後快捷鍵沒有反應嗎？<relaunch>重新啟動 Handy</relaunch>，就會直接回到這裡。"
+      "relaunch": "之後快捷鍵沒有反應嗎？<relaunch>重新啟動 Heed</relaunch>，就會直接回到這裡。"
     },
     "shell": {
       "back": "返回",
@@ -96,11 +114,11 @@
       "title": "在任何應用程式中，用說的取代打字",
       "subtitle": "選擇您要用來聽寫的語言",
       "languagesLabel": "語言",
-      "noMatch": "找不到符合「{{query}}」的語言。Handy 的模型涵蓋約 100 種語言，更多語言可在設定中找到。",
+      "noMatch": "找不到符合「{{query}}」的語言。Heed 的模型涵蓋約 100 種語言，更多語言可在設定中找到。",
       "appLanguage": "應用程式語言",
       "menusIn": "選單使用<b>{{language}}</b>",
       "chinese": {
-        "question": "您說{{languages}}。Handy 該使用哪種字體書寫？",
+        "question": "您說{{languages}}。Heed 該使用哪種字體書寫？",
         "label": "中文字體",
         "zh-Hans": "簡體",
         "zh-Hant": "臺灣",
@@ -170,7 +188,7 @@
     },
     "try": {
       "title": "來試試看吧！",
-      "subtitle": "Handy 就在角落，陪您一步步操作",
+      "subtitle": "Heed 就在角落，陪您一步步操作",
       "noteLabel": "備忘錄",
       "placeholder": "新增備忘錄",
       "hold": "按住 <keys/> 並開始說話。",
@@ -198,14 +216,14 @@
     },
     "done": {
       "title": "全部設定完成",
-      "subMac": "Handy 現在位於選單列中。在任何應用程式中按住或輕按 <keys/> 即可開口說話。",
-      "subTray": "Handy 現在位於系統匣中。在任何應用程式中按住或輕按 <keys/> 即可開口說話。",
+      "subMac": "Heed 現在位於選單列中。在任何應用程式中按住或輕按 <keys/> 即可開口說話。",
+      "subTray": "Heed 現在位於系統匣中。在任何應用程式中按住或輕按 <keys/> 即可開口說話。",
       "hint": "之後可以隨時在「設定」中變更",
       "highFiveLabel": "擊掌",
-      "atLogin": "登入時啟動 Handy",
+      "atLogin": "登入時啟動 Heed",
       "finish": "完成",
       "panel": {
-        "name": "Handy",
+        "name": "Heed",
         "ready": "已就緒",
         "languages": "語言",
         "model": "語音模型",
@@ -217,6 +235,24 @@
     "linux": {
       "tryIt": "沒有作用嗎？<guide>Linux 設定指南</guide>",
       "done": "在其他應用程式中沒有作用嗎？<guide>Linux 設定指南</guide>"
+    },
+    "intro": {
+      "title": "一起設定 <em>Heed</em>",
+      "subtitle": "幾分鐘後，你就能在任何 App 中用說的取代打字。你的聲音只留在這台電腦上。",
+      "start": "開始設定"
+    },
+    "goals": {
+      "title": "What will you use Heed for?",
+      "subtitle": "Pick any. Heed writes the way each one needs.",
+      "hint": "You can skip this.",
+      "skip": "Skip",
+      "options": {
+        "email": "Writing email",
+        "chat": "Messages and chat",
+        "notes": "Notes and documents",
+        "code": "Code and terminals",
+        "meetings": "Meeting notes"
+      }
     }
   },
   "modelTable": {
@@ -321,7 +357,26 @@
     "modelUnloaded": "模型已卸載",
     "noModelDownloadRequired": "無模型 - 需要下載",
     "downloadSpeed": "{{speed}} MB/s",
-    "lockedWhileTranscribing": "歷史紀錄中的轉錄完成後才能更換模型。"
+    "lockedWhileTranscribing": "歷史紀錄中的轉錄完成後才能更換模型。",
+    "title": "語音模型",
+    "downloaded": "已下載",
+    "available": "可下載",
+    "inUse": "使用中",
+    "use": "使用",
+    "noneDownloaded": "尚未下載任何模型",
+    "manage": "管理模型",
+    "downloadModel": "下載 {{name}}",
+    "chooseModel": "選擇模型",
+    "languageCount": "{{n}} 種語言",
+    "hint": {
+      "fast": "快",
+      "balanced": "均衡",
+      "slower": "較慢",
+      "veryAccurate": "非常準確",
+      "accurate": "準確",
+      "lessAccurate": "準確度較低"
+    },
+    "online": "線上"
   },
   "settings": {
     "modelSettings": {
@@ -330,7 +385,7 @@
     "general": {
       "title": "一般",
       "shortcut": {
-        "title": "Handy 快捷鍵",
+        "title": "Heed 快捷鍵",
         "description": "設定啟動語音轉文字錄製的鍵盤快捷鍵",
         "loading": "載入快捷鍵中...",
         "none": "未設定快捷鍵",
@@ -348,6 +403,10 @@
           "transcribe_with_post_process": {
             "name": "後處理快捷鍵",
             "description": "可選：專用快捷鍵，使用時一律對轉錄結果套用 AI 後處理"
+          },
+          "paste_last_transcript": {
+            "name": "貼上最新轉錄",
+            "description": "將最新轉錄貼到目前的 App 中。"
           }
         },
         "errors": {
@@ -372,7 +431,7 @@
       },
       "preferredLanguages": {
         "title": "偏好語言",
-        "description": "您所說的語言。Handy 會依據這些語言推薦模型。",
+        "description": "您所說的語言。Heed 會依據這些語言推薦模型。",
         "noMatch": "找不到符合「{{query}}」的語言",
         "weak": "目前還沒有模型能把{{languages}}辨識得很準。"
       },
@@ -389,6 +448,10 @@
           "push_to_talk": "按住快捷鍵期間錄音",
           "toggle": "輕按快捷鍵開始錄音，再次輕按停止"
         }
+      },
+      "meetingTimer": {
+        "label": "選單列會議計時器",
+        "description": "在選單列圖示旁顯示會議已錄製的時間。"
       }
     },
     "models": {
@@ -399,17 +462,17 @@
         "fits": "適用於您的語言",
         "untested": "未測試"
       },
-      "untestedNote": "尚未經過 Handy 測試，可能較慢或錯誤較多。",
+      "untestedNote": "尚未經過 Heed 測試，可能較慢或錯誤較多。",
       "untestedHidden_one": "另有 {{count}} 個模型並未針對聽寫調校，請搜尋以找到它。",
       "untestedHidden_other": "另有 {{count}} 個模型並未針對聽寫調校，請搜尋以找到它們。",
-      "emptyYours": "尚無模型。請從下方選擇一個：下載完成後 Handy 就會使用它。",
+      "emptyYours": "尚無模型。請從下方選擇一個：下載完成後 Heed 就會使用它。",
       "showMore": "再顯示 {{count}} 個",
       "showFewer": "顯示較少",
       "download": "下載並使用",
       "downloadingThenUse": "{{percent}}%（共 {{total}}），完成後自動切換",
       "loading": "載入中…",
       "deleteAsk": "要刪除 {{name}} 嗎？這會釋出 {{size}} 的空間。",
-      "deleteAskActive": "要刪除 {{name}} 嗎？在您選擇其他模型之前，Handy 無法進行轉錄。",
+      "deleteAskActive": "要刪除 {{name}} 嗎？在您選擇其他模型之前，Heed 無法進行轉錄。",
       "cancel": "取消",
       "deleteModel": "刪除 {{name}}",
       "cancelDownload": "停止下載 {{name}}",
@@ -423,14 +486,54 @@
         "marks": "? 表示尚未測量。— 表示聽不懂該語言。"
       },
       "retiredNotice": {
-        "title": "舊模型已無法在 Handy 中使用",
+        "title": "舊模型已無法在 Heed 中使用",
         "description": "它們佔用了您電腦上 {{size}} 的空間。",
         "delete": "刪除模型",
         "deleteFailed": "部分舊模型無法刪除。請查看記錄檔以了解詳情。"
       },
       "rescan": {
         "label": "重新掃描",
-        "tooltip": "重新掃描在 Handy 之外新增到模型資料夾或 Hugging Face 快取中的模型"
+        "tooltip": "重新掃描在 Heed 之外新增到模型資料夾或 Hugging Face 快取中的模型"
+      },
+      "online": {
+        "description": "使用你自己的 API 金鑰呼叫服務供應商的語音模型。音訊會上傳到你選擇的服務供應商；本機模型絕不會離開這台電腦。",
+        "connected": "已連線",
+        "notConnected": "未連線",
+        "keyPlaceholder": "貼上 API 金鑰",
+        "keySaved": "金鑰已儲存",
+        "save": "儲存",
+        "replace": "更換",
+        "remove": "移除",
+        "test": "測試",
+        "testing": "測試中…",
+        "testOk": "連線正常",
+        "baseUrl": "基礎 URL",
+        "modelName": "模型名稱",
+        "keyOptional": "API 金鑰（選填）",
+        "customName": "自訂端點",
+        "customDescription": "任何提供 OpenAI 相容 /audio/transcriptions 端點的伺服器。",
+        "noVocabulary": "不使用你的自訂字詞",
+        "insecureStorage": "系統鑰匙圈未執行，因此 API 金鑰會儲存在 Heed 的資料夾中。啟動 GNOME Keyring 或 KWallet 等鑰匙圈即可將金鑰存放在那裡。",
+        "meetingsLocal": "會議使用本機模型",
+        "meetingsLocalDescription": "即使聽寫使用線上模型，會議也會在這台電腦上轉錄。",
+        "saveFailed": "無法儲存金鑰",
+        "errors": {
+          "missing_key": "尚未儲存 API 金鑰。",
+          "invalid_key": "服務供應商拒絕了此金鑰。",
+          "forbidden": "此金鑰無權使用語音轉文字。",
+          "rate_limited": "請求過多，或帳戶額度已用完。",
+          "network": "無法連線至服務供應商。請檢查網路連線。",
+          "not_configured": "請先設定基礎 URL 和模型名稱。",
+          "other": "測試失敗：{{detail}}"
+        },
+        "consent": {
+          "title": "要將音訊傳送到 {{provider}} 嗎？",
+          "body": "使用 {{model}} 聽寫時，你的錄音會上傳到 {{provider}} 進行轉錄，並受其隱私權條款約束。本機模型不會上傳任何內容。",
+          "meetingsLocal": "只要「{{setting}}」保持開啟，會議就會留在這台電腦上。",
+          "meetingsOnline": "由於「{{setting}}」已關閉，會議也會被上傳。",
+          "confirm": "使用 {{provider}}",
+          "cancel": "保持本機"
+        }
       }
     },
     "languages": {
@@ -471,7 +574,8 @@
         "output": "輸出",
         "transcription": "轉錄",
         "history": "歷史",
-        "experimental": "實驗性"
+        "experimental": "實驗性",
+        "mcp": "MCP Server"
       },
       "experimentalToggle": {
         "label": "實驗性功能",
@@ -500,11 +604,11 @@
       },
       "autostart": {
         "label": "開機啟動",
-        "description": "登入電腦時自動啟動 Handy"
+        "description": "登入電腦時自動啟動 Heed"
       },
       "showTrayIcon": {
         "label": "顯示系統匣圖示",
-        "description": "在系統匣中顯示 Handy 圖示"
+        "description": "在系統匣中顯示 Heed 圖示"
       },
       "overlay": {
         "style": {
@@ -625,6 +729,49 @@
           "traditionalTw": "繁體（臺灣）",
           "traditionalHk": "繁體（香港）"
         }
+      },
+      "mcp": {
+        "groupDescription": "Let AI agents like Claude Code, Claude Desktop or Cursor read your meetings, transcripts and tasks.",
+        "enable": {
+          "label": "MCP Server",
+          "description": "Serve your meetings, transcripts and tasks to AI agents over MCP. Every request needs the access token."
+        },
+        "status": {
+          "title": "Status",
+          "description": "Whether the server is listening, and where.",
+          "running": "Running at {{url}}",
+          "stopped": "Not running",
+          "error": "Couldn't start: {{error}}"
+        },
+        "port": {
+          "title": "Port",
+          "description": "The port the server listens on. Change it if another app already uses it."
+        },
+        "bindAll": {
+          "label": "Allow Other Devices",
+          "warning": "Anyone on your network with the token can read your meetings. Prefer Tailscale over an open network."
+        },
+        "token": {
+          "title": "Access Token",
+          "description": "Clients send this as a bearer token. Regenerating it disconnects every client until you update them.",
+          "show": "Show",
+          "hide": "Hide",
+          "regenerate": "Regenerate"
+        },
+        "connect": {
+          "title": "Connect a Client",
+          "description": "Add Heed to your AI agent with one of these.",
+          "claudeCode": "Claude Code",
+          "json": "JSON config (Claude Desktop, Cursor and others)"
+        },
+        "copy": "Copy",
+        "copied": "Copied",
+        "copyFailed": "Couldn't copy to the clipboard",
+        "updateFailed": "Couldn't update the MCP server"
+      },
+      "pasteWhenFocused": {
+        "label": "等待文字欄位",
+        "description": "沒有選取文字欄位時，Heed 會等你點選一個文字欄位後再貼上。按 Esc 取消。"
       }
     },
     "postProcessing": {
@@ -688,6 +835,10 @@
         "cancel": "取消",
         "selectToEdit": "選擇上方的提示詞以檢視和編輯其詳細資訊",
         "createFirst": "點選上方的「建立新提示詞」來建立您的第一個後處理提示詞"
+      },
+      "appAware": {
+        "label": "Match the app you're in",
+        "description": "Writes formally in email, casually in chat, and exactly in code editors and terminals. Only the app's name is used, never what's on screen."
       }
     },
     "history": {
@@ -741,7 +892,7 @@
       },
       "updateChecks": {
         "label": "檢查更新",
-        "description": "自動檢查 Handy 的新版本",
+        "description": "自動檢查 Heed 的新版本",
         "lockedDescription": "已被系統設定停用 (HANDY_DISABLE_UPDATER)"
       },
       "whatsNewPreview": {
@@ -847,7 +998,7 @@
       },
       "keyboardDiagnostic": {
         "title": "鍵盤診斷",
-        "description": "檢查鍵盤事件是否能送達 Handy。只會記錄事件數量，絕不記錄您按了哪些按鍵。",
+        "description": "檢查鍵盤事件是否能送達 Heed。只會記錄事件數量，絕不記錄您按了哪些按鍵。",
         "run": "執行 10 秒診斷",
         "running": "正在監聽… 請按幾次您的快捷鍵（例如 Option+Space）",
         "secureInputLabel": "Secure Input",
@@ -861,43 +1012,40 @@
         "mouse": "滑鼠",
         "verdictBlocked": "Secure Input 正在阻擋按鍵事件——在問題解決前，包含一般按鍵的快捷鍵無法運作。",
         "verdictSuspicious": "收到了修飾鍵事件，但沒有按鍵事件——即使 Secure Input 回報為已停用，仍有程式在抑制按鍵。請在 GitHub 上回報此問題。",
-        "verdictOk": "按鍵事件正常送達 Handy。",
+        "verdictOk": "按鍵事件正常送達 Heed。",
         "verdictNoEvents": "未擷取到任何事件——測試期間您有按鍵嗎？",
         "failed": "診斷失敗：{{error}}"
       }
     },
     "about": {
       "title": "關於",
-      "version": {
-        "title": "版本",
-        "description": "Handy 的目前版本"
-      },
       "whatsNewUpdates": {
         "label": "顯示新功能",
-        "description": "Handy 更新後顯示版本資訊"
+        "description": "Heed 更新後顯示版本資訊"
       },
       "appDataDirectory": {
         "title": "應用程式資料目錄",
-        "description": "Handy 儲存資料的位置"
+        "description": "Heed 儲存資料的位置"
       },
       "sourceCode": {
         "title": "原始碼",
         "description": "檢視原始碼並參與貢獻",
         "button": "在 GitHub 上檢視"
       },
-      "supportDevelopment": {
-        "title": "支持開發",
-        "description": "幫助我們繼續開發 Handy",
-        "button": "捐贈"
+      "basedOn": {
+        "title": "Based on Handy",
+        "description": "Heed is built on Handy by CJ Pais, under the MIT license. Not affiliated with or endorsed by Handy.",
+        "button": "View Handy"
       },
       "acknowledgments": {
         "title": "致謝",
         "ggml": {
           "title": "ggml",
           "description": "針對 OpenAI Whisper 自動語音辨識模型的高效能推理引擎",
-          "details": "Handy 使用 ggml 進行快速的本機語音轉文字處理。感謝 Georgi Gerganov 和貢獻者們的傑出工作"
+          "details": "Heed 使用 ggml 進行快速的本機語音轉文字處理。感謝 Georgi Gerganov 和貢獻者們的傑出工作"
         }
-      }
+      },
+      "versionLine": "Heed v{{version}}"
     }
   },
   "footer": {
@@ -913,10 +1061,11 @@
     "portableUpdateMessage": "可攜式安裝無法自動更新。請透過下方按鈕下載適用於你的系統的安裝程式，執行後安裝到相同資料夾，你的 Data/ 資料夾（設定、模型、錄音）會保留在原處。",
     "portableUpdateButton": "下載安裝程式",
     "portableUpdateBrowseMessage": "可攜式安裝無法自動更新。請從 GitHub Releases 下載適用於你的系統的最新版本，並安裝到相同資料夾，你的 Data/ 資料夾（設定、模型、錄音）會保留在原處。",
-    "portableUpdateBrowseButton": "開啟 GitHub Releases"
+    "portableUpdateBrowseButton": "開啟 GitHub Releases",
+    "version": "Heed v{{version}}"
   },
   "whatsNew": {
-    "title": "Handy v{{version}} 新功能"
+    "title": "Heed v{{version}} 新功能"
   },
   "common": {
     "playbackPosition": "播放位置",
@@ -927,7 +1076,9 @@
     "open": "開啟",
     "copy": "複製",
     "clear": "清除",
-    "noOptionsFound": "未找到選項"
+    "noOptionsFound": "未找到選項",
+    "dismiss": "關閉",
+    "undo": "復原"
   },
   "errors": {
     "loadDirectory": "載入目錄時發生錯誤: {{error}}",
@@ -943,7 +1094,7 @@
     "microphoneSilentTitle": "麥克風沒有聲音",
     "microphoneSilent": "麥克風只傳來靜音。請檢查是否已靜音，或在 設定 中選擇其他麥克風。",
     "recordingFailedTitle": "錄音啟動失敗",
-    "modelLoadFailed": "Handy 無法載入此模型。請再試一次或選擇其他模型。",
+    "modelLoadFailed": "Heed 無法載入此模型。請再試一次或選擇其他模型。",
     "modelLoadFailedTitle": "載入模型失敗",
     "noModelSelected": "請在 設定 > 模型 中下載或選擇模型。",
     "noModelSelectedTitle": "未選擇模型",
@@ -951,13 +1102,31 @@
     "pasteFailedTitle": "貼上文字失敗",
     "pasteFailed": "無法將文字貼上至目前作用中的應用程式。",
     "pasteBlockedElevatedTitle": "無法貼上到系統管理員應用程式",
-    "pasteBlockedElevated": "目前作用中的應用程式以系統管理員身分執行，因此 Handy 無法貼上到其中。可以從歷史紀錄中複製轉錄內容。",
+    "pasteBlockedElevated": "目前作用中的應用程式以系統管理員身分執行，因此 Heed 無法貼上到其中。可以從歷史紀錄中複製轉錄內容。",
     "postProcessFailedTitle": "已貼上，未經後處理",
     "postProcessFailed": "後處理未完成，因此按原樣貼上轉錄內容。",
+    "pasteWaitExpiredTitle": "已複製：沒有文字欄位",
+    "pasteWaitExpired": "沒有選取的文字欄位，因此 Heed 已將轉錄內容複製到剪貼簿。請貼到需要的位置。",
     "filePostProcessFailedTitle": "已轉錄，未經後處理",
     "filePostProcessFailed": "後處理未完成，因此按原樣儲存轉錄內容。",
     "fileTranscriptionFailedTitle": "檔案轉錄失敗",
-    "transcriptionFailedTitle": "轉錄失敗"
+    "transcriptionFailedTitle": "轉錄失敗",
+    "systemAudioUnavailableTitle": "未錄製通話音訊",
+    "systemAudioUnavailable": "Heed 只在錄製你的麥克風。若要包含通話中的其他人，請在「隱私權與安全性」→「螢幕與系統音訊錄製」中允許 Heed。需要 macOS 14.2 或以上版本。",
+    "cloudKeyMissingTitle": "線上模型未連線",
+    "cloudKeyMissing": "請在 設定 > 模型 中加入它的 API 金鑰，或選擇本機模型。",
+    "cloudKeyInvalidTitle": "線上模型的金鑰遭拒",
+    "cloudKeyInvalid": "服務供應商不接受此 API 金鑰。請在 設定 > 模型 中更換。",
+    "cloudRateLimitedTitle": "線上模型請求受限",
+    "cloudRateLimited": "服務供應商正在限制請求，或帳戶額度已用完。請稍後再試，或選擇本機模型。",
+    "cloudUnreachableTitle": "無法連線至線上模型",
+    "cloudUnreachable": "請檢查網路連線，或在 設定 > 模型 中選擇本機模型。",
+    "transformNoProviderTitle": "未設定 AI 供應商",
+    "transformNoProvider": "轉換使用後處理中設定的 AI 供應商。請先在那裡新增供應商和模型。",
+    "transformNothingToEditTitle": "沒有可編輯的內容",
+    "transformNothingToEdit": "請先選取文字，或說出想寫的內容。",
+    "transformFailedTitle": "編輯失敗",
+    "transformFailed": "AI 供應商沒有傳回可用的改寫，文字維持不變。"
   },
   "notices": {
     "errorOne": "{{n}} 個錯誤",
@@ -968,11 +1137,11 @@
   },
   "appLanguage": {
     "title": "應用程式語言",
-    "description": "變更 Handy 介面的語言"
+    "description": "變更 Heed 介面的語言"
   },
   "theme": {
     "title": "應用程式主題",
-    "description": "選擇 Handy 跟隨系統主題，或維持淺色或深色",
+    "description": "選擇 Heed 跟隨系統主題，或維持淺色或深色",
     "options": {
       "system": "跟隨系統",
       "light": "淺色",
@@ -982,7 +1151,10 @@
   "overlay": {
     "transcribing": "正在轉錄...",
     "processing": "處理中...",
-    "loadingModel": "正在載入模型..."
+    "loadingModel": "正在載入模型...",
+    "editing": "編輯",
+    "rewriting": "正在改寫…",
+    "pasteWaiting": "點選文字欄位即可貼上"
   },
   "secureInput": {
     "blockedWithCulprit_one": "{{name}} 可能正在阻擋 1 個快捷鍵",
@@ -994,5 +1166,453 @@
     "learnMore": "如何解決",
     "recorderBlocked": "目前無法錄製快捷鍵——macOS 的 Secure Input 正在阻擋按鍵事件。請先解決 Secure Input 警告。",
     "dismiss": "關閉"
+  },
+  "meetings": {
+    "untitled": "Untitled meeting",
+    "start": "Start",
+    "stop": "Stop",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "openTasks_one": "{{count}} open task",
+    "openTasks_other": "{{count}} open tasks",
+    "startFailed": "Couldn't Start the Meeting",
+    "stopFailed": "Couldn't Save the Meeting",
+    "deleteFailed": "Couldn't Delete the Meeting",
+    "duration": {
+      "underMinute": "Under a minute",
+      "minutes": "{{count}} min",
+      "hours": "{{hours}} h {{minutes}} min"
+    },
+    "recorder": {
+      "description": "Transcribed on this computer. Your Post Process provider writes the notes.",
+      "titlePlaceholder": "Meeting name"
+    },
+    "empty": {
+      "title": "No meetings yet",
+      "description": "Start one when your next call begins."
+    },
+    "status": {
+      "recording": "Recording",
+      "transcribing": "Transcribing",
+      "transcribingPercent": "Transcribing {{percent}}%",
+      "summarizing": "Writing notes",
+      "ready": "Ready",
+      "failed": "Failed",
+      "joining": "Joining"
+    },
+    "detail": {
+      "back": "Meetings",
+      "copy": "Copy",
+      "regenerate": "Write notes again",
+      "delete": "Delete meeting",
+      "confirmDelete": "Click again to delete",
+      "retry": "Retry",
+      "failed": "Couldn't transcribe this recording. Retry, or pick another model.",
+      "notesFailed": "Couldn't write notes: {{error}}",
+      "noTranscript": "No transcript yet.",
+      "actionItems": "Action items",
+      "keyPoints": "Key points",
+      "decisions": "Decisions",
+      "tabs": {
+        "notes": "Notes",
+        "transcript": "Transcript",
+        "tasks": "待辦"
+      },
+      "progress": {
+        "transcribing": "Transcribing the recording…",
+        "summarizing": "Writing notes…"
+      },
+      "errors": {
+        "interrupted": "The recording stopped when Heed quit",
+        "no_speech": "No speech was heard in this recording",
+        "bot_failed": "The bot couldn't join the meeting"
+      },
+      "noProvider": {
+        "title": "Choose a provider to get notes",
+        "description": "Turn on Post Process in Advanced, then pick a provider and model. A local model keeps everything on this computer."
+      },
+      "vocabulary": {
+        "title": "Words Heed heard",
+        "description": "Add names and terms to Custom Words so future transcripts spell them right.",
+        "add": "Add to Custom Words",
+        "addAll": "Add all",
+        "dismiss": "Dismiss",
+        "folded_one": "已將 {{count}} 個加入辭典",
+        "folded_other": "已將 {{count}} 個加入辭典",
+        "unfolded_one": "{{count}} 個字詞已回到建議中",
+        "unfolded_other": "{{count}} 個字詞已回到建議中",
+        "saveFailed": "無法加入這些字詞"
+      },
+      "openCount_one": "{{count}} open",
+      "openCount_other": "{{count}} open",
+      "noNotes": "這場會議沒有筆記。"
+    },
+    "tasks": {
+      "title": "Tasks",
+      "openCount_one": "{{count}} open",
+      "openCount_other": "{{count}} open",
+      "add": "Add an action item",
+      "markDone": "Mark as done",
+      "markOpen": "Mark as not done",
+      "delete": "Delete task",
+      "empty": {
+        "open": {
+          "title": "Nothing open",
+          "description": "Action items from your meetings land here."
+        },
+        "done": {
+          "title": "還沒有完成的待辦",
+          "description": "你勾選的待辦會顯示在這裡。"
+        }
+      },
+      "tabs": {
+        "open": "未完成",
+        "done": "已完成"
+      }
+    },
+    "title": "Meetings",
+    "mode": {
+      "mic": "This computer",
+      "bot": "派出機器人",
+      "mac": "這台 Mac"
+    },
+    "bot": {
+      "linkPlaceholder": "Paste a Teams, Meet or Zoom link",
+      "send": "Send bot",
+      "description": "A bot named Heed joins the call and transcribes everyone, with names. Tell people it's there.",
+      "needsSetup": "Connect Vexa to send a bot to Teams, Meet or Zoom calls.",
+      "settings": "Meeting bot settings",
+      "setupTitle": "Meeting bot, powered by Vexa",
+      "privacyHosted": "Hosted Vexa transcribes calls on Vexa's servers. Self-host Vexa to keep calls on your own machines.",
+      "privacySelfHosted": "Calls are transcribed on your own Vexa server.",
+      "url": "Vexa address",
+      "key": "API key",
+      "keySaved": "Saved. Paste a new key to replace it.",
+      "getKey": "Get a key at vexa.ai",
+      "save": "Save",
+      "saveFailed": "Couldn't Save Bot Settings",
+      "sendFailed": "Couldn't Send the Bot",
+      "stop": "Stop bot",
+      "state": {
+        "joining": "The bot is joining. It may wait in the lobby until someone lets it in.",
+        "recording": "The bot is in the call and transcribing."
+      }
+    },
+    "count_one": "{{count}} 場會議",
+    "count_other": "{{count}} 場會議",
+    "hero": {
+      "title": "會議筆記，<em>私密</em>保存",
+      "body": "Heed 在這台電腦上錄音和轉寫，再把通話整理成筆記和待辦。除非你派出機器人，音訊都留在本機。"
+    },
+    "capture": {
+      "settings": "錄製設定",
+      "systemAudio": {
+        "label": "錄製通話音訊",
+        "description": "同時錄製 Mac 播放的聲音，戴耳機時也能錄到通話中的其他人。macOS 會請求一次權限。"
+      },
+      "noiseSuppression": {
+        "label": "降低背景噪音",
+        "description": "轉寫前從麥克風濾除風扇、打字和房間噪音。"
+      }
+    }
+  },
+  "home": {
+    "greeting": {
+      "morning": "Good morning",
+      "afternoon": "Good afternoon",
+      "evening": "Good evening",
+      "night": "Working late"
+    },
+    "stats": {
+      "wpm": "wpm",
+      "measuring": "Dictate a little more to measure",
+      "minutes_one": "{{count}} min",
+      "minutes_other": "{{count}} min",
+      "hours": "{{hours}} h {{minutes}} min"
+    },
+    "today": "Today",
+    "todayEmpty": "Nothing dictated yet today.",
+    "copy": "Copy",
+    "latestMeeting": "Latest meeting",
+    "tasks": "Tasks",
+    "openTasks_one": "{{count}} open",
+    "openTasks_other": "{{count}} open",
+    "hero": {
+      "title": "你說，Heed 來<em>寫</em>。",
+      "body": "在任何 App 中使用快捷鍵。所有內容都留在這台電腦上。",
+      "startMeeting": "開始會議"
+    },
+    "earlier": "更早",
+    "earlierEmpty": "沒有更早的聽寫。",
+    "emptyHint": "聽寫內容會隨時顯示在這裡。",
+    "start": "新會議",
+    "rail": {
+      "words": "總字數",
+      "streak": "天連續",
+      "saved": "比打字節省 {{time}}"
+    },
+    "activity": {
+      "title": "活動",
+      "label": "過去 20 週每天聽寫的字數",
+      "cell": "{{date}} · 字數：{{count}}",
+      "less": "少",
+      "more": "多"
+    },
+    "card": {
+      "week": "本週",
+      "month": "本月",
+      "all": "全部",
+      "range": "時間範圍",
+      "words": "字",
+      "since": "自 {{date}}",
+      "serial": "No. {{id}}",
+      "serialTitle": "已記錄的聽寫次數"
+    },
+    "apps": {
+      "title": "在哪裡聽寫",
+      "empty": "你聽寫過的 App 會顯示在這裡。",
+      "words": "字數：{{count}}"
+    }
+  },
+  "dictionary": {
+    "title": "詞典",
+    "count_one": "{{count}} 個詞",
+    "count_other": "{{count}} 個詞",
+    "addNew": "新增",
+    "addPlaceholder": "人名、產品或術語",
+    "addHint": "按 Enter 新增，按 Esc 關閉",
+    "duplicate": "已在詞典中",
+    "remove": "移除 {{word}}",
+    "search": "搜尋詞語",
+    "noMatches": "沒有符合「{{query}}」的詞",
+    "sort": {
+      "alpha": "排序：A 到 Z",
+      "newest": "排序：最新優先"
+    },
+    "tabs": {
+      "all": "全部",
+      "recent": "最近新增"
+    },
+    "import": {
+      "action": "匯入",
+      "added_one": "已新增 {{count}} 個詞",
+      "added_other": "已新增 {{count}} 個詞",
+      "none": "該檔案中沒有新詞",
+      "failed": "無法讀取該檔案"
+    },
+    "hero": {
+      "title": "Heed 照<em>你</em>的方式拼寫。",
+      "body": "加入你常用的人名、產品和行話，Heed 會在聽寫和會議筆記中正確寫出它們。",
+      "action": "新增詞語",
+      "tryExample": "新增「{{word}}」"
+    },
+    "empty": {
+      "title": "還沒有詞語",
+      "description": "加入 Heed 常寫錯的名字，或匯入一份清單。會議中出現的詞也會顯示在這裡。"
+    },
+    "chipHint": "每個字詞後按逗號或 Enter",
+    "addCount": "加入 {{count}} 個",
+    "undone_one": "已移除 {{count}} 個字詞",
+    "undone_other": "已移除 {{count}} 個字詞"
+  },
+  "command": {
+    "label": "Go to",
+    "placeholder": "Search pages and meetings, or start a meeting",
+    "empty": "Nothing matches.",
+    "esc": "esc",
+    "startMeeting": "Start a meeting",
+    "groups": {
+      "actions": "Actions",
+      "pages": "Pages",
+      "meetings": "Meetings"
+    }
+  },
+  "snippets": {
+    "title": "文字片段",
+    "count_one": "{{count}} 個片段",
+    "count_other": "{{count}} 個片段",
+    "addNew": "新增",
+    "trigger": "觸發語句",
+    "triggerPlaceholder": "你要說的話，例如「我的行事曆連結」",
+    "expansion": "要插入的文字",
+    "expansionPlaceholder": "Heed 幫你輸入的文字。換行和連結都會保留。",
+    "editorHint": "可以單獨說出觸發語句，也可以在句子中間說",
+    "taken": "另一個片段已在使用這個觸發語句",
+    "save": "儲存",
+    "cancel": "取消",
+    "edit": "編輯 {{trigger}}",
+    "remove": "移除 {{trigger}}",
+    "removed": "已移除「{{trigger}}」",
+    "saveFailed": "無法儲存片段",
+    "search": "搜尋片段",
+    "noMatches": "沒有符合「{{query}}」的片段",
+    "quoted": "「{{text}}」",
+    "import": {
+      "action": "匯入",
+      "added_one": "已新增 {{count}} 個片段",
+      "added_other": "已新增 {{count}} 個片段",
+      "none": "該檔案中沒有新片段",
+      "invalid": "該檔案不是片段匯出檔",
+      "failed": "無法讀取該檔案"
+    },
+    "export": {
+      "action": "匯出片段",
+      "done_one": "已匯出 {{count}} 個片段",
+      "done_other": "已匯出 {{count}} 個片段",
+      "failed": "無法匯出片段"
+    },
+    "hero": {
+      "title": "說一次，其餘交給 Heed <em>輸入</em>。",
+      "body": "儲存你常輸入的文字，之後在任何 App 中說出觸發語句即可插入。",
+      "action": "新增片段",
+      "tryExample": "新增「{{trigger}}」",
+      "examples": {
+        "link": {
+          "trigger": "我的行事曆連結",
+          "expansion": "https://cal.com/your-name"
+        },
+        "standup": {
+          "trigger": "站會筆記",
+          "expansion": "昨天：… 今天：… 阻礙：無"
+        },
+        "address": {
+          "trigger": "辦公室地址",
+          "expansion": "海港街 4 號 2 樓"
+        }
+      }
+    },
+    "empty": {
+      "title": "還沒有片段",
+      "description": "加入你常輸入的文字，例如連結、地址或署名。"
+    }
+  },
+  "style": {
+    "title": "風格",
+    "tabs": {
+      "personal": "個人訊息",
+      "work": "工作訊息",
+      "email": "電子郵件",
+      "other": "其他"
+    },
+    "apps": {
+      "personal": "適用於 Messages、WhatsApp、Telegram、Signal 和其他聊天 App。",
+      "work": "適用於 Slack、Teams、Discord、Linear 和 Zoom。",
+      "email": "適用於 Mail、Outlook、Superhuman、Spark 和其他郵件 App。",
+      "other": "適用於筆記、文件、瀏覽器和其他所有情境。程式碼編輯器一律原樣保留你的話。"
+    },
+    "presets": {
+      "formal": {
+        "title": "正式",
+        "hint": "大寫和完整標點"
+      },
+      "casual": {
+        "title": "隨意",
+        "hint": "大寫，較少標點"
+      },
+      "veryCasual": {
+        "title": "非常隨意",
+        "hint": "小寫，最少標點"
+      },
+      "custom": {
+        "title": "自訂",
+        "hint": "用你自己的話描述風格"
+      }
+    },
+    "samples": {
+      "personal": "嘿，週五有空一起吃晚餐嗎？我在河邊發現一家新店。",
+      "work": "大家好，審查改到週四了。會後我會分享筆記。",
+      "email": "Dana 你好，謝謝你寄來草稿。我今天會看完，週五前回覆你。",
+      "other": "發表改到週四，所以審查現在排在週三。"
+    },
+    "customPlaceholder": "例如：使用英式拼字，保持簡短，不用驚嘆號。",
+    "customEmpty": "在你寫下內容之前，Heed 會原樣保留你的話。",
+    "hero": {
+      "title": "照每個 App <em>期待</em>的方式書寫。",
+      "body": "選擇在訊息、工作聊天和電子郵件中要多隨意。你聽寫時，Heed 會隨之調整。"
+    },
+    "off": "因為依 App 調整寫作已關閉，風格也已關閉。",
+    "turnOn": "開啟",
+    "withoutCleanup": "開啟 AI 整理時，Heed 會依風格改寫。未開啟時，「隨意」會去掉結尾句號，「非常隨意」還會將第一個字改為小寫。"
+  },
+  "transforms": {
+    "title": "轉換",
+    "on": "開",
+    "off": "關",
+    "toggle": "開啟或關閉轉換",
+    "hero": {
+      "title": "動動嘴，就能<em>改寫</em>任何文字",
+      "body": "在任何應用程式中選取文字，按住編輯快捷鍵並說出要改什麼。已儲存的轉換有自己的按鍵，不必說話。",
+      "action": "開啟",
+      "example1": "「寫得更友善些」",
+      "example2": "「改成清單」"
+    },
+    "noProvider": "轉換使用後處理中設定的 AI 供應商。請先在那裡新增供應商和模型。",
+    "noProviderAction": "設定供應商",
+    "command": {
+      "title": "語音編輯",
+      "description": "按住並說出要如何修改選取的文字。未選取任何內容時，Heed 會寫出你要的內容並貼上。"
+    },
+    "autoApply": {
+      "title": "聽寫後自動套用",
+      "description": "在整理之後對每次聽寫執行一個轉換。如果結果與你說的內容相差太多，會保留你的原話。",
+      "placeholder": "選擇轉換"
+    },
+    "showChange": {
+      "title": "查看上次變更",
+      "description": "逐字查看上一次轉換改了什麼。",
+      "view": "查看"
+    },
+    "mine": "我的轉換",
+    "reset": "還原預設值",
+    "resetConfirm": "再按一次以還原",
+    "hint": "按 <keys/> 查看上一次轉換改了什麼。",
+    "shortcut": {
+      "add": "新增快捷鍵",
+      "remove": "移除快捷鍵",
+      "pressKeys": "請按鍵"
+    },
+    "card": {
+      "edit": "編輯{{name}}",
+      "delete": "刪除{{name}}",
+      "shortcut": "{{name}}的快捷鍵"
+    },
+    "create": {
+      "title": "自己建立",
+      "description": "替提示詞取個名字並設定快捷鍵。"
+    },
+    "editor": {
+      "newTitle": "新增轉換",
+      "editTitle": "編輯轉換",
+      "description": "描述選取的文字應如何修改。Heed 會把它和你選取的內容一起傳給 AI 供應商。",
+      "name": "名稱",
+      "namePlaceholder": "友善回覆",
+      "prompt": "提示詞",
+      "promptPlaceholder": "把這段改寫成簡短而溫暖的回覆，保留所有事實。",
+      "shortcut": "快捷鍵",
+      "save": "儲存",
+      "cancel": "取消"
+    },
+    "presets": {
+      "polish": {
+        "name": "潤飾",
+        "description": "更清楚、更精簡，意思和語氣不變。"
+      },
+      "prompt_engineer": {
+        "name": "提示詞工程師",
+        "description": "把零散的筆記整理成給 AI 模型的清楚提示詞。"
+      }
+    },
+    "change": {
+      "title": "上次變更",
+      "spoken": "你說：「{{instruction}}」",
+      "close": "關閉",
+      "undoHint": "複製原文，再貼到變更處即可復原。",
+      "copyOriginal": "複製原文",
+      "copied": "已複製原文。貼到變更處即可復原。",
+      "empty": "還沒有變更。執行一次轉換，改動就會顯示在這裡。"
+    },
+    "errors": {
+      "generic": "無法更新轉換：{{error}}"
+    }
   }
 }

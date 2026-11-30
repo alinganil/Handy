@@ -34,6 +34,7 @@ import {
 import { formatDateTime } from "@/utils/dateFormat";
 import { AudioPlayer, AudioPlayerGroup } from "../../ui/AudioPlayer";
 import { Button } from "../../ui/Button";
+import { AppIcon } from "@/components/shared/AppIcon";
 import { copyToClipboard } from "./clipboard";
 import {
   pickAndTranscribeFiles,
@@ -468,6 +469,9 @@ const HistoryEntryComponent: React.FC<HistoryEntryProps> = ({
     <div className="px-4 py-2 pb-5 flex flex-col gap-3">
       <div className="flex justify-between items-center gap-3">
         <div className="flex items-center gap-2 min-w-0">
+          {entry.app_id && entry.app_name && (
+            <AppIcon appId={entry.app_id} name={entry.app_name} size={18} />
+          )}
           <p className="text-sm font-medium shrink-0">{formattedDate}</p>
           {entry.source_name && (
             <span
@@ -486,7 +490,11 @@ const HistoryEntryComponent: React.FC<HistoryEntryProps> = ({
             title={t("settings.history.copyToClipboard")}
           >
             {showCopied ? (
-              <Check width={16} height={16} />
+              <Check
+                width={16}
+                height={16}
+                className="motion-safe:animate-pop"
+              />
             ) : (
               <Copy width={16} height={16} />
             )}

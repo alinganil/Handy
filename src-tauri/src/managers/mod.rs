@@ -1,4 +1,5 @@
 pub mod audio;
+pub mod cloud_stt;
 pub mod gguf_meta;
 pub mod history;
 pub mod model;

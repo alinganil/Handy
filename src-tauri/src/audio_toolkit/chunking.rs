@@ -217,6 +217,22 @@ impl Chunker {
         self.len
     }
 
+    /// Samples pushed but not yet handed back in a chunk.
+    pub fn pending(&self) -> usize {
+        self.pending.len()
+    }
+
+    /// Whether cuts are still being placed; `false` once scoring failed and
+    /// the rest would come back as one chunk.
+    pub fn is_cutting(&self) -> bool {
+        !self.uncut
+    }
+
+    /// The audio not yet in a chunk, for a caller that cuts the rest itself.
+    pub fn into_pending(self) -> Vec<f32> {
+        self.pending
+    }
+
     /// Adds audio. Returns the chunks whose cuts this made certain, in order.
     /// A whole clip pushed at once is moved in, not copied.
     pub fn push(&mut self, pcm: impl Into<Vec<f32>>) -> Vec<Vec<f32>> {

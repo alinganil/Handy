@@ -3,6 +3,8 @@
 <plist version="1.0">
 <dict>
   <key>NSMicrophoneUsageDescription</key>
-  <string>Request microphone access to transcribe audio locally</string>
+  <string>Heed turns your voice into text on this Mac. Audio is never uploaded.</string>
+  <key>NSAudioCaptureUsageDescription</key>
+  <string>Heed records what your Mac plays during a meeting, so your notes include everyone on the call. Audio stays on this Mac.</string>
 </dict>
 </plist>

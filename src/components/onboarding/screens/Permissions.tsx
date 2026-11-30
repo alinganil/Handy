@@ -2,11 +2,16 @@ import React, { useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { relaunch } from "@tauri-apps/plugin-process";
 import { Keyboard, Mic } from "lucide-react";
-import { Button } from "../../ui/Button";
 import { Spinner } from "../../ui/Spinner";
 import { TextLink } from "../../ui/TextLink";
 import { DoneMark } from "../../shared/DoneMark";
-import { OnboardingShell, ScreenHeader, ScreenMain } from "../OnboardingShell";
+import {
+  OnboardingShell,
+  ScreenHeader,
+  ScreenMain,
+  StepButton,
+  choiceCard,
+} from "../OnboardingShell";
 import { useOnboardingStore } from "../onboardingStore";
 import type { Permissions as PermissionsState } from "../usePermissions";
 
@@ -23,7 +28,8 @@ interface PermissionRowProps {
   onRequest: () => void;
 }
 
-/** One permission row; the status column's min width stops text re-wrapping. */
+/** One permission card; the status column's min width stops text re-wrapping.
+ * A new permission is one more card in the list below. */
 const PermissionRow: React.FC<PermissionRowProps> = ({
   icon,
   title,
@@ -37,15 +43,15 @@ const PermissionRow: React.FC<PermissionRowProps> = ({
   const { t } = useTranslation();
   const waiting = status === "waiting";
   return (
-    <div className="grid grid-cols-[46px_1fr_minmax(112px,auto)] items-center gap-[18px] py-[18px] [&+&]:border-t [&+&]:border-line">
+    <div
+      className={`grid grid-cols-[42px_1fr_minmax(112px,auto)] items-center gap-[16px] px-[18px] py-[16px] ${choiceCard(status === "granted", false)}`}
+    >
       {/* A label, not a key: neutral, and "Allowed" alone shows the grant. */}
-      <span className="grid size-[46px] place-items-center rounded-[11px] bg-wash text-ink-2">
+      <span className="grid size-[42px] place-items-center rounded-[11px] bg-wash text-ink-2">
         {icon}
       </span>
       <div>
-        <b className="block font-display text-row font-[650] leading-[1.3]">
-          {title}
-        </b>
+        <b className="block text-[15px] font-semibold leading-[1.3]">{title}</b>
         <p
           className={`mt-[2px] mb-0 text-small leading-[1.45] text-pretty ${
             waiting && instruction ? "text-text" : "text-ink-2"
@@ -65,15 +71,13 @@ const PermissionRow: React.FC<PermissionRowProps> = ({
           {t("onboarding.permissions.waiting")}
         </span>
       ) : (
-        <Button
-          variant="primary"
-          size="md"
+        <StepButton
           disabled={!next}
           onClick={onRequest}
-          className="justify-self-end"
+          className="h-9 justify-self-end px-4 text-[13.5px]"
         >
           {action}
-        </Button>
+        </StepButton>
       )}
     </div>
   );
@@ -130,9 +134,7 @@ export const Permissions: React.FC<PermissionsProps> = ({
             )
       }
       primary={
-        <Button
-          variant="primary"
-          size="lg"
+        <StepButton
           disabled={!permissions.allGranted}
           onClick={() => {
             if (welcomeBack) set({ welcomeBack: false });
@@ -140,7 +142,7 @@ export const Permissions: React.FC<PermissionsProps> = ({
           }}
         >
           {t("onboarding.shell.continue")}
-        </Button>
+        </StepButton>
       }
     >
       <ScreenMain
@@ -167,7 +169,7 @@ export const Permissions: React.FC<PermissionsProps> = ({
           />
         }
       >
-        <div className="flex w-full flex-col rounded-panel border border-line-strong px-[22px] py-[4px] text-start">
+        <div className="flex w-full flex-col gap-[8px] text-start">
           <PermissionRow
             icon={<Mic size={20} aria-hidden="true" />}
             title={t("onboarding.permissions.microphone.name")}

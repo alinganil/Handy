@@ -1,0 +1,839 @@
+//! Meeting notes: record a meeting (or send a Vexa bot to it), transcribe
+//! it, then write notes and tasks from the transcript.
+
+mod notes;
+mod recorder;
+mod store;
+mod vexa;
+
+use anyhow::{anyhow, Result};
+use log::{error, info, warn};
+use serde::{Deserialize, Serialize};
+use specta::Type;
+use std::collections::HashMap;
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::{Arc, Mutex};
+use std::time::Duration;
+use tauri::{AppHandle, Emitter, Manager, State};
+use tauri_specta::Event;
+
+use crate::managers::history::HistoryManager;
+use crate::managers::transcription_jobs::{
+    TranscriptionJob, TranscriptionJobManager, TranscriptionJobStatus,
+};
+use crate::settings::{get_settings, write_settings};
+use recorder::MeetingRecorder;
+pub(crate) use store::MeetingStore;
+use vexa::{BotMeeting, BotState, Vexa};
+
+pub use recorder::MeetingLevel;
+pub use store::{Meeting, MeetingSource, MeetingStatus, MeetingTask};
+pub use vexa::DEFAULT_URL as VEXA_DEFAULT_URL;
+
+/// `notes_error` codes the UI translates. Anything else is a raw error.
+const INTERRUPTED: &str = "interrupted";
+const NO_SPEECH: &str = "no_speech";
+const BOT_FAILED: &str = "bot_failed";
+
+/// How often bot meetings are checked for new transcript.
+const POLL_INTERVAL: Duration = Duration::from_secs(8);
+/// Polls after "Stop bot" before the transcript is taken as final, in case
+/// Vexa doesn't report the meeting as completed.
+const POLLS_AFTER_STOP: u32 = 3;
+/// Failed polls in a row (about 4 minutes) before a bot meeting fails.
+const MAX_POLL_ERRORS: u32 = 30;
+/// Vexa ends bots after four hours in a call; past this, stop waiting.
+const MAX_BOT_SECS: i64 = 4 * 60 * 60 + 15 * 60;
+
+/// Something about a meeting or its tasks changed; the UI reloads.
+#[derive(Clone, Debug, Serialize, Deserialize, Type, tauri_specta::Event)]
+pub struct MeetingsChanged {
+    pub meeting_id: Option<i64>,
+}
+
+/// The meeting bot's server, without the key.
+#[derive(Clone, Debug, Serialize, Deserialize, Type)]
+pub struct VexaConfig {
+    pub url: String,
+    pub has_key: bool,
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize, Type)]
+pub struct MeetingDetail {
+    pub meeting: Meeting,
+    pub tasks: Vec<MeetingTask>,
+    pub transcript: Option<String>,
+}
+
+struct ActiveMeeting {
+    id: i64,
+    recorder: MeetingRecorder,
+}
+
+pub struct MeetingManager {
+    app: AppHandle,
+    store: MeetingStore,
+    active: Mutex<Option<ActiveMeeting>>,
+    /// The bot poller is running.
+    polling: AtomicBool,
+    /// Bot meetings told to stop, with the polls since.
+    stopping: Mutex<HashMap<i64, u32>>,
+    /// Failed polls in a row, per bot meeting.
+    poll_errors: Mutex<HashMap<i64, u32>>,
+}
+
+impl MeetingManager {
+    pub fn new(app: &AppHandle) -> Result<Arc<Self>> {
+        let data_dir = crate::portable::app_data_dir(app)?;
+        let store = MeetingStore::open(data_dir.join("meetings.db"))?;
+        // A meeting's transcription resumes from its last chunk after a quit.
+        app.state::<Arc<TranscriptionJobManager>>()
+            .set_checkpoints(Arc::new(store.clone()));
+        let manager = Arc::new(Self {
+            app: app.clone(),
+            store,
+            active: Mutex::new(None),
+            polling: AtomicBool::new(false),
+            stopping: Mutex::new(HashMap::new()),
+            poll_errors: Mutex::new(HashMap::new()),
+        });
+
+        let listener = Arc::clone(&manager);
+        TranscriptionJob::listen_any(app, move |event| {
+            listener.on_transcription_job(event.payload);
+        });
+
+        manager.recover();
+        Ok(manager)
+    }
+
+    fn changed(&self, meeting_id: Option<i64>) {
+        if let Err(e) = (MeetingsChanged { meeting_id }).emit(&self.app) {
+            error!("Failed to emit meetings event: {e}");
+        }
+    }
+
+    /// Settles meetings the app quit in the middle of.
+    fn recover(self: &Arc<Self>) {
+        let interrupted = |status| self.store.with_status(status).unwrap_or_default();
+
+        // Bots keep going on Vexa's side; pick their transcripts back up.
+        if !self.active_bots().is_empty() {
+            self.start_polling();
+        }
+        let cut_short: Vec<i64> = interrupted(MeetingStatus::Recording)
+            .into_iter()
+            .filter(|m| m.source == MeetingSource::Microphone)
+            .map(|m| m.id)
+            .collect();
+        if !cut_short.is_empty() {
+            let manager = Arc::clone(self);
+            // Copying a long recording takes a while; startup doesn't wait.
+            std::thread::spawn(move || {
+                for id in cut_short {
+                    manager.salvage(id);
+                }
+            });
+        }
+        // The job queue lives in memory, so these need queueing again.
+        for meeting in interrupted(MeetingStatus::Transcribing) {
+            self.retry(meeting.id);
+        }
+        for meeting in interrupted(MeetingStatus::Summarizing) {
+            self.summarize(meeting.id);
+        }
+    }
+
+    fn recording_path(&self, id: i64) -> Result<std::path::PathBuf> {
+        Ok(crate::portable::app_data_dir(&self.app)?
+            .join("meetings")
+            .join(format!("meeting-{id}.wav")))
+    }
+
+    /// Queues what a quit or crash left of a meeting's recording. The WAV
+    /// was never finalized, so its header sizes are written from the file.
+    fn salvage(&self, id: i64) {
+        warn!("Meeting {id} was still recording when Heed quit");
+        let queued = self.recording_path(id).and_then(|path| {
+            let bytes = recorder::repair_wav_header(&path)?;
+            let entry = self
+                .app
+                .state::<Arc<TranscriptionJobManager>>()
+                .transcribe_meeting_file(path.clone())?;
+            let _ = std::fs::remove_file(&path);
+            self.store
+                .finish_recording(id, (bytes / 32_000) as i64, entry.id)?;
+            Ok(())
+        });
+        if let Err(e) = queued {
+            warn!("Couldn't recover meeting {id}: {e}");
+            let _ = self
+                .store
+                .set_status(id, MeetingStatus::Failed, Some(INTERRUPTED));
+        }
+        self.changed(Some(id));
+    }
+
+    /// Stops a meeting that's recording, so quitting doesn't lose it.
+    pub fn stop_for_exit(&self) {
+        if self.active.lock().unwrap().is_some() {
+            if let Err(e) = self.stop() {
+                error!("Couldn't save the meeting on quit: {e}");
+            }
+        }
+    }
+
+    pub fn active_meeting(&self) -> Option<Meeting> {
+        let id = self.active.lock().unwrap().as_ref()?.id;
+        self.store.get(id).ok().flatten()
+    }
+
+    pub fn start(&self, title: Option<String>) -> Result<Meeting> {
+        let mut active = self.active.lock().unwrap();
+        if active.is_some() {
+            return Err(anyhow!("A meeting is already recording"));
+        }
+
+        let started_at = chrono::Utc::now().timestamp();
+        let title = title.map(|t| t.trim().to_string()).unwrap_or_default();
+        let id = self.store.create(&title, started_at)?;
+
+        let dir = crate::portable::app_data_dir(&self.app)?.join("meetings");
+        std::fs::create_dir_all(&dir)?;
+        let path = self.recording_path(id)?;
+        let microphone = get_settings(&self.app).selected_microphone;
+
+        match MeetingRecorder::start(&self.app, microphone.as_deref(), &path) {
+            Ok(recorder) => {
+                *active = Some(ActiveMeeting { id, recorder });
+                crate::tray::set_meeting_recording(&self.app, true);
+            }
+            Err(e) => {
+                let _ = self.store.delete(id);
+                return Err(e);
+            }
+        }
+        drop(active);
+
+        info!("Meeting {id} started recording");
+        self.changed(Some(id));
+        self.store
+            .get(id)?
+            .ok_or_else(|| anyhow!("Meeting not found"))
+    }
+
+    /// Stops the recording and queues its transcription. Blocks while the
+    /// recording is decoded, so call it off the async runtime.
+    pub fn stop(&self) -> Result<Meeting> {
+        let ActiveMeeting { id, recorder } = self
+            .active
+            .lock()
+            .unwrap()
+            .take()
+            .ok_or_else(|| anyhow!("No meeting is recording"))?;
+        crate::tray::set_meeting_recording(&self.app, false);
+
+        let recording = match recorder.finish() {
+            Ok(recording) => recording,
+            Err(e) => {
+                let _ = self
+                    .store
+                    .set_status(id, MeetingStatus::Failed, Some(&e.to_string()));
+                self.changed(Some(id));
+                return Err(e);
+            }
+        };
+
+        // The job manager keeps its own copy in the recordings folder.
+        let jobs = self.app.state::<Arc<TranscriptionJobManager>>();
+        match jobs.transcribe_meeting_file(recording.path.clone()) {
+            Ok(entry) => {
+                let _ = std::fs::remove_file(&recording.path);
+                self.store
+                    .finish_recording(id, recording.duration_secs, entry.id)?;
+                info!(
+                    "Meeting {id} queued for transcription as history entry {}",
+                    entry.id
+                );
+            }
+            Err(e) => {
+                self.store
+                    .set_status(id, MeetingStatus::Failed, Some(&e.to_string()))?;
+            }
+        }
+        self.changed(Some(id));
+        self.store
+            .get(id)?
+            .ok_or_else(|| anyhow!("Meeting not found"))
+    }
+
+    fn on_transcription_job(self: &Arc<Self>, job: TranscriptionJob) {
+        let meeting = self
+            .store
+            .with_status(MeetingStatus::Transcribing)
+            .unwrap_or_default()
+            .into_iter()
+            .find(|m| m.history_entry_id == Some(job.entry_id));
+        let Some(meeting) = meeting else {
+            return;
+        };
+
+        match job.status {
+            TranscriptionJobStatus::Finished => self.summarize(meeting.id),
+            TranscriptionJobStatus::Failed { error } => {
+                let _ = self
+                    .store
+                    .set_status(meeting.id, MeetingStatus::Failed, Some(&error));
+                self.changed(Some(meeting.id));
+            }
+            TranscriptionJobStatus::Queued | TranscriptionJobStatus::Running { .. } => {}
+        }
+    }
+
+    async fn transcript(&self, meeting: &Meeting) -> Option<String> {
+        if meeting.source == MeetingSource::Bot {
+            return self
+                .store
+                .transcript(meeting.id)
+                .ok()
+                .flatten()
+                .filter(|t| !t.trim().is_empty());
+        }
+        let entry_id = meeting.history_entry_id?;
+        let history = self.app.state::<Arc<HistoryManager>>();
+        let entry = history.get_entry_by_id(entry_id).await.ok()??;
+        Some(entry.transcription_text).filter(|t| !t.trim().is_empty())
+    }
+
+    /// Writes notes for a transcribed meeting in the background.
+    pub fn summarize(self: &Arc<Self>, id: i64) {
+        let manager = Arc::clone(self);
+        tauri::async_runtime::spawn(async move {
+            if let Err(e) = manager.write_notes(id).await {
+                error!("Failed to write notes for meeting {id}: {e}");
+            }
+            manager.changed(Some(id));
+        });
+    }
+
+    async fn write_notes(&self, id: i64) -> Result<()> {
+        let meeting = self
+            .store
+            .get(id)?
+            .ok_or_else(|| anyhow!("Meeting not found"))?;
+        let Some(transcript) = self.transcript(&meeting).await else {
+            self.store
+                .set_status(id, MeetingStatus::Failed, Some(NO_SPEECH))?;
+            return Ok(());
+        };
+
+        self.store
+            .set_status(id, MeetingStatus::Summarizing, None)?;
+        self.changed(Some(id));
+
+        // Each request to the provider has its own timeout and one retry.
+        let settings = get_settings(&self.app);
+        match notes::generate(&settings, &transcript).await {
+            Ok(notes) => self.store.save_notes(id, &notes, !meeting.title.is_empty()),
+            // The transcript is still worth reading without notes.
+            Err(e) => self.store.set_status(id, MeetingStatus::Ready, Some(&e)),
+        }
+    }
+
+    /// Transcribes a failed meeting again, or rewrites its notes if the
+    /// transcript is already there.
+    pub fn retry(self: &Arc<Self>, id: i64) {
+        let Ok(Some(meeting)) = self.store.get(id) else {
+            return;
+        };
+        let Some(entry_id) = meeting.history_entry_id else {
+            if meeting.source == MeetingSource::Bot {
+                self.summarize(id);
+            }
+            return;
+        };
+        let manager = Arc::clone(self);
+        tauri::async_runtime::spawn(async move {
+            if manager.transcript(&meeting).await.is_some() {
+                manager.summarize(id);
+                return;
+            }
+            let _ = manager
+                .store
+                .set_status(id, MeetingStatus::Transcribing, None);
+            manager
+                .app
+                .state::<Arc<TranscriptionJobManager>>()
+                .retry(entry_id);
+            manager.changed(Some(id));
+        });
+    }
+
+    pub async fn detail(&self, id: i64) -> Result<Option<MeetingDetail>> {
+        let Some(meeting) = self.store.get(id)? else {
+            return Ok(None);
+        };
+        Ok(Some(MeetingDetail {
+            tasks: self.store.tasks(Some(id))?,
+            transcript: self.transcript(&meeting).await,
+            meeting,
+        }))
+    }
+
+    /// Deletes the meeting, its tasks and its recording.
+    pub async fn delete(&self, id: i64) -> Result<()> {
+        if self
+            .active
+            .lock()
+            .unwrap()
+            .as_ref()
+            .is_some_and(|a| a.id == id)
+        {
+            return Err(anyhow!("Stop the meeting before deleting it"));
+        }
+        if let Some(meeting) = self.store.get(id)? {
+            if Self::is_live_bot(&meeting) {
+                if let Err(e) = self.stop_bot(id).await {
+                    warn!("Couldn't stop the bot of meeting {id}: {e}");
+                }
+            }
+        }
+        if let Ok(path) = self.recording_path(id) {
+            let _ = std::fs::remove_file(path);
+        }
+        if let Some(entry_id) = self.store.delete(id)? {
+            self.app
+                .state::<Arc<TranscriptionJobManager>>()
+                .cancel(entry_id);
+            let history = self.app.state::<Arc<HistoryManager>>();
+            if let Err(e) = history.delete_entry(entry_id).await {
+                warn!("Failed to delete the recording of meeting {id}: {e}");
+            }
+        }
+        self.changed(None);
+        Ok(())
+    }
+
+    fn vexa(&self) -> Result<Vexa> {
+        let settings = get_settings(&self.app);
+        Vexa::new(&settings.vexa_url, &settings.vexa_api_key)
+    }
+
+    fn is_live_bot(meeting: &Meeting) -> bool {
+        meeting.source == MeetingSource::Bot
+            && matches!(
+                meeting.status,
+                MeetingStatus::Joining | MeetingStatus::Recording
+            )
+    }
+
+    fn active_bots(&self) -> Vec<Meeting> {
+        self.store
+            .list()
+            .unwrap_or_default()
+            .into_iter()
+            .filter(Self::is_live_bot)
+            .collect()
+    }
+
+    pub fn vexa_config(&self) -> VexaConfig {
+        let settings = get_settings(&self.app);
+        VexaConfig {
+            url: settings.vexa_url.clone(),
+            has_key: !settings.vexa_api_key.trim().is_empty(),
+        }
+    }
+
+    /// Saves the bot server. `None` keeps the saved key.
+    pub fn set_vexa_config(&self, url: String, api_key: Option<String>) {
+        let mut settings = get_settings(&self.app);
+        let url = url.trim().trim_end_matches('/');
+        settings.vexa_url = if url.is_empty() {
+            VEXA_DEFAULT_URL.to_string()
+        } else {
+            url.to_string()
+        };
+        if let Some(key) = api_key {
+            settings.vexa_api_key = key.trim().to_string().into();
+        }
+        write_settings(&self.app, settings);
+    }
+
+    /// Sends a bot to the call at `link`.
+    pub async fn send_bot(self: &Arc<Self>, link: &str, title: Option<String>) -> Result<Meeting> {
+        let target = self.vexa()?.send_bot(link).await?;
+        let title = title.map(|t| t.trim().to_string()).unwrap_or_default();
+        let started_at = chrono::Utc::now().timestamp();
+        let id = self
+            .store
+            .create_bot(&title, started_at, &target.platform, &target.native_id)?;
+        info!("Sent a Vexa bot to meeting {id} ({})", target.platform);
+
+        self.changed(Some(id));
+        self.start_polling();
+        self.store
+            .get(id)?
+            .ok_or_else(|| anyhow!("Meeting not found"))
+    }
+
+    /// Takes the bot out of the call. Its notes follow once Vexa has the
+    /// final transcript.
+    pub async fn stop_bot(&self, id: i64) -> Result<()> {
+        let (platform, native_id) = self
+            .store
+            .bot_target(id)?
+            .ok_or_else(|| anyhow!("This meeting has no bot"))?;
+        self.vexa()?
+            .stop_bot(&BotMeeting {
+                platform,
+                native_id,
+            })
+            .await?;
+        self.stopping.lock().unwrap().insert(id, 0);
+        Ok(())
+    }
+
+    /// Polls Vexa until no bot meeting is live. One poller at most.
+    fn start_polling(self: &Arc<Self>) {
+        if self.polling.swap(true, Ordering::AcqRel) {
+            return;
+        }
+        let manager = Arc::clone(self);
+        let spawned = std::thread::Builder::new()
+            .name("meeting-bots".into())
+            .spawn(move || loop {
+                let bots = manager.active_bots();
+                if bots.is_empty() {
+                    manager.polling.store(false, Ordering::Release);
+                    // A bot sent between the check and the store would be
+                    // missed; take the poller back if one appeared.
+                    if manager.active_bots().is_empty()
+                        || manager.polling.swap(true, Ordering::AcqRel)
+                    {
+                        return;
+                    }
+                    continue;
+                }
+                for meeting in bots {
+                    tauri::async_runtime::block_on(manager.poll_bot(meeting));
+                }
+                std::thread::sleep(POLL_INTERVAL);
+            });
+        if let Err(e) = spawned {
+            error!("Failed to start the meeting bot poller: {e}");
+            self.polling.store(false, Ordering::Release);
+        }
+    }
+
+    async fn poll_bot(self: &Arc<Self>, meeting: Meeting) {
+        let id = meeting.id;
+        let Ok(Some((platform, native_id))) = self.store.bot_target(id) else {
+            return;
+        };
+        let target = BotMeeting {
+            platform,
+            native_id,
+        };
+        let fetched = match self.vexa() {
+            Ok(vexa) => vexa.transcript(&target).await,
+            Err(e) => Err(e),
+        };
+        let transcript = match fetched {
+            Ok(transcript) => {
+                self.poll_errors.lock().unwrap().remove(&id);
+                transcript
+            }
+            Err(e) => {
+                warn!("Couldn't read the transcript of meeting {id}: {e}");
+                let give_up = {
+                    let mut errors = self.poll_errors.lock().unwrap();
+                    let count = errors.entry(id).or_insert(0);
+                    *count += 1;
+                    let give_up = *count >= MAX_POLL_ERRORS;
+                    if give_up {
+                        errors.remove(&id);
+                    }
+                    give_up
+                };
+                if give_up {
+                    // Don't leave a bot recording a call nobody follows.
+                    if let Ok(vexa) = self.vexa() {
+                        let _ = vexa.stop_bot(&target).await;
+                    }
+                    let has_transcript = self
+                        .store
+                        .transcript(id)
+                        .ok()
+                        .flatten()
+                        .is_some_and(|t| !t.trim().is_empty());
+                    if has_transcript {
+                        let _ = self.store.set_status(id, MeetingStatus::Summarizing, None);
+                        self.summarize(id);
+                    } else {
+                        let _ =
+                            self.store
+                                .set_status(id, MeetingStatus::Failed, Some(&e.to_string()));
+                    }
+                    self.changed(Some(id));
+                }
+                return;
+            }
+        };
+
+        let mut changed = false;
+        let saved = self.store.transcript(id).ok().flatten().unwrap_or_default();
+        if transcript.text != saved {
+            let _ = self.store.set_transcript(id, &transcript.text);
+            changed = true;
+        }
+        let in_call =
+            transcript.state == Some(BotState::InCall) || !transcript.text.trim().is_empty();
+        if meeting.status == MeetingStatus::Joining && in_call {
+            let _ = self.store.set_status(id, MeetingStatus::Recording, None);
+            changed = true;
+        }
+
+        let elapsed = chrono::Utc::now().timestamp() - meeting.started_at;
+        let stopped = {
+            let mut stopping = self.stopping.lock().unwrap();
+            let polls = stopping.get_mut(&id).map(|polls| {
+                *polls += 1;
+                *polls
+            });
+            polls.is_some_and(|polls| polls > POLLS_AFTER_STOP)
+        };
+        let finished = matches!(transcript.state, Some(BotState::Done | BotState::Failed))
+            || stopped
+            || elapsed > MAX_BOT_SECS;
+
+        if finished {
+            self.stopping.lock().unwrap().remove(&id);
+            let _ = self.store.set_duration(id, elapsed.max(0));
+            if transcript.text.trim().is_empty() {
+                let code = if transcript.state == Some(BotState::Failed) {
+                    BOT_FAILED
+                } else {
+                    NO_SPEECH
+                };
+                let _ = self.store.set_status(id, MeetingStatus::Failed, Some(code));
+            } else {
+                // Off the live list before the next poll sees it.
+                let _ = self.store.set_status(id, MeetingStatus::Summarizing, None);
+                self.summarize(id);
+            }
+            info!("Bot meeting {id} finished");
+            changed = true;
+        }
+
+        if changed {
+            self.changed(Some(id));
+        }
+    }
+
+    pub fn list(&self) -> Result<Vec<Meeting>> {
+        self.store.list()
+    }
+
+    /// Tasks of one meeting, or of every meeting.
+    pub fn tasks(&self, meeting_id: Option<i64>) -> Result<Vec<MeetingTask>> {
+        self.store.tasks(meeting_id)
+    }
+
+    pub fn add_task(&self, meeting_id: i64, text: &str) -> Result<MeetingTask> {
+        let task = self.store.add_task(meeting_id, text.trim())?;
+        self.changed(Some(meeting_id));
+        Ok(task)
+    }
+
+    pub fn set_task_done(&self, task_id: i64, done: bool) -> Result<()> {
+        self.store.set_task_done(task_id, done)?;
+        self.changed(None);
+        Ok(())
+    }
+
+    /// Adds `words` to Custom Words and drops them from the suggestions.
+    pub fn learn_words(&self, id: i64, words: Vec<String>) -> Result<()> {
+        let mut settings = get_settings(&self.app);
+        for word in &words {
+            if !settings
+                .custom_words
+                .iter()
+                .any(|w| w.eq_ignore_ascii_case(word))
+            {
+                settings.custom_words.push(word.clone());
+            }
+        }
+        let custom_words = settings.custom_words.clone();
+        write_settings(&self.app, settings);
+        // The UI holds its own copy of the list and writes it back whole.
+        let _ = self.app.emit(
+            "settings-changed",
+            serde_json::json!({ "setting": "custom_words", "value": custom_words }),
+        );
+        self.dismiss_words(id, &words)
+    }
+
+    pub fn dismiss_words(&self, id: i64, words: &[String]) -> Result<()> {
+        self.store.remove_vocabulary(id, words)?;
+        self.changed(Some(id));
+        Ok(())
+    }
+}
+
+type Meetings<'a> = State<'a, Arc<MeetingManager>>;
+
+fn to_string(e: anyhow::Error) -> String {
+    e.to_string()
+}
+
+#[tauri::command]
+#[specta::specta]
+pub async fn start_meeting(
+    meetings: Meetings<'_>,
+    title: Option<String>,
+) -> Result<Meeting, String> {
+    // Opening a microphone can take seconds (Bluetooth); keep it off the UI.
+    let meetings = Arc::clone(&meetings);
+    tauri::async_runtime::spawn_blocking(move || meetings.start(title))
+        .await
+        .map_err(|e| e.to_string())?
+        .map_err(to_string)
+}
+
+#[tauri::command]
+#[specta::specta]
+pub async fn stop_meeting(meetings: Meetings<'_>) -> Result<Meeting, String> {
+    let meetings = Arc::clone(&meetings);
+    tauri::async_runtime::spawn_blocking(move || meetings.stop())
+        .await
+        .map_err(|e| e.to_string())?
+        .map_err(to_string)
+}
+
+#[tauri::command]
+#[specta::specta]
+pub fn get_vexa_config(meetings: Meetings<'_>) -> VexaConfig {
+    meetings.vexa_config()
+}
+
+#[tauri::command]
+#[specta::specta]
+pub fn set_vexa_config(
+    meetings: Meetings<'_>,
+    url: String,
+    api_key: Option<String>,
+) -> Result<(), String> {
+    meetings.set_vexa_config(url, api_key);
+    Ok(())
+}
+
+#[tauri::command]
+#[specta::specta]
+pub async fn send_meeting_bot(
+    meetings: Meetings<'_>,
+    link: String,
+    title: Option<String>,
+) -> Result<Meeting, String> {
+    let meetings = Arc::clone(&meetings);
+    meetings.send_bot(&link, title).await.map_err(to_string)
+}
+
+#[tauri::command]
+#[specta::specta]
+pub async fn stop_meeting_bot(meetings: Meetings<'_>, id: i64) -> Result<(), String> {
+    meetings.stop_bot(id).await.map_err(to_string)
+}
+
+#[tauri::command]
+#[specta::specta]
+pub fn get_active_meeting(meetings: Meetings<'_>) -> Option<Meeting> {
+    meetings.active_meeting()
+}
+
+#[tauri::command]
+#[specta::specta]
+pub fn list_meetings(meetings: Meetings<'_>) -> Result<Vec<Meeting>, String> {
+    meetings.list().map_err(to_string)
+}
+
+#[tauri::command]
+#[specta::specta]
+pub async fn get_meeting(meetings: Meetings<'_>, id: i64) -> Result<Option<MeetingDetail>, String> {
+    meetings.detail(id).await.map_err(to_string)
+}
+
+#[tauri::command]
+#[specta::specta]
+pub fn rename_meeting(meetings: Meetings<'_>, id: i64, title: String) -> Result<(), String> {
+    meetings.store.rename(id, title.trim()).map_err(to_string)?;
+    meetings.changed(Some(id));
+    Ok(())
+}
+
+#[tauri::command]
+#[specta::specta]
+pub async fn delete_meeting(meetings: Meetings<'_>, id: i64) -> Result<(), String> {
+    meetings.delete(id).await.map_err(to_string)
+}
+
+#[tauri::command]
+#[specta::specta]
+pub fn retry_meeting(meetings: Meetings<'_>, id: i64) {
+    meetings.retry(id);
+}
+
+#[tauri::command]
+#[specta::specta]
+pub fn list_meeting_tasks(meetings: Meetings<'_>) -> Result<Vec<MeetingTask>, String> {
+    meetings.tasks(None).map_err(to_string)
+}
+
+#[tauri::command]
+#[specta::specta]
+pub fn add_meeting_task(
+    meetings: Meetings<'_>,
+    meeting_id: i64,
+    text: String,
+) -> Result<MeetingTask, String> {
+    meetings.add_task(meeting_id, &text).map_err(to_string)
+}
+
+#[tauri::command]
+#[specta::specta]
+pub fn set_meeting_task_done(
+    meetings: Meetings<'_>,
+    task_id: i64,
+    done: bool,
+) -> Result<(), String> {
+    meetings.set_task_done(task_id, done).map_err(to_string)
+}
+
+#[tauri::command]
+#[specta::specta]
+pub fn delete_meeting_task(meetings: Meetings<'_>, task_id: i64) -> Result<(), String> {
+    meetings.store.delete_task(task_id).map_err(to_string)?;
+    meetings.changed(None);
+    Ok(())
+}
+
+#[tauri::command]
+#[specta::specta]
+pub fn learn_meeting_words(
+    meetings: Meetings<'_>,
+    meeting_id: i64,
+    words: Vec<String>,
+) -> Result<(), String> {
+    meetings.learn_words(meeting_id, words).map_err(to_string)
+}
+
+#[tauri::command]
+#[specta::specta]
+pub fn dismiss_meeting_words(
+    meetings: Meetings<'_>,
+    meeting_id: i64,
+    words: Vec<String>,
+) -> Result<(), String> {
+    meetings
+        .dismiss_words(meeting_id, &words)
+        .map_err(to_string)
+}

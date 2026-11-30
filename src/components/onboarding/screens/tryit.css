@@ -22,7 +22,7 @@
   flex: 1;
   min-height: 0;
   margin-top: 16px;
-  border-radius: 12px;
+  border-radius: 14px;
   overflow: hidden;
   isolation: isolate;
   text-align: start;
@@ -662,5 +662,21 @@ button.try-panel-row:focus-visible {
   .try-leaving,
   .try-panel {
     animation: none !important;
+  }
+}
+
+/* Heed: the tile stays upright. Listening lifts it gently instead of the
+   old glove's lean and nod. */
+.try-glove[data-mood] .try-pose,
+[dir="rtl"] .try-glove[data-mood] .try-pose {
+  transform: none;
+}
+.try-glove[data-mood="listen"] .try-pose,
+[dir="rtl"] .try-glove[data-mood="listen"] .try-pose {
+  animation: try-lift 1.6s var(--ease-breathe) infinite;
+}
+@keyframes try-lift {
+  50% {
+    transform: translateY(-2px);
   }
 }

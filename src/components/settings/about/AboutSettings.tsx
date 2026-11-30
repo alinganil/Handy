@@ -10,6 +10,7 @@ import { AppLanguageSelector } from "../AppLanguageSelector";
 import { ShowWhatsNewOnUpdate } from "../ShowWhatsNewOnUpdate";
 import { ThemeSelector } from "../ThemeSelector";
 import { LogDirectory } from "../debug";
+import { HeedTile, HeedWordmark } from "../../icons/HeedMark";
 
 export const AboutSettings: React.FC = () => {
   const { t } = useTranslation();
@@ -29,43 +30,44 @@ export const AboutSettings: React.FC = () => {
     fetchVersion();
   }, []);
 
-  const handleDonateClick = async () => {
-    try {
-      await openUrl("https://handy.computer/donate");
-    } catch (error) {
-      console.error("Failed to open donate link:", error);
-    }
-  };
-
   return (
-    <div className="max-w-3xl w-full mx-auto space-y-6">
+    <div className="w-full space-y-8">
+      <div className="flex items-center gap-3.5 px-1">
+        <HeedTile size={44} />
+        <div className="flex flex-col gap-1">
+          <HeedWordmark width={60} />
+          {version && (
+            <p className="text-[12.5px] text-ink-3 tabular-nums select-text">
+              {t("settings.about.versionLine", { version })}
+            </p>
+          )}
+        </div>
+      </div>
+
       <SettingsGroup title={t("settings.about.title")}>
-        <AppLanguageSelector descriptionMode="tooltip" grouped={true} />
-        <ThemeSelector descriptionMode="tooltip" grouped={true} />
-        <SettingContainer
-          title={t("settings.about.version.title")}
-          description={t("settings.about.version.description")}
-          grouped={true}
-        >
-          {/* eslint-disable-next-line i18next/no-literal-string */}
-          <span className="text-sm font-mono">v{version}</span>
-        </SettingContainer>
-
-        <ShowWhatsNewOnUpdate descriptionMode="tooltip" grouped={true} />
-
-        <SettingContainer
-          title={t("settings.about.supportDevelopment.title")}
-          description={t("settings.about.supportDevelopment.description")}
-          grouped={true}
-        >
-          <Button variant="primary" size="md" onClick={handleDonateClick}>
-            {t("settings.about.supportDevelopment.button")}
-          </Button>
-        </SettingContainer>
+        <AppLanguageSelector descriptionMode="inline" grouped={true} />
+        <ThemeSelector descriptionMode="inline" grouped={true} />
+        <ShowWhatsNewOnUpdate descriptionMode="inline" grouped={true} />
 
         <SettingContainer
           title={t("settings.about.sourceCode.title")}
           description={t("settings.about.sourceCode.description")}
+          descriptionMode="inline"
+          grouped={true}
+        >
+          <Button
+            variant="secondary"
+            size="md"
+            onClick={() => openUrl("https://github.com/alinganil/Handy")}
+          >
+            {t("settings.about.sourceCode.button")}
+          </Button>
+        </SettingContainer>
+
+        <SettingContainer
+          title={t("settings.about.basedOn.title")}
+          description={t("settings.about.basedOn.description")}
+          descriptionMode="inline"
           grouped={true}
         >
           <Button
@@ -73,11 +75,11 @@ export const AboutSettings: React.FC = () => {
             size="md"
             onClick={() => openUrl("https://github.com/cjpais/Handy")}
           >
-            {t("settings.about.sourceCode.button")}
+            {t("settings.about.basedOn.button")}
           </Button>
         </SettingContainer>
 
-        <AppDataDirectory descriptionMode="tooltip" grouped={true} />
+        <AppDataDirectory descriptionMode="inline" grouped={true} />
         <LogDirectory grouped={true} />
       </SettingsGroup>
 
@@ -88,7 +90,7 @@ export const AboutSettings: React.FC = () => {
           grouped={true}
           layout="stacked"
         >
-          <div className="text-sm text-ink-3">
+          <div className="text-[13px] leading-[1.45] text-ink-2">
             {t("settings.about.acknowledgments.ggml.details")}
           </div>
         </SettingContainer>

@@ -3,6 +3,7 @@
     "settings": "Beállítások...",
     "checkUpdates": "Frissítések keresése...",
     "copyLastTranscript": "Utolsó átirat másolása",
+    "pasteLastTranscript": "Utolsó átirat beillesztése",
     "unloadModel": "Modell eltávolítása a memóriából",
     "model": "Modell",
     "quit": "Kilépés",
@@ -14,18 +15,35 @@
   },
   "sidebar": {
     "general": "Általános",
+    "meetings": "Meetings",
+    "tasks": "Tasks",
     "models": "Modellek",
     "advanced": "Speciális",
     "postProcessing": "Utófeldolgozás",
     "history": "Előzmények",
     "debug": "Hibakeresés",
-    "about": "Névjegy"
+    "about": "Névjegy",
+    "settingsGroup": "Settings",
+    "home": "Home",
+    "dictionary": "Dictionary",
+    "search": "Search",
+    "setup": {
+      "title": "A Heed beállítása",
+      "progress": "{{done}}/{{total}} kész",
+      "dictate": "Diktáljon egyszer",
+      "dictionary": "Adjon hozzá egy szót",
+      "meeting": "Rögzítsen egy megbeszélést",
+      "cleanup": "AI-tisztítás beállítása"
+    },
+    "snippets": "Szövegrészletek",
+    "style": "Stílus",
+    "transforms": "Átalakítások"
   },
   "onboarding": {
     "customModelDescription": "Hivatalosan nem támogatott",
     "migration": {
       "title": "A modelljeidet frissíteni kell",
-      "description": "A Handy mostantól újabb típusú modellt használ. Töltsd le az új verziót, hogy továbbra is működjön az átírás. A régi verziók törlődnek.",
+      "description": "A Heed mostantól újabb típusú modellt használ. Töltsd le az új verziót, hogy továbbra is működjön az átírás. A régi verziók törlődnek.",
       "replaces": "Ezt váltja fel: {{name}}",
       "oldFormat": "Régi formátum",
       "failed": "A letöltés sikertelen",
@@ -62,11 +80,11 @@
     "permissions": {
       "microphone": {
         "name": "Mikrofon",
-        "why": "Hogy a Handy hallja a hangodat. A hang ezen a számítógépen alakul szöveggé, és soha nem töltődik fel."
+        "why": "Hogy a Heed hallja a hangodat. A hang ezen a számítógépen alakul szöveggé, és soha nem töltődik fel."
       },
       "accessibility": {
         "name": "Kisegítő lehetőségek",
-        "why": "Hogy a billentyűparancs minden alkalmazásban működjön, és a Handy oda írhassa a szöveget, ahol a kurzor van."
+        "why": "Hogy a billentyűparancs minden alkalmazásban működjön, és a Heed oda írhassa a szöveget, ahol a kurzor van."
       },
       "errors": {
         "checkFailed": "Az engedélyek ellenőrzése sikertelen. Próbáld újra.",
@@ -96,11 +114,11 @@
       "title": "Beszélj gépelés helyett, bármelyik alkalmazásban",
       "subtitle": "Válaszd ki a nyelveket, amelyeken diktálni fogsz",
       "languagesLabel": "Nyelvek",
-      "noMatch": "Nincs találat erre: „{{query}}”. A Handy modelljei körülbelül 100 nyelvet ismernek; a többit a beállításokban találod.",
+      "noMatch": "Nincs találat erre: „{{query}}”. A Heed modelljei körülbelül 100 nyelvet ismernek; a többit a beállításokban találod.",
       "appLanguage": "Az alkalmazás nyelve",
       "menusIn": "Menük nyelve: <b>{{language}}</b>",
       "chinese": {
-        "question": "Beszélt nyelveid: {{languages}}. Milyen írásjegyekkel írjon a Handy?",
+        "question": "Beszélt nyelveid: {{languages}}. Milyen írásjegyekkel írjon a Heed?",
         "label": "Kínai írásjegyek",
         "zh-Hans": "Egyszerűsített",
         "zh-Hant": "Tajvani",
@@ -170,7 +188,7 @@
     },
     "try": {
       "title": "Próbáld ki!",
-      "subtitle": "A Handy ott van a sarokban, és végigvezet rajta",
+      "subtitle": "A Heed ott van a sarokban, és végigvezet rajta",
       "noteLabel": "Jegyzet",
       "placeholder": "Új jegyzet",
       "hold": "Tartsd lenyomva: <keys/>, és beszélj.",
@@ -198,14 +216,14 @@
     },
     "done": {
       "title": "Minden kész",
-      "subMac": "A Handy mostantól a menüsorban van. Bármelyik alkalmazásban tartsd lenyomva vagy koppints: <keys/>, és beszélj.",
-      "subTray": "A Handy mostantól a tálcán van. Bármelyik alkalmazásban tartsd lenyomva vagy koppints: <keys/>, és beszélj.",
+      "subMac": "A Heed mostantól a menüsorban van. Bármelyik alkalmazásban tartsd lenyomva vagy koppints: <keys/>, és beszélj.",
+      "subTray": "A Heed mostantól a tálcán van. Bármelyik alkalmazásban tartsd lenyomva vagy koppints: <keys/>, és beszélj.",
       "hint": "Ezeket később módosíthatod a Beállításokban",
       "highFiveLabel": "Pacsi",
-      "atLogin": "A Handy indítása bejelentkezéskor",
+      "atLogin": "A Heed indítása bejelentkezéskor",
       "finish": "Kész",
       "panel": {
-        "name": "Handy",
+        "name": "Heed",
         "ready": "Kész",
         "languages": "Nyelvek",
         "model": "Beszédmodell",
@@ -217,6 +235,24 @@
     "linux": {
       "tryIt": "Nem működik? <guide>Linux beállítási útmutató</guide>",
       "done": "Más alkalmazásokban nem működik? <guide>Linux beállítási útmutató</guide>"
+    },
+    "intro": {
+      "title": "Állítsuk be a <em>Heed</em>-et",
+      "subtitle": "Pár perc, és bármelyik alkalmazásban gépelés helyett beszélhetsz. A hangod ezen a számítógépen marad.",
+      "start": "Beállítás"
+    },
+    "goals": {
+      "title": "What will you use Heed for?",
+      "subtitle": "Pick any. Heed writes the way each one needs.",
+      "hint": "You can skip this.",
+      "skip": "Skip",
+      "options": {
+        "email": "Writing email",
+        "chat": "Messages and chat",
+        "notes": "Notes and documents",
+        "code": "Code and terminals",
+        "meetings": "Meeting notes"
+      }
     }
   },
   "modelTable": {
@@ -321,7 +357,26 @@
     "modelUnloaded": "A modell nincs betöltve",
     "noModelDownloadRequired": "Nincs modell, letöltés szükséges",
     "downloadSpeed": "{{speed}} MB/s",
-    "lockedWhileTranscribing": "Modellt akkor válthatsz, ha az Előzményekben futó átírás befejeződött."
+    "lockedWhileTranscribing": "Modellt akkor válthatsz, ha az Előzményekben futó átírás befejeződött.",
+    "title": "Beszédmodell",
+    "downloaded": "Letöltve",
+    "available": "Elérhető",
+    "inUse": "Használatban",
+    "use": "Használat",
+    "noneDownloaded": "Még nincs letöltött modell",
+    "manage": "Modellek kezelése",
+    "downloadModel": "{{name}} letöltése",
+    "chooseModel": "Válasszon modellt",
+    "languageCount": "Nyelvek: {{n}}",
+    "hint": {
+      "fast": "Gyors",
+      "balanced": "Kiegyensúlyozott",
+      "slower": "Lassabb",
+      "veryAccurate": "Nagyon pontos",
+      "accurate": "Pontos",
+      "lessAccurate": "Kevésbé pontos"
+    },
+    "online": "Online"
   },
   "settings": {
     "modelSettings": {
@@ -330,7 +385,7 @@
     "general": {
       "title": "Általános",
       "shortcut": {
-        "title": "Handy billentyűparancsok",
+        "title": "Heed billentyűparancsok",
         "description": "Állítsd be a billentyűparancsokat, amelyek elindítják a beszédfelvételt és az átírást",
         "loading": "Billentyűparancsok betöltése...",
         "none": "Nincs beállított billentyűparancs",
@@ -348,6 +403,10 @@
           "transcribe_with_post_process": {
             "name": "Utófeldolgozás billentyűparancsa",
             "description": "Opcionális: külön billentyűparancs, amely az átiratra mindig AI-alapú utófeldolgozást alkalmaz."
+          },
+          "paste_last_transcript": {
+            "name": "Utolsó átirat beillesztése",
+            "description": "Beilleszti az utolsó átiratot az aktív alkalmazásba."
           }
         },
         "errors": {
@@ -372,7 +431,7 @@
       },
       "preferredLanguages": {
         "title": "Előnyben részesített nyelvek",
-        "description": "A nyelvek, amelyeken beszélsz. A Handy ezek alapján ajánl modelleket.",
+        "description": "A nyelvek, amelyeken beszélsz. A Heed ezek alapján ajánl modelleket.",
         "noMatch": "Nincs találat erre: „{{query}}”",
         "weak": "Ezt egyik modell sem ismeri fel még jól: {{languages}}."
       },
@@ -389,6 +448,10 @@
           "push_to_talk": "Addig rögzít, amíg nyomva tartod a billentyűparancsot",
           "toggle": "Koppints a billentyűparancsra a felvétel indításához, és újra a leállításához"
         }
+      },
+      "meetingTimer": {
+        "label": "Megbeszélés-időzítő a menüsoron",
+        "description": "A menüsor ikonja mellett mutatja, mióta rögzül a megbeszélés."
       }
     },
     "models": {
@@ -402,14 +465,14 @@
       "untestedNote": "Nem teszteltük őket a Handyvel. Lassabbak lehetnek, vagy több hibát véthetnek.",
       "untestedHidden_one": "Még {{count}} modell nincs diktálásra hangolva. Kereséssel megtalálod.",
       "untestedHidden_other": "Még {{count}} modell nincs diktálásra hangolva. Kereséssel megtalálod őket.",
-      "emptyYours": "Még nincs modell. Válassz egyet lent: letöltődik, majd a Handy használja.",
+      "emptyYours": "Még nincs modell. Válassz egyet lent: letöltődik, majd a Heed használja.",
       "showMore": "Még {{count}} megjelenítése",
       "showFewer": "Kevesebb megjelenítése",
       "download": "Letöltés és használat",
       "downloadingThenUse": "{{percent}}% letöltve ({{total}}), utána átvált",
       "loading": "Betöltés…",
       "deleteAsk": "Törlöd ezt: {{name}}? {{size}} szabadul fel.",
-      "deleteAskActive": "Törlöd ezt: {{name}}? A Handy nem tud átírni, amíg másikat nem választasz.",
+      "deleteAskActive": "Törlöd ezt: {{name}}? A Heed nem tud átírni, amíg másikat nem választasz.",
       "cancel": "Mégse",
       "deleteModel": "Törlés: {{name}}",
       "cancelDownload": "Letöltés leállítása: {{name}}",
@@ -431,6 +494,46 @@
       "rescan": {
         "label": "Újrakeresés",
         "tooltip": "A modellek mappájába vagy a Hugging Face gyorsítótárába a Handyn kívül hozzáadott modellek keresése"
+      },
+      "online": {
+        "description": "Használd egy szolgáltató beszédmodelljét a saját API-kulcsoddal. A hang a választott szolgáltatóhoz töltődik fel; a helyi modellek sosem hagyják el ezt a számítógépet.",
+        "connected": "Csatlakoztatva",
+        "notConnected": "Nincs csatlakoztatva",
+        "keyPlaceholder": "Illeszd be az API-kulcsot",
+        "keySaved": "Kulcs mentve",
+        "save": "Mentés",
+        "replace": "Csere",
+        "remove": "Eltávolítás",
+        "test": "Teszt",
+        "testing": "Tesztelés…",
+        "testOk": "A kapcsolat működik",
+        "baseUrl": "Alap URL",
+        "modelName": "Modell neve",
+        "keyOptional": "API-kulcs (nem kötelező)",
+        "customName": "Egyéni végpont",
+        "customDescription": "Bármely szerver OpenAI-kompatibilis /audio/transcriptions végponttal.",
+        "noVocabulary": "Nem használja az egyéni szavaidat",
+        "insecureStorage": "Nem fut rendszerkulcstartó, ezért az API-kulcsok a Heed adatmappájába kerülnek. Indíts el egy kulcstartót, például a GNOME Keyringet vagy a KWalletet, hogy ott tárolódjanak.",
+        "meetingsLocal": "Helyi modell a megbeszélésekhez",
+        "meetingsLocalDescription": "A megbeszélések ezen a számítógépen kerülnek átírásra, akkor is, ha a diktálás online modellt használ.",
+        "saveFailed": "A kulcsot nem sikerült menteni",
+        "errors": {
+          "missing_key": "Nincs mentett API-kulcs.",
+          "invalid_key": "A szolgáltató elutasította ezt a kulcsot.",
+          "forbidden": "Ez a kulcs nem használhatja a beszédfelismerést.",
+          "rate_limited": "Túl sok kérés, vagy elfogyott a fiók kreditje.",
+          "network": "A szolgáltató nem érhető el. Ellenőrizd a kapcsolatot.",
+          "not_configured": "Előbb adj meg alap URL-t és modellnevet.",
+          "other": "A teszt sikertelen: {{detail}}"
+        },
+        "consent": {
+          "title": "Küldjön hangot a(z) {{provider}} szolgáltatónak?",
+          "body": "A(z) {{model}} modellel való diktálás a felvételeidet átírásra feltölti a(z) {{provider}} szolgáltatóhoz, annak adatvédelmi feltételei szerint. A helyi modellek sosem töltenek fel semmit.",
+          "meetingsLocal": "A megbeszélések ezen a számítógépen maradnak, amíg a(z) „{{setting}}” be van kapcsolva.",
+          "meetingsOnline": "A megbeszélések is feltöltődnek, mert a(z) „{{setting}}” ki van kapcsolva.",
+          "confirm": "{{provider}} használata",
+          "cancel": "Maradjon helyi"
+        }
       }
     },
     "languages": {
@@ -471,7 +574,8 @@
         "output": "Kimenet",
         "transcription": "Átírás",
         "history": "Előzmények",
-        "experimental": "Kísérleti"
+        "experimental": "Kísérleti",
+        "mcp": "MCP Server"
       },
       "experimentalToggle": {
         "label": "Kísérleti funkciók",
@@ -500,11 +604,11 @@
       },
       "autostart": {
         "label": "Automatikus indítás",
-        "description": "A Handy automatikus indítása, amikor bejelentkezel a számítógépedre."
+        "description": "A Heed automatikus indítása, amikor bejelentkezel a számítógépedre."
       },
       "showTrayIcon": {
         "label": "Tálcaikon megjelenítése",
-        "description": "A Handy ikonjának megjelenítése a tálcán."
+        "description": "A Heed ikonjának megjelenítése a tálcán."
       },
       "overlay": {
         "style": {
@@ -625,6 +729,49 @@
           "traditionalTw": "Hagyományos (Tajvan)",
           "traditionalHk": "Hagyományos (Hongkong)"
         }
+      },
+      "mcp": {
+        "groupDescription": "Let AI agents like Claude Code, Claude Desktop or Cursor read your meetings, transcripts and tasks.",
+        "enable": {
+          "label": "MCP Server",
+          "description": "Serve your meetings, transcripts and tasks to AI agents over MCP. Every request needs the access token."
+        },
+        "status": {
+          "title": "Status",
+          "description": "Whether the server is listening, and where.",
+          "running": "Running at {{url}}",
+          "stopped": "Not running",
+          "error": "Couldn't start: {{error}}"
+        },
+        "port": {
+          "title": "Port",
+          "description": "The port the server listens on. Change it if another app already uses it."
+        },
+        "bindAll": {
+          "label": "Allow Other Devices",
+          "warning": "Anyone on your network with the token can read your meetings. Prefer Tailscale over an open network."
+        },
+        "token": {
+          "title": "Access Token",
+          "description": "Clients send this as a bearer token. Regenerating it disconnects every client until you update them.",
+          "show": "Show",
+          "hide": "Hide",
+          "regenerate": "Regenerate"
+        },
+        "connect": {
+          "title": "Connect a Client",
+          "description": "Add Heed to your AI agent with one of these.",
+          "claudeCode": "Claude Code",
+          "json": "JSON config (Claude Desktop, Cursor and others)"
+        },
+        "copy": "Copy",
+        "copied": "Copied",
+        "copyFailed": "Couldn't copy to the clipboard",
+        "updateFailed": "Couldn't update the MCP server"
+      },
+      "pasteWhenFocused": {
+        "label": "Várakozás szövegmezőre",
+        "description": "Ha nincs kijelölt szövegmező, a Heed a beillesztéssel megvárja, amíg egybe belekattint. Az Esc megszakítja."
       }
     },
     "postProcessing": {
@@ -688,6 +835,10 @@
         "cancel": "Mégse",
         "selectToEdit": "Válassz ki fent egy promptot a részleteinek megtekintéséhez és szerkesztéséhez.",
         "createFirst": "Az első utófeldolgozási promptod létrehozásához kattints fent az „Új prompt létrehozása” gombra."
+      },
+      "appAware": {
+        "label": "Match the app you're in",
+        "description": "Writes formally in email, casually in chat, and exactly in code editors and terminals. Only the app's name is used, never what's on screen."
       }
     },
     "history": {
@@ -741,7 +892,7 @@
       },
       "updateChecks": {
         "label": "Frissítések keresése",
-        "description": "A Handy új verzióinak automatikus keresése",
+        "description": "A Heed új verzióinak automatikus keresése",
         "lockedDescription": "A rendszerkonfiguráció letiltotta (HANDY_DISABLE_UPDATER)"
       },
       "whatsNewPreview": {
@@ -868,36 +1019,33 @@
     },
     "about": {
       "title": "Névjegy",
-      "version": {
-        "title": "Verzió",
-        "description": "A Handy jelenlegi verziója"
-      },
       "whatsNewUpdates": {
         "label": "Újdonságok megjelenítése",
-        "description": "A kiadási jegyzetek megjelenítése a Handy frissítései után"
+        "description": "A kiadási jegyzetek megjelenítése a Heed frissítései után"
       },
       "appDataDirectory": {
         "title": "Alkalmazásadatok mappája",
-        "description": "A hely, ahol a Handy az adatait tárolja"
+        "description": "A hely, ahol a Heed az adatait tárolja"
       },
       "sourceCode": {
         "title": "Forráskód",
         "description": "A forráskód megtekintése és közreműködés",
         "button": "Megtekintés a GitHubon"
       },
-      "supportDevelopment": {
-        "title": "A fejlesztés támogatása",
-        "description": "Segíts, hogy tovább építhessük a Handyt",
-        "button": "Adományozás"
+      "basedOn": {
+        "title": "Based on Handy",
+        "description": "Heed is built on Handy by CJ Pais, under the MIT license. Not affiliated with or endorsed by Handy.",
+        "button": "View Handy"
       },
       "acknowledgments": {
         "title": "Köszönetnyilvánítás",
         "ggml": {
           "title": "ggml",
           "description": "Nagy teljesítményű tenzorkönyvtár gépi tanulási modellek eszközön történő futtatásához",
-          "details": "A Handy helyi beszédfelismerése a transcribe.cpp-re és a ggml-re épül. Köszönet Georgi Gerganov és a közreműködők csodálatos munkájáért."
+          "details": "A Heed helyi beszédfelismerése a transcribe.cpp-re és a ggml-re épül. Köszönet Georgi Gerganov és a közreműködők csodálatos munkájáért."
         }
-      }
+      },
+      "versionLine": "Heed v{{version}}"
     }
   },
   "footer": {
@@ -913,10 +1061,11 @@
     "portableUpdateMessage": "A hordozható telepítések nem frissíthetők automatikusan. Töltsd le lent a rendszeredhez való telepítőt, futtasd, és telepítsd ugyanabba a mappába: a Data/ mappa (beállítások, modellek, felvételek) a helyén marad.",
     "portableUpdateButton": "Telepítő letöltése",
     "portableUpdateBrowseMessage": "A hordozható telepítések nem frissíthetők automatikusan. Töltsd le a rendszeredhez való legújabb verziót a GitHub Releases oldalról, és telepítsd ugyanabba a mappába: a Data/ mappa (beállítások, modellek, felvételek) a helyén marad.",
-    "portableUpdateBrowseButton": "GitHub Releases megnyitása"
+    "portableUpdateBrowseButton": "GitHub Releases megnyitása",
+    "version": "Heed v{{version}}"
   },
   "whatsNew": {
-    "title": "A Handy v{{version}} újdonságai"
+    "title": "A Heed v{{version}} újdonságai"
   },
   "common": {
     "playbackPosition": "Lejátszási pozíció",
@@ -927,7 +1076,9 @@
     "open": "Megnyitás",
     "copy": "Másolás",
     "clear": "Törlés",
-    "noOptionsFound": "Nem található lehetőség"
+    "noOptionsFound": "Nem található lehetőség",
+    "dismiss": "Elrejtés",
+    "undo": "Visszavonás"
   },
   "errors": {
     "loadDirectory": "Hiba a mappa betöltésekor: {{error}}",
@@ -943,7 +1094,7 @@
     "microphoneSilentTitle": "A mikrofon néma",
     "microphoneSilent": "A mikrofonod csak csendet küldött. Ellenőrizd, hogy nincs-e némítva, vagy válassz másik mikrofont a Beállításokban.",
     "recordingFailedTitle": "A felvétel indítása sikertelen",
-    "modelLoadFailed": "A Handy nem tudta betölteni ezt a modellt. Próbáld újra, vagy válassz másikat.",
+    "modelLoadFailed": "A Heed nem tudta betölteni ezt a modellt. Próbáld újra, vagy válassz másikat.",
     "modelLoadFailedTitle": "A modell betöltése sikertelen",
     "noModelSelected": "Tölts le vagy válassz modellt a Beállítások > Modellek részben.",
     "noModelSelectedTitle": "Nincs kiválasztott modell",
@@ -951,13 +1102,31 @@
     "pasteFailedTitle": "A szöveg beillesztése sikertelen",
     "pasteFailed": "A szöveget nem sikerült beilleszteni az aktív alkalmazásba.",
     "pasteBlockedElevatedTitle": "Rendszergazdai alkalmazásba nem lehet beilleszteni",
-    "pasteBlockedElevated": "Az aktív alkalmazás rendszergazdaként fut, ezért a Handy nem tud beilleszteni bele. Az átiratot az Előzményekből másolhatod ki.",
+    "pasteBlockedElevated": "Az aktív alkalmazás rendszergazdaként fut, ezért a Heed nem tud beilleszteni bele. Az átiratot az Előzményekből másolhatod ki.",
     "postProcessFailedTitle": "Beillesztve utófeldolgozás nélkül",
     "postProcessFailed": "Az utófeldolgozás nem fejeződött be, ezért az eredeti átirat lett beillesztve.",
+    "pasteWaitExpiredTitle": "Másolva: nincs szövegmező",
+    "pasteWaitExpired": "Nem volt kijelölt szövegmező, ezért a Heed a vágólapra másolta az átiratot. Illessze be, ahová kell.",
     "filePostProcessFailedTitle": "Átírva utófeldolgozás nélkül",
     "filePostProcessFailed": "Az utófeldolgozás nem fejeződött be, ezért az eredeti átirat lett mentve.",
     "fileTranscriptionFailedTitle": "A fájl átírása sikertelen",
-    "transcriptionFailedTitle": "Az átírás sikertelen"
+    "transcriptionFailedTitle": "Az átírás sikertelen",
+    "systemAudioUnavailableTitle": "A hívás hangja nincs rögzítve",
+    "systemAudioUnavailable": "A Heed csak a mikrofont rögzíti. Ha a hívás többi résztvevőjét is szeretnéd, engedélyezd a Heedet az Adatvédelem és biztonság → Képernyő- és rendszerhang-felvétel alatt. macOS 14.2 vagy újabb szükséges.",
+    "cloudKeyMissingTitle": "Az online modell nincs csatlakoztatva",
+    "cloudKeyMissing": "Add meg az API-kulcsát a Beállítások > Modellek részben, vagy válassz helyi modellt.",
+    "cloudKeyInvalidTitle": "Az online modell kulcsát elutasították",
+    "cloudKeyInvalid": "A szolgáltató nem fogadta el az API-kulcsot. Cseréld le a Beállítások > Modellek részben.",
+    "cloudRateLimitedTitle": "Az online modell korlátozza a kéréseket",
+    "cloudRateLimited": "A szolgáltató korlátozza a kéréseket, vagy elfogyott a fiók kreditje. Próbáld újra hamarosan, vagy válassz helyi modellt.",
+    "cloudUnreachableTitle": "Az online modell nem érhető el",
+    "cloudUnreachable": "Ellenőrizd az internetkapcsolatot, vagy válassz helyi modellt a Beállítások > Modellek részben.",
+    "transformNoProviderTitle": "Nincs MI-szolgáltató",
+    "transformNoProvider": "Az átalakítások az Utófeldolgozásban beállított MI-szolgáltatót használják. Előbb adj meg ott szolgáltatót és modellt.",
+    "transformNothingToEditTitle": "Nincs mit szerkeszteni",
+    "transformNothingToEdit": "Előbb jelölj ki szöveget, vagy mondd el, mit írjon.",
+    "transformFailedTitle": "A szerkesztés sikertelen",
+    "transformFailed": "Az MI-szolgáltató nem adott használható átírást, így a szöveged nem változott."
   },
   "notices": {
     "errorOne": "{{n}} hiba",
@@ -968,11 +1137,11 @@
   },
   "appLanguage": {
     "title": "Az alkalmazás nyelve",
-    "description": "A Handy felületének nyelve"
+    "description": "A Heed felületének nyelve"
   },
   "theme": {
     "title": "Az alkalmazás témája",
-    "description": "Válaszd ki, hogy a Handy kövesse a rendszer témáját, vagy maradjon világos vagy sötét",
+    "description": "Válaszd ki, hogy a Heed kövesse a rendszer témáját, vagy maradjon világos vagy sötét",
     "options": {
       "system": "Rendszer",
       "light": "Világos",
@@ -982,7 +1151,10 @@
   "overlay": {
     "transcribing": "Átírás...",
     "processing": "Feldolgozás...",
-    "loadingModel": "Modell betöltése..."
+    "loadingModel": "Modell betöltése...",
+    "editing": "Szerk.",
+    "rewriting": "Átírás...",
+    "pasteWaiting": "Kattintson egy szövegmezőbe"
   },
   "secureInput": {
     "blockedWithCulprit_one": "{{name}} 1 billentyűparancsot blokkolhat",
@@ -994,5 +1166,453 @@
     "learnMore": "Megoldás",
     "recorderBlocked": "Most nem lehet billentyűparancsot rögzíteni: a macOS Biztonságos bevitele blokkolja a billentyűeseményeket. Előbb szüntesd meg a Biztonságos bevitel okozta problémát.",
     "dismiss": "Elrejtés"
+  },
+  "meetings": {
+    "untitled": "Untitled meeting",
+    "start": "Start",
+    "stop": "Stop",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "openTasks_one": "{{count}} open task",
+    "openTasks_other": "{{count}} open tasks",
+    "startFailed": "Couldn't Start the Meeting",
+    "stopFailed": "Couldn't Save the Meeting",
+    "deleteFailed": "Couldn't Delete the Meeting",
+    "duration": {
+      "underMinute": "Under a minute",
+      "minutes": "{{count}} min",
+      "hours": "{{hours}} h {{minutes}} min"
+    },
+    "recorder": {
+      "description": "Transcribed on this computer. Your Post Process provider writes the notes.",
+      "titlePlaceholder": "Meeting name"
+    },
+    "empty": {
+      "title": "No meetings yet",
+      "description": "Start one when your next call begins."
+    },
+    "status": {
+      "recording": "Recording",
+      "transcribing": "Transcribing",
+      "transcribingPercent": "Transcribing {{percent}}%",
+      "summarizing": "Writing notes",
+      "ready": "Ready",
+      "failed": "Failed",
+      "joining": "Joining"
+    },
+    "detail": {
+      "back": "Meetings",
+      "copy": "Copy",
+      "regenerate": "Write notes again",
+      "delete": "Delete meeting",
+      "confirmDelete": "Click again to delete",
+      "retry": "Retry",
+      "failed": "Couldn't transcribe this recording. Retry, or pick another model.",
+      "notesFailed": "Couldn't write notes: {{error}}",
+      "noTranscript": "No transcript yet.",
+      "actionItems": "Action items",
+      "keyPoints": "Key points",
+      "decisions": "Decisions",
+      "tabs": {
+        "notes": "Notes",
+        "transcript": "Transcript",
+        "tasks": "Feladatok"
+      },
+      "progress": {
+        "transcribing": "Transcribing the recording…",
+        "summarizing": "Writing notes…"
+      },
+      "errors": {
+        "interrupted": "The recording stopped when Heed quit",
+        "no_speech": "No speech was heard in this recording",
+        "bot_failed": "The bot couldn't join the meeting"
+      },
+      "noProvider": {
+        "title": "Choose a provider to get notes",
+        "description": "Turn on Post Process in Advanced, then pick a provider and model. A local model keeps everything on this computer."
+      },
+      "vocabulary": {
+        "title": "Words Heed heard",
+        "description": "Add names and terms to Custom Words so future transcripts spell them right.",
+        "add": "Add to Custom Words",
+        "addAll": "Add all",
+        "dismiss": "Dismiss",
+        "folded_one": "{{count}} hozzáadva a szótárhoz",
+        "folded_other": "{{count}} hozzáadva a szótárhoz",
+        "unfolded_one": "{{count}} szó vissza a javaslatok közé",
+        "unfolded_other": "{{count}} szó vissza a javaslatok közé",
+        "saveFailed": "Nem sikerült hozzáadni a szavakat"
+      },
+      "openCount_one": "{{count}} open",
+      "openCount_other": "{{count}} open",
+      "noNotes": "Ehhez a megbeszéléshez nincs jegyzet."
+    },
+    "tasks": {
+      "title": "Tasks",
+      "openCount_one": "{{count}} open",
+      "openCount_other": "{{count}} open",
+      "add": "Add an action item",
+      "markDone": "Mark as done",
+      "markOpen": "Mark as not done",
+      "delete": "Delete task",
+      "empty": {
+        "open": {
+          "title": "Nothing open",
+          "description": "Action items from your meetings land here."
+        },
+        "done": {
+          "title": "Még semmi sincs kész",
+          "description": "A kipipált feladatok itt jelennek meg."
+        }
+      },
+      "tabs": {
+        "open": "Nyitott",
+        "done": "Kész"
+      }
+    },
+    "title": "Meetings",
+    "mode": {
+      "mic": "This computer",
+      "bot": "Bot küldése",
+      "mac": "Ez a Mac"
+    },
+    "bot": {
+      "linkPlaceholder": "Paste a Teams, Meet or Zoom link",
+      "send": "Send bot",
+      "description": "A bot named Heed joins the call and transcribes everyone, with names. Tell people it's there.",
+      "needsSetup": "Connect Vexa to send a bot to Teams, Meet or Zoom calls.",
+      "settings": "Meeting bot settings",
+      "setupTitle": "Meeting bot, powered by Vexa",
+      "privacyHosted": "Hosted Vexa transcribes calls on Vexa's servers. Self-host Vexa to keep calls on your own machines.",
+      "privacySelfHosted": "Calls are transcribed on your own Vexa server.",
+      "url": "Vexa address",
+      "key": "API key",
+      "keySaved": "Saved. Paste a new key to replace it.",
+      "getKey": "Get a key at vexa.ai",
+      "save": "Save",
+      "saveFailed": "Couldn't Save Bot Settings",
+      "sendFailed": "Couldn't Send the Bot",
+      "stop": "Stop bot",
+      "state": {
+        "joining": "The bot is joining. It may wait in the lobby until someone lets it in.",
+        "recording": "The bot is in the call and transcribing."
+      }
+    },
+    "count_one": "{{count}} megbeszélés",
+    "count_other": "{{count}} megbeszélés",
+    "hero": {
+      "title": "Megbeszélés-jegyzetek, <em>privátan</em>",
+      "body": "A Heed ezen a számítógépen rögzít és ír át, majd jegyzetekké és feladatokká alakítja a hívást. A hang itt marad, hacsak nem küldesz botot."
+    },
+    "capture": {
+      "settings": "Felvételi beállítások",
+      "systemAudio": {
+        "label": "Hívás hangjának rögzítése",
+        "description": "Azt is rögzíti, amit a Mac lejátszik, így fejhallgatóval is benne lesznek a hívás többi résztvevői. A macOS egyszer kér engedélyt."
+      },
+      "noiseSuppression": {
+        "label": "Háttérzaj csökkentése",
+        "description": "Átírás előtt kiszűri a ventilátor-, gépelési és szobazajt a mikrofonból."
+      }
+    }
+  },
+  "home": {
+    "greeting": {
+      "morning": "Good morning",
+      "afternoon": "Good afternoon",
+      "evening": "Good evening",
+      "night": "Working late"
+    },
+    "stats": {
+      "wpm": "wpm",
+      "measuring": "Dictate a little more to measure",
+      "minutes_one": "{{count}} min",
+      "minutes_other": "{{count}} min",
+      "hours": "{{hours}} h {{minutes}} min"
+    },
+    "today": "Today",
+    "todayEmpty": "Nothing dictated yet today.",
+    "copy": "Copy",
+    "latestMeeting": "Latest meeting",
+    "tasks": "Tasks",
+    "openTasks_one": "{{count}} open",
+    "openTasks_other": "{{count}} open",
+    "hero": {
+      "title": "Beszéljen, és a Heed <em>ír</em>.",
+      "body": "Használja a billentyűparancsot bármely alkalmazásban. Minden ezen a számítógépen marad.",
+      "startMeeting": "Megbeszélés indítása"
+    },
+    "earlier": "Korábban",
+    "earlierEmpty": "Nincsenek korábbi diktálások.",
+    "emptyHint": "A diktálások itt jelennek meg, ahogy elkészülnek.",
+    "start": "Új megbeszélés",
+    "rail": {
+      "words": "szó összesen",
+      "streak": "nap egymás után",
+      "saved": "{{time}} megtakarítva a gépeléshez képest"
+    },
+    "activity": {
+      "title": "Aktivitás",
+      "label": "Naponta diktált szavak az elmúlt 20 hétben",
+      "cell": "{{date}} · Szavak: {{count}}",
+      "less": "Kevesebb",
+      "more": "Több"
+    },
+    "card": {
+      "week": "Ezen a héten",
+      "month": "Ebben a hónapban",
+      "all": "Összesen",
+      "range": "Időszak",
+      "words": "szó",
+      "since": "{{date}} óta",
+      "serial": "Sz. {{id}}",
+      "serialTitle": "Rögzített diktálások"
+    },
+    "apps": {
+      "title": "Hol diktálsz",
+      "empty": "Itt jelennek meg az alkalmazások, amelyekbe diktálsz.",
+      "words": "Szavak: {{count}}"
+    }
+  },
+  "dictionary": {
+    "title": "Szótár",
+    "count_one": "{{count}} szó",
+    "count_other": "{{count}} szó",
+    "addNew": "Új hozzáadása",
+    "addPlaceholder": "Név, termék vagy kifejezés",
+    "addHint": "Enter: hozzáadás, Esc: bezárás",
+    "duplicate": "Már szerepel a szótárban",
+    "remove": "{{word}} eltávolítása",
+    "search": "Szavak keresése",
+    "noMatches": "Semmi sem egyezik: „{{query}}”",
+    "sort": {
+      "alpha": "Rendezés: A–Z",
+      "newest": "Rendezés: legújabb elöl"
+    },
+    "tabs": {
+      "all": "Mind",
+      "recent": "Nemrég hozzáadott"
+    },
+    "import": {
+      "action": "Importálás",
+      "added_one": "{{count}} szó hozzáadva",
+      "added_other": "{{count}} szó hozzáadva",
+      "none": "Nincs új szó a fájlban",
+      "failed": "A fájl nem olvasható"
+    },
+    "hero": {
+      "title": "A Heed <em>úgy</em> írja, ahogy te.",
+      "body": "Add hozzá a használt neveket, termékeket és szakszavakat, és a Heed helyesen írja őket diktáláskor és megbeszélés-jegyzetekben.",
+      "action": "Szó hozzáadása",
+      "tryExample": "„{{word}}” hozzáadása"
+    },
+    "empty": {
+      "title": "Még nincsenek szavak",
+      "description": "Add hozzá a neveket, amelyeket a Heed rosszul ír, vagy importálj egy listát. A megbeszélésekből származó szavak is itt jelennek meg."
+    },
+    "chipHint": "Vessző vagy Enter minden szó után",
+    "addCount": "{{count}} hozzáadása",
+    "undone_one": "{{count}} szó eltávolítva",
+    "undone_other": "{{count}} szó eltávolítva"
+  },
+  "command": {
+    "label": "Go to",
+    "placeholder": "Search pages and meetings, or start a meeting",
+    "empty": "Nothing matches.",
+    "esc": "esc",
+    "startMeeting": "Start a meeting",
+    "groups": {
+      "actions": "Actions",
+      "pages": "Pages",
+      "meetings": "Meetings"
+    }
+  },
+  "snippets": {
+    "title": "Szövegrészletek",
+    "count_one": "{{count}} szövegrészlet",
+    "count_other": "{{count}} szövegrészlet",
+    "addNew": "Új hozzáadása",
+    "trigger": "Kulcsmondat",
+    "triggerPlaceholder": "Amit mondani fogsz, például „a naptárlinkem”",
+    "expansion": "Beillesztendő szöveg",
+    "expansionPlaceholder": "A szöveg, amelyet a Heed begépel helyetted. A sortörések és linkek megmaradnak.",
+    "editorHint": "Mondd a kulcsmondatot önmagában vagy egy mondat közepén",
+    "taken": "Egy másik szövegrészlet már ezt a kulcsmondatot használja",
+    "save": "Mentés",
+    "cancel": "Mégse",
+    "edit": "{{trigger}} szerkesztése",
+    "remove": "{{trigger}} eltávolítása",
+    "removed": "„{{trigger}}” eltávolítva",
+    "saveFailed": "Nem sikerült menteni a szövegrészletet",
+    "search": "Szövegrészletek keresése",
+    "noMatches": "Semmi sem egyezik: „{{query}}”",
+    "quoted": "„{{text}}”",
+    "import": {
+      "action": "Importálás",
+      "added_one": "{{count}} szövegrészlet hozzáadva",
+      "added_other": "{{count}} szövegrészlet hozzáadva",
+      "none": "Nincs új szövegrészlet a fájlban",
+      "invalid": "Ez a fájl nem szövegrészlet-exportálás",
+      "failed": "A fájl nem olvasható"
+    },
+    "export": {
+      "action": "Szövegrészletek exportálása",
+      "done_one": "{{count}} szövegrészlet exportálva",
+      "done_other": "{{count}} szövegrészlet exportálva",
+      "failed": "Nem sikerült exportálni a szövegrészleteket"
+    },
+    "hero": {
+      "title": "Mondd ki egyszer. A többit a Heed <em>begépeli</em>.",
+      "body": "Mentsd el a gyakran gépelt szövegeket, aztán bármelyik appban mondd ki a kulcsmondatukat a beillesztéshez.",
+      "action": "Szövegrészlet hozzáadása",
+      "tryExample": "„{{trigger}}” hozzáadása",
+      "examples": {
+        "link": {
+          "trigger": "a naptárlinkem",
+          "expansion": "https://cal.com/a-neved"
+        },
+        "standup": {
+          "trigger": "napi egyeztetés jegyzetei",
+          "expansion": "Tegnap: … Ma: … Akadályok: nincs"
+        },
+        "address": {
+          "trigger": "irodacím",
+          "expansion": "Kikötő utca 4., 2. emelet"
+        }
+      }
+    },
+    "empty": {
+      "title": "Még nincsenek szövegrészletek",
+      "description": "Add hozzá a gyakran gépelt szövegeket, például egy linket, egy címet vagy egy elköszönést."
+    }
+  },
+  "style": {
+    "title": "Stílus",
+    "tabs": {
+      "personal": "Személyes üzenetek",
+      "work": "Munkahelyi üzenetek",
+      "email": "E-mail",
+      "other": "Egyéb"
+    },
+    "apps": {
+      "personal": "Messages, WhatsApp, Telegram, Signal és más csevegőappok.",
+      "work": "Slack, Teams, Discord, Linear és Zoom.",
+      "email": "Mail, Outlook, Superhuman, Spark és más levelezőappok.",
+      "other": "Jegyzetek, dokumentumok, böngészők és minden más. A kódszerkesztők mindig pontosan megtartják a szavaidat."
+    },
+    "presets": {
+      "formal": {
+        "title": "Hivatalos",
+        "hint": "Nagybetűk és teljes írásjelezés"
+      },
+      "casual": {
+        "title": "Laza",
+        "hint": "Nagybetűk, kevesebb írásjel"
+      },
+      "veryCasual": {
+        "title": "Nagyon laza",
+        "hint": "Kisbetűk, minimális írásjelezés"
+      },
+      "custom": {
+        "title": "Egyéni",
+        "hint": "Írd le a stílust a saját szavaiddal"
+      }
+    },
+    "samples": {
+      "personal": "Szia, ráérsz pénteken vacsorázni? Találtam egy új helyet a folyó mellett.",
+      "work": "Sziasztok, az áttekintés csütörtökre került. Utána megosztom a jegyzeteket.",
+      "email": "Kedves Dana, köszönöm, hogy elküldted a vázlatot. Ma elolvasom, és péntekig válaszolok.",
+      "other": "A bevezetés csütörtökre került, így az áttekintés most szerdán lesz."
+    },
+    "customPlaceholder": "Például: brit helyesírás, legyen rövid, ne legyen felkiáltójel.",
+    "customEmpty": "Amíg nem írsz semmit, a Heed változatlanul hagyja a szavaidat.",
+    "hero": {
+      "title": "Írj úgy, ahogy minden app <em>elvárja</em>.",
+      "body": "Válaszd ki, mennyire legyél laza az üzenetekben, a munkahelyi csevegésben és az e-mailekben. A Heed ehhez igazodik diktálás közben."
+    },
+    "off": "A stílusok ki vannak kapcsolva, mert az apphoz igazodó írás ki van kapcsolva.",
+    "turnOn": "Bekapcsolás",
+    "withoutCleanup": "Bekapcsolt AI-tisztítással a Heed a stílushoz igazítva újraírja a szöveget. Nélküle a Laza elhagyja a záró pontot, a Nagyon laza pedig az első szót is kisbetűvel kezdi."
+  },
+  "transforms": {
+    "title": "Átalakítások",
+    "on": "Be",
+    "off": "Ki",
+    "toggle": "Átalakítások be- vagy kikapcsolása",
+    "hero": {
+      "title": "Írj át bármilyen szöveget, elég <em>kimondani</em>",
+      "body": "Jelölj ki szöveget bármelyik alkalmazásban, tartsd lenyomva a szerkesztés billentyűparancsát, és mondd el, mit változtasson. A mentett átalakítások saját billentyűvel futnak, beszéd nélkül.",
+      "action": "Bekapcsolás",
+      "example1": "„Legyen barátságosabb”",
+      "example2": "„Csinálj belőle listát”"
+    },
+    "noProvider": "Az átalakítások az Utófeldolgozásban beállított MI-szolgáltatót használják. Előbb adj meg ott szolgáltatót és modellt.",
+    "noProviderAction": "Szolgáltató beállítása",
+    "command": {
+      "title": "Szerkesztés hanggal",
+      "description": "Tartsd lenyomva, és mondd el, mit változtasson a kijelölt szövegen. Ha nincs kijelölés, a Heed megírja, amit kérsz, és beilleszti."
+    },
+    "autoApply": {
+      "title": "Alkalmazás diktálás után",
+      "description": "A tisztítás után minden diktálásra lefuttat egy átalakítást. Ha az eredmény túlságosan eltér attól, amit mondtál, a saját szavaid maradnak.",
+      "placeholder": "Válassz átalakítást"
+    },
+    "showChange": {
+      "title": "Utolsó változás",
+      "description": "Nézd meg szóról szóra, mit változtatott az utolsó átalakítás.",
+      "view": "Megnyitás"
+    },
+    "mine": "Saját átalakítások",
+    "reset": "Alapértékek visszaállítása",
+    "resetConfirm": "Kattints újra a visszaállításhoz",
+    "hint": "Nyomd meg: <keys/>, és láthatod, mit változtatott az utolsó átalakítás.",
+    "shortcut": {
+      "add": "Billentyűparancs hozzáadása",
+      "remove": "Billentyűparancs törlése",
+      "pressKeys": "Nyomd le a billentyűket"
+    },
+    "card": {
+      "edit": "{{name}} szerkesztése",
+      "delete": "{{name}} törlése",
+      "shortcut": "{{name}} billentyűparancsa"
+    },
+    "create": {
+      "title": "Saját létrehozása",
+      "description": "Adj egy promptnak nevet és billentyűparancsot."
+    },
+    "editor": {
+      "newTitle": "Új átalakítás",
+      "editTitle": "Átalakítás szerkesztése",
+      "description": "Írd le, hogyan változzon a kijelölt szöveg. A Heed ezt a kijelöléssel együtt elküldi az MI-szolgáltatódnak.",
+      "name": "Név",
+      "namePlaceholder": "Barátságos válasz",
+      "prompt": "Prompt",
+      "promptPlaceholder": "Írd át ezt rövid, kedves válasszá. Minden tényt tarts meg.",
+      "shortcut": "Billentyűparancs",
+      "save": "Mentés",
+      "cancel": "Mégse"
+    },
+    "presets": {
+      "polish": {
+        "name": "Csiszolás",
+        "description": "Világosabb és tömörebb, ugyanazzal a jelentéssel és hanggal."
+      },
+      "prompt_engineer": {
+        "name": "Promptmérnök",
+        "description": "Nyers jegyzetekből világos promptot ír egy MI-modellnek."
+      }
+    },
+    "change": {
+      "title": "Utolsó változás",
+      "spoken": "Ezt mondtad: „{{instruction}}”",
+      "close": "Bezárás",
+      "undoHint": "Másold ki az eredetit, és illeszd a változás helyére a visszavonáshoz.",
+      "copyOriginal": "Eredeti másolása",
+      "copied": "Eredeti kimásolva. Illeszd a változás helyére a visszavonáshoz.",
+      "empty": "Még nincs változás. Futtass egy átalakítást, és itt látod, mit változtatott."
+    },
+    "errors": {
+      "generic": "Nem sikerült frissíteni az átalakításokat: {{error}}"
+    }
   }
 }

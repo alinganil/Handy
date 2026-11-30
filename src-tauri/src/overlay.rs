@@ -670,6 +670,23 @@ pub fn show_processing_overlay(app_handle: &AppHandle) {
     show_overlay_state(app_handle, "processing");
 }
 
+/// Shows the compact pill marked as an edit: listening for an instruction
+/// that will rewrite the selection.
+pub fn show_editing_overlay(app_handle: &AppHandle) {
+    show_overlay_state(app_handle, "editing");
+}
+
+/// Shows the working pill while a transform rewrites the selection.
+pub fn show_rewriting_overlay(app_handle: &AppHandle) {
+    show_overlay_state(app_handle, "rewriting");
+}
+
+/// Shows the pill asking the user to click a text field, while a finished
+/// dictation waits for somewhere to paste.
+pub fn show_paste_waiting_overlay(app_handle: &AppHandle) {
+    show_overlay_state(app_handle, "paste_waiting");
+}
+
 /// Shows `notice` in place of the session's overlay and fades it after
 /// [`NOTICE_HOLD`] unless something newer has shown. With the overlay off, it
 /// still hides the session's overlay in case the setting changed mid-session.

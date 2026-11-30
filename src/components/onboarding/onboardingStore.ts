@@ -7,6 +7,8 @@ import {
 } from "@/lib/utils/languageSuggestions";
 
 export type OnboardingStep =
+  | "intro"
+  | "goals"
   | "welcome"
   | "permissions"
   | "model"
@@ -15,6 +17,8 @@ export type OnboardingStep =
   | "done";
 
 export const STEP_ORDER: OnboardingStep[] = [
+  "intro",
+  "goals",
   "welcome",
   "permissions",
   "model",
@@ -41,8 +45,10 @@ interface Persisted {
   lessons: { hold: boolean; tap: boolean };
   /** Set when All set's panel jumps back to a screen; continuing returns here. */
   returnTo: OnboardingStep | null;
-  /** Start Handy at login: set on All set, saved when they finish. */
+  /** Start Heed at login: set on All set, saved when they finish. */
   atLogin: boolean;
+  /** What they said they'll use Heed for (Goals): picks where Heed opens. */
+  goals: string[];
 }
 
 interface OnboardingState extends Persisted {
@@ -60,7 +66,7 @@ interface OnboardingState extends Persisted {
 const STORAGE_KEY = "handy.onboarding";
 
 const fresh = (): Persisted => ({
-  step: "welcome",
+  step: "intro",
   languages: suggestedLanguages(),
   script: suggestedScript(),
   modelId: null,
@@ -70,6 +76,7 @@ const fresh = (): Persisted => ({
   lessons: { hold: false, tap: false },
   returnTo: null,
   atLogin: true,
+  goals: [],
 });
 
 const isStringList = (v: unknown): v is string[] =>
@@ -104,6 +111,7 @@ const load = (): Persisted => {
         (v) => v === null || STEP_ORDER.includes(v as OnboardingStep),
       ),
       atLogin: pick("atLogin", isBool),
+      goals: pick("goals", isStringList),
       lessons: pick(
         "lessons",
         (v) =>
@@ -131,6 +139,7 @@ const save = (state: OnboardingState) => {
     lessons: state.lessons,
     returnTo: state.returnTo,
     atLogin: state.atLogin,
+    goals: state.goals,
   };
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(persisted));

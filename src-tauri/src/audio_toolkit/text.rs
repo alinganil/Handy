@@ -81,6 +81,7 @@ fn find_best_match<'a>(
     custom_words: &'a [String],
     custom_word_match_keys: &[CustomWordMatchKey],
     threshold: f64,
+    exact_only: bool,
 ) -> Option<(&'a String, f64)> {
     if !is_supported_fuzzy_key(candidate) || candidate.chars().count() > 50 {
         return None;
@@ -90,6 +91,9 @@ fn find_best_match<'a>(
     let mut best_score = f64::MAX;
 
     for custom_word_key in custom_word_match_keys {
+        if exact_only && custom_word_key.key != candidate {
+            continue;
+        }
         // Skip if lengths are too different (optimization + prevents over-matching)
         // Use percentage-based check: max 25% length difference (prevents n-grams from
         // matching significantly shorter custom words, e.g., "openaigpt" vs "openai")
@@ -149,6 +153,18 @@ fn find_best_match<'a>(
 /// # Returns
 /// The corrected text with custom words applied
 pub fn apply_custom_words(text: &str, custom_words: &[String], threshold: f64) -> String {
+    apply_custom_words_with(text, custom_words, threshold, true)
+}
+
+/// [`apply_custom_words`], with protection of frequent English words
+/// switchable so the accuracy benchmark can measure it. A protected word is
+/// only replaced by a custom word it spells exactly (fixing its case).
+pub(crate) fn apply_custom_words_with(
+    text: &str,
+    custom_words: &[String],
+    threshold: f64,
+    protect_common_words: bool,
+) -> String {
     if custom_words.is_empty() {
         return text.to_string();
     }
@@ -186,10 +202,40 @@ pub fn apply_custom_words(text: &str, custom_words: &[String], threshold: f64) -
                 continue;
             }
             let ngram = build_ngram(ngram_words);
+            // Ordinary English ("head", "the report") only takes a custom
+            // word it spells exactly.
+            let exact_only = protect_common_words
+                && ngram_words.iter().all(|word| {
+                    crate::accuracy::vocabulary::is_common_word(&build_match_key(word))
+                });
 
-            if let Some((replacement, score)) =
-                find_best_match(&ngram, custom_words, &custom_word_match_keys, threshold)
-            {
+            if let Some((replacement, score)) = find_best_match(
+                &ngram,
+                custom_words,
+                &custom_word_match_keys,
+                threshold,
+                exact_only,
+            ) {
+                // "to Kubernetes" must not swallow "to": a common word at
+                // either edge stays when the rest is the same term alone.
+                if protect_common_words && n > 1 {
+                    let edge_rides_along = |edge: &str, rest: &[&str]| {
+                        crate::accuracy::vocabulary::is_common_word(&build_match_key(edge))
+                            && find_best_match(
+                                &build_ngram(rest),
+                                custom_words,
+                                &custom_word_match_keys,
+                                threshold,
+                                false,
+                            )
+                            .is_some_and(|(other, _)| other == replacement)
+                    };
+                    if edge_rides_along(ngram_words[0], &ngram_words[1..])
+                        || edge_rides_along(ngram_words[n - 1], &ngram_words[..n - 1])
+                    {
+                        continue;
+                    }
+                }
                 let is_better = best_match
                     .as_ref()
                     .is_none_or(|(_, _, best_score)| score < *best_score);
@@ -206,7 +252,7 @@ pub fn apply_custom_words(text: &str, custom_words: &[String], threshold: f64) -
             let (_, suffix) = extract_punctuation(ngram_words[n - 1]);
 
             // Preserve case from first word.
-            let corrected = preserve_case_pattern(ngram_words[0], replacement);
+            let corrected = preserve_case_pattern(&ngram_words.concat(), replacement);
 
             result.push(format!("{}{}{}", prefix, corrected, suffix));
             i += n;
@@ -219,10 +265,17 @@ pub fn apply_custom_words(text: &str, custom_words: &[String], threshold: f64) -
     result.join(" ")
 }
 
-/// Preserves the case pattern of the original word when applying a replacement
+/// Preserves the case pattern of the original word (or words) when applying
+/// a replacement: all capitals stay all capitals; otherwise a replacement in
+/// deliberate mixed case ("gRPC", "Priya") keeps its own casing.
 fn preserve_case_pattern(original: &str, replacement: &str) -> String {
-    if original.chars().all(|c| c.is_uppercase()) {
+    let mixed =
+        replacement.chars().any(char::is_uppercase) && replacement.chars().any(char::is_lowercase);
+    let mut letters = original.chars().filter(|c| c.is_alphabetic()).peekable();
+    if letters.peek().is_some() && letters.all(char::is_uppercase) {
         replacement.to_uppercase()
+    } else if mixed {
+        replacement.to_string()
     } else if original.chars().next().is_some_and(|c| c.is_uppercase()) {
         let mut chars: Vec<char> = replacement.chars().collect();
         if let Some(first_char) = chars.get_mut(0) {
@@ -513,10 +566,51 @@ mod tests {
     }
 
     #[test]
+    fn common_words_are_not_rewritten_into_custom_words() {
+        let custom_words: Vec<String> = ["Heed", "Niamh", "Tauri", "Priya", "Saoirse"]
+            .iter()
+            .map(|w| w.to_string())
+            .collect();
+        let text =
+            "I had a hat on my head in the heat, what is the name of the tour, we pray the series";
+        assert_eq!(apply_custom_words(text, &custom_words, 0.18), text);
+        // The exact word is still recased, and real misspellings still fixed.
+        assert_eq!(
+            apply_custom_words("heed the warning, Tori and Sirsha", &custom_words, 0.18),
+            "Heed the warning, Tauri and Saoirse"
+        );
+    }
+
+    #[test]
+    fn ngrams_do_not_swallow_a_neighbouring_common_word() {
+        let custom_words = vec!["Kubernetes".to_string(), "PostgreSQL".to_string()];
+        assert_eq!(
+            apply_custom_words(
+                "deploy to Kubernetes and runs on PostgresQL",
+                &custom_words,
+                0.18
+            ),
+            "deploy to Kubernetes and runs on PostgreSQL"
+        );
+        assert_eq!(
+            apply_custom_words("finish the report", &["Terraform".to_string()], 0.18),
+            "finish the report"
+        );
+        // A split term is still joined.
+        assert_eq!(
+            apply_custom_words("runs on Postgres QL", &custom_words, 0.18),
+            "runs on PostgreSQL"
+        );
+    }
+
+    #[test]
     fn test_preserve_case_pattern() {
         assert_eq!(preserve_case_pattern("HELLO", "world"), "WORLD");
         assert_eq!(preserve_case_pattern("Hello", "world"), "World");
         assert_eq!(preserve_case_pattern("hello", "WORLD"), "WORLD");
+        assert_eq!(preserve_case_pattern("Grpc,", "gRPC"), "gRPC");
+        assert_eq!(preserve_case_pattern("PGVector.", "pgvector"), "Pgvector");
+        assert_eq!(preserve_case_pattern("PG", "pgvector"), "PGVECTOR");
     }
 
     #[test]

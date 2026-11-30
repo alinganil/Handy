@@ -3,6 +3,7 @@
     "settings": "Indstillinger...",
     "checkUpdates": "Tjek for opdateringer...",
     "copyLastTranscript": "Kopiér seneste transskription",
+    "pasteLastTranscript": "Indsæt seneste transskription",
     "unloadModel": "Frigør model",
     "model": "Model",
     "quit": "Afslut",
@@ -14,18 +15,35 @@
   },
   "sidebar": {
     "general": "Generelt",
+    "meetings": "Meetings",
+    "tasks": "Tasks",
     "models": "Modeller",
     "advanced": "Avanceret",
     "postProcessing": "Efterbehandling",
     "history": "Historik",
     "debug": "Fejlfinding",
-    "about": "Om"
+    "about": "Om",
+    "settingsGroup": "Settings",
+    "home": "Home",
+    "dictionary": "Dictionary",
+    "search": "Search",
+    "setup": {
+      "title": "Konfigurer Heed",
+      "progress": "{{done}} af {{total}} klaret",
+      "dictate": "Dikter én gang",
+      "dictionary": "Tilføj et ord",
+      "meeting": "Optag et møde",
+      "cleanup": "Konfigurer AI-oprydning"
+    },
+    "snippets": "Tekstbidder",
+    "style": "Stil",
+    "transforms": "Transformationer"
   },
   "onboarding": {
     "customModelDescription": "Ikke officielt understøttet",
     "migration": {
       "title": "Dine modeller skal opdateres",
-      "description": "Handy bruger nu en nyere type model. Download den nye version for at fortsætte med at transskribere. Gamle versioner vil blive fjernet.",
+      "description": "Heed bruger nu en nyere type model. Download den nye version for at fortsætte med at transskribere. Gamle versioner vil blive fjernet.",
       "replaces": "Erstatter {{name}}",
       "oldFormat": "Gammelt format",
       "failed": "Download mislykkedes",
@@ -62,11 +80,11 @@
     "permissions": {
       "microphone": {
         "name": "Mikrofon",
-        "why": "Så Handy kan høre dig. Lyd bliver omdannet til tekst på denne computer og uploades aldrig."
+        "why": "Så Heed kan høre dig. Lyd bliver omdannet til tekst på denne computer og uploades aldrig."
       },
       "accessibility": {
         "name": "Hjælpemidler",
-        "why": "Så din genvej virker i alle apps, og Handy kan skrive teksten dér, hvor din markør er."
+        "why": "Så din genvej virker i alle apps, og Heed kan skrive teksten dér, hvor din markør er."
       },
       "errors": {
         "checkFailed": "Kunne ikke tjekke tilladelser. Prøv igen.",
@@ -80,12 +98,12 @@
       "openSettings": "Åbn indstillinger",
       "allowed": "Tilladt",
       "waiting": "Venter",
-      "turnOnMac": "Slå Handy til i Systemindstillinger, og kom så tilbage hertil.",
+      "turnOnMac": "Slå Heed til i Systemindstillinger, og kom så tilbage hertil.",
       "turnOnWindows": "Slå adgang til mikrofonen til i Windows-indstillinger, og kom så tilbage hertil.",
       "hintBoth": "Tillad begge for at fortsætte",
       "hintMicrophone": "Tillad mikrofonen for at fortsætte",
       "welcomeBack": "Velkommen tilbage. Vi fortsætter, hvor du slap.",
-      "relaunch": "Reagerer genvejen ikke efter dette? <relaunch>Genstart Handy</relaunch>, så lander du lige her igen."
+      "relaunch": "Reagerer genvejen ikke efter dette? <relaunch>Genstart Heed</relaunch>, så lander du lige her igen."
     },
     "shell": {
       "back": "Tilbage",
@@ -100,7 +118,7 @@
       "appLanguage": "Appens sprog",
       "menusIn": "Menuer på <b>{{language}}</b>",
       "chinese": {
-        "question": "Du taler {{languages}}. Hvilke tegn skal Handy skrive?",
+        "question": "Du taler {{languages}}. Hvilke tegn skal Heed skrive?",
         "label": "Kinesiske tegn",
         "zh-Hans": "Forenklet",
         "zh-Hant": "Taiwan",
@@ -170,7 +188,7 @@
     },
     "try": {
       "title": "Giv det et forsøg!",
-      "subtitle": "Handy er i hjørnet og hjælper dig igennem",
+      "subtitle": "Heed er i hjørnet og hjælper dig igennem",
       "noteLabel": "Note",
       "placeholder": "Ny note",
       "hold": "Hold <keys/> nede, og tal.",
@@ -198,14 +216,14 @@
     },
     "done": {
       "title": "Så er du klar",
-      "subMac": "Handy ligger nu i din menulinje. Hold eller tryk på <keys/> i en vilkårlig app for at tale.",
-      "subTray": "Handy ligger nu i dit meddelelsesområde. Hold eller tryk på <keys/> i en vilkårlig app for at tale.",
+      "subMac": "Heed ligger nu i din menulinje. Hold eller tryk på <keys/> i en vilkårlig app for at tale.",
+      "subTray": "Heed ligger nu i dit meddelelsesområde. Hold eller tryk på <keys/> i en vilkårlig app for at tale.",
       "hint": "Du kan ændre disse senere i Indstillinger",
       "highFiveLabel": "Highfive",
-      "atLogin": "Start Handy, når jeg logger ind",
+      "atLogin": "Start Heed, når jeg logger ind",
       "finish": "Færdig",
       "panel": {
-        "name": "Handy",
+        "name": "Heed",
         "ready": "Klar",
         "languages": "Sprog",
         "model": "Talemodel",
@@ -217,6 +235,24 @@
     "linux": {
       "tryIt": "Virker det ikke? <guide>Linux-opsætningsguide</guide>",
       "done": "Virker det ikke i andre apps? <guide>Linux-opsætningsguide</guide>"
+    },
+    "intro": {
+      "title": "Lad os sætte <em>Heed</em> op",
+      "subtitle": "Et par minutter, så kan du tale i stedet for at skrive i alle apps. Din stemme bliver på denne computer.",
+      "start": "Konfigurer"
+    },
+    "goals": {
+      "title": "What will you use Heed for?",
+      "subtitle": "Pick any. Heed writes the way each one needs.",
+      "hint": "You can skip this.",
+      "skip": "Skip",
+      "options": {
+        "email": "Writing email",
+        "chat": "Messages and chat",
+        "notes": "Notes and documents",
+        "code": "Code and terminals",
+        "meetings": "Meeting notes"
+      }
     }
   },
   "modelTable": {
@@ -321,7 +357,26 @@
     "modelUnloaded": "Model frigjort",
     "noModelDownloadRequired": "Ingen model - download påkrævet",
     "downloadSpeed": "{{speed}} MB/s",
-    "lockedWhileTranscribing": "Du kan skifte model, når transskriberingen i Historik er færdig."
+    "lockedWhileTranscribing": "Du kan skifte model, når transskriberingen i Historik er færdig.",
+    "title": "Talemodel",
+    "downloaded": "Downloadet",
+    "available": "Tilgængelige",
+    "inUse": "I brug",
+    "use": "Brug",
+    "noneDownloaded": "Ingen modeller downloadet endnu",
+    "manage": "Administrer modeller",
+    "downloadModel": "Download {{name}}",
+    "chooseModel": "Vælg en model",
+    "languageCount": "Sprog: {{n}}",
+    "hint": {
+      "fast": "Hurtig",
+      "balanced": "Balanceret",
+      "slower": "Langsommere",
+      "veryAccurate": "Meget præcis",
+      "accurate": "Præcis",
+      "lessAccurate": "Mindre præcis"
+    },
+    "online": "Online"
   },
   "settings": {
     "modelSettings": {
@@ -330,7 +385,7 @@
     "general": {
       "title": "Generelt",
       "shortcut": {
-        "title": "Handy-genveje",
+        "title": "Heed-genveje",
         "description": "Konfigurer tastaturgenveje til at udløse tale-til-tekst-optagelse",
         "loading": "Indlæser genveje...",
         "none": "Ingen genveje konfigureret",
@@ -348,6 +403,10 @@
           "transcribe_with_post_process": {
             "name": "Genvej til efterbehandling",
             "description": "Valgfrit: En dedikeret genvej, der altid anvender AI-efterbehandling på din transskription."
+          },
+          "paste_last_transcript": {
+            "name": "Indsæt seneste transskription",
+            "description": "Indsætter din seneste transskription i den aktive app."
           }
         },
         "errors": {
@@ -372,7 +431,7 @@
       },
       "preferredLanguages": {
         "title": "Foretrukne sprog",
-        "description": "De sprog, du taler. Handy bruger dem til at anbefale modeller.",
+        "description": "De sprog, du taler. Heed bruger dem til at anbefale modeller.",
         "noMatch": "Intet sprog matcher »{{query}}«",
         "weak": "Ingen model genkender {{languages}} godt endnu."
       },
@@ -389,6 +448,10 @@
           "push_to_talk": "Optager, mens du holder genvejen nede",
           "toggle": "Tryk på genvejen for at starte optagelsen, tryk igen for at stoppe"
         }
+      },
+      "meetingTimer": {
+        "label": "Mødetimer i menulinjen",
+        "description": "Viser ved siden af menulinjeikonet, hvor længe et møde er blevet optaget."
       }
     },
     "models": {
@@ -399,17 +462,17 @@
         "fits": "Til dine sprog",
         "untested": "Ikke testet"
       },
-      "untestedNote": "Ikke testet med Handy. De kan være langsommere eller lave flere fejl.",
+      "untestedNote": "Ikke testet med Heed. De kan være langsommere eller lave flere fejl.",
       "untestedHidden_one": "{{count}} model mere er ikke tilpasset diktering. Søg for at finde den.",
       "untestedHidden_other": "{{count}} modeller mere er ikke tilpasset diktering. Søg for at finde dem.",
-      "emptyYours": "Ingen modeller endnu. Vælg en nedenfor: den downloades, og så bruger Handy den.",
+      "emptyYours": "Ingen modeller endnu. Vælg en nedenfor: den downloades, og så bruger Heed den.",
       "showMore": "Vis {{count}} flere",
       "showFewer": "Vis færre",
       "download": "Download og brug",
       "downloadingThenUse": "{{percent}} % af {{total}}, så skiftes der",
       "loading": "Indlæser…",
       "deleteAsk": "Slet {{name}}? Det frigør {{size}}.",
-      "deleteAskActive": "Slet {{name}}? Handy kan ikke transskribere, før du vælger en anden.",
+      "deleteAskActive": "Slet {{name}}? Heed kan ikke transskribere, før du vælger en anden.",
       "cancel": "Annuller",
       "deleteModel": "Slet {{name}}",
       "cancelDownload": "Stop download af {{name}}",
@@ -423,14 +486,54 @@
         "marks": "? er ikke målt endnu. — forstår ikke det sprog."
       },
       "retiredNotice": {
-        "title": "Gamle modeller virker ikke længere med Handy",
+        "title": "Gamle modeller virker ikke længere med Heed",
         "description": "De fylder {{size}} på din computer.",
         "delete": "Slet modeller",
         "deleteFailed": "Nogle gamle modeller kunne ikke slettes. Se loggen for detaljer."
       },
       "rescan": {
         "label": "Søg igen",
-        "tooltip": "Søg igen efter modeller, der er tilføjet til modelmappen eller Hugging Face-cachen uden for Handy"
+        "tooltip": "Søg igen efter modeller, der er tilføjet til modelmappen eller Hugging Face-cachen uden for Heed"
+      },
+      "online": {
+        "description": "Brug en udbyders talemodel med din egen API-nøgle. Lyden uploades til den udbyder, du vælger; lokale modeller forlader aldrig denne computer.",
+        "connected": "Forbundet",
+        "notConnected": "Ikke forbundet",
+        "keyPlaceholder": "Indsæt API-nøgle",
+        "keySaved": "Nøgle gemt",
+        "save": "Gem",
+        "replace": "Erstat",
+        "remove": "Fjern",
+        "test": "Test",
+        "testing": "Tester…",
+        "testOk": "Forbindelsen virker",
+        "baseUrl": "Basis-URL",
+        "modelName": "Modelnavn",
+        "keyOptional": "API-nøgle (valgfri)",
+        "customName": "Brugerdefineret endpoint",
+        "customDescription": "Enhver server med et OpenAI-kompatibelt /audio/transcriptions-endpoint.",
+        "noVocabulary": "Bruger ikke dine egne ord",
+        "insecureStorage": "Der kører ingen systemnøglering, så API-nøgler gemmes i Heeds datamappe. Start en nøglering som GNOME Keyring eller KWallet for at gemme dem der.",
+        "meetingsLocal": "Brug lokal model til møder",
+        "meetingsLocalDescription": "Møder transskriberes på denne computer, selv når diktering bruger en onlinemodel.",
+        "saveFailed": "Nøglen kunne ikke gemmes",
+        "errors": {
+          "missing_key": "Der er ikke gemt nogen API-nøgle.",
+          "invalid_key": "Udbyderen afviste denne nøgle.",
+          "forbidden": "Denne nøgle må ikke bruge tale til tekst.",
+          "rate_limited": "For mange forespørgsler, eller kontoen er løbet tør for kredit.",
+          "network": "Kunne ikke nå udbyderen. Tjek din forbindelse.",
+          "not_configured": "Angiv først en basis-URL og et modelnavn.",
+          "other": "Testen mislykkedes: {{detail}}"
+        },
+        "consent": {
+          "title": "Send lyd til {{provider}}?",
+          "body": "Diktering med {{model}} uploader dine optagelser til {{provider}} for at transskribere dem, under deres privatlivsvilkår. Lokale modeller uploader aldrig noget.",
+          "meetingsLocal": "Møder bliver på denne computer, så længe “{{setting}}” er slået til.",
+          "meetingsOnline": "Møder uploades også, fordi “{{setting}}” er slået fra.",
+          "confirm": "Brug {{provider}}",
+          "cancel": "Behold lokalt"
+        }
       }
     },
     "languages": {
@@ -471,7 +574,8 @@
         "output": "Output",
         "transcription": "Transskription",
         "history": "Historik",
-        "experimental": "Eksperimentel"
+        "experimental": "Eksperimentel",
+        "mcp": "MCP Server"
       },
       "experimentalToggle": {
         "label": "Eksperimentelle funktioner",
@@ -500,11 +604,11 @@
       },
       "autostart": {
         "label": "Start ved opstart",
-        "description": "Start Handy automatisk, når du logger ind på din computer."
+        "description": "Start Heed automatisk, når du logger ind på din computer."
       },
       "showTrayIcon": {
         "label": "Vis proceslinjeikon",
-        "description": "Vis Handy-ikonet i meddelelsesområdet."
+        "description": "Vis Heed-ikonet i meddelelsesområdet."
       },
       "overlay": {
         "style": {
@@ -625,6 +729,49 @@
           "traditionalTw": "Traditionelle (Taiwan)",
           "traditionalHk": "Traditionelle (Hongkong)"
         }
+      },
+      "mcp": {
+        "groupDescription": "Let AI agents like Claude Code, Claude Desktop or Cursor read your meetings, transcripts and tasks.",
+        "enable": {
+          "label": "MCP Server",
+          "description": "Serve your meetings, transcripts and tasks to AI agents over MCP. Every request needs the access token."
+        },
+        "status": {
+          "title": "Status",
+          "description": "Whether the server is listening, and where.",
+          "running": "Running at {{url}}",
+          "stopped": "Not running",
+          "error": "Couldn't start: {{error}}"
+        },
+        "port": {
+          "title": "Port",
+          "description": "The port the server listens on. Change it if another app already uses it."
+        },
+        "bindAll": {
+          "label": "Allow Other Devices",
+          "warning": "Anyone on your network with the token can read your meetings. Prefer Tailscale over an open network."
+        },
+        "token": {
+          "title": "Access Token",
+          "description": "Clients send this as a bearer token. Regenerating it disconnects every client until you update them.",
+          "show": "Show",
+          "hide": "Hide",
+          "regenerate": "Regenerate"
+        },
+        "connect": {
+          "title": "Connect a Client",
+          "description": "Add Heed to your AI agent with one of these.",
+          "claudeCode": "Claude Code",
+          "json": "JSON config (Claude Desktop, Cursor and others)"
+        },
+        "copy": "Copy",
+        "copied": "Copied",
+        "copyFailed": "Couldn't copy to the clipboard",
+        "updateFailed": "Couldn't update the MCP server"
+      },
+      "pasteWhenFocused": {
+        "label": "Vent på et tekstfelt",
+        "description": "Når intet tekstfelt er i fokus, venter Heed på, at du klikker i et, før der indsættes. Tryk Esc for at annullere."
       }
     },
     "postProcessing": {
@@ -688,6 +835,10 @@
         "cancel": "Annuller",
         "selectToEdit": "Vælg en prompt ovenfor for at se og redigere dens detaljer.",
         "createFirst": "Klik på 'Opret ny prompt' ovenfor for at oprette din første efterbehandlingsprompt."
+      },
+      "appAware": {
+        "label": "Match the app you're in",
+        "description": "Writes formally in email, casually in chat, and exactly in code editors and terminals. Only the app's name is used, never what's on screen."
       }
     },
     "history": {
@@ -741,7 +892,7 @@
       },
       "updateChecks": {
         "label": "Tjek for opdateringer",
-        "description": "Tjek automatisk for nye versioner af Handy",
+        "description": "Tjek automatisk for nye versioner af Heed",
         "lockedDescription": "Deaktiveret af systemkonfiguration (HANDY_DISABLE_UPDATER)"
       },
       "whatsNewPreview": {
@@ -847,7 +998,7 @@
       },
       "keyboardDiagnostic": {
         "title": "Tastaturdiagnostik",
-        "description": "Kontrollerer, om tastaturhændelser når frem til Handy. Kun antallet af hændelser registreres — aldrig hvilke taster du trykker på.",
+        "description": "Kontrollerer, om tastaturhændelser når frem til Heed. Kun antallet af hændelser registreres — aldrig hvilke taster du trykker på.",
         "run": "Kør 10 s diagnostik",
         "running": "Lytter… tryk på din genvej et par gange (f.eks. Option+Space)",
         "secureInputLabel": "Secure Input",
@@ -861,34 +1012,30 @@
         "mouse": "Mus",
         "verdictBlocked": "Secure Input blokerer tastehændelser — genveje med en almindelig tast kan ikke fungere, før det er løst.",
         "verdictSuspicious": "Der kom modifikatorhændelser, men ingen tastehændelser — noget undertrykker taster, selvom Secure Input rapporteres som deaktiveret. Rapportér det gerne på GitHub.",
-        "verdictOk": "Tastehændelser når frem til Handy som normalt.",
+        "verdictOk": "Tastehændelser når frem til Heed som normalt.",
         "verdictNoEvents": "Ingen hændelser registreret — trykkede du på nogen taster under testen?",
         "failed": "Diagnostik mislykkedes: {{error}}"
       }
     },
     "about": {
       "title": "Om",
-      "version": {
-        "title": "Version",
-        "description": "Nuværende version af Handy"
-      },
       "whatsNewUpdates": {
         "label": "Vis nyheder",
-        "description": "Vis udgivelsesnoter, efter Handy opdateres"
+        "description": "Vis udgivelsesnoter, efter Heed opdateres"
       },
       "appDataDirectory": {
         "title": "Appdatamappe",
-        "description": "Placering, hvor Handy gemmer sine data"
+        "description": "Placering, hvor Heed gemmer sine data"
       },
       "sourceCode": {
         "title": "Kildekode",
         "description": "Se kildekode og bidrag",
         "button": "Vis på GitHub"
       },
-      "supportDevelopment": {
-        "title": "Støt udviklingen",
-        "description": "Hjælp os med at fortsætte udviklingen af Handy",
-        "button": "Donér"
+      "basedOn": {
+        "title": "Based on Handy",
+        "description": "Heed is built on Handy by CJ Pais, under the MIT license. Not affiliated with or endorsed by Handy.",
+        "button": "View Handy"
       },
       "acknowledgments": {
         "title": "Anerkendelser",
@@ -897,7 +1044,8 @@
           "description": "Højtydende tensor-bibliotek til maskinlæringsinferens på enheden",
           "details": "Handys lokale tale-til-tekst funktionalitet er bygget på transcribe.cpp og ggml. Tak for det fantastiske arbejde af Georgi Gerganov og bidragyderne."
         }
-      }
+      },
+      "versionLine": "Heed v{{version}}"
     }
   },
   "footer": {
@@ -913,10 +1061,11 @@
     "portableUpdateMessage": "Flytbare installationer kan ikke opdateres automatisk. Download installeren til dit system nedenfor, kør den, og installer i den samme mappe — din Data/-mappe (indstillinger, modeller, optagelser) bliver bevaret.",
     "portableUpdateButton": "Download installer",
     "portableUpdateBrowseMessage": "Flytbare installationer kan ikke opdateres automatisk. Download den nyeste version til dit system fra GitHub Releases, og installer den i den samme mappe — din Data/-mappe (indstillinger, modeller, optagelser) bliver bevaret.",
-    "portableUpdateBrowseButton": "Åbn GitHub Releases"
+    "portableUpdateBrowseButton": "Åbn GitHub Releases",
+    "version": "Heed v{{version}}"
   },
   "whatsNew": {
-    "title": "Nyt i Handy v{{version}}"
+    "title": "Nyt i Heed v{{version}}"
   },
   "common": {
     "playbackPosition": "Afspilningsposition",
@@ -927,7 +1076,9 @@
     "open": "Åbn",
     "copy": "Kopiér",
     "clear": "Ryd",
-    "noOptionsFound": "Ingen muligheder fundet"
+    "noOptionsFound": "Ingen muligheder fundet",
+    "dismiss": "Afvis",
+    "undo": "Fortryd"
   },
   "errors": {
     "loadDirectory": "Fejl ved indlæsning af mappe: {{error}}",
@@ -943,7 +1094,7 @@
     "microphoneSilentTitle": "Mikrofonen er tavs",
     "microphoneSilent": "Mikrofonen sendte kun stilhed. Tjek, at den ikke er slået fra, eller vælg en anden mikrofon under Indstillinger.",
     "recordingFailedTitle": "Kunne ikke starte optagelse",
-    "modelLoadFailed": "Handy kunne ikke indlæse denne model. Prøv igen, eller vælg en anden.",
+    "modelLoadFailed": "Heed kunne ikke indlæse denne model. Prøv igen, eller vælg en anden.",
     "modelLoadFailedTitle": "Kunne ikke indlæse model",
     "noModelSelected": "Download eller vælg en model under Indstillinger > Modeller.",
     "noModelSelectedTitle": "Ingen model valgt",
@@ -951,13 +1102,31 @@
     "pasteFailedTitle": "Kunne ikke indsætte tekst",
     "pasteFailed": "Teksten kunne ikke indsættes i det aktive program.",
     "pasteBlockedElevatedTitle": "Kan ikke indsætte i admin-apps",
-    "pasteBlockedElevated": "Det aktive program kører som administrator, så Handy kan ikke indsætte i det. Du kan kopiere transskriptionen fra Historik.",
+    "pasteBlockedElevated": "Det aktive program kører som administrator, så Heed kan ikke indsætte i det. Du kan kopiere transskriptionen fra Historik.",
     "postProcessFailedTitle": "Indsat uden efterbehandling",
     "postProcessFailed": "Efterbehandlingen blev ikke færdig, så transskriptionen blev indsat, som den er.",
+    "pasteWaitExpiredTitle": "Kopieret: intet tekstfelt",
+    "pasteWaitExpired": "Der var intet tekstfelt i fokus, så Heed kopierede transskriptionen til udklipsholderen. Indsæt den, hvor du har brug for den.",
     "filePostProcessFailedTitle": "Transskriberet uden efterbehandling",
     "filePostProcessFailed": "Efterbehandlingen blev ikke færdig, så transskriptionen blev gemt, som den er.",
     "fileTranscriptionFailedTitle": "Transskription af fil mislykkedes",
-    "transcriptionFailedTitle": "Transskription mislykkedes"
+    "transcriptionFailedTitle": "Transskription mislykkedes",
+    "systemAudioUnavailableTitle": "Opkaldslyd ikke optaget",
+    "systemAudioUnavailable": "Heed optager kun din mikrofon. For at få de andre i opkaldet med skal du tillade Heed under Anonymitet og sikkerhed → Skærm- og systemlydoptagelse. Kræver macOS 14.2 eller nyere.",
+    "cloudKeyMissingTitle": "Onlinemodel ikke forbundet",
+    "cloudKeyMissing": "Tilføj dens API-nøgle under Indstillinger > Modeller, eller vælg en lokal model.",
+    "cloudKeyInvalidTitle": "Nøgle til onlinemodel afvist",
+    "cloudKeyInvalid": "Udbyderen accepterede ikke API-nøglen. Erstat den under Indstillinger > Modeller.",
+    "cloudRateLimitedTitle": "Onlinemodel begrænser forespørgsler",
+    "cloudRateLimited": "Udbyderen begrænser forespørgsler, eller kontoen er løbet tør for kredit. Prøv igen om lidt, eller vælg en lokal model.",
+    "cloudUnreachableTitle": "Kan ikke nå onlinemodel",
+    "cloudUnreachable": "Tjek din internetforbindelse, eller vælg en lokal model under Indstillinger > Modeller.",
+    "transformNoProviderTitle": "Ingen AI-udbyder",
+    "transformNoProvider": "Transformationer bruger AI-udbyderen fra Efterbehandling. Tilføj først en udbyder og en model dér.",
+    "transformNothingToEditTitle": "Intet at redigere",
+    "transformNothingToEdit": "Markér noget tekst først, eller sig hvad du vil have skrevet.",
+    "transformFailedTitle": "Redigering mislykkedes",
+    "transformFailed": "AI-udbyderen returnerede ingen brugbar omskrivning, så din tekst er uændret."
   },
   "notices": {
     "errorOne": "{{n}} fejl",
@@ -968,11 +1137,11 @@
   },
   "appLanguage": {
     "title": "Applikationssprog",
-    "description": "Skift sproget for Handy-grænsefladen"
+    "description": "Skift sproget for Heed-grænsefladen"
   },
   "theme": {
     "title": "Applikationstema",
-    "description": "Vælg om Handy skal følge dit systemtema eller forblive lyst eller mørkt",
+    "description": "Vælg om Heed skal følge dit systemtema eller forblive lyst eller mørkt",
     "options": {
       "system": "System",
       "light": "Lys",
@@ -982,7 +1151,10 @@
   "overlay": {
     "transcribing": "Transskriberer...",
     "processing": "Behandler...",
-    "loadingModel": "Indlæser model..."
+    "loadingModel": "Indlæser model...",
+    "editing": "Ret",
+    "rewriting": "Omskriver...",
+    "pasteWaiting": "Klik i et tekstfelt"
   },
   "secureInput": {
     "blockedWithCulprit_one": "{{name}} blokerer muligvis 1 genvej",
@@ -994,5 +1166,453 @@
     "learnMore": "Sådan løser du det",
     "recorderBlocked": "Genveje kan ikke optages lige nu — macOS Secure Input blokerer tastehændelser. Løs advarslen om Secure Input først.",
     "dismiss": "Afvis"
+  },
+  "meetings": {
+    "untitled": "Untitled meeting",
+    "start": "Start",
+    "stop": "Stop",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "openTasks_one": "{{count}} open task",
+    "openTasks_other": "{{count}} open tasks",
+    "startFailed": "Couldn't Start the Meeting",
+    "stopFailed": "Couldn't Save the Meeting",
+    "deleteFailed": "Couldn't Delete the Meeting",
+    "duration": {
+      "underMinute": "Under a minute",
+      "minutes": "{{count}} min",
+      "hours": "{{hours}} h {{minutes}} min"
+    },
+    "recorder": {
+      "description": "Transcribed on this computer. Your Post Process provider writes the notes.",
+      "titlePlaceholder": "Meeting name"
+    },
+    "empty": {
+      "title": "No meetings yet",
+      "description": "Start one when your next call begins."
+    },
+    "status": {
+      "recording": "Recording",
+      "transcribing": "Transcribing",
+      "transcribingPercent": "Transcribing {{percent}}%",
+      "summarizing": "Writing notes",
+      "ready": "Ready",
+      "failed": "Failed",
+      "joining": "Joining"
+    },
+    "detail": {
+      "back": "Meetings",
+      "copy": "Copy",
+      "regenerate": "Write notes again",
+      "delete": "Delete meeting",
+      "confirmDelete": "Click again to delete",
+      "retry": "Retry",
+      "failed": "Couldn't transcribe this recording. Retry, or pick another model.",
+      "notesFailed": "Couldn't write notes: {{error}}",
+      "noTranscript": "No transcript yet.",
+      "actionItems": "Action items",
+      "keyPoints": "Key points",
+      "decisions": "Decisions",
+      "tabs": {
+        "notes": "Notes",
+        "transcript": "Transcript",
+        "tasks": "Opgaver"
+      },
+      "progress": {
+        "transcribing": "Transcribing the recording…",
+        "summarizing": "Writing notes…"
+      },
+      "errors": {
+        "interrupted": "The recording stopped when Heed quit",
+        "no_speech": "No speech was heard in this recording",
+        "bot_failed": "The bot couldn't join the meeting"
+      },
+      "noProvider": {
+        "title": "Choose a provider to get notes",
+        "description": "Turn on Post Process in Advanced, then pick a provider and model. A local model keeps everything on this computer."
+      },
+      "vocabulary": {
+        "title": "Words Heed heard",
+        "description": "Add names and terms to Custom Words so future transcripts spell them right.",
+        "add": "Add to Custom Words",
+        "addAll": "Add all",
+        "dismiss": "Dismiss",
+        "folded_one": "{{count}} føjet til ordbogen",
+        "folded_other": "{{count}} føjet til ordbogen",
+        "unfolded_one": "{{count}} ord tilbage i forslagene",
+        "unfolded_other": "{{count}} ord tilbage i forslagene",
+        "saveFailed": "Kunne ikke tilføje ordene"
+      },
+      "openCount_one": "{{count}} open",
+      "openCount_other": "{{count}} open",
+      "noNotes": "Ingen noter til dette møde."
+    },
+    "tasks": {
+      "title": "Tasks",
+      "openCount_one": "{{count}} open",
+      "openCount_other": "{{count}} open",
+      "add": "Add an action item",
+      "markDone": "Mark as done",
+      "markOpen": "Mark as not done",
+      "delete": "Delete task",
+      "empty": {
+        "open": {
+          "title": "Nothing open",
+          "description": "Action items from your meetings land here."
+        },
+        "done": {
+          "title": "Intet udført endnu",
+          "description": "Opgaver, du krydser af, vises her."
+        }
+      },
+      "tabs": {
+        "open": "Åbne",
+        "done": "Udført"
+      }
+    },
+    "title": "Meetings",
+    "mode": {
+      "mic": "This computer",
+      "bot": "Send en bot",
+      "mac": "Denne Mac"
+    },
+    "bot": {
+      "linkPlaceholder": "Paste a Teams, Meet or Zoom link",
+      "send": "Send bot",
+      "description": "A bot named Heed joins the call and transcribes everyone, with names. Tell people it's there.",
+      "needsSetup": "Connect Vexa to send a bot to Teams, Meet or Zoom calls.",
+      "settings": "Meeting bot settings",
+      "setupTitle": "Meeting bot, powered by Vexa",
+      "privacyHosted": "Hosted Vexa transcribes calls on Vexa's servers. Self-host Vexa to keep calls on your own machines.",
+      "privacySelfHosted": "Calls are transcribed on your own Vexa server.",
+      "url": "Vexa address",
+      "key": "API key",
+      "keySaved": "Saved. Paste a new key to replace it.",
+      "getKey": "Get a key at vexa.ai",
+      "save": "Save",
+      "saveFailed": "Couldn't Save Bot Settings",
+      "sendFailed": "Couldn't Send the Bot",
+      "stop": "Stop bot",
+      "state": {
+        "joining": "The bot is joining. It may wait in the lobby until someone lets it in.",
+        "recording": "The bot is in the call and transcribing."
+      }
+    },
+    "count_one": "{{count}} møde",
+    "count_other": "{{count}} møder",
+    "hero": {
+      "title": "Mødenoter, holdt <em>private</em>",
+      "body": "Heed optager og transskriberer på denne computer og gør derefter samtalen til noter og opgaver. Din lyd bliver her, medmindre du sender en bot."
+    },
+    "capture": {
+      "settings": "Optagelsesindstillinger",
+      "systemAudio": {
+        "label": "Optag opkaldslyd",
+        "description": "Optager også det, din Mac afspiller, så de andre i opkaldet kommer med, når du bruger hovedtelefoner. macOS beder om tilladelse én gang."
+      },
+      "noiseSuppression": {
+        "label": "Reducer baggrundsstøj",
+        "description": "Fjerner blæsere, tastning og rumstøj fra din mikrofon før transskribering."
+      }
+    }
+  },
+  "home": {
+    "greeting": {
+      "morning": "Good morning",
+      "afternoon": "Good afternoon",
+      "evening": "Good evening",
+      "night": "Working late"
+    },
+    "stats": {
+      "wpm": "wpm",
+      "measuring": "Dictate a little more to measure",
+      "minutes_one": "{{count}} min",
+      "minutes_other": "{{count}} min",
+      "hours": "{{hours}} h {{minutes}} min"
+    },
+    "today": "Today",
+    "todayEmpty": "Nothing dictated yet today.",
+    "copy": "Copy",
+    "latestMeeting": "Latest meeting",
+    "tasks": "Tasks",
+    "openTasks_one": "{{count}} open",
+    "openTasks_other": "{{count}} open",
+    "hero": {
+      "title": "Tal, og Heed <em>skriver</em>.",
+      "body": "Brug din genvej i enhver app. Alt bliver på denne computer.",
+      "startMeeting": "Start et møde"
+    },
+    "earlier": "Tidligere",
+    "earlierEmpty": "Ingen tidligere dikteringer.",
+    "emptyHint": "Dikteringer vises her, efterhånden som du laver dem.",
+    "start": "Nyt møde",
+    "rail": {
+      "words": "ord i alt",
+      "streak": "dage i træk",
+      "saved": "{{time}} sparet i forhold til at skrive"
+    },
+    "activity": {
+      "title": "Aktivitet",
+      "label": "Dikterede ord pr. dag de seneste 20 uger",
+      "cell": "{{date}} · Ord: {{count}}",
+      "less": "Mindre",
+      "more": "Mere"
+    },
+    "card": {
+      "week": "Denne uge",
+      "month": "Denne måned",
+      "all": "Altid",
+      "range": "Periode",
+      "words": "ord",
+      "since": "siden {{date}}",
+      "serial": "Nr. {{id}}",
+      "serialTitle": "Registrerede dikteringer"
+    },
+    "apps": {
+      "title": "Hvor du dikterer",
+      "empty": "Apps, du dikterer i, vises her.",
+      "words": "Ord: {{count}}"
+    }
+  },
+  "dictionary": {
+    "title": "Ordbog",
+    "count_one": "{{count}} ord",
+    "count_other": "{{count}} ord",
+    "addNew": "Tilføj ny",
+    "addPlaceholder": "Et navn, et produkt eller et udtryk",
+    "addHint": "Enter for at tilføje, Esc for at lukke",
+    "duplicate": "Allerede i din ordbog",
+    "remove": "Fjern {{word}}",
+    "search": "Søg efter ord",
+    "noMatches": "Intet matcher “{{query}}”",
+    "sort": {
+      "alpha": "Sortering: A til Å",
+      "newest": "Sortering: nyeste først"
+    },
+    "tabs": {
+      "all": "Alle",
+      "recent": "Senest tilføjet"
+    },
+    "import": {
+      "action": "Importér",
+      "added_one": "{{count}} ord tilføjet",
+      "added_other": "{{count}} ord tilføjet",
+      "none": "Ingen nye ord i den fil",
+      "failed": "Kunne ikke læse filen"
+    },
+    "hero": {
+      "title": "Heed staver det på <em>din</em> måde.",
+      "body": "Tilføj de navne, produkter og fagudtryk, du bruger, så staver Heed dem rigtigt i diktater og mødenoter.",
+      "action": "Tilføj et ord",
+      "tryExample": "Tilføj “{{word}}”"
+    },
+    "empty": {
+      "title": "Ingen ord endnu",
+      "description": "Tilføj navne, Heed staver forkert, eller importér en liste. Ord fra dine møder vises også her."
+    },
+    "chipHint": "Komma eller Enter efter hvert ord",
+    "addCount": "Tilføj {{count}}",
+    "undone_one": "{{count}} ord fjernet",
+    "undone_other": "{{count}} ord fjernet"
+  },
+  "command": {
+    "label": "Go to",
+    "placeholder": "Search pages and meetings, or start a meeting",
+    "empty": "Nothing matches.",
+    "esc": "esc",
+    "startMeeting": "Start a meeting",
+    "groups": {
+      "actions": "Actions",
+      "pages": "Pages",
+      "meetings": "Meetings"
+    }
+  },
+  "snippets": {
+    "title": "Tekstbidder",
+    "count_one": "{{count}} tekstbid",
+    "count_other": "{{count}} tekstbidder",
+    "addNew": "Tilføj ny",
+    "trigger": "Udløsersætning",
+    "triggerPlaceholder": "Det, du siger, f.eks. “mit kalenderlink”",
+    "expansion": "Tekst, der indsættes",
+    "expansionPlaceholder": "Teksten, Heed skriver for dig. Linjeskift og links bevares.",
+    "editorHint": "Sig udløseren for sig selv eller midt i en sætning",
+    "taken": "Et andet tekstbid bruger allerede denne udløser",
+    "save": "Gem",
+    "cancel": "Annuller",
+    "edit": "Rediger {{trigger}}",
+    "remove": "Fjern {{trigger}}",
+    "removed": "“{{trigger}}” fjernet",
+    "saveFailed": "Kunne ikke gemme tekstbiddet",
+    "search": "Søg i tekstbidder",
+    "noMatches": "Intet matcher “{{query}}”",
+    "quoted": "“{{text}}”",
+    "import": {
+      "action": "Importér",
+      "added_one": "{{count}} tekstbid tilføjet",
+      "added_other": "{{count}} tekstbidder tilføjet",
+      "none": "Ingen nye tekstbidder i den fil",
+      "invalid": "Den fil er ikke en eksport af tekstbidder",
+      "failed": "Kunne ikke læse filen"
+    },
+    "export": {
+      "action": "Eksportér tekstbidder",
+      "done_one": "{{count}} tekstbid eksporteret",
+      "done_other": "{{count}} tekstbidder eksporteret",
+      "failed": "Kunne ikke eksportere tekstbidder"
+    },
+    "hero": {
+      "title": "Sig det én gang. Heed <em>skriver</em> resten.",
+      "body": "Gem tekst, du ofte skriver, og sig dens udløser i en hvilken som helst app for at indsætte den.",
+      "action": "Tilføj et tekstbid",
+      "tryExample": "Tilføj “{{trigger}}”",
+      "examples": {
+        "link": {
+          "trigger": "mit kalenderlink",
+          "expansion": "https://cal.com/dit-navn"
+        },
+        "standup": {
+          "trigger": "standup-noter",
+          "expansion": "I går: … I dag: … Forhindringer: ingen"
+        },
+        "address": {
+          "trigger": "kontoradresse",
+          "expansion": "Havnegade 4, 2. sal"
+        }
+      }
+    },
+    "empty": {
+      "title": "Ingen tekstbidder endnu",
+      "description": "Tilføj tekst, du ofte skriver, f.eks. et link, en adresse eller en hilsen."
+    }
+  },
+  "style": {
+    "title": "Stil",
+    "tabs": {
+      "personal": "Private beskeder",
+      "work": "Arbejdsbeskeder",
+      "email": "E-mail",
+      "other": "Andet"
+    },
+    "apps": {
+      "personal": "Til Messages, WhatsApp, Telegram, Signal og andre chatapps.",
+      "work": "Til Slack, Teams, Discord, Linear og Zoom.",
+      "email": "Til Mail, Outlook, Superhuman, Spark og andre mailapps.",
+      "other": "Til noter, dokumenter, browsere og alt andet. Kodeeditorer bevarer altid dine ord præcist."
+    },
+    "presets": {
+      "formal": {
+        "title": "Formel",
+        "hint": "Store bogstaver og fuld tegnsætning"
+      },
+      "casual": {
+        "title": "Afslappet",
+        "hint": "Store bogstaver, lettere tegnsætning"
+      },
+      "veryCasual": {
+        "title": "Meget afslappet",
+        "hint": "Små bogstaver, minimal tegnsætning"
+      },
+      "custom": {
+        "title": "Tilpasset",
+        "hint": "Beskriv stilen med dine egne ord"
+      }
+    },
+    "samples": {
+      "personal": "Hej, har du tid til middag på fredag? Jeg har fundet et nyt sted ved åen.",
+      "work": "Hej alle, gennemgangen er flyttet til torsdag. Jeg deler noterne bagefter.",
+      "email": "Hej Dana, tak fordi du sendte udkastet. Jeg læser det i dag, og jeg svarer inden fredag.",
+      "other": "Lanceringen er flyttet til torsdag, så gennemgangen er nu onsdag."
+    },
+    "customPlaceholder": "For eksempel: hold det kort, brug ingen udråbstegn, skriv uden engelske låneord.",
+    "customEmpty": "Indtil du skriver noget, bevarer Heed dine ord, som de er.",
+    "hero": {
+      "title": "Skriv, som hver app <em>forventer</em>.",
+      "body": "Vælg, hvor afslappet du vil lyde i beskeder, arbejdschat og e-mail. Heed følger det, mens du dikterer."
+    },
+    "off": "Stilarter er slået fra, fordi app-tilpasset skrivning er slået fra.",
+    "turnOn": "Slå til",
+    "withoutCleanup": "Med AI-oprydning slået til omskriver Heed teksten, så den passer til stilen. Uden den fjerner Afslappet det sidste punktum, og Meget afslappet skriver også det første ord med lille."
+  },
+  "transforms": {
+    "title": "Transformationer",
+    "on": "Til",
+    "off": "Fra",
+    "toggle": "Slå transformationer til eller fra",
+    "hero": {
+      "title": "Omskriv enhver tekst blot ved at <em>sige</em> det",
+      "body": "Markér tekst i en hvilken som helst app, hold redigeringsgenvejen nede og sig, hvad der skal ændres. Gemte transformationer har deres egne taster, uden at du skal tale.",
+      "action": "Slå til",
+      "example1": "“Gør det venligere”",
+      "example2": "“Lav det om til en liste”"
+    },
+    "noProvider": "Transformationer bruger AI-udbyderen, der er sat op i Efterbehandling. Tilføj først en udbyder og en model dér.",
+    "noProviderAction": "Opsæt udbyder",
+    "command": {
+      "title": "Redigér med stemmen",
+      "description": "Hold den nede og sig, hvad der skal ændres i den markerede tekst. Uden markering skriver Heed det, du beder om, og indsætter det."
+    },
+    "autoApply": {
+      "title": "Anvend automatisk efter diktering",
+      "description": "Kører en transformation på hver diktering efter oprydningen. Hvis resultatet afviger for meget fra det, du sagde, beholdes dine ord.",
+      "placeholder": "Vælg en transformation"
+    },
+    "showChange": {
+      "title": "Vis seneste ændring",
+      "description": "Se ord for ord, hvad den seneste transformation ændrede.",
+      "view": "Vis"
+    },
+    "mine": "Mine transformationer",
+    "reset": "Nulstil til standard",
+    "resetConfirm": "Klik igen for at nulstille",
+    "hint": "Tryk <keys/> for at se, hvad den seneste transformation ændrede.",
+    "shortcut": {
+      "add": "Tilføj genvej",
+      "remove": "Fjern genvej",
+      "pressKeys": "Tryk på taster"
+    },
+    "card": {
+      "edit": "Redigér {{name}}",
+      "delete": "Slet {{name}}",
+      "shortcut": "Genvej til {{name}}"
+    },
+    "create": {
+      "title": "Lav din egen",
+      "description": "Giv en prompt et navn og en genvej."
+    },
+    "editor": {
+      "newTitle": "Ny transformation",
+      "editTitle": "Redigér transformation",
+      "description": "Beskriv, hvordan den markerede tekst skal ændres. Heed sender det sammen med din markering til din AI-udbyder.",
+      "name": "Navn",
+      "namePlaceholder": "Venligt svar",
+      "prompt": "Prompt",
+      "promptPlaceholder": "Omskriv det her til et kort, varmt svar. Bevar alle fakta.",
+      "shortcut": "Genvej",
+      "save": "Gem",
+      "cancel": "Annullér"
+    },
+    "presets": {
+      "polish": {
+        "name": "Finpuds",
+        "description": "Klarere og mere præcist, med samme betydning og stemme."
+      },
+      "prompt_engineer": {
+        "name": "Promptingeniør",
+        "description": "Gør løse noter til en klar prompt til en AI-model."
+      }
+    },
+    "change": {
+      "title": "Seneste ændring",
+      "spoken": "Du sagde: “{{instruction}}”",
+      "close": "Luk",
+      "undoHint": "Kopiér originalen, og indsæt den over ændringen for at fortryde den.",
+      "copyOriginal": "Kopiér original",
+      "copied": "Originalen er kopieret. Indsæt den over ændringen for at fortryde den.",
+      "empty": "Ingen ændringer endnu. Kør en transformation, så vises det, den ændrede, her."
+    },
+    "errors": {
+      "generic": "Kunne ikke opdatere transformationer: {{error}}"
+    }
   }
 }

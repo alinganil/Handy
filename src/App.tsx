@@ -29,6 +29,8 @@ import { DebugSettings, ModelsSettings } from "./components/settings";
 import { ErrorBoundary } from "./components/ErrorBoundary";
 import { FileDropOverlay } from "./components/FileDropOverlay";
 import { Sidebar, SidebarSection, SECTIONS_CONFIG } from "./components/Sidebar";
+import { onNavigate } from "./lib/navigation";
+import { CommandPalette } from "./components/command/CommandPalette";
 import { WhatsNewGate } from "./components/whats-new";
 import { useSettings } from "./hooks/useSettings";
 import { useSettingsStore } from "./stores/settingsStore";
@@ -59,18 +61,50 @@ const renderSettingsContent = (
   }
   if (section === "debug") {
     return (
-      <DebugSettings
-        onPreviewOnboarding={onPreviewOnboarding}
-        onRunOnboarding={onRunOnboarding}
-        onRunModelMigration={onRunModelMigration}
-      />
+      <>
+        <SettingsTitle labelKey={SECTIONS_CONFIG.debug.labelKey} />
+        <DebugSettings
+          onPreviewOnboarding={onPreviewOnboarding}
+          onRunOnboarding={onRunOnboarding}
+          onRunModelMigration={onRunModelMigration}
+        />
+      </>
     );
   }
 
   const ActiveComponent =
     SECTIONS_CONFIG[section]?.component || SECTIONS_CONFIG.general.component;
-  return <ActiveComponent />;
+  if (SECTIONS_CONFIG[section]?.group !== "settings")
+    return <ActiveComponent />;
+  return (
+    <>
+      <SettingsTitle labelKey={SECTIONS_CONFIG[section].labelKey} />
+      <ActiveComponent />
+    </>
+  );
 };
+
+/** The page title above a settings section, like the other pages have. */
+const SettingsTitle: React.FC<{ labelKey: string }> = ({ labelKey }) => {
+  const { t } = useTranslation();
+  return (
+    <h1 className="heed-display mb-2 w-full text-[30px] leading-9">
+      {t(labelKey)}
+    </h1>
+  );
+};
+
+/** Work pages get a wider sheet for their side rails and grids. */
+const WIDE_SECTIONS = new Set<string>([
+  "home",
+  "meetings",
+  "tasks",
+  "dictionary",
+  "snippets",
+  "style",
+  "transforms",
+  "history",
+]);
 
 function App() {
   const { t, i18n } = useTranslation();
@@ -82,9 +116,17 @@ function App() {
   // Set when a returning user's selected model is a retired (ONNX) model that
   // is still on disk: they must update it before the app can transcribe.
   const [migrationModelId, setMigrationModelId] = useState<string | null>(null);
-  const [currentSection, setCurrentSection] =
-    useState<SidebarSection>("general");
+  const [currentSection, setCurrentSection] = useState<SidebarSection>("home");
   const showHistory = useCallback(() => setCurrentSection("history"), []);
+  // Pages open other sections through lib/navigation.
+  useEffect(
+    () =>
+      onNavigate((section) => {
+        if (section in SECTIONS_CONFIG)
+          setCurrentSection(section as SidebarSection);
+      }),
+    [],
+  );
   const { settings, updateSetting } = useSettings();
   const direction = getLanguageDirection(i18n.language);
   const refreshAudioDevices = useSettingsStore(
@@ -331,26 +373,37 @@ function App() {
             onSectionChange={setCurrentSection}
           />
           {/* Scrollable content area */}
-          <div className="flex-1 flex flex-col overflow-hidden">
-            <div ref={settingsScrollRef} className="flex-1 overflow-y-auto">
-              {/* Models fills the window: its table scrolls, not the page. */}
+          {/* The page sits on a raised sheet, inset from the window edge, so
+              the sidebar reads as the frame and the sheet as the work. */}
+          <div className="heed-content relative flex-1 flex flex-col overflow-hidden bg-sidebar p-2 ps-0">
+            <div className="heed-sheet relative flex flex-1 flex-col overflow-hidden rounded-[18px] border border-line bg-background shadow-1">
+              {/* The window drags from the strip a Mac title bar would use. */}
               <div
-                className={`flex flex-col items-center p-4 gap-4 ${currentSection === "models" ? "h-full" : ""}`}
-              >
-                <SecureInputWarning />
-                {renderSettingsContent(
-                  currentSection,
-                  setOnboardingPreview,
-                  runOnboarding,
-                  runModelMigration,
-                  setCurrentSection,
-                )}
+                data-tauri-drag-region
+                className="heed-titlebar-strip absolute inset-x-0 top-0 z-10 h-0"
+              />
+              <div ref={settingsScrollRef} className="flex-1 overflow-y-auto">
+                {/* Models fills the window: its table scrolls, not the page. */}
+                <div
+                  key={currentSection}
+                  className={`mx-auto w-full ${WIDE_SECTIONS.has(currentSection) ? "max-w-[880px]" : "max-w-[620px]"} px-10 pt-10 pb-14 flex flex-col items-center gap-4 animate-page ${currentSection === "models" ? "h-full" : ""}`}
+                >
+                  <SecureInputWarning />
+                  {renderSettingsContent(
+                    currentSection,
+                    setOnboardingPreview,
+                    runOnboarding,
+                    runModelMigration,
+                    setCurrentSection,
+                  )}
+                </div>
               </div>
             </div>
           </div>
         </div>
         {/* Fixed footer at bottom */}
         <Footer onShowHistory={showHistory} />
+        <CommandPalette />
         <FileDropOverlay onDropped={showHistory} />
       </div>
     );

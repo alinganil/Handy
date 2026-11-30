@@ -1,15 +1,12 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { Button } from "../../ui/Button";
 import { Radio } from "../../ui/Radio";
-import { Mascot } from "../../shared/Mascot";
 import {
   LanguageOptions,
   LanguageSearchField,
   useLanguagePicker,
 } from "../../shared/LanguagePicker";
-import HandyTextLogo from "../../icons/HandyTextLogo";
-import { OnboardingShell, ScreenHeader } from "../OnboardingShell";
+import { OnboardingShell, ScreenHeader, StepButton } from "../OnboardingShell";
 import { AppLanguageMenu } from "../AppLanguageMenu";
 import { useOnboardingStore } from "../onboardingStore";
 import { CHINESE_SCRIPTS, isChinese } from "@/lib/utils/languageSuggestions";
@@ -19,16 +16,18 @@ import { getSupportedLanguage } from "@/i18n";
 import { languageList } from "@/lib/constants/languages";
 import { useSettings } from "@/hooks/useSettings";
 
-// The mascot waves on the first visit only.
-let waved = false;
-
 interface WelcomeProps {
   progress: { index: number; count: number };
+  onBack?: () => void;
   onContinue: () => void;
 }
 
 /** Screen 1: greeting, spoken languages, and Chinese script. */
-export const Welcome: React.FC<WelcomeProps> = ({ progress, onContinue }) => {
+export const Welcome: React.FC<WelcomeProps> = ({
+  progress,
+  onBack,
+  onContinue,
+}) => {
   const { t, i18n } = useTranslation();
   const { updateSetting } = useSettings();
   const { languages, script, modelId, preview, set } = useOnboardingStore();
@@ -45,9 +44,7 @@ export const Welcome: React.FC<WelcomeProps> = ({ progress, onContinue }) => {
       });
     },
   });
-  const [wave] = useState(() => !waved);
   useEffect(() => {
-    waved = true;
     const id = setTimeout(
       () => picker.inputRef.current?.focus({ preventScroll: true }),
       50,
@@ -78,31 +75,23 @@ export const Welcome: React.FC<WelcomeProps> = ({ progress, onContinue }) => {
   return (
     <OnboardingShell
       progress={progress}
+      onBack={onBack}
       pill={<AppLanguageMenu value={uiLanguage} onChange={changeUiLanguage} />}
       hint={hint}
       hintTone={weak.length ? "warning" : "quiet"}
       primary={
-        <Button
-          variant="primary"
-          size="lg"
-          disabled={!languages.length}
-          onClick={onContinue}
-        >
+        <StepButton disabled={!languages.length} onClick={onContinue}>
           {t("onboarding.shell.continue")}
-        </Button>
+        </StepButton>
       }
     >
       <div className="flex h-full min-h-0 flex-col items-center px-gutter pt-[6px] pb-[4px] text-center">
-        <div className="mb-[10px] inline-flex items-end gap-[8px] leading-none">
-          <Mascot size={54} animation={wave ? "wave" : null} />
-          <HandyTextLogo width={112} className="mb-[4px] block" />
-        </div>
         <ScreenHeader
           title={t("onboarding.welcome.title")}
           sub={t("onboarding.welcome.subtitle")}
         />
 
-        <div className="mt-lead flex min-h-0 w-full flex-1 flex-col overflow-hidden rounded-panel border-[1.5px] border-line-strong bg-background">
+        <div className="mt-lead flex min-h-0 w-full flex-1 flex-col overflow-hidden rounded-card border border-line bg-background">
           <LanguageSearchField
             picker={picker}
             className="border-b border-line"
@@ -144,10 +133,10 @@ export const Welcome: React.FC<WelcomeProps> = ({ progress, onContinue }) => {
                     role="radio"
                     aria-checked={picked}
                     onClick={() => set({ script: s.id })}
-                    className={`inline-flex h-[34px] cursor-pointer items-center gap-[8px] rounded-control border-[1.5px] bg-background ps-[10px] pe-[14px] text-small font-semibold text-text ${
+                    className={`inline-flex h-[34px] cursor-pointer items-center gap-[8px] rounded-control border bg-background ps-[10px] pe-[14px] text-small font-semibold text-text ${
                       picked
-                        ? "border-plum-pick"
-                        : "border-line-strong hover:border-ink-3"
+                        ? "border-text shadow-[0_0_0_0.5px_var(--color-text)]"
+                        : "border-line hover:border-line-strong"
                     }`}
                   >
                     <Radio checked={picked} />

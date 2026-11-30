@@ -1,0 +1,58 @@
+# Dictation accuracy corpus. Tab separated:
+# id	tags	reference (written form)	spoken (what TTS reads)	entities (; separated, | for accepted spellings)
+names01	names	Siobhán and Aoife will join the call at noon.	Shivawn and Eefa will join the call at noon.	Siobhán;Aoife
+names02	names	Please forward the contract to Priya Raghavan before Friday.	Please forward the contract to Preeya Raghavan before Friday.	Priya;Raghavan
+names03	names	Nguyen said the design review moved to next week.	Win said the design review moved to next week.	Nguyen
+names04	names	Can you ask Saoirse whether the budget was approved?	Can you ask Seersha whether the budget was approved?	Saoirse
+names05	names	Oluwaseun is presenting the quarterly roadmap tomorrow.	Oh loo wah shay oon is presenting the quarterly roadmap tomorrow.	Oluwaseun
+names06	names	Dhruv and Ximena are pairing on the migration.	Druv and Hee meh nah are pairing on the migration.	Dhruv;Ximena
+names07	names	Tell Joaquin that Niamh already signed off.	Tell Wah keen that Neeve already signed off.	Joaquin;Niamh
+jargon01	jargon	We deploy the API to Kubernetes with Terraform and Helm.	We deploy the A P I to Kubernetes with Terraform and Helm.	Kubernetes;Terraform;Helm
+jargon02	jargon	The desktop app is built with Tauri and React.	The desktop app is built with Tow ree and React.	Tauri;React
+jargon03	jargon	Our analytics database runs on PostgreSQL with pgvector.	Our analytics database runs on Postgres Q L with P G vector.	PostgreSQL;pgvector
+jargon04	jargon	The services talk to each other over gRPC instead of REST.	The services talk to each other over G R P C instead of rest.	gRPC;REST
+jargon05	jargon	Let's review the OKRs for Q3 on Thursday.	Let's review the O K Rs for Q 3 on Thursday.	OKRs;Q3
+jargon06	jargon,numbers	Grafana alerts fire when the p99 latency crosses 200 milliseconds.	Grafana alerts fire when the P ninety nine latency crosses two hundred milliseconds.	Grafana;p99
+jargon07	jargon	Run kubectl get pods to see whether the rollout finished.	Run cube control get pods to see whether the rollout finished.	kubectl
+jargon08	jargon	We moved authentication from Firebase to Supabase last sprint.	We moved authentication from Firebase to Soo pa base last sprint.	Firebase;Supabase
+jargon09	jargon	The Heed app uses Parakeet and Whisper for transcription.	The Heed app uses Parakeet and Whisper for transcription.	Heed;Parakeet;Whisper
+jargon10	jargon	Anthropic released a new Claude model this morning.	Anthropic released a new Claude model this morning.	Anthropic;Claude
+jargon11	jargon	File a Jira ticket and link the Figma mockups.	File a Jeera ticket and link the Figma mockups.	Jira;Figma
+jargon12	jargon	The CI pipeline on GitHub Actions caches the Cargo builds.	The C I pipeline on GitHub Actions caches the Cargo builds.	GitHub;Cargo
+numbers01	numbers	The invoice total is $1,200 and it is due on March 3rd.	The invoice total is twelve hundred dollars and it is due on March third.	$1,200|$1200;March 3rd|March 3
+numbers02	numbers	Let's meet at 3:30 PM on Tuesday.	Let's meet at three thirty P M on Tuesday.	3:30 PM|3:30 p.m.|3:30pm|3:30 P.M.
+numbers03	numbers	Revenue grew 15% to $4.5 million this quarter.	Revenue grew fifteen percent to four point five million dollars this quarter.	15%;$4.5 million
+numbers04	numbers	Book the flight for June 14th, 2025 at 7:45 AM.	Book the flight for June fourteenth, twenty twenty five at seven forty five A M.	June 14th, 2025|June 14, 2025;7:45 AM|7:45 a.m.|7:45am|7:45 A.M.
+numbers05	numbers	We need 250 licenses by the end of the month.	We need two hundred and fifty licenses by the end of the month.	250
+numbers06	numbers	The meeting room fits 12 people and costs $85 an hour.	The meeting room fits twelve people and costs eighty five dollars an hour.	12;$85
+numbers07	numbers	Call me back at 415-555-0132.	Call me back at four one five, five five five, zero one three two.	415-555-0132|415 555 0132|(415) 555-0132
+numbers08	numbers	Remind me to call the dentist at 9 tomorrow morning.	Remind me to call the dentist at nine tomorrow morning.
+email01	email	Send the deck to john.smith@gmail.com by tonight.	Send the deck to john dot smith at gmail dot com by tonight.	john.smith@gmail.com
+email02	email	The docs are at heed.app/docs/setup.	The docs are at heed dot app slash docs slash setup.	heed.app/docs/setup
+email03	email	My email is priya_r@outlook.com.	My email is preeya underscore r at outlook dot com.	priya_r@outlook.com
+email04	email	Check www.example.com/pricing for the new plans.	Check w w w dot example dot com slash pricing for the new plans.	www.example.com/pricing
+correct01	selfcorrect	Let's meet Tuesday, actually Wednesday, at the usual place.	Let's meet Tuesday, actually Wednesday, at the usual place.
+correct02	selfcorrect	Send it to Mark, sorry, I mean Marcus, in finance.	Send it to Mark, sorry, I mean Marcus, in finance.	Marcus
+correct03	selfcorrect,numbers	The deadline is the 5th, no wait, the 6th of May.	The deadline is the fifth, no wait, the sixth of May.
+list01	list	For the launch we need three things: the landing page, the pricing table, and the onboarding emails.	For the launch we need three things: the landing page, the pricing table, and the onboarding emails.
+list02	list	Groceries: eggs, spinach, oat milk, and sourdough bread.	Groceries: eggs, spinach, oat milk, and sourdough bread.
+list03	list	First, update the README. Second, tag the release. Third, post the changelog.	First, update the read me. Second, tag the release. Third, post the changelog.	README;changelog
+list04	list,jargon	Agenda items are hiring, the Q4 budget, and the Kubernetes upgrade.	Agenda items are hiring, the Q 4 budget, and the Kubernetes upgrade.	Q4;Kubernetes
+general01	general	I think we should probably push the demo to next Monday if that works for everyone.	I think we should probably push the demo to next Monday if that works for everyone.
+general02	general	Honestly the new onboarding flow feels much faster than the old one.	Honestly the new onboarding flow feels much faster than the old one.
+general03	general	Can you summarize the feedback from the customer interviews and share it in Slack?	Can you summarize the feedback from the customer interviews and share it in Slack?	Slack
+mixed01	names,jargon	Aoife thinks the Tauri build fails because of a missing Xcode license.	Eefa thinks the Tow ree build fails because of a missing X code license.	Aoife;Tauri;Xcode
+mixed02	names,jargon	Priya and Nguyen will pair on the gRPC gateway.	Preeya and Win will pair on the G R P C gateway.	Priya;Nguyen;gRPC
+distract01	distractor	I had a headache from the heat yesterday.	I had a headache from the heat yesterday.	
+distract02	distractor	What is the name of the new hire?	What is the name of the new hire?	
+distract03	distractor	We took a tour of the factory on Monday.	We took a tour of the factory on Monday.	
+distract04	distractor	The series finale was better than I expected.	The series finale was better than I expected.	
+distract05	distractor	She drove to the airport and hit traffic.	She drove to the airport and hit traffic.	
+distract06	distractor	Put on a hat, it is cold outside.	Put on a hat, it is cold outside.	
+distract07	distractor	The prior version had fewer bugs.	The prior version had fewer bugs.	
+distract08	distractor	Please keep your head down and finish the report.	Please keep your head down and finish the report.	
+distract09	distractor	We pray the weather holds for the picnic.	We pray the weather holds for the picnic.	
+distract10	distractor	I need you to heed the warning about the deadline.	I need you to heed the warning about the deadline.	
+short01	short	Thank you.	Thank you.	
+short02	short	Okay.	Okay.	
+short03	short	Thanks, see you tomorrow.	Thanks, see you tomorrow.	

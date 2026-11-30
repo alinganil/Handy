@@ -3,6 +3,7 @@
     "settings": "Einstellungen...",
     "checkUpdates": "Nach Updates suchen...",
     "copyLastTranscript": "Letzte Transkription kopieren",
+    "pasteLastTranscript": "Letzte Transkription einfügen",
     "unloadModel": "Modell entladen",
     "model": "Modell",
     "quit": "Beenden",
@@ -14,18 +15,35 @@
   },
   "sidebar": {
     "general": "Allgemein",
+    "meetings": "Meetings",
+    "tasks": "Tasks",
     "models": "Modelle",
     "advanced": "Erweitert",
     "postProcessing": "Nachbearbeitung",
     "history": "Verlauf",
     "debug": "Debug",
-    "about": "Info"
+    "about": "Info",
+    "settingsGroup": "Settings",
+    "home": "Home",
+    "dictionary": "Dictionary",
+    "search": "Search",
+    "setup": {
+      "title": "Heed einrichten",
+      "progress": "{{done}} von {{total}} erledigt",
+      "dictate": "Einmal diktieren",
+      "dictionary": "Ein Wort hinzufügen",
+      "meeting": "Ein Meeting aufnehmen",
+      "cleanup": "KI-Bereinigung einrichten"
+    },
+    "snippets": "Textbausteine",
+    "style": "Stil",
+    "transforms": "Transformationen"
   },
   "onboarding": {
     "customModelDescription": "Nicht offiziell unterstützt",
     "migration": {
       "title": "Deine Modelle brauchen ein Update",
-      "description": "Handy verwendet jetzt eine neuere Art von Modellen. Lade die neue Version herunter, um weiter zu transkribieren. Alte Versionen werden entfernt.",
+      "description": "Heed verwendet jetzt eine neuere Art von Modellen. Lade die neue Version herunter, um weiter zu transkribieren. Alte Versionen werden entfernt.",
       "replaces": "Ersetzt {{name}}",
       "oldFormat": "Altes Format",
       "failed": "Download fehlgeschlagen",
@@ -62,11 +80,11 @@
     "permissions": {
       "microphone": {
         "name": "Mikrofon",
-        "why": "Damit Handy dich hören kann. Audio wird auf diesem Computer in Text umgewandelt und nie hochgeladen."
+        "why": "Damit Heed dich hören kann. Audio wird auf diesem Computer in Text umgewandelt und nie hochgeladen."
       },
       "accessibility": {
         "name": "Bedienungshilfen",
-        "why": "Damit dein Tastenkürzel in jeder App funktioniert und Handy den Text dort eintippen kann, wo dein Cursor steht."
+        "why": "Damit dein Tastenkürzel in jeder App funktioniert und Heed den Text dort eintippen kann, wo dein Cursor steht."
       },
       "errors": {
         "checkFailed": "Berechtigungsprüfung fehlgeschlagen. Bitte erneut versuchen.",
@@ -80,12 +98,12 @@
       "openSettings": "Einstellungen öffnen",
       "allowed": "Erlaubt",
       "waiting": "Warten",
-      "turnOnMac": "Aktiviere Handy in den Systemeinstellungen und komm dann hierher zurück.",
+      "turnOnMac": "Aktiviere Heed in den Systemeinstellungen und komm dann hierher zurück.",
       "turnOnWindows": "Aktiviere den Mikrofonzugriff in den Windows-Einstellungen und komm dann hierher zurück.",
       "hintBoth": "Erlaube beides, um fortzufahren",
       "hintMicrophone": "Erlaube das Mikrofon, um fortzufahren",
       "welcomeBack": "Willkommen zurück. Es geht dort weiter, wo du aufgehört hast.",
-      "relaunch": "Tastenkürzel reagiert danach nicht? <relaunch>Handy neu starten</relaunch> und du landest direkt wieder hier."
+      "relaunch": "Tastenkürzel reagiert danach nicht? <relaunch>Heed neu starten</relaunch> und du landest direkt wieder hier."
     },
     "shell": {
       "back": "Zurück",
@@ -96,11 +114,11 @@
       "title": "Sprechen statt tippen, in jeder App",
       "subtitle": "Wähle die Sprachen, in denen du diktierst",
       "languagesLabel": "Sprachen",
-      "noMatch": "Keine Sprache passt zu „{{query}}“. Die Modelle von Handy decken etwa 100 Sprachen ab; weitere findest du in den Einstellungen.",
+      "noMatch": "Keine Sprache passt zu „{{query}}“. Die Modelle von Heed decken etwa 100 Sprachen ab; weitere findest du in den Einstellungen.",
       "appLanguage": "App-Sprache",
       "menusIn": "Menüs auf <b>{{language}}</b>",
       "chinese": {
-        "question": "Du sprichst {{languages}}. Welche Schriftzeichen soll Handy schreiben?",
+        "question": "Du sprichst {{languages}}. Welche Schriftzeichen soll Heed schreiben?",
         "label": "Chinesische Schriftzeichen",
         "zh-Hans": "Vereinfacht",
         "zh-Hant": "Taiwan",
@@ -170,7 +188,7 @@
     },
     "try": {
       "title": "Probier es aus!",
-      "subtitle": "Handy ist in der Ecke und führt dich durch",
+      "subtitle": "Heed ist in der Ecke und führt dich durch",
       "noteLabel": "Notiz",
       "placeholder": "Neue Notiz",
       "hold": "Halte <keys/> gedrückt und sprich.",
@@ -198,14 +216,14 @@
     },
     "done": {
       "title": "Alles bereit",
-      "subMac": "Handy ist jetzt in deiner Menüleiste. Halte <keys/> gedrückt oder tippe darauf, um in jeder App zu sprechen.",
-      "subTray": "Handy ist jetzt in deinem Infobereich. Halte <keys/> gedrückt oder tippe darauf, um in jeder App zu sprechen.",
+      "subMac": "Heed ist jetzt in deiner Menüleiste. Halte <keys/> gedrückt oder tippe darauf, um in jeder App zu sprechen.",
+      "subTray": "Heed ist jetzt in deinem Infobereich. Halte <keys/> gedrückt oder tippe darauf, um in jeder App zu sprechen.",
       "hint": "Du kannst das später in den Einstellungen ändern",
       "highFiveLabel": "High Five",
-      "atLogin": "Handy beim Anmelden starten",
+      "atLogin": "Heed beim Anmelden starten",
       "finish": "Fertig",
       "panel": {
-        "name": "Handy",
+        "name": "Heed",
         "ready": "Bereit",
         "languages": "Sprachen",
         "model": "Sprachmodell",
@@ -217,6 +235,24 @@
     "linux": {
       "tryIt": "Funktioniert nicht? <guide>Linux-Einrichtungsanleitung</guide>",
       "done": "Funktioniert in anderen Apps nicht? <guide>Linux-Einrichtungsanleitung</guide>"
+    },
+    "intro": {
+      "title": "Richten wir <em>Heed</em> ein",
+      "subtitle": "Ein paar Minuten, und du kannst in jeder App sprechen statt tippen. Deine Stimme bleibt auf diesem Computer.",
+      "start": "Einrichten"
+    },
+    "goals": {
+      "title": "What will you use Heed for?",
+      "subtitle": "Pick any. Heed writes the way each one needs.",
+      "hint": "You can skip this.",
+      "skip": "Skip",
+      "options": {
+        "email": "Writing email",
+        "chat": "Messages and chat",
+        "notes": "Notes and documents",
+        "code": "Code and terminals",
+        "meetings": "Meeting notes"
+      }
     }
   },
   "modelTable": {
@@ -321,7 +357,26 @@
     "modelUnloaded": "Modell entladen",
     "noModelDownloadRequired": "Kein Modell - Download erforderlich",
     "downloadSpeed": "{{speed}} MB/s",
-    "lockedWhileTranscribing": "Du kannst das Modell wechseln, sobald die Transkription im Verlauf fertig ist."
+    "lockedWhileTranscribing": "Du kannst das Modell wechseln, sobald die Transkription im Verlauf fertig ist.",
+    "title": "Sprachmodell",
+    "downloaded": "Heruntergeladen",
+    "available": "Verfügbar",
+    "inUse": "In Verwendung",
+    "use": "Verwenden",
+    "noneDownloaded": "Noch keine Modelle heruntergeladen",
+    "manage": "Modelle verwalten",
+    "downloadModel": "{{name}} herunterladen",
+    "chooseModel": "Modell wählen",
+    "languageCount": "Sprachen: {{n}}",
+    "hint": {
+      "fast": "Schnell",
+      "balanced": "Ausgewogen",
+      "slower": "Langsamer",
+      "veryAccurate": "Sehr genau",
+      "accurate": "Genau",
+      "lessAccurate": "Weniger genau"
+    },
+    "online": "Online"
   },
   "settings": {
     "modelSettings": {
@@ -330,7 +385,7 @@
     "general": {
       "title": "Allgemein",
       "shortcut": {
-        "title": "Handy-Tastenkürzel",
+        "title": "Heed-Tastenkürzel",
         "description": "Tastenkürzel für die Sprachaufnahme konfigurieren",
         "loading": "Tastenkürzel werden geladen...",
         "none": "Keine Tastenkürzel konfiguriert",
@@ -348,6 +403,10 @@
           "transcribe_with_post_process": {
             "name": "Nachbearbeitungs-Tastenkürzel",
             "description": "Optional: Ein dediziertes Tastenkürzel, das immer die KI-Nachbearbeitung auf deine Transkription anwendet."
+          },
+          "paste_last_transcript": {
+            "name": "Letzte Transkription einfügen",
+            "description": "Fügt deine letzte Transkription in die aktive App ein."
           }
         },
         "errors": {
@@ -372,7 +431,7 @@
       },
       "preferredLanguages": {
         "title": "Bevorzugte Sprachen",
-        "description": "Die Sprachen, die du sprichst. Handy nutzt sie, um Modelle zu empfehlen.",
+        "description": "Die Sprachen, die du sprichst. Heed nutzt sie, um Modelle zu empfehlen.",
         "noMatch": "Keine Sprache passt zu „{{query}}“",
         "weak": "Noch kein Modell erkennt {{languages}} gut."
       },
@@ -389,6 +448,10 @@
           "push_to_talk": "Nimmt auf, solange die Tastenkombination gedrückt bleibt",
           "toggle": "Tastenkombination antippen, um die Aufnahme zu starten, erneut antippen zum Stoppen"
         }
+      },
+      "meetingTimer": {
+        "label": "Meeting-Timer in der Menüleiste",
+        "description": "Zeigt neben dem Menüleisten-Symbol, wie lange ein Meeting schon aufgenommen wird."
       }
     },
     "models": {
@@ -399,17 +462,17 @@
         "fits": "Für deine Sprachen",
         "untested": "Ungetestet"
       },
-      "untestedNote": "Nicht mit Handy getestet. Sie könnten langsamer sein oder mehr Fehler machen.",
+      "untestedNote": "Nicht mit Heed getestet. Sie könnten langsamer sein oder mehr Fehler machen.",
       "untestedHidden_one": "{{count}} weiteres Modell ist nicht für Diktat optimiert. Suche danach, um es zu finden.",
       "untestedHidden_other": "{{count}} weitere Modelle sind nicht für Diktat optimiert. Suche danach, um eines zu finden.",
-      "emptyYours": "Noch keine Modelle. Wähle unten eines aus: Es wird heruntergeladen, dann nutzt Handy es.",
+      "emptyYours": "Noch keine Modelle. Wähle unten eines aus: Es wird heruntergeladen, dann nutzt Heed es.",
       "showMore": "{{count}} weitere anzeigen",
       "showFewer": "Weniger anzeigen",
       "download": "Herunterladen und verwenden",
       "downloadingThenUse": "{{percent}} % von {{total}}, dann wird gewechselt",
       "loading": "Wird geladen…",
       "deleteAsk": "{{name}} löschen? Das gibt {{size}} frei.",
-      "deleteAskActive": "{{name}} löschen? Handy kann erst wieder transkribieren, wenn du ein anderes wählst.",
+      "deleteAskActive": "{{name}} löschen? Heed kann erst wieder transkribieren, wenn du ein anderes wählst.",
       "cancel": "Abbrechen",
       "deleteModel": "{{name}} löschen",
       "cancelDownload": "Download von {{name}} abbrechen",
@@ -423,14 +486,54 @@
         "marks": "? wurde noch nicht gemessen. — versteht diese Sprache nicht."
       },
       "retiredNotice": {
-        "title": "Alte Modelle funktionieren nicht mehr mit Handy",
+        "title": "Alte Modelle funktionieren nicht mehr mit Heed",
         "description": "Sie belegen {{size}} auf deinem Computer.",
         "delete": "Modelle löschen",
         "deleteFailed": "Einige alte Modelle konnten nicht gelöscht werden. Details findest du im Protokoll."
       },
       "rescan": {
         "label": "Neu scannen",
-        "tooltip": "Erneut nach Modellen scannen, die außerhalb von Handy zum Modellordner oder Hugging-Face-Cache hinzugefügt wurden"
+        "tooltip": "Erneut nach Modellen scannen, die außerhalb von Heed zum Modellordner oder Hugging-Face-Cache hinzugefügt wurden"
+      },
+      "online": {
+        "description": "Nutze das Sprachmodell eines Anbieters mit deinem eigenen API-Schlüssel. Audio wird zum gewählten Anbieter hochgeladen; lokale Modelle verlassen diesen Computer nie.",
+        "connected": "Verbunden",
+        "notConnected": "Nicht verbunden",
+        "keyPlaceholder": "API-Schlüssel einfügen",
+        "keySaved": "Schlüssel gespeichert",
+        "save": "Speichern",
+        "replace": "Ersetzen",
+        "remove": "Entfernen",
+        "test": "Testen",
+        "testing": "Wird getestet…",
+        "testOk": "Verbindung funktioniert",
+        "baseUrl": "Basis-URL",
+        "modelName": "Modellname",
+        "keyOptional": "API-Schlüssel (optional)",
+        "customName": "Eigener Endpunkt",
+        "customDescription": "Jeder Server mit einem OpenAI-kompatiblen /audio/transcriptions-Endpunkt.",
+        "noVocabulary": "Nutzt deine eigenen Wörter nicht",
+        "insecureStorage": "Es läuft kein System-Schlüsselbund, daher werden API-Schlüssel im Datenordner von Heed gespeichert. Starte einen Schlüsselbund wie GNOME Keyring oder KWallet, um sie dort zu speichern.",
+        "meetingsLocal": "Lokales Modell für Meetings verwenden",
+        "meetingsLocalDescription": "Meetings werden auf diesem Computer transkribiert, auch wenn das Diktieren ein Online-Modell nutzt.",
+        "saveFailed": "Schlüssel konnte nicht gespeichert werden",
+        "errors": {
+          "missing_key": "Es ist kein API-Schlüssel gespeichert.",
+          "invalid_key": "Der Anbieter hat diesen Schlüssel abgelehnt.",
+          "forbidden": "Dieser Schlüssel darf keine Spracherkennung nutzen.",
+          "rate_limited": "Zu viele Anfragen oder das Guthaben des Kontos ist aufgebraucht.",
+          "network": "Der Anbieter ist nicht erreichbar. Prüfe deine Verbindung.",
+          "not_configured": "Lege zuerst eine Basis-URL und einen Modellnamen fest.",
+          "other": "Der Test ist fehlgeschlagen: {{detail}}"
+        },
+        "consent": {
+          "title": "Audio an {{provider}} senden?",
+          "body": "Beim Diktieren mit {{model}} werden deine Aufnahmen zur Transkription an {{provider}} hochgeladen, gemäß dessen Datenschutzbedingungen. Lokale Modelle laden nie etwas hoch.",
+          "meetingsLocal": "Meetings bleiben auf diesem Computer, solange „{{setting}}“ aktiviert ist.",
+          "meetingsOnline": "Meetings werden ebenfalls hochgeladen, weil „{{setting}}“ deaktiviert ist.",
+          "confirm": "{{provider}} verwenden",
+          "cancel": "Lokal bleiben"
+        }
       }
     },
     "languages": {
@@ -471,7 +574,8 @@
         "output": "Ausgabe",
         "transcription": "Transkription",
         "history": "Verlauf",
-        "experimental": "Experimentell"
+        "experimental": "Experimentell",
+        "mcp": "MCP Server"
       },
       "experimentalToggle": {
         "label": "Experimentelle Funktionen",
@@ -500,11 +604,11 @@
       },
       "autostart": {
         "label": "Beim Start ausführen",
-        "description": "Handy automatisch beim Anmelden starten."
+        "description": "Heed automatisch beim Anmelden starten."
       },
       "showTrayIcon": {
         "label": "Taskleistensymbol anzeigen",
-        "description": "Das Handy-Symbol in der Taskleiste anzeigen."
+        "description": "Das Heed-Symbol in der Taskleiste anzeigen."
       },
       "overlay": {
         "style": {
@@ -625,6 +729,49 @@
           "traditionalTw": "Traditionell (Taiwan)",
           "traditionalHk": "Traditionell (Hongkong)"
         }
+      },
+      "mcp": {
+        "groupDescription": "Let AI agents like Claude Code, Claude Desktop or Cursor read your meetings, transcripts and tasks.",
+        "enable": {
+          "label": "MCP Server",
+          "description": "Serve your meetings, transcripts and tasks to AI agents over MCP. Every request needs the access token."
+        },
+        "status": {
+          "title": "Status",
+          "description": "Whether the server is listening, and where.",
+          "running": "Running at {{url}}",
+          "stopped": "Not running",
+          "error": "Couldn't start: {{error}}"
+        },
+        "port": {
+          "title": "Port",
+          "description": "The port the server listens on. Change it if another app already uses it."
+        },
+        "bindAll": {
+          "label": "Allow Other Devices",
+          "warning": "Anyone on your network with the token can read your meetings. Prefer Tailscale over an open network."
+        },
+        "token": {
+          "title": "Access Token",
+          "description": "Clients send this as a bearer token. Regenerating it disconnects every client until you update them.",
+          "show": "Show",
+          "hide": "Hide",
+          "regenerate": "Regenerate"
+        },
+        "connect": {
+          "title": "Connect a Client",
+          "description": "Add Heed to your AI agent with one of these.",
+          "claudeCode": "Claude Code",
+          "json": "JSON config (Claude Desktop, Cursor and others)"
+        },
+        "copy": "Copy",
+        "copied": "Copied",
+        "copyFailed": "Couldn't copy to the clipboard",
+        "updateFailed": "Couldn't update the MCP server"
+      },
+      "pasteWhenFocused": {
+        "label": "Auf ein Textfeld warten",
+        "description": "Ist kein Textfeld ausgewählt, wartet Heed mit dem Einfügen, bis du in eines klickst. Esc bricht ab."
       }
     },
     "postProcessing": {
@@ -688,6 +835,10 @@
         "cancel": "Abbrechen",
         "selectToEdit": "Wähle oben einen Prompt aus, um dessen Details anzuzeigen und zu bearbeiten.",
         "createFirst": "Klicke oben auf 'Neuen Prompt erstellen', um deinen ersten Nachbearbeitungs-Prompt zu erstellen."
+      },
+      "appAware": {
+        "label": "Match the app you're in",
+        "description": "Writes formally in email, casually in chat, and exactly in code editors and terminals. Only the app's name is used, never what's on screen."
       }
     },
     "history": {
@@ -741,7 +892,7 @@
       },
       "updateChecks": {
         "label": "Nach Updates suchen",
-        "description": "Automatisch nach neuen Versionen von Handy suchen",
+        "description": "Automatisch nach neuen Versionen von Heed suchen",
         "lockedDescription": "Durch Systemkonfiguration deaktiviert (HANDY_DISABLE_UPDATER)"
       },
       "whatsNewPreview": {
@@ -847,7 +998,7 @@
       },
       "keyboardDiagnostic": {
         "title": "Tastatur-Diagnose",
-        "description": "Prüft, ob Tastaturereignisse Handy erreichen. Es wird nur die Anzahl der Ereignisse erfasst — niemals, welche Tasten du drückst.",
+        "description": "Prüft, ob Tastaturereignisse Heed erreichen. Es wird nur die Anzahl der Ereignisse erfasst — niemals, welche Tasten du drückst.",
         "run": "10-Sekunden-Diagnose starten",
         "running": "Lauscht… drücke dein Tastenkürzel ein paar Mal (z. B. Option+Space)",
         "secureInputLabel": "Secure Input",
@@ -861,43 +1012,40 @@
         "mouse": "Maus",
         "verdictBlocked": "Secure Input blockiert Tastenereignisse — Tastenkürzel mit einer normalen Taste können erst wieder funktionieren, wenn das behoben ist.",
         "verdictSuspicious": "Es kamen Modifikator-Ereignisse an, aber keine Tastenereignisse — irgendetwas unterdrückt Tasten, obwohl Secure Input als deaktiviert gemeldet wird. Bitte melde das auf GitHub.",
-        "verdictOk": "Tastenereignisse erreichen Handy normal.",
+        "verdictOk": "Tastenereignisse erreichen Heed normal.",
         "verdictNoEvents": "Keine Ereignisse erfasst — hast du während des Tests Tasten gedrückt?",
         "failed": "Diagnose fehlgeschlagen: {{error}}"
       }
     },
     "about": {
       "title": "Info",
-      "version": {
-        "title": "Version",
-        "description": "Aktuelle Version von Handy"
-      },
       "whatsNewUpdates": {
         "label": "Neuerungen anzeigen",
-        "description": "Versionshinweise nach Handy-Updates anzeigen"
+        "description": "Versionshinweise nach Heed-Updates anzeigen"
       },
       "appDataDirectory": {
         "title": "App-Datenverzeichnis",
-        "description": "Speicherort der Handy-Daten"
+        "description": "Speicherort der Heed-Daten"
       },
       "sourceCode": {
         "title": "Quellcode",
         "description": "Quellcode ansehen und beitragen",
         "button": "Auf GitHub ansehen"
       },
-      "supportDevelopment": {
-        "title": "Entwicklung unterstützen",
-        "description": "Hilf uns, Handy weiterzuentwickeln",
-        "button": "Spenden"
+      "basedOn": {
+        "title": "Based on Handy",
+        "description": "Heed is built on Handy by CJ Pais, under the MIT license. Not affiliated with or endorsed by Handy.",
+        "button": "View Handy"
       },
       "acknowledgments": {
         "title": "Danksagungen",
         "ggml": {
           "title": "ggml",
           "description": "Hochleistungs-Inferenz des Whisper-Spracherkennungsmodells von OpenAI",
-          "details": "Handy verwendet ggml für schnelle, lokale Sprach-zu-Text-Verarbeitung. Dank an Georgi Gerganov und die Mitwirkenden für ihre großartige Arbeit."
+          "details": "Heed verwendet ggml für schnelle, lokale Sprach-zu-Text-Verarbeitung. Dank an Georgi Gerganov und die Mitwirkenden für ihre großartige Arbeit."
         }
-      }
+      },
+      "versionLine": "Heed v{{version}}"
     }
   },
   "footer": {
@@ -913,10 +1061,11 @@
     "portableUpdateMessage": "Portable Installationen können nicht automatisch aktualisiert werden. Lade unten den Installer für dein System herunter, führe ihn aus und installiere in denselben Ordner — dein Data/-Ordner (Einstellungen, Modelle, Aufnahmen) bleibt erhalten.",
     "portableUpdateButton": "Installer herunterladen",
     "portableUpdateBrowseMessage": "Portable Installationen können nicht automatisch aktualisiert werden. Lade die neueste Version für dein System von GitHub Releases herunter und installiere sie in denselben Ordner — dein Data/-Ordner (Einstellungen, Modelle, Aufnahmen) bleibt erhalten.",
-    "portableUpdateBrowseButton": "GitHub Releases öffnen"
+    "portableUpdateBrowseButton": "GitHub Releases öffnen",
+    "version": "Heed v{{version}}"
   },
   "whatsNew": {
-    "title": "Neu in Handy v{{version}}"
+    "title": "Neu in Heed v{{version}}"
   },
   "common": {
     "playbackPosition": "Wiedergabeposition",
@@ -927,7 +1076,9 @@
     "open": "Öffnen",
     "copy": "Kopieren",
     "clear": "Leeren",
-    "noOptionsFound": "Keine Optionen gefunden"
+    "noOptionsFound": "Keine Optionen gefunden",
+    "dismiss": "Ausblenden",
+    "undo": "Rückgängig"
   },
   "errors": {
     "loadDirectory": "Fehler beim Laden des Verzeichnisses: {{error}}",
@@ -943,7 +1094,7 @@
     "microphoneSilentTitle": "Mikrofon ist stumm",
     "microphoneSilent": "Dein Mikrofon hat nur Stille geliefert. Prüfe, ob es stummgeschaltet ist, oder wähle unter Einstellungen ein anderes Mikrofon.",
     "recordingFailedTitle": "Aufnahmestart fehlgeschlagen",
-    "modelLoadFailed": "Handy konnte dieses Modell nicht laden. Versuche es erneut oder wähle ein anderes.",
+    "modelLoadFailed": "Heed konnte dieses Modell nicht laden. Versuche es erneut oder wähle ein anderes.",
     "modelLoadFailedTitle": "Modell konnte nicht geladen werden",
     "noModelSelected": "Lade ein Modell herunter oder wähle eines unter Einstellungen > Modelle.",
     "noModelSelectedTitle": "Kein Modell ausgewählt",
@@ -951,13 +1102,31 @@
     "pasteFailedTitle": "Text konnte nicht eingefügt werden",
     "pasteFailed": "Der Text konnte nicht in die aktive Anwendung eingefügt werden.",
     "pasteBlockedElevatedTitle": "Kein Einfügen in Admin-Apps",
-    "pasteBlockedElevated": "Die aktive Anwendung läuft als Administrator, daher kann Handy dort nichts einfügen. Du kannst das Transkript aus dem Verlauf kopieren.",
+    "pasteBlockedElevated": "Die aktive Anwendung läuft als Administrator, daher kann Heed dort nichts einfügen. Du kannst das Transkript aus dem Verlauf kopieren.",
     "postProcessFailedTitle": "Ohne Nachbearbeitung eingefügt",
     "postProcessFailed": "Die Nachbearbeitung wurde nicht abgeschlossen, daher wurde das Transkript unverändert eingefügt.",
+    "pasteWaitExpiredTitle": "Kopiert: kein Textfeld",
+    "pasteWaitExpired": "Es war kein Textfeld ausgewählt, daher hat Heed die Transkription in die Zwischenablage kopiert. Füge sie dort ein, wo du sie brauchst.",
     "filePostProcessFailedTitle": "Ohne Nachbearbeitung transkribiert",
     "filePostProcessFailed": "Die Nachbearbeitung wurde nicht abgeschlossen, daher wurde das Transkript unverändert gespeichert.",
     "fileTranscriptionFailedTitle": "Dateitranskription fehlgeschlagen",
-    "transcriptionFailedTitle": "Transkription fehlgeschlagen"
+    "transcriptionFailedTitle": "Transkription fehlgeschlagen",
+    "systemAudioUnavailableTitle": "Anrufaudio nicht aufgenommen",
+    "systemAudioUnavailable": "Heed nimmt nur dein Mikrofon auf. Damit die anderen Teilnehmer dabei sind, erlaube Heed unter Datenschutz & Sicherheit → Bildschirm- & Systemaudioaufnahme. Erfordert macOS 14.2 oder neuer.",
+    "cloudKeyMissingTitle": "Online-Modell nicht verbunden",
+    "cloudKeyMissing": "Füge seinen API-Schlüssel unter Einstellungen > Modelle hinzu oder wähle ein lokales Modell.",
+    "cloudKeyInvalidTitle": "Schlüssel des Online-Modells abgelehnt",
+    "cloudKeyInvalid": "Der Anbieter hat den API-Schlüssel nicht akzeptiert. Ersetze ihn unter Einstellungen > Modelle.",
+    "cloudRateLimitedTitle": "Online-Modell drosselt Anfragen",
+    "cloudRateLimited": "Der Anbieter drosselt Anfragen oder das Guthaben des Kontos ist aufgebraucht. Versuche es gleich noch einmal oder wähle ein lokales Modell.",
+    "cloudUnreachableTitle": "Online-Modell nicht erreichbar",
+    "cloudUnreachable": "Prüfe deine Internetverbindung oder wähle ein lokales Modell unter Einstellungen > Modelle.",
+    "transformNoProviderTitle": "Kein KI-Anbieter eingerichtet",
+    "transformNoProvider": "Transformationen nutzen den KI-Anbieter aus der Nachbearbeitung. Richte dort zuerst einen Anbieter und ein Modell ein.",
+    "transformNothingToEditTitle": "Nichts zu bearbeiten",
+    "transformNothingToEdit": "Markiere zuerst Text oder sag, was geschrieben werden soll.",
+    "transformFailedTitle": "Bearbeitung fehlgeschlagen",
+    "transformFailed": "Der KI-Anbieter hat keine brauchbare Umformulierung geliefert, dein Text bleibt unverändert."
   },
   "notices": {
     "errorOne": "{{n}} Fehler",
@@ -968,11 +1137,11 @@
   },
   "appLanguage": {
     "title": "Anwendungssprache",
-    "description": "Sprache der Handy-Oberfläche ändern"
+    "description": "Sprache der Heed-Oberfläche ändern"
   },
   "theme": {
     "title": "Anwendungsdesign",
-    "description": "Wählen Sie, ob Handy dem Systemthema folgt oder hell bzw. dunkel bleibt",
+    "description": "Wählen Sie, ob Heed dem Systemthema folgt oder hell bzw. dunkel bleibt",
     "options": {
       "system": "System",
       "light": "Hell",
@@ -982,7 +1151,10 @@
   "overlay": {
     "transcribing": "Transkribiere...",
     "processing": "Verarbeite...",
-    "loadingModel": "Modell wird geladen..."
+    "loadingModel": "Modell wird geladen...",
+    "editing": "Ändern",
+    "rewriting": "Wird umgeschrieben...",
+    "pasteWaiting": "Klicke in ein Textfeld"
   },
   "secureInput": {
     "blockedWithCulprit_one": "{{name}} blockiert möglicherweise 1 Tastenkürzel",
@@ -994,5 +1166,453 @@
     "learnMore": "So behebst du das",
     "recorderBlocked": "Tastenkürzel können gerade nicht aufgezeichnet werden — macOS Secure Input blockiert Tastenereignisse. Behebe zuerst die Secure-Input-Warnung.",
     "dismiss": "Ausblenden"
+  },
+  "meetings": {
+    "untitled": "Untitled meeting",
+    "start": "Start",
+    "stop": "Stop",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "openTasks_one": "{{count}} open task",
+    "openTasks_other": "{{count}} open tasks",
+    "startFailed": "Couldn't Start the Meeting",
+    "stopFailed": "Couldn't Save the Meeting",
+    "deleteFailed": "Couldn't Delete the Meeting",
+    "duration": {
+      "underMinute": "Under a minute",
+      "minutes": "{{count}} min",
+      "hours": "{{hours}} h {{minutes}} min"
+    },
+    "recorder": {
+      "description": "Transcribed on this computer. Your Post Process provider writes the notes.",
+      "titlePlaceholder": "Meeting name"
+    },
+    "empty": {
+      "title": "No meetings yet",
+      "description": "Start one when your next call begins."
+    },
+    "status": {
+      "recording": "Recording",
+      "transcribing": "Transcribing",
+      "transcribingPercent": "Transcribing {{percent}}%",
+      "summarizing": "Writing notes",
+      "ready": "Ready",
+      "failed": "Failed",
+      "joining": "Joining"
+    },
+    "detail": {
+      "back": "Meetings",
+      "copy": "Copy",
+      "regenerate": "Write notes again",
+      "delete": "Delete meeting",
+      "confirmDelete": "Click again to delete",
+      "retry": "Retry",
+      "failed": "Couldn't transcribe this recording. Retry, or pick another model.",
+      "notesFailed": "Couldn't write notes: {{error}}",
+      "noTranscript": "No transcript yet.",
+      "actionItems": "Action items",
+      "keyPoints": "Key points",
+      "decisions": "Decisions",
+      "tabs": {
+        "notes": "Notes",
+        "transcript": "Transcript",
+        "tasks": "Aufgaben"
+      },
+      "progress": {
+        "transcribing": "Transcribing the recording…",
+        "summarizing": "Writing notes…"
+      },
+      "errors": {
+        "interrupted": "The recording stopped when Heed quit",
+        "no_speech": "No speech was heard in this recording",
+        "bot_failed": "The bot couldn't join the meeting"
+      },
+      "noProvider": {
+        "title": "Choose a provider to get notes",
+        "description": "Turn on Post Process in Advanced, then pick a provider and model. A local model keeps everything on this computer."
+      },
+      "vocabulary": {
+        "title": "Words Heed heard",
+        "description": "Add names and terms to Custom Words so future transcripts spell them right.",
+        "add": "Add to Custom Words",
+        "addAll": "Add all",
+        "dismiss": "Dismiss",
+        "folded_one": "{{count}} zum Wörterbuch hinzugefügt",
+        "folded_other": "{{count}} zum Wörterbuch hinzugefügt",
+        "unfolded_one": "{{count}} Wort wieder in den Vorschlägen",
+        "unfolded_other": "{{count}} Wörter wieder in den Vorschlägen",
+        "saveFailed": "Wörter konnten nicht hinzugefügt werden"
+      },
+      "openCount_one": "{{count}} open",
+      "openCount_other": "{{count}} open",
+      "noNotes": "Keine Notizen zu diesem Meeting."
+    },
+    "tasks": {
+      "title": "Tasks",
+      "openCount_one": "{{count}} open",
+      "openCount_other": "{{count}} open",
+      "add": "Add an action item",
+      "markDone": "Mark as done",
+      "markOpen": "Mark as not done",
+      "delete": "Delete task",
+      "empty": {
+        "open": {
+          "title": "Nothing open",
+          "description": "Action items from your meetings land here."
+        },
+        "done": {
+          "title": "Noch nichts erledigt",
+          "description": "Abgehakte Aufgaben erscheinen hier."
+        }
+      },
+      "tabs": {
+        "open": "Offen",
+        "done": "Erledigt"
+      }
+    },
+    "title": "Meetings",
+    "mode": {
+      "mic": "This computer",
+      "bot": "Bot senden",
+      "mac": "Dieser Mac"
+    },
+    "bot": {
+      "linkPlaceholder": "Paste a Teams, Meet or Zoom link",
+      "send": "Send bot",
+      "description": "A bot named Heed joins the call and transcribes everyone, with names. Tell people it's there.",
+      "needsSetup": "Connect Vexa to send a bot to Teams, Meet or Zoom calls.",
+      "settings": "Meeting bot settings",
+      "setupTitle": "Meeting bot, powered by Vexa",
+      "privacyHosted": "Hosted Vexa transcribes calls on Vexa's servers. Self-host Vexa to keep calls on your own machines.",
+      "privacySelfHosted": "Calls are transcribed on your own Vexa server.",
+      "url": "Vexa address",
+      "key": "API key",
+      "keySaved": "Saved. Paste a new key to replace it.",
+      "getKey": "Get a key at vexa.ai",
+      "save": "Save",
+      "saveFailed": "Couldn't Save Bot Settings",
+      "sendFailed": "Couldn't Send the Bot",
+      "stop": "Stop bot",
+      "state": {
+        "joining": "The bot is joining. It may wait in the lobby until someone lets it in.",
+        "recording": "The bot is in the call and transcribing."
+      }
+    },
+    "count_one": "{{count}} Meeting",
+    "count_other": "{{count}} Meetings",
+    "hero": {
+      "title": "Meeting-Notizen, ganz <em>privat</em>",
+      "body": "Heed nimmt auf diesem Computer auf, transkribiert und macht aus dem Gespräch Notizen und Aufgaben. Dein Audio bleibt hier, außer du schickst einen Bot."
+    },
+    "capture": {
+      "settings": "Aufnahmeeinstellungen",
+      "systemAudio": {
+        "label": "Anrufaudio aufnehmen",
+        "description": "Nimmt auch auf, was dein Mac abspielt, damit die anderen Teilnehmer mit Kopfhörern dabei sind. macOS fragt einmal nach der Erlaubnis."
+      },
+      "noiseSuppression": {
+        "label": "Hintergrundgeräusche reduzieren",
+        "description": "Filtert Lüfter, Tippen und Raumgeräusche aus deinem Mikrofon, bevor transkribiert wird."
+      }
+    }
+  },
+  "home": {
+    "greeting": {
+      "morning": "Good morning",
+      "afternoon": "Good afternoon",
+      "evening": "Good evening",
+      "night": "Working late"
+    },
+    "stats": {
+      "wpm": "wpm",
+      "measuring": "Dictate a little more to measure",
+      "minutes_one": "{{count}} min",
+      "minutes_other": "{{count}} min",
+      "hours": "{{hours}} h {{minutes}} min"
+    },
+    "today": "Today",
+    "todayEmpty": "Nothing dictated yet today.",
+    "copy": "Copy",
+    "latestMeeting": "Latest meeting",
+    "tasks": "Tasks",
+    "openTasks_one": "{{count}} open",
+    "openTasks_other": "{{count}} open",
+    "hero": {
+      "title": "Sprich, und Heed <em>schreibt</em>.",
+      "body": "Nutze dein Tastenkürzel in jeder App. Alles bleibt auf diesem Computer.",
+      "startMeeting": "Meeting starten"
+    },
+    "earlier": "Früher",
+    "earlierEmpty": "Keine früheren Diktate.",
+    "emptyHint": "Diktate erscheinen hier, sobald du sie machst.",
+    "start": "Neues Meeting",
+    "rail": {
+      "words": "Wörter insgesamt",
+      "streak": "Tage in Folge",
+      "saved": "{{time}} gespart gegenüber Tippen"
+    },
+    "activity": {
+      "title": "Aktivität",
+      "label": "Diktierte Wörter pro Tag in den letzten 20 Wochen",
+      "cell": "{{date}} · Wörter: {{count}}",
+      "less": "Weniger",
+      "more": "Mehr"
+    },
+    "card": {
+      "week": "Diese Woche",
+      "month": "Dieser Monat",
+      "all": "Gesamt",
+      "range": "Zeitraum",
+      "words": "Wörter",
+      "since": "seit {{date}}",
+      "serial": "Nr. {{id}}",
+      "serialTitle": "Erfasste Diktate"
+    },
+    "apps": {
+      "title": "Wo du diktierst",
+      "empty": "Apps, in die du diktierst, erscheinen hier.",
+      "words": "Wörter: {{count}}"
+    }
+  },
+  "dictionary": {
+    "title": "Wörterbuch",
+    "count_one": "{{count}} Wort",
+    "count_other": "{{count}} Wörter",
+    "addNew": "Neu hinzufügen",
+    "addPlaceholder": "Ein Name, Produkt oder Begriff",
+    "addHint": "Enter zum Hinzufügen, Esc zum Schließen",
+    "duplicate": "Schon im Wörterbuch",
+    "remove": "{{word}} entfernen",
+    "search": "Wörter suchen",
+    "noMatches": "Nichts passt zu „{{query}}“",
+    "sort": {
+      "alpha": "Sortierung: A bis Z",
+      "newest": "Sortierung: neueste zuerst"
+    },
+    "tabs": {
+      "all": "Alle",
+      "recent": "Zuletzt hinzugefügt"
+    },
+    "import": {
+      "action": "Importieren",
+      "added_one": "{{count}} Wort hinzugefügt",
+      "added_other": "{{count}} Wörter hinzugefügt",
+      "none": "Keine neuen Wörter in dieser Datei",
+      "failed": "Datei konnte nicht gelesen werden"
+    },
+    "hero": {
+      "title": "Heed schreibt es <em>so</em> wie du.",
+      "body": "Füge Namen, Produkte und Fachbegriffe hinzu, und Heed schreibt sie in Diktaten und Meeting-Notizen richtig.",
+      "action": "Wort hinzufügen",
+      "tryExample": "„{{word}}“ hinzufügen"
+    },
+    "empty": {
+      "title": "Noch keine Wörter",
+      "description": "Füge Namen hinzu, die Heed falsch schreibt, oder importiere eine Liste. Wörter aus deinen Meetings erscheinen auch hier."
+    },
+    "chipHint": "Komma oder Enter nach jedem Wort",
+    "addCount": "{{count}} hinzufügen",
+    "undone_one": "{{count}} Wort entfernt",
+    "undone_other": "{{count}} Wörter entfernt"
+  },
+  "command": {
+    "label": "Go to",
+    "placeholder": "Search pages and meetings, or start a meeting",
+    "empty": "Nothing matches.",
+    "esc": "esc",
+    "startMeeting": "Start a meeting",
+    "groups": {
+      "actions": "Actions",
+      "pages": "Pages",
+      "meetings": "Meetings"
+    }
+  },
+  "snippets": {
+    "title": "Textbausteine",
+    "count_one": "{{count}} Textbaustein",
+    "count_other": "{{count}} Textbausteine",
+    "addNew": "Neu hinzufügen",
+    "trigger": "Auslöser",
+    "triggerPlaceholder": "Was du sagst, etwa „mein Kalenderlink“",
+    "expansion": "Einzufügender Text",
+    "expansionPlaceholder": "Der Text, den Heed für dich tippt. Zeilenumbrüche und Links bleiben erhalten.",
+    "editorHint": "Sag den Auslöser allein oder mitten im Satz",
+    "taken": "Ein anderer Textbaustein nutzt diesen Auslöser",
+    "save": "Speichern",
+    "cancel": "Abbrechen",
+    "edit": "{{trigger}} bearbeiten",
+    "remove": "{{trigger}} entfernen",
+    "removed": "„{{trigger}}“ entfernt",
+    "saveFailed": "Textbaustein konnte nicht gespeichert werden",
+    "search": "Textbausteine suchen",
+    "noMatches": "Nichts passt zu „{{query}}“",
+    "quoted": "„{{text}}“",
+    "import": {
+      "action": "Importieren",
+      "added_one": "{{count}} Textbaustein hinzugefügt",
+      "added_other": "{{count}} Textbausteine hinzugefügt",
+      "none": "Keine neuen Textbausteine in dieser Datei",
+      "invalid": "Diese Datei ist kein Textbaustein-Export",
+      "failed": "Datei konnte nicht gelesen werden"
+    },
+    "export": {
+      "action": "Textbausteine exportieren",
+      "done_one": "{{count}} Textbaustein exportiert",
+      "done_other": "{{count}} Textbausteine exportiert",
+      "failed": "Textbausteine konnten nicht exportiert werden"
+    },
+    "hero": {
+      "title": "Einmal sagen. Heed <em>tippt</em> den Rest.",
+      "body": "Speichere Text, den du oft tippst, und sag seinen Auslöser in einer beliebigen App, um ihn einzufügen.",
+      "action": "Textbaustein hinzufügen",
+      "tryExample": "„{{trigger}}“ hinzufügen",
+      "examples": {
+        "link": {
+          "trigger": "mein Kalenderlink",
+          "expansion": "https://cal.com/dein-name"
+        },
+        "standup": {
+          "trigger": "Standup-Notizen",
+          "expansion": "Gestern: … Heute: … Blocker: keine"
+        },
+        "address": {
+          "trigger": "Büroadresse",
+          "expansion": "Hafenstraße 4, 2. Stock"
+        }
+      }
+    },
+    "empty": {
+      "title": "Noch keine Textbausteine",
+      "description": "Füge Text hinzu, den du oft tippst, etwa einen Link, eine Adresse oder eine Grußformel."
+    }
+  },
+  "style": {
+    "title": "Stil",
+    "tabs": {
+      "personal": "Private Nachrichten",
+      "work": "Arbeitsnachrichten",
+      "email": "E-Mail",
+      "other": "Sonstiges"
+    },
+    "apps": {
+      "personal": "Für Messages, WhatsApp, Telegram, Signal und andere Chat-Apps.",
+      "work": "Für Slack, Teams, Discord, Linear und Zoom.",
+      "email": "Für Mail, Outlook, Superhuman, Spark und andere E-Mail-Apps.",
+      "other": "Für Notizen, Dokumente, Browser und alles andere. Code-Editoren übernehmen deine Worte immer exakt."
+    },
+    "presets": {
+      "formal": {
+        "title": "Förmlich",
+        "hint": "Großschreibung und volle Zeichensetzung"
+      },
+      "casual": {
+        "title": "Locker",
+        "hint": "Großschreibung, weniger Zeichensetzung"
+      },
+      "veryCasual": {
+        "title": "Sehr locker",
+        "hint": "Kleinschreibung, kaum Zeichensetzung"
+      },
+      "custom": {
+        "title": "Eigener",
+        "hint": "Beschreib den Stil in deinen eigenen Worten"
+      }
+    },
+    "samples": {
+      "personal": "Hey, hast du Freitag Zeit zum Abendessen? Ich habe ein neues Lokal am Fluss entdeckt.",
+      "work": "Hallo zusammen, das Review ist auf Donnerstag verschoben. Ich teile die Notizen danach.",
+      "email": "Hallo Dana, danke für den Entwurf. Ich lese ihn heute, und ich antworte bis Freitag.",
+      "other": "Der Launch ist auf Donnerstag verschoben, daher ist das Review jetzt am Mittwoch."
+    },
+    "customPlaceholder": "Zum Beispiel: Schweizer Schreibweise, kurz halten, keine Ausrufezeichen.",
+    "customEmpty": "Solange du nichts schreibst, lässt Heed deine Worte, wie sie sind.",
+    "hero": {
+      "title": "Schreib so, wie jede App es <em>erwartet</em>.",
+      "body": "Wähle, wie locker du in Nachrichten, Arbeits-Chats und E-Mails klingen willst. Heed hält sich beim Diktieren daran."
+    },
+    "off": "Stile sind aus, weil das app-abhängige Schreiben ausgeschaltet ist.",
+    "turnOn": "Einschalten",
+    "withoutCleanup": "Mit KI-Bereinigung schreibt Heed den Text passend zum Stil um. Ohne sie entfernt Locker den Schlusspunkt, und Sehr locker schreibt zusätzlich das erste Wort klein."
+  },
+  "transforms": {
+    "title": "Transformationen",
+    "on": "An",
+    "off": "Aus",
+    "toggle": "Transformationen ein- oder ausschalten",
+    "hero": {
+      "title": "Text umschreiben, einfach indem du es <em>sagst</em>",
+      "body": "Markiere Text in einer beliebigen App, halte das Bearbeitungskürzel und sag, was sich ändern soll. Gespeicherte Transformationen laufen auf eigenen Tasten, ganz ohne Sprechen.",
+      "action": "Einschalten",
+      "example1": "„Mach das freundlicher“",
+      "example2": "„Mach eine Liste daraus“"
+    },
+    "noProvider": "Transformationen nutzen den KI-Anbieter aus der Nachbearbeitung. Richte dort zuerst einen Anbieter und ein Modell ein.",
+    "noProviderAction": "Anbieter einrichten",
+    "command": {
+      "title": "Per Stimme bearbeiten",
+      "description": "Halte das Kürzel und sag, was sich am markierten Text ändern soll. Ist nichts markiert, schreibt Heed, worum du bittest, und fügt es ein."
+    },
+    "autoApply": {
+      "title": "Nach dem Diktieren automatisch anwenden",
+      "description": "Wendet nach der Bereinigung auf jedes Diktat eine Transformation an. Weicht das Ergebnis zu stark ab, bleiben deine Worte erhalten.",
+      "placeholder": "Transformation wählen"
+    },
+    "showChange": {
+      "title": "Letzte Änderung zeigen",
+      "description": "Sieh Wort für Wort, was die letzte Transformation geändert hat.",
+      "view": "Anzeigen"
+    },
+    "mine": "Meine Transformationen",
+    "reset": "Auf Standard zurücksetzen",
+    "resetConfirm": "Zum Zurücksetzen erneut klicken",
+    "hint": "Drück <keys/>, um zu sehen, was die letzte Transformation geändert hat.",
+    "shortcut": {
+      "add": "Kürzel hinzufügen",
+      "remove": "Kürzel entfernen",
+      "pressKeys": "Tasten drücken"
+    },
+    "card": {
+      "edit": "{{name}} bearbeiten",
+      "delete": "{{name}} löschen",
+      "shortcut": "Kürzel für {{name}}"
+    },
+    "create": {
+      "title": "Eigene erstellen",
+      "description": "Gib einem Prompt einen Namen und ein Kürzel."
+    },
+    "editor": {
+      "newTitle": "Neue Transformation",
+      "editTitle": "Transformation bearbeiten",
+      "description": "Beschreibe, wie sich der markierte Text ändern soll. Heed sendet das zusammen mit deiner Auswahl an deinen KI-Anbieter.",
+      "name": "Name",
+      "namePlaceholder": "Freundliche Antwort",
+      "prompt": "Prompt",
+      "promptPlaceholder": "Formuliere das als kurze, herzliche Antwort. Behalte alle Fakten bei.",
+      "shortcut": "Kürzel",
+      "save": "Speichern",
+      "cancel": "Abbrechen"
+    },
+    "presets": {
+      "polish": {
+        "name": "Polieren",
+        "description": "Klarer und knapper, mit gleicher Bedeutung und Stimme."
+      },
+      "prompt_engineer": {
+        "name": "Prompt-Ingenieur",
+        "description": "Macht aus groben Notizen einen klaren Prompt für ein KI-Modell."
+      }
+    },
+    "change": {
+      "title": "Letzte Änderung",
+      "spoken": "Du hast gesagt: „{{instruction}}“",
+      "close": "Schließen",
+      "undoHint": "Kopiere das Original und füge es über der Änderung ein, um sie rückgängig zu machen.",
+      "copyOriginal": "Original kopieren",
+      "copied": "Original kopiert. Füge es über der Änderung ein, um sie rückgängig zu machen.",
+      "empty": "Noch keine Änderungen. Führe eine Transformation aus, dann siehst du hier, was sie geändert hat."
+    },
+    "errors": {
+      "generic": "Transformationen konnten nicht aktualisiert werden: {{error}}"
+    }
   }
 }

@@ -17,6 +17,9 @@ use std::time::{Duration, Instant};
 use tauri::{AppHandle, Emitter, Manager};
 
 mod download;
+mod recommend;
+
+pub use recommend::{recommend_model, MachineTier};
 
 use download::{
     HttpDownloadOutcome, RateMeter, DOWNLOAD_STALL_TIMEOUT, PROGRESS_THROTTLE, PROGRESS_TICK,
@@ -1093,6 +1096,16 @@ impl ModelManager {
         Ok(manager)
     }
 
+    /// The model to suggest for `preferred_languages` on a `tier` machine; see
+    /// [`recommend_model`] for the rules.
+    pub fn recommended_model_id(
+        &self,
+        preferred_languages: &[String],
+        tier: MachineTier,
+    ) -> Option<String> {
+        recommend_model(&self.get_available_models(), preferred_languages, tier)
+    }
+
     pub fn get_available_models(&self) -> Vec<ModelInfo> {
         let mut list: Vec<ModelInfo> = {
             let models = self.available_models.lock().unwrap();
@@ -1450,8 +1463,11 @@ impl ModelManager {
 
         // A model cannot remain selected after its files disappear. Catalog
         // entries stay in the registry so they can be downloaded again, so
-        // checking only whether the id exists is not sufficient.
-        if !settings.selected_model.is_empty() {
+        // checking only whether the id exists is not sufficient. An online
+        // model has no files; it is checked when used.
+        if !settings.selected_model.is_empty()
+            && !crate::managers::cloud_stt::is_cloud_id(&settings.selected_model)
+        {
             let is_available = {
                 let models = self.available_models.lock().unwrap();
                 Self::selected_model_is_available(&models, &settings.selected_model)

@@ -219,6 +219,9 @@ export const usePermissions = (preview: boolean): Permissions => {
   const requestAccessibility = async () => {
     if (preview) return;
     try {
+      // A grant from an earlier build can linger in System Settings while
+      // this build isn't trusted; clear it so the request starts clean.
+      await commands.resetPrivacyPermission("Accessibility");
       await requestAccessibilityPermission();
       setAccessibility("waiting");
       startPolling();
@@ -231,10 +234,11 @@ export const usePermissions = (preview: boolean): Permissions => {
   const requestMicrophone = async () => {
     if (preview) return;
     try {
-      // macOS prompts once; after that, only System Settings can allow it.
-      if (isWindows || microphoneAsked)
-        await commands.openMicrophonePrivacySettings();
+      if (isWindows) await commands.openMicrophonePrivacySettings();
       else {
+        // macOS prompts only once per entry. Clearing Heed's entry first makes
+        // it ask again, even after a denial or a grant to an earlier build.
+        await commands.resetPrivacyPermission("Microphone");
         await requestMicrophonePermission();
         // A prompt takes focus from Handy; still in front a moment later
         // means there was none (denied before), so go back to asking.

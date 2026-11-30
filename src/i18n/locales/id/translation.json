@@ -3,6 +3,7 @@
     "settings": "Pengaturan...",
     "checkUpdates": "Periksa Pembaruan...",
     "copyLastTranscript": "Salin Transkripsi Terakhir",
+    "pasteLastTranscript": "Tempel Transkripsi Terakhir",
     "unloadModel": "Keluarkan Model dari Memori",
     "model": "Model",
     "quit": "Keluar",
@@ -14,18 +15,35 @@
   },
   "sidebar": {
     "general": "Umum",
+    "meetings": "Meetings",
+    "tasks": "Tasks",
     "models": "Model",
     "advanced": "Lanjutan",
     "postProcessing": "Pascaproses",
     "history": "Riwayat",
     "debug": "Debug",
-    "about": "Tentang"
+    "about": "Tentang",
+    "settingsGroup": "Settings",
+    "home": "Home",
+    "dictionary": "Dictionary",
+    "search": "Search",
+    "setup": {
+      "title": "Siapkan Heed",
+      "progress": "{{done}} dari {{total}} selesai",
+      "dictate": "Dikte sekali",
+      "dictionary": "Tambahkan kata",
+      "meeting": "Rekam rapat",
+      "cleanup": "Siapkan perapian AI"
+    },
+    "snippets": "Snippet",
+    "style": "Gaya",
+    "transforms": "Transformasi"
   },
   "onboarding": {
     "customModelDescription": "Tidak didukung secara resmi",
     "migration": {
       "title": "Model Anda perlu diperbarui",
-      "description": "Handy kini menggunakan jenis model yang lebih baru. Unduh versi baru untuk terus mentranskripsi. Versi lama akan dihapus.",
+      "description": "Heed kini menggunakan jenis model yang lebih baru. Unduh versi baru untuk terus mentranskripsi. Versi lama akan dihapus.",
       "replaces": "Menggantikan {{name}}",
       "oldFormat": "Format lama",
       "failed": "Unduhan gagal",
@@ -62,11 +80,11 @@
     "permissions": {
       "microphone": {
         "name": "Mikrofon",
-        "why": "Agar Handy dapat mendengar Anda. Audio diubah menjadi teks di komputer ini dan tidak pernah diunggah."
+        "why": "Agar Heed dapat mendengar Anda. Audio diubah menjadi teks di komputer ini dan tidak pernah diunggah."
       },
       "accessibility": {
         "name": "Aksesibilitas",
-        "why": "Agar pintasan Anda berfungsi di semua aplikasi, dan Handy dapat mengetik teks di tempat kursor Anda berada."
+        "why": "Agar pintasan Anda berfungsi di semua aplikasi, dan Heed dapat mengetik teks di tempat kursor Anda berada."
       },
       "errors": {
         "checkFailed": "Gagal memeriksa izin. Silakan coba lagi.",
@@ -80,12 +98,12 @@
       "openSettings": "Buka pengaturan",
       "allowed": "Diizinkan",
       "waiting": "Menunggu",
-      "turnOnMac": "Aktifkan Handy di Pengaturan Sistem, lalu kembali ke sini.",
+      "turnOnMac": "Aktifkan Heed di Pengaturan Sistem, lalu kembali ke sini.",
       "turnOnWindows": "Aktifkan akses mikrofon di Setelan Windows, lalu kembali ke sini.",
       "hintBoth": "Izinkan keduanya untuk melanjutkan",
       "hintMicrophone": "Izinkan mikrofon untuk melanjutkan",
       "welcomeBack": "Selamat datang kembali. Kita lanjutkan dari tadi.",
-      "relaunch": "Pintasan tidak merespons setelah ini? <relaunch>Luncurkan ulang Handy</relaunch> dan Anda akan kembali tepat ke sini."
+      "relaunch": "Pintasan tidak merespons setelah ini? <relaunch>Luncurkan ulang Heed</relaunch> dan Anda akan kembali tepat ke sini."
     },
     "shell": {
       "back": "Kembali",
@@ -96,11 +114,11 @@
       "title": "Bicara, bukan mengetik, di aplikasi apa pun",
       "subtitle": "Pilih bahasa yang akan Anda gunakan untuk mendikte",
       "languagesLabel": "Bahasa",
-      "noMatch": "Tidak ada bahasa yang cocok dengan “{{query}}”. Model Handy mencakup sekitar 100 bahasa; sisanya ada di pengaturan.",
+      "noMatch": "Tidak ada bahasa yang cocok dengan “{{query}}”. Model Heed mencakup sekitar 100 bahasa; sisanya ada di pengaturan.",
       "appLanguage": "Bahasa aplikasi",
       "menusIn": "Menu dalam <b>{{language}}</b>",
       "chinese": {
-        "question": "Anda berbicara {{languages}}. Aksara mana yang harus ditulis Handy?",
+        "question": "Anda berbicara {{languages}}. Aksara mana yang harus ditulis Heed?",
         "label": "Aksara Mandarin",
         "zh-Hans": "Sederhana",
         "zh-Hant": "Taiwan",
@@ -170,7 +188,7 @@
     },
     "try": {
       "title": "Coba sekarang!",
-      "subtitle": "Handy ada di pojok untuk memandu Anda",
+      "subtitle": "Heed ada di pojok untuk memandu Anda",
       "noteLabel": "Catatan",
       "placeholder": "Catatan baru",
       "hold": "Tahan <keys/> dan bicara.",
@@ -198,14 +216,14 @@
     },
     "done": {
       "title": "Semua siap",
-      "subMac": "Handy kini ada di bilah menu Anda. Tahan atau ketuk <keys/> di aplikasi apa pun untuk bicara.",
-      "subTray": "Handy kini ada di baki sistem Anda. Tahan atau ketuk <keys/> di aplikasi apa pun untuk bicara.",
+      "subMac": "Heed kini ada di bilah menu Anda. Tahan atau ketuk <keys/> di aplikasi apa pun untuk bicara.",
+      "subTray": "Heed kini ada di baki sistem Anda. Tahan atau ketuk <keys/> di aplikasi apa pun untuk bicara.",
       "hint": "Anda dapat mengubahnya nanti di Pengaturan",
       "highFiveLabel": "Tos",
-      "atLogin": "Jalankan Handy saat saya masuk",
+      "atLogin": "Jalankan Heed saat saya masuk",
       "finish": "Selesai",
       "panel": {
-        "name": "Handy",
+        "name": "Heed",
         "ready": "Siap",
         "languages": "Bahasa",
         "model": "Model ucapan",
@@ -217,6 +235,24 @@
     "linux": {
       "tryIt": "Tidak berfungsi? <guide>Panduan penyiapan Linux</guide>",
       "done": "Tidak berfungsi di aplikasi lain? <guide>Panduan penyiapan Linux</guide>"
+    },
+    "intro": {
+      "title": "Mari siapkan <em>Heed</em>",
+      "subtitle": "Beberapa menit, dan Anda bisa berbicara alih-alih mengetik di aplikasi apa pun. Suara Anda tetap di komputer ini.",
+      "start": "Siapkan"
+    },
+    "goals": {
+      "title": "What will you use Heed for?",
+      "subtitle": "Pick any. Heed writes the way each one needs.",
+      "hint": "You can skip this.",
+      "skip": "Skip",
+      "options": {
+        "email": "Writing email",
+        "chat": "Messages and chat",
+        "notes": "Notes and documents",
+        "code": "Code and terminals",
+        "meetings": "Meeting notes"
+      }
     }
   },
   "modelTable": {
@@ -321,7 +357,26 @@
     "modelUnloaded": "Model Dikeluarkan dari Memori",
     "noModelDownloadRequired": "Model Belum Tersedia — Perlu Diunduh",
     "downloadSpeed": "{{speed}} MB/s",
-    "lockedWhileTranscribing": "Anda bisa mengganti model setelah transkripsi di Riwayat selesai."
+    "lockedWhileTranscribing": "Anda bisa mengganti model setelah transkripsi di Riwayat selesai.",
+    "title": "Model ucapan",
+    "downloaded": "Diunduh",
+    "available": "Tersedia",
+    "inUse": "Digunakan",
+    "use": "Gunakan",
+    "noneDownloaded": "Belum ada model yang diunduh",
+    "manage": "Kelola model",
+    "downloadModel": "Unduh {{name}}",
+    "chooseModel": "Pilih model",
+    "languageCount": "Bahasa: {{n}}",
+    "hint": {
+      "fast": "Cepat",
+      "balanced": "Seimbang",
+      "slower": "Lebih lambat",
+      "veryAccurate": "Sangat akurat",
+      "accurate": "Akurat",
+      "lessAccurate": "Kurang akurat"
+    },
+    "online": "Online"
   },
   "settings": {
     "modelSettings": {
@@ -330,7 +385,7 @@
     "general": {
       "title": "Umum",
       "shortcut": {
-        "title": "Pintasan Handy",
+        "title": "Pintasan Heed",
         "description": "Atur pintasan keyboard untuk memulai perekaman ucapan-ke-teks",
         "loading": "Memuat pintasan...",
         "none": "Belum ada pintasan yang diatur",
@@ -348,6 +403,10 @@
           "transcribe_with_post_process": {
             "name": "Pintasan Pascaproses",
             "description": "Opsional: pintasan khusus yang selalu menerapkan pascaproses AI pada transkripsi Anda."
+          },
+          "paste_last_transcript": {
+            "name": "Tempel Transkripsi Terakhir",
+            "description": "Menempelkan transkripsi terakhir ke aplikasi yang aktif."
           }
         },
         "errors": {
@@ -372,7 +431,7 @@
       },
       "preferredLanguages": {
         "title": "Bahasa Pilihan",
-        "description": "Bahasa yang Anda gunakan. Handy memakainya untuk merekomendasikan model.",
+        "description": "Bahasa yang Anda gunakan. Heed memakainya untuk merekomendasikan model.",
         "noMatch": "Tidak ada bahasa yang cocok dengan “{{query}}”",
         "weak": "Belum ada model yang mengenali {{languages}} dengan baik."
       },
@@ -389,6 +448,10 @@
           "push_to_talk": "Merekam selama Anda menahan pintasan",
           "toggle": "Ketuk pintasan untuk mulai merekam, lalu ketuk lagi untuk berhenti"
         }
+      },
+      "meetingTimer": {
+        "label": "Pengatur waktu rapat di bilah menu",
+        "description": "Menampilkan berapa lama rapat telah direkam di samping ikon bilah menu."
       }
     },
     "models": {
@@ -399,17 +462,17 @@
         "fits": "Untuk bahasa Anda",
         "untested": "Belum diuji"
       },
-      "untestedNote": "Belum diuji dengan Handy. Mungkin lebih lambat atau lebih banyak salah.",
+      "untestedNote": "Belum diuji dengan Heed. Mungkin lebih lambat atau lebih banyak salah.",
       "untestedHidden_one": "{{count}} model lagi tidak disetel untuk dikte. Cari untuk menemukannya.",
       "untestedHidden_other": "{{count}} model lagi tidak disetel untuk dikte. Cari untuk menemukannya.",
-      "emptyYours": "Belum ada model. Pilih satu di bawah: model diunduh, lalu Handy menggunakannya.",
+      "emptyYours": "Belum ada model. Pilih satu di bawah: model diunduh, lalu Heed menggunakannya.",
       "showMore": "Tampilkan {{count}} lagi",
       "showFewer": "Tampilkan lebih sedikit",
       "download": "Unduh dan gunakan",
       "downloadingThenUse": "{{percent}}% dari {{total}}, lalu beralih",
       "loading": "Memuat…",
       "deleteAsk": "Hapus {{name}}? Ini membebaskan {{size}}.",
-      "deleteAskActive": "Hapus {{name}}? Handy tidak dapat mentranskripsi sampai Anda memilih model lain.",
+      "deleteAskActive": "Hapus {{name}}? Heed tidak dapat mentranskripsi sampai Anda memilih model lain.",
       "cancel": "Batal",
       "deleteModel": "Hapus {{name}}",
       "cancelDownload": "Hentikan unduhan {{name}}",
@@ -423,14 +486,54 @@
         "marks": "? belum diukur. — tidak mengenali bahasa itu."
       },
       "retiredNotice": {
-        "title": "Model lama tidak lagi berfungsi dengan Handy",
+        "title": "Model lama tidak lagi berfungsi dengan Heed",
         "description": "Model tersebut memakan {{size}} di komputer Anda.",
         "delete": "Hapus model",
         "deleteFailed": "Beberapa model lama tidak dapat dihapus. Periksa log untuk detailnya."
       },
       "rescan": {
         "label": "Pindai Ulang",
-        "tooltip": "Pindai ulang model yang ditambahkan ke folder model atau cache Hugging Face dari luar Handy"
+        "tooltip": "Pindai ulang model yang ditambahkan ke folder model atau cache Hugging Face dari luar Heed"
+      },
+      "online": {
+        "description": "Gunakan model suara dari penyedia dengan kunci API Anda sendiri. Audio diunggah ke penyedia yang Anda pilih; model lokal tidak pernah meninggalkan komputer ini.",
+        "connected": "Terhubung",
+        "notConnected": "Belum terhubung",
+        "keyPlaceholder": "Tempel kunci API",
+        "keySaved": "Kunci tersimpan",
+        "save": "Simpan",
+        "replace": "Ganti",
+        "remove": "Hapus",
+        "test": "Uji",
+        "testing": "Menguji…",
+        "testOk": "Koneksi berfungsi",
+        "baseUrl": "URL dasar",
+        "modelName": "Nama model",
+        "keyOptional": "Kunci API (opsional)",
+        "customName": "Endpoint kustom",
+        "customDescription": "Server apa pun dengan endpoint /audio/transcriptions yang kompatibel dengan OpenAI.",
+        "noVocabulary": "Tidak memakai kata kustom Anda",
+        "insecureStorage": "Tidak ada keychain sistem yang berjalan, jadi kunci API disimpan di folder data Heed. Jalankan keyring seperti GNOME Keyring atau KWallet untuk menyimpannya di sana.",
+        "meetingsLocal": "Gunakan model lokal untuk rapat",
+        "meetingsLocalDescription": "Rapat ditranskripsi di komputer ini, meskipun dikte memakai model online.",
+        "saveFailed": "Tidak dapat menyimpan kunci",
+        "errors": {
+          "missing_key": "Tidak ada kunci API yang tersimpan.",
+          "invalid_key": "Penyedia menolak kunci ini.",
+          "forbidden": "Kunci ini tidak diizinkan memakai ucapan ke teks.",
+          "rate_limited": "Terlalu banyak permintaan, atau kredit akun habis.",
+          "network": "Tidak dapat menjangkau penyedia. Periksa koneksi Anda.",
+          "not_configured": "Tetapkan URL dasar dan nama model terlebih dahulu.",
+          "other": "Pengujian gagal: {{detail}}"
+        },
+        "consent": {
+          "title": "Kirim audio ke {{provider}}?",
+          "body": "Dikte dengan {{model}} mengunggah rekaman Anda ke {{provider}} untuk ditranskripsi, sesuai ketentuan privasinya. Model lokal tidak pernah mengunggah apa pun.",
+          "meetingsLocal": "Rapat tetap di komputer ini selama “{{setting}}” aktif.",
+          "meetingsOnline": "Rapat juga diunggah, karena “{{setting}}” nonaktif.",
+          "confirm": "Gunakan {{provider}}",
+          "cancel": "Tetap lokal"
+        }
       }
     },
     "languages": {
@@ -471,7 +574,8 @@
         "output": "Keluaran",
         "transcription": "Transkripsi",
         "history": "Riwayat",
-        "experimental": "Eksperimental"
+        "experimental": "Eksperimental",
+        "mcp": "MCP Server"
       },
       "experimentalToggle": {
         "label": "Fitur Eksperimental",
@@ -500,11 +604,11 @@
       },
       "autostart": {
         "label": "Jalankan saat Komputer Dinyalakan",
-        "description": "Mulai Handy secara otomatis saat Anda masuk ke komputer."
+        "description": "Mulai Heed secara otomatis saat Anda masuk ke komputer."
       },
       "showTrayIcon": {
         "label": "Tampilkan Ikon Baki Sistem",
-        "description": "Tampilkan ikon Handy di baki sistem."
+        "description": "Tampilkan ikon Heed di baki sistem."
       },
       "overlay": {
         "style": {
@@ -625,6 +729,49 @@
           "traditionalTw": "Tradisional (Taiwan)",
           "traditionalHk": "Tradisional (Hong Kong)"
         }
+      },
+      "mcp": {
+        "groupDescription": "Let AI agents like Claude Code, Claude Desktop or Cursor read your meetings, transcripts and tasks.",
+        "enable": {
+          "label": "MCP Server",
+          "description": "Serve your meetings, transcripts and tasks to AI agents over MCP. Every request needs the access token."
+        },
+        "status": {
+          "title": "Status",
+          "description": "Whether the server is listening, and where.",
+          "running": "Running at {{url}}",
+          "stopped": "Not running",
+          "error": "Couldn't start: {{error}}"
+        },
+        "port": {
+          "title": "Port",
+          "description": "The port the server listens on. Change it if another app already uses it."
+        },
+        "bindAll": {
+          "label": "Allow Other Devices",
+          "warning": "Anyone on your network with the token can read your meetings. Prefer Tailscale over an open network."
+        },
+        "token": {
+          "title": "Access Token",
+          "description": "Clients send this as a bearer token. Regenerating it disconnects every client until you update them.",
+          "show": "Show",
+          "hide": "Hide",
+          "regenerate": "Regenerate"
+        },
+        "connect": {
+          "title": "Connect a Client",
+          "description": "Add Heed to your AI agent with one of these.",
+          "claudeCode": "Claude Code",
+          "json": "JSON config (Claude Desktop, Cursor and others)"
+        },
+        "copy": "Copy",
+        "copied": "Copied",
+        "copyFailed": "Couldn't copy to the clipboard",
+        "updateFailed": "Couldn't update the MCP server"
+      },
+      "pasteWhenFocused": {
+        "label": "Tunggu Kolom Teks",
+        "description": "Jika tidak ada kolom teks yang aktif, Heed menunggu Anda mengeklik salah satu sebelum menempel. Tekan Esc untuk membatalkan."
       }
     },
     "postProcessing": {
@@ -688,6 +835,10 @@
         "cancel": "Batal",
         "selectToEdit": "Pilih prompt di atas untuk melihat dan mengedit detailnya.",
         "createFirst": "Klik 'Buat Prompt Baru' di atas untuk membuat prompt pascaproses pertama Anda."
+      },
+      "appAware": {
+        "label": "Match the app you're in",
+        "description": "Writes formally in email, casually in chat, and exactly in code editors and terminals. Only the app's name is used, never what's on screen."
       }
     },
     "history": {
@@ -741,7 +892,7 @@
       },
       "updateChecks": {
         "label": "Periksa Pembaruan",
-        "description": "Periksa versi baru Handy secara otomatis",
+        "description": "Periksa versi baru Heed secara otomatis",
         "lockedDescription": "Dinonaktifkan oleh konfigurasi sistem (HANDY_DISABLE_UPDATER)"
       },
       "whatsNewPreview": {
@@ -847,7 +998,7 @@
       },
       "keyboardDiagnostic": {
         "title": "Diagnostik Keyboard",
-        "description": "Memeriksa apakah peristiwa keyboard mencapai Handy. Hanya jumlah peristiwa yang dicatat — bukan tombol yang Anda tekan.",
+        "description": "Memeriksa apakah peristiwa keyboard mencapai Heed. Hanya jumlah peristiwa yang dicatat — bukan tombol yang Anda tekan.",
         "run": "Jalankan diagnostik 10 dtk",
         "running": "Mendengarkan… tekan pintasan Anda beberapa kali (mis. Option+Space)",
         "secureInputLabel": "Secure Input",
@@ -861,43 +1012,40 @@
         "mouse": "Mouse",
         "verdictBlocked": "Secure Input memblokir peristiwa tombol — pintasan keyboard tidak dapat berfungsi sampai masalah ini diselesaikan.",
         "verdictSuspicious": "Peristiwa tombol pengubah diterima, tetapi tidak ada peristiwa tombol — sesuatu memblokir input tombol meskipun Secure Input dilaporkan nonaktif. Harap laporkan ini di GitHub.",
-        "verdictOk": "Peristiwa tombol mencapai Handy secara normal.",
+        "verdictOk": "Peristiwa tombol mencapai Heed secara normal.",
         "verdictNoEvents": "Tidak ada peristiwa yang tertangkap — apakah Anda menekan tombol selama pengujian?",
         "failed": "Diagnostik gagal: {{error}}"
       }
     },
     "about": {
       "title": "Tentang",
-      "version": {
-        "title": "Versi",
-        "description": "Versi Handy saat ini"
-      },
       "whatsNewUpdates": {
         "label": "Tampilkan Yang Baru",
-        "description": "Tampilkan catatan rilis setelah Handy diperbarui"
+        "description": "Tampilkan catatan rilis setelah Heed diperbarui"
       },
       "appDataDirectory": {
         "title": "Direktori Data Aplikasi",
-        "description": "Lokasi Handy menyimpan datanya"
+        "description": "Lokasi Heed menyimpan datanya"
       },
       "sourceCode": {
         "title": "Kode Sumber",
         "description": "Lihat kode sumber dan berkontribusi",
         "button": "Lihat di GitHub"
       },
-      "supportDevelopment": {
-        "title": "Dukung Pengembangan",
-        "description": "Bantu kami terus mengembangkan Handy",
-        "button": "Donasi"
+      "basedOn": {
+        "title": "Based on Handy",
+        "description": "Heed is built on Handy by CJ Pais, under the MIT license. Not affiliated with or endorsed by Handy.",
+        "button": "View Handy"
       },
       "acknowledgments": {
         "title": "Ucapan Terima Kasih",
         "ggml": {
           "title": "ggml",
           "description": "Pustaka tensor berkinerja tinggi untuk inferensi pembelajaran mesin di perangkat",
-          "details": "Fitur ucapan-ke-teks lokal Handy dibangun menggunakan transcribe.cpp dan ggml. Terima kasih kepada Georgi Gerganov dan para kontributor atas karya luar biasa mereka."
+          "details": "Fitur ucapan-ke-teks lokal Heed dibangun menggunakan transcribe.cpp dan ggml. Terima kasih kepada Georgi Gerganov dan para kontributor atas karya luar biasa mereka."
         }
-      }
+      },
+      "versionLine": "Heed v{{version}}"
     }
   },
   "footer": {
@@ -913,10 +1061,11 @@
     "portableUpdateMessage": "Instalasi portabel tidak dapat diperbarui secara otomatis. Unduh penginstal untuk sistem Anda di bawah ini, jalankan, lalu instal ke folder yang sama — folder Data/ Anda (pengaturan, model, rekaman) tetap dipertahankan.",
     "portableUpdateButton": "Unduh penginstal",
     "portableUpdateBrowseMessage": "Instalasi portabel tidak dapat diperbarui secara otomatis. Unduh versi terbaru untuk sistem Anda dari GitHub Releases dan instal ke folder yang sama — folder Data/ Anda (pengaturan, model, rekaman) tetap dipertahankan.",
-    "portableUpdateBrowseButton": "Buka GitHub Releases"
+    "portableUpdateBrowseButton": "Buka GitHub Releases",
+    "version": "Heed v{{version}}"
   },
   "whatsNew": {
-    "title": "Baru di Handy v{{version}}"
+    "title": "Baru di Heed v{{version}}"
   },
   "common": {
     "playbackPosition": "Posisi pemutaran",
@@ -927,7 +1076,9 @@
     "open": "Buka",
     "copy": "Salin",
     "clear": "Bersihkan",
-    "noOptionsFound": "Tidak ada opsi yang ditemukan"
+    "noOptionsFound": "Tidak ada opsi yang ditemukan",
+    "dismiss": "Tutup",
+    "undo": "Urungkan"
   },
   "errors": {
     "loadDirectory": "Kesalahan saat memuat direktori: {{error}}",
@@ -943,7 +1094,7 @@
     "microphoneSilentTitle": "Mikrofon Senyap",
     "microphoneSilent": "Mikrofon Anda hanya mengirim keheningan. Pastikan mikrofon tidak dibisukan, atau pilih mikrofon lain di Pengaturan.",
     "recordingFailedTitle": "Gagal Memulai Perekaman",
-    "modelLoadFailed": "Handy tidak dapat memuat model ini. Coba lagi atau pilih model lain.",
+    "modelLoadFailed": "Heed tidak dapat memuat model ini. Coba lagi atau pilih model lain.",
     "modelLoadFailedTitle": "Gagal Memuat Model",
     "noModelSelected": "Unduh atau pilih model di Pengaturan > Model.",
     "noModelSelectedTitle": "Tidak Ada Model Dipilih",
@@ -951,13 +1102,31 @@
     "pasteFailedTitle": "Gagal Menempelkan Teks",
     "pasteFailed": "Teks tidak dapat ditempelkan ke aplikasi aktif.",
     "pasteBlockedElevatedTitle": "Gagal Tempel ke Aplikasi Admin",
-    "pasteBlockedElevated": "Aplikasi aktif berjalan sebagai administrator, jadi Handy tidak dapat menempel ke dalamnya. Anda dapat menyalin transkrip dari Riwayat.",
+    "pasteBlockedElevated": "Aplikasi aktif berjalan sebagai administrator, jadi Heed tidak dapat menempel ke dalamnya. Anda dapat menyalin transkrip dari Riwayat.",
     "postProcessFailedTitle": "Ditempel Tanpa Pascaproses",
     "postProcessFailed": "Pascaproses tidak selesai, jadi transkrip ditempelkan apa adanya.",
+    "pasteWaitExpiredTitle": "Disalin: Tidak Ada Kolom Teks",
+    "pasteWaitExpired": "Tidak ada kolom teks yang aktif, jadi Heed menyalin transkripsi ke papan klip. Tempelkan di mana pun Anda perlukan.",
     "filePostProcessFailedTitle": "Ditranskripsi Tanpa Pascaproses",
     "filePostProcessFailed": "Pascaproses tidak selesai, jadi transkrip disimpan apa adanya.",
     "fileTranscriptionFailedTitle": "Transkripsi File Gagal",
-    "transcriptionFailedTitle": "Transkripsi Gagal"
+    "transcriptionFailedTitle": "Transkripsi Gagal",
+    "systemAudioUnavailableTitle": "Audio Panggilan Tidak Direkam",
+    "systemAudioUnavailable": "Heed hanya merekam mikrofon Anda. Untuk menyertakan peserta lain dalam panggilan, izinkan Heed di Privasi & Keamanan → Perekaman Layar & Audio Sistem. Memerlukan macOS 14.2 atau yang lebih baru.",
+    "cloudKeyMissingTitle": "Model Online Belum Terhubung",
+    "cloudKeyMissing": "Tambahkan kunci API-nya di Pengaturan > Model, atau pilih model lokal.",
+    "cloudKeyInvalidTitle": "Kunci Model Online Ditolak",
+    "cloudKeyInvalid": "Penyedia tidak menerima kunci API. Ganti di Pengaturan > Model.",
+    "cloudRateLimitedTitle": "Permintaan Model Online Dibatasi",
+    "cloudRateLimited": "Penyedia membatasi permintaan atau kredit akun habis. Coba lagi sebentar lagi, atau pilih model lokal.",
+    "cloudUnreachableTitle": "Model Online Tidak Terjangkau",
+    "cloudUnreachable": "Periksa koneksi internet Anda, atau pilih model lokal di Pengaturan > Model.",
+    "transformNoProviderTitle": "Belum Ada Penyedia AI",
+    "transformNoProvider": "Transformasi memakai penyedia AI dari Pascaproses. Tambahkan dulu penyedia dan model di sana.",
+    "transformNothingToEditTitle": "Tidak Ada yang Diedit",
+    "transformNothingToEdit": "Pilih teks dulu, atau ucapkan apa yang ingin ditulis.",
+    "transformFailedTitle": "Edit Gagal",
+    "transformFailed": "Penyedia AI tidak mengembalikan hasil yang bisa dipakai, jadi teks Anda tidak berubah."
   },
   "notices": {
     "errorOne": "{{n}} kesalahan",
@@ -968,11 +1137,11 @@
   },
   "appLanguage": {
     "title": "Bahasa Aplikasi",
-    "description": "Ubah bahasa antarmuka Handy"
+    "description": "Ubah bahasa antarmuka Heed"
   },
   "theme": {
     "title": "Tema Aplikasi",
-    "description": "Pilih apakah Handy mengikuti tema sistem atau selalu menggunakan tema terang atau gelap",
+    "description": "Pilih apakah Heed mengikuti tema sistem atau selalu menggunakan tema terang atau gelap",
     "options": {
       "system": "Sistem",
       "light": "Terang",
@@ -982,7 +1151,10 @@
   "overlay": {
     "transcribing": "Mentranskripsikan...",
     "processing": "Memproses...",
-    "loadingModel": "Memuat model..."
+    "loadingModel": "Memuat model...",
+    "editing": "Edit",
+    "rewriting": "Menulis ulang...",
+    "pasteWaiting": "Klik kolom teks untuk menempel"
   },
   "secureInput": {
     "blockedWithCulprit_one": "{{name}} mungkin memblokir 1 pintasan",
@@ -994,5 +1166,453 @@
     "learnMore": "Cara memperbaiki",
     "recorderBlocked": "Pintasan tidak dapat direkam saat ini — macOS Secure Input memblokir peristiwa tombol. Selesaikan peringatan Secure Input terlebih dahulu.",
     "dismiss": "Tutup"
+  },
+  "meetings": {
+    "untitled": "Untitled meeting",
+    "start": "Start",
+    "stop": "Stop",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "openTasks_one": "{{count}} open task",
+    "openTasks_other": "{{count}} open tasks",
+    "startFailed": "Couldn't Start the Meeting",
+    "stopFailed": "Couldn't Save the Meeting",
+    "deleteFailed": "Couldn't Delete the Meeting",
+    "duration": {
+      "underMinute": "Under a minute",
+      "minutes": "{{count}} min",
+      "hours": "{{hours}} h {{minutes}} min"
+    },
+    "recorder": {
+      "description": "Transcribed on this computer. Your Post Process provider writes the notes.",
+      "titlePlaceholder": "Meeting name"
+    },
+    "empty": {
+      "title": "No meetings yet",
+      "description": "Start one when your next call begins."
+    },
+    "status": {
+      "recording": "Recording",
+      "transcribing": "Transcribing",
+      "transcribingPercent": "Transcribing {{percent}}%",
+      "summarizing": "Writing notes",
+      "ready": "Ready",
+      "failed": "Failed",
+      "joining": "Joining"
+    },
+    "detail": {
+      "back": "Meetings",
+      "copy": "Copy",
+      "regenerate": "Write notes again",
+      "delete": "Delete meeting",
+      "confirmDelete": "Click again to delete",
+      "retry": "Retry",
+      "failed": "Couldn't transcribe this recording. Retry, or pick another model.",
+      "notesFailed": "Couldn't write notes: {{error}}",
+      "noTranscript": "No transcript yet.",
+      "actionItems": "Action items",
+      "keyPoints": "Key points",
+      "decisions": "Decisions",
+      "tabs": {
+        "notes": "Notes",
+        "transcript": "Transcript",
+        "tasks": "Tugas"
+      },
+      "progress": {
+        "transcribing": "Transcribing the recording…",
+        "summarizing": "Writing notes…"
+      },
+      "errors": {
+        "interrupted": "The recording stopped when Heed quit",
+        "no_speech": "No speech was heard in this recording",
+        "bot_failed": "The bot couldn't join the meeting"
+      },
+      "noProvider": {
+        "title": "Choose a provider to get notes",
+        "description": "Turn on Post Process in Advanced, then pick a provider and model. A local model keeps everything on this computer."
+      },
+      "vocabulary": {
+        "title": "Words Heed heard",
+        "description": "Add names and terms to Custom Words so future transcripts spell them right.",
+        "add": "Add to Custom Words",
+        "addAll": "Add all",
+        "dismiss": "Dismiss",
+        "folded_one": "{{count}} ditambahkan ke Kamus",
+        "folded_other": "{{count}} ditambahkan ke Kamus",
+        "unfolded_one": "{{count}} kata kembali ke saran",
+        "unfolded_other": "{{count}} kata kembali ke saran",
+        "saveFailed": "Tidak dapat menambahkan kata"
+      },
+      "openCount_one": "{{count}} open",
+      "openCount_other": "{{count}} open",
+      "noNotes": "Tidak ada catatan untuk rapat ini."
+    },
+    "tasks": {
+      "title": "Tasks",
+      "openCount_one": "{{count}} open",
+      "openCount_other": "{{count}} open",
+      "add": "Add an action item",
+      "markDone": "Mark as done",
+      "markOpen": "Mark as not done",
+      "delete": "Delete task",
+      "empty": {
+        "open": {
+          "title": "Nothing open",
+          "description": "Action items from your meetings land here."
+        },
+        "done": {
+          "title": "Belum ada yang selesai",
+          "description": "Tugas yang Anda centang muncul di sini."
+        }
+      },
+      "tabs": {
+        "open": "Terbuka",
+        "done": "Selesai"
+      }
+    },
+    "title": "Meetings",
+    "mode": {
+      "mic": "This computer",
+      "bot": "Kirim bot",
+      "mac": "Mac ini"
+    },
+    "bot": {
+      "linkPlaceholder": "Paste a Teams, Meet or Zoom link",
+      "send": "Send bot",
+      "description": "A bot named Heed joins the call and transcribes everyone, with names. Tell people it's there.",
+      "needsSetup": "Connect Vexa to send a bot to Teams, Meet or Zoom calls.",
+      "settings": "Meeting bot settings",
+      "setupTitle": "Meeting bot, powered by Vexa",
+      "privacyHosted": "Hosted Vexa transcribes calls on Vexa's servers. Self-host Vexa to keep calls on your own machines.",
+      "privacySelfHosted": "Calls are transcribed on your own Vexa server.",
+      "url": "Vexa address",
+      "key": "API key",
+      "keySaved": "Saved. Paste a new key to replace it.",
+      "getKey": "Get a key at vexa.ai",
+      "save": "Save",
+      "saveFailed": "Couldn't Save Bot Settings",
+      "sendFailed": "Couldn't Send the Bot",
+      "stop": "Stop bot",
+      "state": {
+        "joining": "The bot is joining. It may wait in the lobby until someone lets it in.",
+        "recording": "The bot is in the call and transcribing."
+      }
+    },
+    "count_one": "{{count}} rapat",
+    "count_other": "{{count}} rapat",
+    "hero": {
+      "title": "Catatan rapat, tetap <em>pribadi</em>",
+      "body": "Heed merekam dan mentranskripsi di komputer ini, lalu mengubah panggilan menjadi catatan dan tugas. Audio Anda tetap di sini kecuali Anda mengirim bot."
+    },
+    "capture": {
+      "settings": "Pengaturan perekaman",
+      "systemAudio": {
+        "label": "Rekam audio panggilan",
+        "description": "Juga merekam apa yang diputar Mac Anda, sehingga peserta lain tetap tercakup saat Anda memakai headphone. macOS akan meminta izin sekali."
+      },
+      "noiseSuppression": {
+        "label": "Kurangi kebisingan latar",
+        "description": "Menyaring suara kipas, ketikan, dan kebisingan ruangan dari mikrofon sebelum ditranskripsi."
+      }
+    }
+  },
+  "home": {
+    "greeting": {
+      "morning": "Good morning",
+      "afternoon": "Good afternoon",
+      "evening": "Good evening",
+      "night": "Working late"
+    },
+    "stats": {
+      "wpm": "wpm",
+      "measuring": "Dictate a little more to measure",
+      "minutes_one": "{{count}} min",
+      "minutes_other": "{{count}} min",
+      "hours": "{{hours}} h {{minutes}} min"
+    },
+    "today": "Today",
+    "todayEmpty": "Nothing dictated yet today.",
+    "copy": "Copy",
+    "latestMeeting": "Latest meeting",
+    "tasks": "Tasks",
+    "openTasks_one": "{{count}} open",
+    "openTasks_other": "{{count}} open",
+    "hero": {
+      "title": "Bicara, dan Heed <em>mengetik</em>.",
+      "body": "Gunakan pintasan Anda di aplikasi apa pun. Semuanya tetap di komputer ini.",
+      "startMeeting": "Mulai rapat"
+    },
+    "earlier": "Sebelumnya",
+    "earlierEmpty": "Tidak ada dikte sebelumnya.",
+    "emptyHint": "Dikte muncul di sini saat Anda membuatnya.",
+    "start": "Rapat baru",
+    "rail": {
+      "words": "total kata",
+      "streak": "hari berturut-turut",
+      "saved": "Hemat {{time}} dibanding mengetik"
+    },
+    "activity": {
+      "title": "Aktivitas",
+      "label": "Kata yang didiktekan per hari selama 20 minggu terakhir",
+      "cell": "{{date}} · Kata: {{count}}",
+      "less": "Sedikit",
+      "more": "Banyak"
+    },
+    "card": {
+      "week": "Minggu ini",
+      "month": "Bulan ini",
+      "all": "Sepanjang waktu",
+      "range": "Rentang waktu",
+      "words": "kata",
+      "since": "sejak {{date}}",
+      "serial": "No. {{id}}",
+      "serialTitle": "Dikte yang tercatat"
+    },
+    "apps": {
+      "title": "Tempat Anda mendikte",
+      "empty": "Aplikasi tempat Anda mendikte akan muncul di sini.",
+      "words": "Kata: {{count}}"
+    }
+  },
+  "dictionary": {
+    "title": "Kamus",
+    "count_one": "{{count}} kata",
+    "count_other": "{{count}} kata",
+    "addNew": "Tambah baru",
+    "addPlaceholder": "Nama, produk, atau istilah",
+    "addHint": "Enter untuk menambah, Esc untuk menutup",
+    "duplicate": "Sudah ada di kamus Anda",
+    "remove": "Hapus {{word}}",
+    "search": "Cari kata",
+    "noMatches": "Tidak ada yang cocok dengan “{{query}}”",
+    "sort": {
+      "alpha": "Urutan: A ke Z",
+      "newest": "Urutan: terbaru dulu"
+    },
+    "tabs": {
+      "all": "Semua",
+      "recent": "Baru ditambahkan"
+    },
+    "import": {
+      "action": "Impor",
+      "added_one": "{{count}} kata ditambahkan",
+      "added_other": "{{count}} kata ditambahkan",
+      "none": "Tidak ada kata baru di file itu",
+      "failed": "Tidak dapat membaca file itu"
+    },
+    "hero": {
+      "title": "Heed menulisnya dengan cara <em>Anda</em>.",
+      "body": "Tambahkan nama, produk, dan istilah yang Anda pakai, dan Heed menulisnya dengan benar di dikte dan catatan rapat.",
+      "action": "Tambah kata",
+      "tryExample": "Tambah “{{word}}”"
+    },
+    "empty": {
+      "title": "Belum ada kata",
+      "description": "Tambahkan nama yang salah ditulis Heed, atau impor daftar. Kata dari rapat Anda juga muncul di sini."
+    },
+    "chipHint": "Koma atau Enter setelah setiap kata",
+    "addCount": "Tambahkan {{count}}",
+    "undone_one": "{{count}} kata dihapus",
+    "undone_other": "{{count}} kata dihapus"
+  },
+  "command": {
+    "label": "Go to",
+    "placeholder": "Search pages and meetings, or start a meeting",
+    "empty": "Nothing matches.",
+    "esc": "esc",
+    "startMeeting": "Start a meeting",
+    "groups": {
+      "actions": "Actions",
+      "pages": "Pages",
+      "meetings": "Meetings"
+    }
+  },
+  "snippets": {
+    "title": "Snippet",
+    "count_one": "{{count}} snippet",
+    "count_other": "{{count}} snippet",
+    "addNew": "Tambah baru",
+    "trigger": "Frasa pemicu",
+    "triggerPlaceholder": "Yang akan Anda ucapkan, seperti “link kalender saya”",
+    "expansion": "Teks yang disisipkan",
+    "expansionPlaceholder": "Teks yang diketik Heed untuk Anda. Baris baru dan link tetap dipertahankan.",
+    "editorHint": "Ucapkan pemicu secara terpisah atau di tengah kalimat",
+    "taken": "Snippet lain sudah memakai pemicu ini",
+    "save": "Simpan",
+    "cancel": "Batal",
+    "edit": "Edit {{trigger}}",
+    "remove": "Hapus {{trigger}}",
+    "removed": "“{{trigger}}” dihapus",
+    "saveFailed": "Tidak dapat menyimpan snippet",
+    "search": "Cari snippet",
+    "noMatches": "Tidak ada yang cocok dengan “{{query}}”",
+    "quoted": "“{{text}}”",
+    "import": {
+      "action": "Impor",
+      "added_one": "{{count}} snippet ditambahkan",
+      "added_other": "{{count}} snippet ditambahkan",
+      "none": "Tidak ada snippet baru di file itu",
+      "invalid": "File itu bukan ekspor snippet",
+      "failed": "Tidak dapat membaca file itu"
+    },
+    "export": {
+      "action": "Ekspor snippet",
+      "done_one": "{{count}} snippet diekspor",
+      "done_other": "{{count}} snippet diekspor",
+      "failed": "Tidak dapat mengekspor snippet"
+    },
+    "hero": {
+      "title": "Ucapkan sekali. Heed <em>mengetik</em> sisanya.",
+      "body": "Simpan teks yang sering Anda ketik, lalu ucapkan pemicunya di aplikasi apa pun untuk menyisipkannya.",
+      "action": "Tambah snippet",
+      "tryExample": "Tambah “{{trigger}}”",
+      "examples": {
+        "link": {
+          "trigger": "link kalender saya",
+          "expansion": "https://cal.com/nama-anda"
+        },
+        "standup": {
+          "trigger": "catatan standup",
+          "expansion": "Kemarin: … Hari ini: … Kendala: tidak ada"
+        },
+        "address": {
+          "trigger": "alamat kantor",
+          "expansion": "Jalan Pelabuhan 4, Lantai 2"
+        }
+      }
+    },
+    "empty": {
+      "title": "Belum ada snippet",
+      "description": "Tambahkan teks yang sering Anda ketik, seperti link, alamat, atau salam penutup."
+    }
+  },
+  "style": {
+    "title": "Gaya",
+    "tabs": {
+      "personal": "Pesan pribadi",
+      "work": "Pesan kerja",
+      "email": "Email",
+      "other": "Lainnya"
+    },
+    "apps": {
+      "personal": "Untuk Messages, WhatsApp, Telegram, Signal, dan aplikasi chat lainnya.",
+      "work": "Untuk Slack, Teams, Discord, Linear, dan Zoom.",
+      "email": "Untuk Mail, Outlook, Superhuman, Spark, dan aplikasi email lainnya.",
+      "other": "Untuk catatan, dokumen, browser, dan lainnya. Editor kode selalu mempertahankan kata-kata Anda apa adanya."
+    },
+    "presets": {
+      "formal": {
+        "title": "Formal",
+        "hint": "Huruf kapital dan tanda baca lengkap"
+      },
+      "casual": {
+        "title": "Santai",
+        "hint": "Huruf kapital, tanda baca lebih ringan"
+      },
+      "veryCasual": {
+        "title": "Sangat santai",
+        "hint": "Huruf kecil, tanda baca minimal"
+      },
+      "custom": {
+        "title": "Kustom",
+        "hint": "Jelaskan gayanya dengan kata-kata Anda sendiri"
+      }
+    },
+    "samples": {
+      "personal": "Hai, kamu ada waktu untuk makan malam hari Jumat? Aku menemukan tempat baru di dekat sungai.",
+      "work": "Halo semuanya, review dipindah ke hari Kamis. Saya akan membagikan catatannya setelah itu.",
+      "email": "Halo Dana, terima kasih sudah mengirim drafnya. Saya akan membacanya hari ini dan membalas paling lambat Jumat.",
+      "other": "Peluncuran dipindah ke hari Kamis, jadi review sekarang hari Rabu."
+    },
+    "customPlaceholder": "Misalnya: pakai ejaan baku, buat singkat, tanpa tanda seru.",
+    "customEmpty": "Selama Anda belum menulis apa pun, Heed membiarkan kata-kata Anda apa adanya.",
+    "hero": {
+      "title": "Tulis seperti yang <em>diharapkan</em> tiap aplikasi.",
+      "body": "Pilih seberapa santai gaya Anda di pesan, chat kerja, dan email. Heed menyesuaikannya saat Anda mendikte."
+    },
+    "off": "Gaya nonaktif karena penulisan sesuai aplikasi dimatikan.",
+    "turnOn": "Aktifkan",
+    "withoutCleanup": "Dengan perapian AI aktif, Heed menulis ulang sesuai gaya. Tanpanya, Santai menghapus titik di akhir dan Sangat santai juga mengecilkan huruf pertama."
+  },
+  "transforms": {
+    "title": "Transformasi",
+    "on": "Aktif",
+    "off": "Nonaktif",
+    "toggle": "Aktifkan atau nonaktifkan transformasi",
+    "hero": {
+      "title": "Tulis ulang teks apa pun cukup dengan <em>mengucapkannya</em>",
+      "body": "Pilih teks di aplikasi apa pun, tahan pintasan edit, lalu ucapkan apa yang perlu diubah. Transformasi tersimpan punya tombolnya sendiri, tanpa perlu bicara.",
+      "action": "Aktifkan",
+      "example1": "“Buat lebih ramah”",
+      "example2": "“Jadikan daftar”"
+    },
+    "noProvider": "Transformasi memakai penyedia AI yang diatur di Pascaproses. Tambahkan dulu penyedia dan model di sana.",
+    "noProviderAction": "Atur penyedia",
+    "command": {
+      "title": "Edit dengan suara",
+      "description": "Tahan lalu ucapkan apa yang perlu diubah pada teks yang dipilih. Jika tidak ada yang dipilih, Heed menulis yang Anda minta lalu menempelkannya."
+    },
+    "autoApply": {
+      "title": "Terapkan otomatis setelah dikte",
+      "description": "Menjalankan transformasi pada setiap dikte, setelah pembersihan. Jika hasilnya terlalu jauh dari yang Anda ucapkan, kata-kata Anda tetap dipakai.",
+      "placeholder": "Pilih transformasi"
+    },
+    "showChange": {
+      "title": "Lihat perubahan terakhir",
+      "description": "Lihat kata demi kata apa yang diubah transformasi terakhir.",
+      "view": "Lihat"
+    },
+    "mine": "Transformasi saya",
+    "reset": "Kembalikan ke bawaan",
+    "resetConfirm": "Klik lagi untuk mengembalikan",
+    "hint": "Tekan <keys/> untuk melihat apa yang diubah transformasi terakhir.",
+    "shortcut": {
+      "add": "Tambah pintasan",
+      "remove": "Hapus pintasan",
+      "pressKeys": "Tekan tombol"
+    },
+    "card": {
+      "edit": "Edit {{name}}",
+      "delete": "Hapus {{name}}",
+      "shortcut": "Pintasan untuk {{name}}"
+    },
+    "create": {
+      "title": "Buat sendiri",
+      "description": "Beri nama dan pintasan untuk sebuah prompt."
+    },
+    "editor": {
+      "newTitle": "Transformasi baru",
+      "editTitle": "Edit transformasi",
+      "description": "Jelaskan bagaimana teks yang dipilih harus berubah. Heed mengirimnya bersama pilihan Anda ke penyedia AI Anda.",
+      "name": "Nama",
+      "namePlaceholder": "Balasan ramah",
+      "prompt": "Prompt",
+      "promptPlaceholder": "Tulis ulang ini sebagai balasan singkat yang hangat. Pertahankan semua fakta.",
+      "shortcut": "Pintasan",
+      "save": "Simpan",
+      "cancel": "Batal"
+    },
+    "presets": {
+      "polish": {
+        "name": "Rapikan",
+        "description": "Lebih jelas dan ringkas, dengan makna dan gaya yang sama."
+      },
+      "prompt_engineer": {
+        "name": "Perancang prompt",
+        "description": "Mengubah catatan kasar menjadi prompt yang jelas untuk model AI."
+      }
+    },
+    "change": {
+      "title": "Perubahan terakhir",
+      "spoken": "Anda mengucapkan: “{{instruction}}”",
+      "close": "Tutup",
+      "undoHint": "Salin teks asli, lalu tempel di atas perubahan untuk membatalkannya.",
+      "copyOriginal": "Salin teks asli",
+      "copied": "Teks asli disalin. Tempel di atas perubahan untuk membatalkannya.",
+      "empty": "Belum ada perubahan. Jalankan transformasi dan perubahannya akan muncul di sini."
+    },
+    "errors": {
+      "generic": "Tidak dapat memperbarui transformasi: {{error}}"
+    }
   }
 }

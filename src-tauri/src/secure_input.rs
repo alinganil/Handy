@@ -480,7 +480,7 @@ mod imp {
                 if id == "cancel" && !state.cancel_requested.load(Ordering::SeqCst) {
                     continue;
                 }
-                if id == "transcribe_with_post_process" && !settings.post_process_enabled {
+                if !crate::shortcut::is_binding_enabled(id, &settings) {
                     continue;
                 }
 

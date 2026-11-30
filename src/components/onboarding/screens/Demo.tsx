@@ -12,11 +12,15 @@ import { useShortcutCapture } from "@/hooks/useShortcutCapture";
 import { type OSType, spaceDoesNotClick } from "@/lib/utils/keyboard";
 import { prefersReducedMotion } from "@/lib/utils/motion";
 import { cjkSubsetFont } from "@/lib/utils/cjkFont";
-import { Button } from "../../ui/Button";
 import { CapturedKeys, captureHintKey, Keycaps } from "../../shared/Keycaps";
 import { DesktopBar } from "../DesktopBar";
 import { WindowBar } from "../WindowBar";
-import { OnboardingShell, ScreenHeader, ScreenMain } from "../OnboardingShell";
+import {
+  OnboardingShell,
+  ScreenHeader,
+  ScreenMain,
+  StepButton,
+} from "../OnboardingShell";
 import { useOnboardingStore } from "../onboardingStore";
 import { demoLine } from "../data/samples";
 import "./demo.css";
@@ -127,7 +131,7 @@ const DemoPill: React.FC<{ state: PillState; still: boolean }> = ({
                 ref={(el) => {
                   bars.current[i] = el;
                 }}
-                className="h-[3px] w-[4px] rounded-[2px] bg-logo-primary transition-[height] duration-[80ms] ease-linear"
+                className="h-[3px] w-[4px] rounded-[2px] bg-rec transition-[height] duration-[80ms] ease-linear"
               />
             ))}
           </span>
@@ -510,18 +514,13 @@ export const Demo: React.FC<DemoProps> = ({
       hint={download}
       primary={
         downloadFailed ? (
-          <Button variant="primary" size="lg" onClick={onRetry}>
+          <StepButton onClick={onRetry}>
             {t("onboarding.download.retryDownload")}
-          </Button>
+          </StepButton>
         ) : (
-          <Button
-            variant="primary"
-            size="lg"
-            disabled={!ready}
-            onClick={onContinue}
-          >
+          <StepButton disabled={!ready} onClick={onContinue}>
             {t("onboarding.demo.tryIt")}
-          </Button>
+          </StepButton>
         )
       }
     >

@@ -1,18 +1,17 @@
 @import "../styles/theme.css";
+@import "@fontsource-variable/inter/opsz.css";
 
 :root {
-  --s-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --s-font:
+    "Inter Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    sans-serif;
   /* Near-opaque app surface (theme.css --color-background at 98%). Auto-flips
      light/dark with --color-background, so no dark-mode override is needed. */
   --s-surface: color-mix(in srgb, var(--color-background) 98%, transparent);
-  /* Accent = logo pink; flips automatically via --color-logo-primary. */
-  --s-accent: var(--color-logo-primary);
+  /* Accent = the recording color: the pill only shows while the mic is on. */
+  --s-accent: var(--color-rec);
   /* The rest come from theme.css, which already follows the theme setting. */
-  --s-accent-soft: color-mix(
-    in srgb,
-    var(--color-logo-primary) 20%,
-    transparent
-  );
+  --s-accent-soft: color-mix(in srgb, var(--color-rec) 20%, transparent);
   --s-muted: var(--color-ink-2);
   --s-faint: var(--color-ink-3);
   --s-border: var(--color-line);
@@ -158,6 +157,31 @@
 }
 .scard.compact.cworking {
   width: var(--ov-work-w);
+}
+/* Command mode: the resting pill plus room for the edit tag. */
+.scard.compact.cediting {
+  width: calc(var(--ov-rest-w) + 40px);
+}
+/* Waiting for a text field: room for the prompt, still inside OVERLAY_WIDTH. */
+.scard.compact.cwaiting {
+  width: calc(var(--ov-work-w) + 44px);
+}
+.scaret-glyph {
+  width: 14px;
+  height: 14px;
+  color: var(--s-muted);
+}
+.sedit-tag {
+  padding: 1px 6px;
+  border-radius: 999px;
+  /* Amber, not the recording red: this speech edits, it isn't typed. */
+  background: rgb(242 196 109 / 0.18);
+  color: rgb(242 196 109);
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 14px;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
 }
 
 /* Notice: badge and title, in the pill and the Live panel. */
@@ -456,4 +480,120 @@
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+/* ============================================================
+   Heed: the pill is ink in both themes, so it reads over any app.
+   Overrides the palette above rather than restyling each part.
+   ============================================================ */
+.ov-stage {
+  --color-text: #ece9e4;
+  --color-error: #f07a8c;
+  --color-warning: #e9ae52;
+  --s-surface: rgb(28 27 25 / 0.94);
+  --s-border: rgb(255 255 255 / 0.08);
+  --s-muted: #a7a39b;
+  --s-faint: #77736c;
+  --s-hair: rgb(255 255 255 / 0.08);
+  --s-accent: #ff6b52;
+  --s-accent-soft: rgb(255 255 255 / 0.14);
+  color-scheme: dark;
+}
+.scard {
+  border-color: transparent;
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.08),
+    0 12px 32px -8px rgb(0 0 0 / 0.55);
+  -webkit-backdrop-filter: blur(24px) saturate(1.4);
+  backdrop-filter: blur(24px) saturate(1.4);
+}
+/* Thin light bars, like a level meter, not a graphic. */
+.swave {
+  gap: 2.5px;
+}
+.swave i {
+  width: 3px;
+  border-radius: 1.5px;
+  background: #ece9e4;
+}
+.swave.ready i {
+  opacity: 0.92;
+}
+.sdot.ready {
+  animation: heed-breathe 1.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+.sspinner {
+  border-top-color: #ece9e4;
+}
+@keyframes heed-breathe {
+  50% {
+    opacity: 0.35;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sdot.ready {
+    animation: none;
+  }
+}
+
+/* Heed sizing: a compact pill, about the height of a menu bar item. The
+   overlay window (overlay.rs) stays larger than these, so nothing clips. */
+.ov-stage {
+  --ov-rest-w: 124px;
+  --ov-pill-w: 136px;
+  --ov-work-w: 168px;
+  --ov-base-h: 30px;
+}
+.scard:not(.open) {
+  border-radius: 999px;
+}
+.sbase {
+  padding: 0 6px;
+  grid-template-columns: minmax(18px, 1fr) auto minmax(18px, 1fr);
+}
+.sbase-l {
+  padding-left: 4px;
+}
+.sdot {
+  width: 6px;
+  height: 6px;
+}
+.swave {
+  height: 12px;
+  gap: 2px;
+  padding-right: 4px;
+}
+.swave i {
+  width: 2.5px;
+  min-height: 2px;
+  max-height: 12px;
+}
+.swave.arming i {
+  height: 4px !important;
+}
+.sx {
+  width: 18px;
+  height: 18px;
+}
+.sx svg {
+  width: 8px;
+  height: 8px;
+}
+.sspinner {
+  width: 11px;
+  height: 11px;
+  border-width: 1.5px;
+}
+.swork-label,
+.stimer {
+  font-size: 11px;
+  letter-spacing: 0.01em;
+}
+.swork-label {
+  padding: 0 6px;
+}
+
+/* At rest the bars are dots; speech stretches them into bars. */
+.swave i {
+  min-height: 2.5px;
 }

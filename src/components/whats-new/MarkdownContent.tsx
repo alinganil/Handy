@@ -95,7 +95,7 @@ const components: Components = {
     );
   },
   blockquote: ({ children }) => (
-    <blockquote className="border-s-2 border-logo-primary/50 ps-3 text-sm leading-relaxed text-ink-2">
+    <blockquote className="border-s-2 border-line-strong ps-3 text-sm leading-relaxed text-ink-2">
       {children}
     </blockquote>
   ),

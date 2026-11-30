@@ -21,6 +21,9 @@ type OverlayState =
   | "streaming"
   | "transcribing"
   | "processing"
+  | "editing"
+  | "rewriting"
+  | "paste_waiting"
   | "notice"
   | "live_notice";
 
@@ -106,7 +109,11 @@ const RecordingOverlay: React.FC = () => {
         // Reset synchronously before settings I/O. A fast microphone can emit
         // recording-ready while the awaits below are in flight; resetting after
         // them would overwrite that event and leave the overlay stuck arming.
-        if (overlayState === "recording" || overlayState === "streaming") {
+        if (
+          overlayState === "recording" ||
+          overlayState === "streaming" ||
+          overlayState === "editing"
+        ) {
           setCaptureReady(false);
           smoothedLevelsRef.current = Array(16).fill(0);
           setLevels(Array(WAVE_BARS).fill(0));
@@ -432,9 +439,45 @@ const RecordingOverlay: React.FC = () => {
   // ---- Minimal overlay: exactly one row at a time — waveform (recording), or a
   // spinner + label (transcribing / processing). Never both. The pill animates its
   // width between them; the cancel button is in both rows so it stays put.
-  const working = state === "transcribing" || state === "processing";
+  const working =
+    state === "transcribing" || state === "processing" || state === "rewriting";
   const workLabel =
-    state === "processing" ? t("overlay.processing") : transcribingLabel;
+    state === "processing"
+      ? t("overlay.processing")
+      : state === "rewriting"
+        ? t("overlay.rewriting")
+        : transcribingLabel;
+
+  // Command mode: the same listening row, with a tag saying the speech is an
+  // instruction for the selection, not dictation.
+  const editingRow = (
+    <div className="sbase">
+      <div className="sbase-l">
+        <span className="sedit-tag">{t("overlay.editing")}</span>
+      </div>
+      {waveform}
+      <div className="sbase-r">{cancelBtn}</div>
+    </div>
+  );
+
+  // No text field had focus: the dictation waits for the user to click one.
+  const pasteWaitingRow = (
+    <div className="sbase">
+      <div className="sbase-l">
+        <svg className="scaret-glyph" viewBox="0 0 16 16" aria-hidden="true">
+          <path
+            d="M6 3 H10 M8 3 V13 M6 13 H10"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+          />
+        </svg>
+      </div>
+      <span className="swork-label">{t("overlay.pasteWaiting")}</span>
+      <div className="sbase-r">{cancelBtn}</div>
+    </div>
+  );
+  const pasteWaiting = state === "paste_waiting" && !shownNotice;
 
   return (
     <div
@@ -443,7 +486,7 @@ const RecordingOverlay: React.FC = () => {
     >
       {noticeProbe}
       <div
-        className={`scard compact ${working && isVisible ? "cworking" : ""} ${noticeClass}`}
+        className={`scard compact ${working && isVisible ? "cworking" : ""} ${state === "editing" && !shownNotice ? "cediting" : ""} ${pasteWaiting ? "cwaiting" : ""} ${noticeClass}`}
         style={shownNotice ? { width: noticeWidth } : undefined}
         onClick={dismissNotice}
       >
@@ -451,7 +494,11 @@ const RecordingOverlay: React.FC = () => {
           ? noticeRow
           : working
             ? workingRow(workLabel, true)
-            : listeningRow(false, true)}
+            : state === "editing"
+              ? editingRow
+              : pasteWaiting
+                ? pasteWaitingRow
+                : listeningRow(false, true)}
       </div>
     </div>
   );
