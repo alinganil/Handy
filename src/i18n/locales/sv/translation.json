@@ -11,7 +11,9 @@
     "secureInputWarning": "⚠ Kortkommandon blockeras av Secure Input",
     "language": "Språk",
     "autoLanguage": "Automatiskt",
-    "otherLanguages": "Andra språk"
+    "otherLanguages": "Andra språk",
+    "meetingDetected": "Möte i {{app}} · Anteckna?",
+    "meetingEnded": "Mötet slut · Sluta anteckna?"
   },
   "sidebar": {
     "general": "Allmänt",
@@ -37,7 +39,8 @@
     },
     "snippets": "Textsnuttar",
     "style": "Stil",
-    "transforms": "Transformeringar"
+    "transforms": "Transformeringar",
+    "ask": "Fråga Heed"
   },
   "onboarding": {
     "customModelDescription": "Stöds inte officiellt",
@@ -772,6 +775,10 @@
       "pasteWhenFocused": {
         "label": "Vänta på ett textfält",
         "description": "När inget textfält är markerat väntar Heed tills du klickar i ett innan den klistrar in. Tryck på Esc för att avbryta."
+      },
+      "learnFromCorrections": {
+        "label": "Lär av dina rättelser",
+        "description": "När Heed har klistrat in en diktering håller den ett öga på textfältet en stund. När du rättar ett namn som den hörde fel lägger Heed till det i din Ordlista och skriver det på ditt sätt nästa gång. Inget lämnar din Mac."
       }
     },
     "postProcessing": {
@@ -1043,6 +1050,11 @@
           "title": "ggml",
           "description": "Högpresterande inferens av OpenAI:s Whisper-modell för automatisk taligenkänning",
           "details": "Heed använder ggml för snabb, lokal tal-till-text-behandling. Tack till det fantastiska arbete som utförts av Georgi Gerganov med medarbetare."
+        },
+        "logoDev": {
+          "title": "Logo.dev",
+          "description": "Logotyper från Logo.dev",
+          "button": "Besök Logo.dev"
         }
       },
       "versionLine": "Heed v{{version}}"
@@ -1066,6 +1078,42 @@
   },
   "whatsNew": {
     "title": "Nytt i Heed v{{version}}"
+  },
+  "modelControl": {
+    "ready": "Modell redo",
+    "loading": "Läser in modell…",
+    "unloading": "Avlastar…",
+    "offloaded": "Modell avlastad",
+    "failed": "Modellen lästes inte in",
+    "online": "Onlinemodell",
+    "offload": "Avlasta",
+    "load": "Läs in",
+    "offloadHint": "Frigör modellens minne. Den läses in igen vid nästa diktering.",
+    "loadHint": "Läs in modellen nu så att nästa diktering startar direkt.",
+    "offloadFailed": "Kan inte avlasta medan Heed transkriberar",
+    "openPanel": "{{state}}: minne och lagring",
+    "panelTitle": "Minne och lagring",
+    "memory": {
+      "title": "Minne",
+      "ofTotal": "av {{total}}",
+      "model": "Modell",
+      "app": "Heed",
+      "notLoaded": "Inte inläst",
+      "estimate": "~{{size}}",
+      "meterLabel": "Heed använder {{used}} av {{total}} minne",
+      "unavailable": "Minnesanvändning är inte tillgänglig på det här systemet."
+    },
+    "storage": {
+      "title": "Lagring",
+      "scanning": "Skannar…",
+      "freeOf": "{{free}} ledigt av {{total}}",
+      "recordings": "Inspelningar",
+      "history": "Historik",
+      "free": "Ledigt utrymme",
+      "offloadFirst": "Avlasta modellen för att ta bort den",
+      "meterLabel": "Heed använder {{used}} disk, {{free}} ledigt",
+      "unavailable": "Kunde inte läsa diskanvändningen."
+    }
   },
   "common": {
     "playbackPosition": "Uppspelningsposition",
@@ -1096,6 +1144,10 @@
     "recordingFailedTitle": "Inspelningen kunde inte starta",
     "modelLoadFailed": "Heed kunde inte läsa in den här modellen. Försök igen eller välj en annan.",
     "modelLoadFailedTitle": "Misslyckades med att ladda modell",
+    "modelFallback": "Din modell kunde inte läsas in, så Heed bytte till en annan nedladdad modell. Om filen var skadad har Heed tagit bort den; ladda ned den igen under Inställningar > Modeller.",
+    "modelFallbackTitle": "Modell bytt",
+    "notEnoughDiskSpace": "Frigör utrymme och försök ladda ned igen.",
+    "notEnoughDiskSpaceTitle": "Inte tillräckligt med diskutrymme",
     "noModelSelected": "Ladda ned eller välj en modell under Inställningar > Modeller.",
     "noModelSelectedTitle": "Ingen modell vald",
     "modelDownloadFailed": "Nedladdningen misslyckades",
@@ -1126,7 +1178,10 @@
     "transformNothingToEditTitle": "Inget att redigera",
     "transformNothingToEdit": "Markera text först, eller säg vad du vill få skrivet.",
     "transformFailedTitle": "Redigeringen misslyckades",
-    "transformFailed": "AI-leverantören gav ingen användbar omskrivning, så din text ändrades inte."
+    "transformFailed": "AI-leverantören gav ingen användbar omskrivning, så din text ändrades inte.",
+    "meetingPromptFailedTitle": "Kunde inte anteckna",
+    "meetingBotFailedTitle": "Mötesboten kunde inte ansluta",
+    "meetingBotFailed": "Öppna mötet i Heed för att se varför."
   },
   "notices": {
     "errorOne": "{{n}} fel",
@@ -1216,7 +1271,8 @@
       "tabs": {
         "notes": "Notes",
         "transcript": "Transcript",
-        "tasks": "Uppgifter"
+        "tasks": "Uppgifter",
+        "live": "Live"
       },
       "progress": {
         "transcribing": "Transcribing the recording…",
@@ -1279,10 +1335,8 @@
     "bot": {
       "linkPlaceholder": "Paste a Teams, Meet or Zoom link",
       "send": "Send bot",
-      "description": "A bot named Heed joins the call and transcribes everyone, with names. Tell people it's there.",
       "needsSetup": "Connect Vexa to send a bot to Teams, Meet or Zoom calls.",
       "settings": "Meeting bot settings",
-      "setupTitle": "Meeting bot, powered by Vexa",
       "privacyHosted": "Hosted Vexa transcribes calls on Vexa's servers. Self-host Vexa to keep calls on your own machines.",
       "privacySelfHosted": "Calls are transcribed on your own Vexa server.",
       "url": "Vexa address",
@@ -1296,6 +1350,51 @@
       "state": {
         "joining": "The bot is joining. It may wait in the lobby until someone lets it in.",
         "recording": "The bot is in the call and transcribing."
+      },
+      "joinsAs": "{{name}} ansluter till samtalet och transkriberar det. Berätta för de andra.",
+      "name": "Botens namn",
+      "disclosure": "Presentera sig i chatten",
+      "disclosureHint": "Säger vems antecknare den är och att “stop notes” i chatten eller att ta bort den stoppar den.",
+      "mode": {
+        "label": "Var boten körs",
+        "local": "På den här Macen",
+        "server": "Min server",
+        "vexa": "Vexa-moln"
+      },
+      "local": {
+        "found": "Körs i {{browser}} i bakgrunden, utan konto. Din Mac hålls vaken under samtalet.",
+        "missing": "Installera Google Chrome, Chromium, Microsoft Edge eller Brave för att skicka en bot från den här Macen."
+      },
+      "server": {
+        "hint": "Din egen heed-bot-server. Håll API-nyckeln hemlig och använd HTTPS.",
+        "url": "Serveradress",
+        "test": "Testa anslutning",
+        "testing": "Testar…",
+        "connected": "Ansluten",
+        "failed": "Kunde inte nå botservern",
+        "needsSetup": "Lägg till botserverns adress och nyckel för att skicka en bot."
+      },
+      "phase": {
+        "joining": "Ansluter",
+        "waiting_room": "Väntar på att släppas in",
+        "in_call": "I samtalet, antecknar",
+        "left": "Lämnade samtalet",
+        "failed": "Kunde inte ansluta"
+      },
+      "reason": {
+        "stopped": "Du stoppade den",
+        "stopped_from_chat": "En deltagare stoppade den från chatten",
+        "removed": "En deltagare tog bort den",
+        "meeting_ended": "Mötet avslutades",
+        "alone": "Alla andra gick",
+        "not_admitted": "Ingen släppte in den",
+        "lobby_timeout": "Ingen släppte in den i tid",
+        "join_timeout": "Mötessidan laddades inte",
+        "guests_blocked": "Det här mötet tillåter inte gäster",
+        "no_meeting": "Länken leder inte till något möte",
+        "cancelled": "Stoppad innan den kom in",
+        "browser": "Webbläsaren kunde inte starta",
+        "unknown": "Något gick fel"
       }
     },
     "count_one": "{{count}} möte",
@@ -1313,7 +1412,31 @@
       "noiseSuppression": {
         "label": "Minska bakgrundsljud",
         "description": "Filtrerar bort fläktar, tangentknatter och rumsljud från mikrofonen innan transkribering."
+      },
+      "detection": {
+        "label": "Erbjud anteckningar i samtal",
+        "description": "När Zoom, Teams, Meet eller en annan samtalsapp börjar använda mikrofonen frågar Heed om det ska anteckna."
+      },
+      "autoStop": {
+        "label": "Stoppa när samtalet slutar",
+        "description": "Stoppar anteckningarna en minut efter att samtalet släppt mikrofonen, i stället för att fråga."
       }
+    },
+    "prompt": {
+      "started": "Möte i {{app}}",
+      "ended": "Mötet slut",
+      "takeNotesQuestion": "Anteckna?",
+      "stopNotesQuestion": "Sluta anteckna?",
+      "takeNotes": "Anteckna",
+      "sendBot": "Skicka bot",
+      "notNow": "Inte nu",
+      "stopNotes": "Sluta anteckna",
+      "keepGoing": "Fortsätt"
+    },
+    "live": {
+      "title": "Live-transkription",
+      "listening": "Lyssnar",
+      "waiting": "De första raderna kommer efter ungefär en halv minut."
     }
   },
   "home": {
@@ -1413,7 +1536,16 @@
     "chipHint": "Komma eller Retur efter varje ord",
     "addCount": "Lägg till {{count}}",
     "undone_one": "{{count}} ord borttaget",
-    "undone_other": "{{count}} ord borttagna"
+    "undone_other": "{{count}} ord borttagna",
+    "learned": {
+      "title": "Inlärt från dina rättelser",
+      "description": "När du rättar ett ord som Heed hörde fel skriver den det på ditt sätt från och med då.",
+      "toast": "Lärde sig ”{{word}}”",
+      "toastMany_one": "Lärde sig {{count}} ord",
+      "toastMany_other": "Lärde sig {{count}} ord",
+      "pair": "{{heard}} → {{written}}",
+      "remove": "Glöm {{heard}} → {{written}}"
+    }
   },
   "command": {
     "label": "Go to",
@@ -1424,8 +1556,10 @@
     "groups": {
       "actions": "Actions",
       "pages": "Pages",
-      "meetings": "Meetings"
-    }
+      "meetings": "Meetings",
+      "ask": "Fråga Heed"
+    },
+    "askAbout": "Fråga Heed: ”{{query}}”"
   },
   "snippets": {
     "title": "Textsnuttar",
@@ -1613,6 +1747,59 @@
     },
     "errors": {
       "generic": "Det gick inte att uppdatera transformeringar: {{error}}"
+    }
+  },
+  "ask": {
+    "title": "Fråga Heed",
+    "heading": "Fråga om dina möten",
+    "headingMeeting": "Fråga om det här mötet",
+    "description": "Svaren kommer från dina mötesanteckningar och transkriptioner, med länkar till var det sades.",
+    "placeholder": "Fråga om dina möten…",
+    "placeholderMeeting": "Fråga om det här mötet…",
+    "send": "Fråga",
+    "stop": "Stoppa",
+    "newChat": "Ny konversation",
+    "thinking": "Läser dina möten…",
+    "cancelled": "Stoppad.",
+    "notFound": "Inget i dina möten matchar. Prova andra ord eller en annan period.",
+    "notFoundLive": "Inget i det här mötet matchar ännu.",
+    "sources": "Källor",
+    "jump": "Öppna {{title}} vid {{time}}",
+    "jumpNoTime": "Öppna {{title}}",
+    "scope": {
+      "label": "Fråga om",
+      "all": "Alla möten",
+      "current": "Det här mötet",
+      "live": "Pågående möte"
+    },
+    "suggestions": {
+      "decided": "Vad bestämde vi?",
+      "actionItems": "Vilka är mina åtgärder?",
+      "lastTenMinutes": "Sammanfatta de senaste 10 minuterna",
+      "summary": "Sammanfatta det här mötet",
+      "lastWeek": "Vad bestämde vi förra veckan?",
+      "yesterday": "Vad hände igår?"
+    },
+    "provider": {
+      "onDevice": "På den här datorn",
+      "cloud": "Svar från {{name}}"
+    },
+    "setup": {
+      "title": "Välj en AI som svarar",
+      "description": "Fråga Heed använder den AI du ställt in under Efterbearbetning. En lokal modell håller dina möten på den här datorn.",
+      "action": "Ställ in AI"
+    },
+    "consent": {
+      "title": "Skicka mötesutdrag till {{provider}}?",
+      "body": "För att svara skickar Heed de delar av dina möten som matchar frågan, och den här konversationen, till {{provider}}. Inget skickas förrän du frågar.",
+      "local": "Välj Apple Intelligence eller en lokal modell under Efterbearbetning för att hålla allt på den här datorn.",
+      "cancel": "Avbryt",
+      "confirm": "Skicka till {{provider}}"
+    },
+    "errors": {
+      "failed": "AI:n kunde inte svara.",
+      "apple_unavailable": "Apple Intelligence är inte tillgängligt just nu.",
+      "timed_out": "AI:n tog för lång tid på sig."
     }
   }
 }

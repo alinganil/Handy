@@ -15,9 +15,24 @@ use std::io::{self, BufReader, Write};
 use std::path::Path;
 use std::sync::mpsc;
 use std::thread;
+use std::time::Instant;
 use transcribe_cpp::{
-    Backend, BackendMask, DeviceType, ErrorKind, Feature, Model, ModelOptions, Session, Stream,
+    Backend, BackendMask, DeviceType, ErrorKind, Feature, Model, ModelOptions, RunOptions, Session,
+    SessionOptions, Stream,
 };
+
+/// CPU threads for a model on the GPU. Only the light work stays on the CPU
+/// there (features, the transducer's decoder), and ggml's threads wait for
+/// each other at every step by spinning: with the library's default of 8,
+/// one thread the OS parks behind a busy app (a build, a browser) stalls
+/// the rest, and a 50 ms decode took 0.5 to 5 s. 4 threads cost nothing
+/// on an idle machine and stay fast on a busy one. A model on the CPU keeps
+/// the library's default, which its whole decode needs.
+const GPU_SESSION_THREADS: i32 = 4;
+
+/// Half a second of 16 kHz silence: enough for one pass through every layer
+/// of the encoder and decoder, short enough to cost tens of milliseconds.
+const WARM_UP_SAMPLES: usize = 8_000;
 
 /// Prefix on worker log lines so the parent can tell them apart from raw
 /// native output (e.g. a `GGML_ASSERT` message right before an abort).
@@ -126,21 +141,28 @@ pub fn run() -> i32 {
                 None => not_loaded(),
             },
             Request::StreamBegin { run, stream } => match session.as_mut() {
-                Some((session, info)) => match session.stream(&run, &stream) {
-                    Ok(stream) => {
-                        if write_message(&mut output, &Response::Ok, None).is_err() {
-                            return 1;
+                Some((session, info)) => {
+                    // A stream decodes nothing until it holds a full chunk,
+                    // so without this a short dictation's first decode would
+                    // run after the key is released, cold. The parent queues
+                    // feeds meanwhile, so the recording never waits on it.
+                    warm_up(session, &run);
+                    match session.stream(&run, &stream) {
+                        Ok(stream) => {
+                            if write_message(&mut output, &Response::Ok, None).is_err() {
+                                return 1;
+                            }
+                            let on_gpu = info.on_gpu;
+                            if let Err(e) = serve_stream(stream, &requests, &mut output, on_gpu) {
+                                error!("Protocol write failed during stream: {}", e);
+                                return 1;
+                            }
+                            crate::memory::trim_freed_memory();
+                            continue;
                         }
-                        let on_gpu = info.on_gpu;
-                        if let Err(e) = serve_stream(stream, &requests, &mut output, on_gpu) {
-                            error!("Protocol write failed during stream: {}", e);
-                            return 1;
-                        }
-                        crate::memory::trim_freed_memory();
-                        continue;
+                        Err(e) => run_error(e),
                     }
-                    Err(e) => run_error(e),
-                },
+                }
                 None => not_loaded(),
             },
             Request::Feed | Request::Finalize { .. } | Request::StreamReset => {
@@ -257,6 +279,25 @@ fn serve_stream(
     Ok(())
 }
 
+/// Decodes a short silent clip and throws the result away, so the next real
+/// decode finds the model's weights resident, its GPU kernels built and the
+/// GPU awake. The first decode after a load or a long idle pays for those,
+/// and for a short dictation that decode would otherwise be the finalize.
+pub(crate) fn warm_up(session: &mut Session, options: &RunOptions) {
+    // Only the compute matters: no vocabulary to build a boost for.
+    let options = RunOptions {
+        vocabulary: Vec::new(),
+        prompt: None,
+        prefix: None,
+        ..options.clone()
+    };
+    let started = Instant::now();
+    match session.run(&[0.0; WARM_UP_SAMPLES], &options) {
+        Ok(_) => debug!("Warmed up the model in {:?}", started.elapsed()),
+        Err(e) => debug!("Warm-up decode failed ({}); continuing", e),
+    }
+}
+
 fn not_loaded() -> Response {
     Response::Error("no model loaded".to_string())
 }
@@ -324,18 +365,22 @@ fn load(
         },
     )
     .map_err(|e| format!("Failed to load model: {e}"))?;
-    let session = model
-        .session()
-        .map_err(|e| format!("Failed to create session: {e}"))?;
     let bound = model.device().ok().map(|d| DeviceInfo::from_device(&d));
     let backend_name = model.backend();
+    let on_gpu = match &bound {
+        Some(device) => device.is_gpu(),
+        None => !backend_name.is_empty() && !backend_name.eq_ignore_ascii_case("cpu"),
+    };
+    let session = model
+        .session_with(&SessionOptions {
+            n_threads: if on_gpu { GPU_SESSION_THREADS } else { 0 },
+            ..Default::default()
+        })
+        .map_err(|e| format!("Failed to create session: {e}"))?;
     let info = LoadedInfo {
         arch: model.arch(),
         variant: model.variant(),
-        on_gpu: match &bound {
-            Some(device) => device.is_gpu(),
-            None => !backend_name.is_empty() && !backend_name.eq_ignore_ascii_case("cpu"),
-        },
+        on_gpu,
         backend: backend_name,
         device: bound
             .as_ref()

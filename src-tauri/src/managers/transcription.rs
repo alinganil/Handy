@@ -41,9 +41,10 @@ mod cloud;
 mod job;
 mod live;
 pub mod policy;
+mod recovery;
 mod stream;
 
-pub use job::ChunkControl;
+pub use job::{ChunkControl, ChunkDecoder};
 pub use stream::{DoneChunk, SampleSource, WavSource};
 
 const STREAM_PERF_LOG_INTERVAL: Duration = Duration::from_secs(5);
@@ -279,9 +280,15 @@ pub struct TranscriptionManager {
     /// True while a background job is queued or running. It holds the model,
     /// so one transcript is never written by two models.
     job_active: Arc<AtomicBool>,
+    /// True while a meeting is transcribed live as it records: the model
+    /// stays loaded between its chunks, but nothing else is locked.
+    meeting_hold: Arc<AtomicBool>,
     /// Handy's spoken-language detector, loaded in this process on first
     /// use and unloaded with the model.
     language_detector: Arc<LanguageDetector>,
+    /// The model a load failure last fell back to. If that one fails too,
+    /// there is no second fallback: one per selection, never a loop.
+    fallback_target: Arc<Mutex<Option<String>>>,
 }
 
 impl TranscriptionManager {
@@ -302,7 +309,9 @@ impl TranscriptionManager {
             next_stream_worker_id: Arc::new(AtomicU64::new(1)),
             active_stream_worker: Arc::new(AtomicU64::new(0)),
             job_active: Arc::new(AtomicBool::new(false)),
+            meeting_hold: Arc::new(AtomicBool::new(false)),
             language_detector: Arc::new(LanguageDetector::default()),
+            fallback_target: Arc::new(Mutex::new(None)),
         };
 
         // Start the idle watcher
@@ -335,7 +344,10 @@ impl TranscriptionManager {
                     let is_recording = app_handle_cloned
                         .try_state::<Arc<AudioRecordingManager>>()
                         .is_some_and(|a| a.is_recording());
-                    if is_recording || manager_cloned.job_active() {
+                    if is_recording
+                        || manager_cloned.job_active()
+                        || manager_cloned.meeting_hold.load(Ordering::Acquire)
+                    {
                         manager_cloned.touch_activity();
                         continue;
                     }
@@ -508,7 +520,7 @@ impl TranscriptionManager {
     pub fn maybe_unload_immediately(&self, context: &str) {
         // A file job keeps the model for its remaining chunks; it unloads
         // the model itself when it ends.
-        if self.job_active() {
+        if self.job_active() || self.meeting_hold.load(Ordering::Acquire) {
             return;
         }
         let settings = get_settings(&self.app_handle);
@@ -666,6 +678,7 @@ impl TranscriptionManager {
             let mut current_model = self.current_model_id.lock().unwrap();
             *current_model = Some(model_id.to_string());
         }
+        self.model_manager.record_load_success(model_id);
 
         // Reset idle timer so the watcher doesn't immediately unload a just-loaded model
         self.touch_activity();
@@ -737,9 +750,14 @@ impl TranscriptionManager {
                 model_id.unwrap_or_else(|| get_settings(&self_clone.app_handle).selected_model);
             if let Err(e) = self_clone.load_model(&model_id) {
                 error!("Failed to load model {}: {}", model_id, e);
-                if raise_notice {
-                    self_clone.raise_model_load_failed(&model_id, &e);
-                }
+                // Still under the loading flag: a dictation waiting on this
+                // load gets the fallback model instead of nothing.
+                let source = if raise_notice {
+                    NoticeSource::Dictation
+                } else {
+                    NoticeSource::Model
+                };
+                self_clone.recover_from_load_failure(&model_id, &e, source, None, raise_notice);
             }
             let mut is_loading = self_clone.is_loading.lock().unwrap();
             *is_loading = false;
@@ -807,6 +825,17 @@ impl TranscriptionManager {
         self.job_active.store(active, Ordering::Release);
     }
 
+    /// Keeps the model loaded while a meeting is transcribed live. Unlike a
+    /// job, it doesn't stop the user switching models; the live transcript
+    /// follows the switch.
+    pub fn set_meeting_hold(&self, held: bool) {
+        self.meeting_hold.store(held, Ordering::Release);
+        // A dictation under way unloads the model itself when it ends.
+        if !held && !crate::tray::dictation_in_progress(&self.app_handle) {
+            self.maybe_unload_immediately("live meeting transcript");
+        }
+    }
+
     /// Refuses a model switch, unload or delete while a file job holds the
     /// model.
     pub fn ensure_model_unlocked(&self) -> std::result::Result<(), String> {
@@ -814,6 +843,23 @@ impl TranscriptionManager {
             return Err("The model can't change while a file is transcribing".to_string());
         }
         Ok(())
+    }
+
+    /// Whether a dictation is recording, transcribing or delivering, or a
+    /// live decode still runs. Loading another model then would end its
+    /// stream, so a model switch waits for this to clear.
+    pub fn dictation_holds_model(&self) -> bool {
+        crate::tray::dictation_in_progress(&self.app_handle)
+            || self.active_stream_worker.load(Ordering::Acquire) != 0
+            || self
+                .app_handle
+                .try_state::<Arc<AudioRecordingManager>>()
+                .is_some_and(|audio| audio.is_recording())
+    }
+
+    /// Whether a model load is in progress.
+    pub fn is_loading(&self) -> bool {
+        *self.is_loading.lock().unwrap_or_else(|e| e.into_inner())
     }
 
     /// Whether a live streaming run is currently in flight.

@@ -49,3 +49,60 @@ export const onOpenMeeting = (handler: (id: number) => void) => {
   window.addEventListener(OPEN_MEETING, listener);
   return () => window.removeEventListener(OPEN_MEETING, listener);
 };
+
+const ASK_BAR = "heed:ask-bar";
+
+/** Opens the ⌘J Ask Heed bar, optionally with a question typed in. */
+export const openAskBar = (question?: string) =>
+  window.dispatchEvent(
+    new CustomEvent<string | undefined>(ASK_BAR, { detail: question }),
+  );
+
+export const onOpenAskBar = (handler: (question?: string) => void) => {
+  const listener = (event: Event) =>
+    handler((event as CustomEvent<string | undefined>).detail);
+  window.addEventListener(ASK_BAR, listener);
+  return () => window.removeEventListener(ASK_BAR, listener);
+};
+
+/** A place in a meeting's transcript a citation points at. */
+export interface TranscriptFocus {
+  meetingId: number;
+  /** Seconds from the start, when known. */
+  startSecs: number | null;
+  /** Words from the passage, to find it in the transcript text. */
+  snippet: string;
+}
+
+const FOCUS_TRANSCRIPT = "heed:focus-transcript";
+let pendingFocus: TranscriptFocus | null = null;
+
+/** Opens a meeting at a cited passage. The meeting view takes the focus
+ * with `takeTranscriptFocus` when it mounts, or hears `onFocusTranscript`
+ * when it's already open. */
+export const openMeetingAt = (focus: TranscriptFocus) => {
+  pendingFocus = focus;
+  openMeeting(focus.meetingId);
+  window.dispatchEvent(
+    new CustomEvent<TranscriptFocus>(FOCUS_TRANSCRIPT, { detail: focus }),
+  );
+};
+
+/** The passage asked for before the meeting was showing, once. */
+export const takeTranscriptFocus = (meetingId: number) => {
+  if (pendingFocus?.meetingId !== meetingId) return null;
+  const focus = pendingFocus;
+  pendingFocus = null;
+  return focus;
+};
+
+export const onFocusTranscript = (
+  handler: (focus: TranscriptFocus) => void,
+) => {
+  const listener = (event: Event) => {
+    pendingFocus = null;
+    handler((event as CustomEvent<TranscriptFocus>).detail);
+  };
+  window.addEventListener(FOCUS_TRANSCRIPT, listener);
+  return () => window.removeEventListener(FOCUS_TRANSCRIPT, listener);
+};

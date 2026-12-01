@@ -11,7 +11,9 @@
     "secureInputWarning": "⚠ الاختصارات محجوبة بواسطة Secure Input",
     "language": "اللغة",
     "autoLanguage": "تلقائي",
-    "otherLanguages": "لغات أخرى"
+    "otherLanguages": "لغات أخرى",
+    "meetingDetected": "اجتماع في {{app}} · تدوين الملاحظات؟",
+    "meetingEnded": "انتهى الاجتماع · إيقاف الملاحظات؟"
   },
   "sidebar": {
     "general": "عام",
@@ -37,7 +39,8 @@
     },
     "snippets": "المقتطفات",
     "style": "الأسلوب",
-    "transforms": "التحويلات"
+    "transforms": "التحويلات",
+    "ask": "اسأل Heed"
   },
   "onboarding": {
     "customModelDescription": "غير مدعوم رسميًا",
@@ -772,6 +775,10 @@
       "pasteWhenFocused": {
         "label": "انتظار حقل نص",
         "description": "عندما لا يكون هناك حقل نص محدد، ينتظر Heed حتى تنقر على حقل قبل اللصق. اضغط Esc للإلغاء."
+      },
+      "learnFromCorrections": {
+        "label": "التعلّم من تصحيحاتك",
+        "description": "بعد أن يلصق Heed الإملاء، يراقب حقل النص لبرهة. عندما تصحّح اسمًا أخطأ فيه، يضيفه Heed إلى القاموس ويكتبه بطريقتك في المرة القادمة. لا يغادر أي شيء جهاز Mac."
       }
     },
     "postProcessing": {
@@ -1043,6 +1050,11 @@
           "title": "ggml",
           "description": "استنتاج عالي الأداء لنموذج التعرف التلقائي على الكلام Whisper من OpenAI",
           "details": ".يستخدم Heed برنامج ggml لمعالجة سريعة ومحلية لتحويل الكلام إلى نص. شكراً للعمل الرائع الذي قام به Georgi Gerganov والمساهمون"
+        },
+        "logoDev": {
+          "title": "Logo.dev",
+          "description": "الشعارات مقدمة من Logo.dev",
+          "button": "زيارة Logo.dev"
         }
       },
       "versionLine": "Heed v{{version}}"
@@ -1066,6 +1078,42 @@
   },
   "whatsNew": {
     "title": "الجديد في Heed v{{version}}"
+  },
+  "modelControl": {
+    "ready": "النموذج جاهز",
+    "loading": "جارٍ تحميل النموذج…",
+    "unloading": "جارٍ التفريغ…",
+    "offloaded": "تم تفريغ النموذج",
+    "failed": "لم يُحمَّل النموذج",
+    "online": "نموذج عبر الإنترنت",
+    "offload": "تفريغ",
+    "load": "تحميل",
+    "offloadHint": "يحرّر ذاكرة النموذج. يُحمَّل مجددًا عند الإملاء التالي.",
+    "loadHint": "حمّل النموذج الآن ليبدأ الإملاء التالي فورًا.",
+    "offloadFailed": "لا يمكن التفريغ أثناء النسخ في Heed",
+    "openPanel": "{{state}}: الذاكرة والتخزين",
+    "panelTitle": "الذاكرة والتخزين",
+    "memory": {
+      "title": "الذاكرة",
+      "ofTotal": "من {{total}}",
+      "model": "النموذج",
+      "app": "Heed",
+      "notLoaded": "غير محمَّل",
+      "estimate": "~{{size}}",
+      "meterLabel": "يستخدم Heed ‏{{used}} من {{total}} من الذاكرة",
+      "unavailable": "استخدام الذاكرة غير متاح على هذا النظام."
+    },
+    "storage": {
+      "title": "التخزين",
+      "scanning": "جارٍ الفحص…",
+      "freeOf": "{{free}} متاحة من {{total}}",
+      "recordings": "التسجيلات",
+      "history": "السجل",
+      "free": "المساحة المتاحة",
+      "offloadFirst": "فرّغ النموذج لحذفه",
+      "meterLabel": "يستخدم Heed ‏{{used}} من القرص، والمتاح {{free}}",
+      "unavailable": "تعذّرت قراءة استخدام القرص."
+    }
   },
   "common": {
     "playbackPosition": "موضع التشغيل",
@@ -1096,6 +1144,10 @@
     "recordingFailedTitle": "فشل في بدء التسجيل",
     "modelLoadFailed": "تعذر على Heed تحميل هذا النموذج. حاول مرة أخرى أو اختر نموذجًا آخر.",
     "modelLoadFailedTitle": "فشل في تحميل النموذج",
+    "modelFallback": "تعذر تحميل نموذجك، لذا انتقل Heed إلى نموذج آخر تم تنزيله. إذا كان ملفه تالفًا فقد أزاله Heed؛ نزّله مرة أخرى من الإعدادات > النماذج.",
+    "modelFallbackTitle": "تم تبديل النموذج",
+    "notEnoughDiskSpace": "أفرغ بعض المساحة ثم حاول التنزيل مرة أخرى.",
+    "notEnoughDiskSpaceTitle": "مساحة القرص غير كافية",
     "noModelSelected": "نزّل نموذجًا أو اختره من الإعدادات > النماذج.",
     "noModelSelectedTitle": "لم يتم اختيار نموذج",
     "modelDownloadFailed": "فشل التنزيل",
@@ -1126,7 +1178,10 @@
     "transformNothingToEditTitle": "لا شيء لتحريره",
     "transformNothingToEdit": "حدّد نصًا أولًا، أو قل ما تريد كتابته.",
     "transformFailedTitle": "فشل التحرير",
-    "transformFailed": "لم يُرجع مزوّد الذكاء الاصطناعي صياغة صالحة، لذلك لم يتغيّر نصك."
+    "transformFailed": "لم يُرجع مزوّد الذكاء الاصطناعي صياغة صالحة، لذلك لم يتغيّر نصك.",
+    "meetingPromptFailedTitle": "تعذّر تدوين الملاحظات",
+    "meetingBotFailedTitle": "تعذّر انضمام روبوت الاجتماع",
+    "meetingBotFailed": "افتح الاجتماع في Heed لمعرفة السبب."
   },
   "notices": {
     "errorOne": "{{n}} خطأ",
@@ -1216,7 +1271,8 @@
       "tabs": {
         "notes": "Notes",
         "transcript": "Transcript",
-        "tasks": "المهام"
+        "tasks": "المهام",
+        "live": "مباشر"
       },
       "progress": {
         "transcribing": "Transcribing the recording…",
@@ -1279,10 +1335,8 @@
     "bot": {
       "linkPlaceholder": "Paste a Teams, Meet or Zoom link",
       "send": "Send bot",
-      "description": "A bot named Heed joins the call and transcribes everyone, with names. Tell people it's there.",
       "needsSetup": "Connect Vexa to send a bot to Teams, Meet or Zoom calls.",
       "settings": "Meeting bot settings",
-      "setupTitle": "Meeting bot, powered by Vexa",
       "privacyHosted": "Hosted Vexa transcribes calls on Vexa's servers. Self-host Vexa to keep calls on your own machines.",
       "privacySelfHosted": "Calls are transcribed on your own Vexa server.",
       "url": "Vexa address",
@@ -1296,6 +1350,51 @@
       "state": {
         "joining": "The bot is joining. It may wait in the lobby until someone lets it in.",
         "recording": "The bot is in the call and transcribing."
+      },
+      "joinsAs": "ينضم {{name}} إلى المكالمة ويفرّغها نصيًا. أخبر الآخرين بوجوده.",
+      "name": "اسم الروبوت",
+      "disclosure": "التعريف بنفسه في الدردشة",
+      "disclosureHint": "يذكر لمن يدوّن الملاحظات، وأن كتابة “stop notes” أو إزالته يوقفه.",
+      "mode": {
+        "label": "أين يعمل الروبوت",
+        "local": "على جهاز Mac هذا",
+        "server": "خادمي",
+        "vexa": "سحابة Vexa"
+      },
+      "local": {
+        "found": "يعمل في {{browser}} في الخلفية، بلا حساب. يبقى جهاز Mac مستيقظًا أثناء المكالمة.",
+        "missing": "ثبّت Google Chrome أو Chromium أو Microsoft Edge أو Brave لإرسال روبوت من جهاز Mac هذا."
+      },
+      "server": {
+        "hint": "خادم heed-bot-server الخاص بك. احفظ مفتاح API سرًا واستخدم HTTPS.",
+        "url": "عنوان الخادم",
+        "test": "اختبار الاتصال",
+        "testing": "جارٍ الاختبار…",
+        "connected": "متصل",
+        "failed": "تعذّر الوصول إلى خادم الروبوت",
+        "needsSetup": "أضف عنوان خادمك ومفتاحه لإرسال روبوت."
+      },
+      "phase": {
+        "joining": "ينضم",
+        "waiting_room": "ينتظر السماح بالدخول",
+        "in_call": "في المكالمة، يدوّن الملاحظات",
+        "left": "غادر المكالمة",
+        "failed": "تعذّر الانضمام"
+      },
+      "reason": {
+        "stopped": "أوقفته أنت",
+        "stopped_from_chat": "أوقفه أحد المشاركين من الدردشة",
+        "removed": "أزاله أحد المشاركين",
+        "meeting_ended": "انتهى الاجتماع",
+        "alone": "غادر الجميع",
+        "not_admitted": "لم يسمح له أحد بالدخول",
+        "lobby_timeout": "لم يسمح له أحد بالدخول في الوقت المناسب",
+        "join_timeout": "لم تُحمَّل صفحة الاجتماع",
+        "guests_blocked": "لا يسمح هذا الاجتماع بالضيوف",
+        "no_meeting": "الرابط لا يؤدي إلى اجتماع",
+        "cancelled": "أُوقف قبل الدخول",
+        "browser": "تعذّر تشغيل المتصفح",
+        "unknown": "حدث خطأ ما"
       }
     },
     "count_one": "اجتماع واحد",
@@ -1313,7 +1412,31 @@
       "noiseSuppression": {
         "label": "تقليل الضوضاء في الخلفية",
         "description": "يزيل صوت المراوح والكتابة وضوضاء الغرفة من الميكروفون قبل النسخ."
+      },
+      "detection": {
+        "label": "عرض تدوين الملاحظات في المكالمات",
+        "description": "عندما يبدأ Zoom أو Teams أو Meet أو تطبيق مكالمات آخر باستخدام الميكروفون، يسألك Heed إن كان يدوّن الملاحظات."
+      },
+      "autoStop": {
+        "label": "الإيقاف عند انتهاء المكالمة",
+        "description": "يوقف الملاحظات بعد دقيقة من تحرير المكالمة للميكروفون، بدلًا من السؤال."
       }
+    },
+    "prompt": {
+      "started": "اجتماع في {{app}}",
+      "ended": "انتهى الاجتماع",
+      "takeNotesQuestion": "تدوين الملاحظات؟",
+      "stopNotesQuestion": "إيقاف الملاحظات؟",
+      "takeNotes": "دوّن الملاحظات",
+      "sendBot": "أرسل الروبوت",
+      "notNow": "ليس الآن",
+      "stopNotes": "أوقف الملاحظات",
+      "keepGoing": "تابع"
+    },
+    "live": {
+      "title": "نص مباشر",
+      "listening": "يستمع",
+      "waiting": "تصل الأسطر الأولى بعد نحو نصف دقيقة."
     }
   },
   "home": {
@@ -1413,7 +1536,16 @@
     "chipHint": "فاصلة أو Enter بعد كل كلمة",
     "addCount": "إضافة {{count}}",
     "undone_one": "تمت إزالة {{count}} كلمة",
-    "undone_other": "تمت إزالة {{count}} كلمة"
+    "undone_other": "تمت إزالة {{count}} كلمة",
+    "learned": {
+      "title": "تعلّمها من تصحيحاتك",
+      "description": "عندما تصحّح كلمة أخطأ Heed في سماعها، يكتبها بطريقتك من الآن فصاعدًا.",
+      "toast": "تعلّم «{{word}}»",
+      "toastMany_one": "تعلّم {{count}} كلمة",
+      "toastMany_other": "تعلّم {{count}} كلمات",
+      "pair": "{{heard}} → {{written}}",
+      "remove": "انسَ {{heard}} → {{written}}"
+    }
   },
   "command": {
     "label": "Go to",
@@ -1424,8 +1556,10 @@
     "groups": {
       "actions": "Actions",
       "pages": "Pages",
-      "meetings": "Meetings"
-    }
+      "meetings": "Meetings",
+      "ask": "اسأل Heed"
+    },
+    "askAbout": "اسأل Heed: «{{query}}»"
   },
   "snippets": {
     "title": "المقتطفات",
@@ -1613,6 +1747,59 @@
     },
     "errors": {
       "generic": "تعذّر تحديث التحويلات: {{error}}"
+    }
+  },
+  "ask": {
+    "title": "اسأل Heed",
+    "heading": "اسأل عن اجتماعاتك",
+    "headingMeeting": "اسأل عن هذا الاجتماع",
+    "description": "تأتي الإجابات من ملاحظات اجتماعاتك ونصوصها، مع روابط إلى موضع قول كل نقطة.",
+    "placeholder": "اسأل عن اجتماعاتك…",
+    "placeholderMeeting": "اسأل عن هذا الاجتماع…",
+    "send": "اسأل",
+    "stop": "إيقاف",
+    "newChat": "محادثة جديدة",
+    "thinking": "جارٍ قراءة اجتماعاتك…",
+    "cancelled": "تم الإيقاف.",
+    "notFound": "لا شيء في اجتماعاتك يطابق ذلك. جرّب كلمات أخرى أو فترة أخرى.",
+    "notFoundLive": "لا شيء في هذا الاجتماع يطابق ذلك بعد.",
+    "sources": "المصادر",
+    "jump": "افتح {{title}} عند {{time}}",
+    "jumpNoTime": "افتح {{title}}",
+    "scope": {
+      "label": "اسأل عن",
+      "all": "كل الاجتماعات",
+      "current": "هذا الاجتماع",
+      "live": "الاجتماع الحالي"
+    },
+    "suggestions": {
+      "decided": "ماذا قررنا؟",
+      "actionItems": "ما المهام المطلوبة مني؟",
+      "lastTenMinutes": "لخّص آخر 10 دقائق",
+      "summary": "لخّص هذا الاجتماع",
+      "lastWeek": "ماذا قررنا الأسبوع الماضي؟",
+      "yesterday": "ماذا حدث أمس؟"
+    },
+    "provider": {
+      "onDevice": "على هذا الكمبيوتر",
+      "cloud": "يجيب {{name}}"
+    },
+    "setup": {
+      "title": "اختر ذكاءً اصطناعيًا للإجابة",
+      "description": "يستخدم «اسأل Heed» الذكاء الاصطناعي الذي أعددته في المعالجة اللاحقة. النموذج المحلي يبقي اجتماعاتك على هذا الكمبيوتر.",
+      "action": "إعداد الذكاء الاصطناعي"
+    },
+    "consent": {
+      "title": "إرسال مقتطفات من الاجتماعات إلى {{provider}}؟",
+      "body": "للإجابة، يرسل Heed إلى {{provider}} أجزاء اجتماعاتك المطابقة لسؤالك مع هذه المحادثة. لا يُرسل شيء حتى تسأل.",
+      "local": "لإبقاء كل شيء على هذا الكمبيوتر، اختر Apple Intelligence أو نموذجًا محليًا في المعالجة اللاحقة.",
+      "cancel": "إلغاء",
+      "confirm": "إرسال إلى {{provider}}"
+    },
+    "errors": {
+      "failed": "تعذّر على الذكاء الاصطناعي الإجابة.",
+      "apple_unavailable": "Apple Intelligence غير متاح حاليًا.",
+      "timed_out": "استغرق الذكاء الاصطناعي وقتًا طويلًا للإجابة."
     }
   }
 }

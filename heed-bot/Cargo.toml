@@ -1,0 +1,54 @@
+[package]
+name = "heed-bot"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.88"
+license = "MIT"
+description = "Heed's meeting bot: joins Meet, Zoom and Teams calls in Chromium and streams their audio"
+publish = false
+
+# Heed links the library; the server binary and its dependencies are only
+# built with `--features server`.
+[[bin]]
+name = "heed-bot-server"
+path = "src/bin/heed-bot-server/main.rs"
+required-features = ["server"]
+
+[features]
+default = []
+server = [
+  "dep:axum",
+  "dep:env_logger",
+  "dep:hound",
+  "dep:reqwest",
+  "dep:rusqlite",
+  "dep:tokio-util",
+  "tokio/rt-multi-thread",
+  "tokio/signal",
+  "tokio/net",
+]
+
+[dependencies]
+anyhow = "1"
+base64 = "0.22"
+# MIT OR Apache-2.0. Without default features: no browser fetcher, so a
+# browser is never downloaded.
+chromiumoxide = { version = "0.9.1", default-features = false }
+futures = "0.3"
+log = "0.4"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tempfile = "3"
+tokio = { version = "1", features = ["rt", "sync", "time", "macros"] }
+url = "2"
+
+axum = { version = "0.8", optional = true }
+env_logger = { version = "0.11", optional = true }
+hound = { version = "3.5", optional = true }
+reqwest = { version = "0.12", default-features = false, features = ["json", "multipart", "rustls-tls"], optional = true }
+rusqlite = { version = "0.37", features = ["bundled"], optional = true }
+tokio-util = { version = "0.7", features = ["rt"], optional = true }
+
+[dev-dependencies]
+regex = "1"
+env_logger = "0.11"

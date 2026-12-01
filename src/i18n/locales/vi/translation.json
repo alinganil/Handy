@@ -11,7 +11,9 @@
     "secureInputWarning": "⚠ Phím tắt bị Secure Input chặn",
     "language": "Ngôn ngữ",
     "autoLanguage": "Tự động",
-    "otherLanguages": "Ngôn ngữ khác"
+    "otherLanguages": "Ngôn ngữ khác",
+    "meetingDetected": "Cuộc họp trong {{app}} · Ghi chú?",
+    "meetingEnded": "Cuộc họp đã kết thúc · Dừng ghi chú?"
   },
   "sidebar": {
     "general": "Chung",
@@ -37,7 +39,8 @@
     },
     "snippets": "Đoạn mẫu",
     "style": "Văn phong",
-    "transforms": "Biến đổi"
+    "transforms": "Biến đổi",
+    "ask": "Hỏi Heed"
   },
   "onboarding": {
     "customModelDescription": "Không được hỗ trợ chính thức",
@@ -772,6 +775,10 @@
       "pasteWhenFocused": {
         "label": "Chờ ô nhập văn bản",
         "description": "Khi không có ô nhập nào được chọn, Heed chờ bạn nhấp vào một ô rồi mới dán. Nhấn Esc để hủy."
+      },
+      "learnFromCorrections": {
+        "label": "Học từ các chỉnh sửa của bạn",
+        "description": "Sau khi Heed dán nội dung đọc chính tả, ứng dụng sẽ theo dõi ô văn bản đó một lúc. Khi bạn sửa một cái tên bị nghe nhầm, Heed thêm nó vào Từ điển và lần sau sẽ viết theo cách của bạn. Không có gì rời khỏi máy Mac của bạn."
       }
     },
     "postProcessing": {
@@ -1043,6 +1050,11 @@
           "title": "ggml",
           "description": "Suy luận hiệu suất cao của mô hình nhận dạng giọng nói tự động Whisper của OpenAI",
           "details": "Heed sử dụng ggml để xử lý chuyển đổi giọng nói thành văn bản nhanh, cục bộ. Cảm ơn công việc tuyệt vời của Georgi Gerganov và các cộng tác viên."
+        },
+        "logoDev": {
+          "title": "Logo.dev",
+          "description": "Logo do Logo.dev cung cấp",
+          "button": "Truy cập Logo.dev"
         }
       },
       "versionLine": "Heed v{{version}}"
@@ -1066,6 +1078,42 @@
   },
   "whatsNew": {
     "title": "Điểm mới trong Heed v{{version}}"
+  },
+  "modelControl": {
+    "ready": "Mô hình sẵn sàng",
+    "loading": "Đang tải mô hình…",
+    "unloading": "Đang giải phóng…",
+    "offloaded": "Đã giải phóng mô hình",
+    "failed": "Không tải được mô hình",
+    "online": "Mô hình trực tuyến",
+    "offload": "Giải phóng",
+    "load": "Tải",
+    "offloadHint": "Giải phóng bộ nhớ của mô hình. Mô hình sẽ tải lại khi bạn đọc chính tả lần tới.",
+    "loadHint": "Tải mô hình ngay để lần đọc chính tả tới bắt đầu tức thì.",
+    "offloadFailed": "Không thể giải phóng khi Heed đang chép lời",
+    "openPanel": "{{state}}: bộ nhớ và dung lượng",
+    "panelTitle": "Bộ nhớ và dung lượng",
+    "memory": {
+      "title": "Bộ nhớ",
+      "ofTotal": "trên {{total}}",
+      "model": "Mô hình",
+      "app": "Heed",
+      "notLoaded": "Chưa tải",
+      "estimate": "~{{size}}",
+      "meterLabel": "Heed đang dùng {{used}} trên {{total}} bộ nhớ",
+      "unavailable": "Không có thông tin sử dụng bộ nhớ trên hệ thống này."
+    },
+    "storage": {
+      "title": "Dung lượng",
+      "scanning": "Đang quét…",
+      "freeOf": "Còn trống {{free}} trên {{total}}",
+      "recordings": "Bản ghi âm",
+      "history": "Lịch sử",
+      "free": "Dung lượng trống",
+      "offloadFirst": "Giải phóng mô hình để xóa nó",
+      "meterLabel": "Heed dùng {{used}} ổ đĩa, còn trống {{free}}",
+      "unavailable": "Không đọc được dung lượng ổ đĩa."
+    }
   },
   "common": {
     "playbackPosition": "Vị trí phát",
@@ -1096,6 +1144,10 @@
     "recordingFailedTitle": "Không thể bắt đầu ghi âm",
     "modelLoadFailed": "Heed không thể tải mô hình này. Hãy thử lại hoặc chọn mô hình khác.",
     "modelLoadFailedTitle": "Không thể tải mô hình",
+    "modelFallback": "Không thể tải mô hình của bạn nên Heed đã chuyển sang một mô hình khác đã tải xuống. Nếu tệp bị hỏng, Heed đã xóa nó; hãy tải lại trong Cài đặt > Mô hình.",
+    "modelFallbackTitle": "Đã đổi mô hình",
+    "notEnoughDiskSpace": "Hãy giải phóng dung lượng rồi thử tải xuống lại.",
+    "notEnoughDiskSpaceTitle": "Không đủ dung lượng đĩa",
     "noModelSelected": "Tải xuống hoặc chọn một mô hình trong Cài đặt > Mô hình.",
     "noModelSelectedTitle": "Chưa chọn mô hình",
     "modelDownloadFailed": "Tải xuống thất bại",
@@ -1126,7 +1178,10 @@
     "transformNothingToEditTitle": "Không Có Gì Để Sửa",
     "transformNothingToEdit": "Hãy chọn văn bản trước, hoặc nói điều bạn muốn viết.",
     "transformFailedTitle": "Sửa Thất Bại",
-    "transformFailed": "Nhà cung cấp AI không trả về bản viết lại dùng được, nên văn bản của bạn vẫn giữ nguyên."
+    "transformFailed": "Nhà cung cấp AI không trả về bản viết lại dùng được, nên văn bản của bạn vẫn giữ nguyên.",
+    "meetingPromptFailedTitle": "Không thể ghi chú",
+    "meetingBotFailedTitle": "Bot cuộc họp không thể tham gia",
+    "meetingBotFailed": "Mở cuộc họp trong Heed để xem lý do."
   },
   "notices": {
     "errorOne": "{{n}} lỗi",
@@ -1216,7 +1271,8 @@
       "tabs": {
         "notes": "Notes",
         "transcript": "Transcript",
-        "tasks": "Việc cần làm"
+        "tasks": "Việc cần làm",
+        "live": "Trực tiếp"
       },
       "progress": {
         "transcribing": "Transcribing the recording…",
@@ -1279,10 +1335,8 @@
     "bot": {
       "linkPlaceholder": "Paste a Teams, Meet or Zoom link",
       "send": "Send bot",
-      "description": "A bot named Heed joins the call and transcribes everyone, with names. Tell people it's there.",
       "needsSetup": "Connect Vexa to send a bot to Teams, Meet or Zoom calls.",
       "settings": "Meeting bot settings",
-      "setupTitle": "Meeting bot, powered by Vexa",
       "privacyHosted": "Hosted Vexa transcribes calls on Vexa's servers. Self-host Vexa to keep calls on your own machines.",
       "privacySelfHosted": "Calls are transcribed on your own Vexa server.",
       "url": "Vexa address",
@@ -1296,6 +1350,51 @@
       "state": {
         "joining": "The bot is joining. It may wait in the lobby until someone lets it in.",
         "recording": "The bot is in the call and transcribing."
+      },
+      "joinsAs": "{{name}} tham gia cuộc gọi và chép lời. Hãy báo cho mọi người biết.",
+      "name": "Tên bot",
+      "disclosure": "Tự giới thiệu trong chat",
+      "disclosureHint": "Cho biết đây là trợ lý ghi chú của ai, và gõ “stop notes” hoặc xoá bot sẽ dừng nó.",
+      "mode": {
+        "label": "Nơi bot chạy",
+        "local": "Trên máy Mac này",
+        "server": "Máy chủ của tôi",
+        "vexa": "Vexa đám mây"
+      },
+      "local": {
+        "found": "Chạy nền trong {{browser}}, không cần tài khoản. Mac sẽ không ngủ trong cuộc gọi.",
+        "missing": "Cài Google Chrome, Chromium, Microsoft Edge hoặc Brave để gửi bot từ máy Mac này."
+      },
+      "server": {
+        "hint": "heed-bot-server của riêng bạn. Giữ bí mật khoá API và dùng HTTPS.",
+        "url": "Địa chỉ máy chủ",
+        "test": "Kiểm tra kết nối",
+        "testing": "Đang kiểm tra…",
+        "connected": "Đã kết nối",
+        "failed": "Không kết nối được máy chủ bot",
+        "needsSetup": "Thêm địa chỉ và khoá máy chủ để gửi bot."
+      },
+      "phase": {
+        "joining": "Đang tham gia",
+        "waiting_room": "Đang chờ được cho vào",
+        "in_call": "Trong cuộc gọi, đang ghi chú",
+        "left": "Đã rời cuộc gọi",
+        "failed": "Không thể tham gia"
+      },
+      "reason": {
+        "stopped": "Bạn đã dừng nó",
+        "stopped_from_chat": "Một người tham gia đã dừng nó từ chat",
+        "removed": "Một người tham gia đã xoá nó",
+        "meeting_ended": "Cuộc họp đã kết thúc",
+        "alone": "Mọi người khác đã rời đi",
+        "not_admitted": "Không ai cho nó vào",
+        "lobby_timeout": "Không ai cho nó vào kịp",
+        "join_timeout": "Trang cuộc họp không tải được",
+        "guests_blocked": "Cuộc họp này không cho khách vào",
+        "no_meeting": "Liên kết không dẫn đến cuộc họp nào",
+        "cancelled": "Đã dừng trước khi vào",
+        "browser": "Không khởi động được trình duyệt",
+        "unknown": "Đã xảy ra lỗi"
       }
     },
     "count_one": "{{count}} cuộc họp",
@@ -1313,7 +1412,31 @@
       "noiseSuppression": {
         "label": "Giảm tiếng ồn nền",
         "description": "Lọc tiếng quạt, tiếng gõ phím và tiếng ồn trong phòng khỏi micrô trước khi chép lời."
+      },
+      "detection": {
+        "label": "Đề nghị ghi chú trong cuộc gọi",
+        "description": "Khi Zoom, Teams, Meet hoặc ứng dụng gọi khác bắt đầu dùng micrô, Heed sẽ hỏi có ghi chú không."
+      },
+      "autoStop": {
+        "label": "Dừng khi cuộc gọi kết thúc",
+        "description": "Dừng ghi chú một phút sau khi cuộc gọi nhả micrô, thay vì hỏi."
       }
+    },
+    "prompt": {
+      "started": "Cuộc họp trong {{app}}",
+      "ended": "Cuộc họp đã kết thúc",
+      "takeNotesQuestion": "Ghi chú?",
+      "stopNotesQuestion": "Dừng ghi chú?",
+      "takeNotes": "Ghi chú",
+      "sendBot": "Gửi bot",
+      "notNow": "Để sau",
+      "stopNotes": "Dừng ghi chú",
+      "keepGoing": "Tiếp tục"
+    },
+    "live": {
+      "title": "Bản ghi trực tiếp",
+      "listening": "Đang nghe",
+      "waiting": "Những dòng đầu tiên xuất hiện sau khoảng nửa phút."
     }
   },
   "home": {
@@ -1413,7 +1536,16 @@
     "chipHint": "Dấu phẩy hoặc Enter sau mỗi từ",
     "addCount": "Thêm {{count}}",
     "undone_one": "Đã xóa {{count}} từ",
-    "undone_other": "Đã xóa {{count}} từ"
+    "undone_other": "Đã xóa {{count}} từ",
+    "learned": {
+      "title": "Đã học từ các chỉnh sửa của bạn",
+      "description": "Khi bạn sửa một từ Heed nghe nhầm, từ đó trở đi Heed sẽ viết theo cách của bạn.",
+      "toast": "Đã học “{{word}}”",
+      "toastMany_one": "Đã học {{count}} từ",
+      "toastMany_other": "Đã học {{count}} từ",
+      "pair": "{{heard}} → {{written}}",
+      "remove": "Quên {{heard}} → {{written}}"
+    }
   },
   "command": {
     "label": "Go to",
@@ -1424,8 +1556,10 @@
     "groups": {
       "actions": "Actions",
       "pages": "Pages",
-      "meetings": "Meetings"
-    }
+      "meetings": "Meetings",
+      "ask": "Hỏi Heed"
+    },
+    "askAbout": "Hỏi Heed: “{{query}}”"
   },
   "snippets": {
     "title": "Đoạn mẫu",
@@ -1613,6 +1747,59 @@
     },
     "errors": {
       "generic": "Không thể cập nhật biến đổi: {{error}}"
+    }
+  },
+  "ask": {
+    "title": "Hỏi Heed",
+    "heading": "Hỏi về các cuộc họp của bạn",
+    "headingMeeting": "Hỏi về cuộc họp này",
+    "description": "Câu trả lời lấy từ ghi chú và bản chép lời cuộc họp, kèm liên kết đến chỗ đã nói.",
+    "placeholder": "Hỏi về các cuộc họp…",
+    "placeholderMeeting": "Hỏi về cuộc họp này…",
+    "send": "Hỏi",
+    "stop": "Dừng",
+    "newChat": "Cuộc trò chuyện mới",
+    "thinking": "Đang đọc các cuộc họp…",
+    "cancelled": "Đã dừng.",
+    "notFound": "Không có gì trong các cuộc họp khớp. Hãy thử từ khác hoặc khoảng thời gian khác.",
+    "notFoundLive": "Chưa có gì trong cuộc họp này khớp.",
+    "sources": "Nguồn",
+    "jump": "Mở {{title}} tại {{time}}",
+    "jumpNoTime": "Mở {{title}}",
+    "scope": {
+      "label": "Hỏi về",
+      "all": "Tất cả cuộc họp",
+      "current": "Cuộc họp này",
+      "live": "Cuộc họp hiện tại"
+    },
+    "suggestions": {
+      "decided": "Chúng ta đã quyết định gì?",
+      "actionItems": "Việc cần làm của tôi là gì?",
+      "lastTenMinutes": "Tóm tắt 10 phút gần nhất",
+      "summary": "Tóm tắt cuộc họp này",
+      "lastWeek": "Tuần trước chúng ta đã quyết định gì?",
+      "yesterday": "Hôm qua có gì?"
+    },
+    "provider": {
+      "onDevice": "Trên máy tính này",
+      "cloud": "{{name}} trả lời"
+    },
+    "setup": {
+      "title": "Chọn AI để trả lời",
+      "description": "Hỏi Heed dùng AI bạn đã thiết lập trong Hậu xử lý. Mô hình cục bộ giữ cuộc họp trên máy tính này.",
+      "action": "Thiết lập AI"
+    },
+    "consent": {
+      "title": "Gửi trích đoạn cuộc họp đến {{provider}}?",
+      "body": "Để trả lời, Heed gửi đến {{provider}} những phần cuộc họp khớp với câu hỏi, cùng cuộc trò chuyện này. Không gì được gửi cho đến khi bạn hỏi.",
+      "local": "Để giữ mọi thứ trên máy này, hãy chọn Apple Intelligence hoặc mô hình cục bộ trong Hậu xử lý.",
+      "cancel": "Hủy",
+      "confirm": "Gửi đến {{provider}}"
+    },
+    "errors": {
+      "failed": "AI không thể trả lời.",
+      "apple_unavailable": "Apple Intelligence hiện không khả dụng.",
+      "timed_out": "AI trả lời quá lâu."
     }
   }
 }

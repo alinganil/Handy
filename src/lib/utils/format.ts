@@ -22,3 +22,11 @@ export const formatModelSize = (sizeMb: number | null | undefined): string => {
 
   return `${formatter.format(sizeMb)} MB`;
 };
+
+/** A byte count as MB or GB, in the binary units model sizes use. Zero reads
+ * "0 MB" and anything under a megabyte rounds up to one. */
+export const formatBytes = (bytes: number | null | undefined): string => {
+  const mb = Math.max(0, bytes ?? 0) / BYTES_PER_MB;
+  if (mb === 0) return `${new Intl.NumberFormat().format(0)} MB`;
+  return formatModelSize(Math.max(1, mb));
+};

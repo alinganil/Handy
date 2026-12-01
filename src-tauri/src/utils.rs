@@ -290,6 +290,56 @@ pub fn is_gnome_wayland() -> bool {
     is_wayland() && is_gnome()
 }
 
+/// The machine's physical memory in bytes, or `None` if it can't be read.
+#[cfg(target_os = "macos")]
+pub fn total_memory_bytes() -> Option<u64> {
+    let mut bytes: u64 = 0;
+    let mut len = std::mem::size_of::<u64>();
+    // SAFETY: `hw.memsize` is a 64-bit integer; the buffer and its length
+    // describe `bytes`, which outlives the call.
+    let status = unsafe {
+        libc::sysctlbyname(
+            c"hw.memsize".as_ptr(),
+            (&mut bytes as *mut u64).cast(),
+            &mut len,
+            std::ptr::null_mut(),
+            0,
+        )
+    };
+    (status == 0 && bytes > 0).then_some(bytes)
+}
+
+/// The machine's physical memory in bytes, or `None` if it can't be read.
+#[cfg(target_os = "linux")]
+pub fn total_memory_bytes() -> Option<u64> {
+    // SAFETY: sysinfo only writes the struct it is given.
+    let info = unsafe {
+        let mut info: libc::sysinfo = std::mem::zeroed();
+        (libc::sysinfo(&mut info) == 0).then_some(info)?
+    };
+    let bytes = (info.totalram as u64).saturating_mul(u64::from(info.mem_unit.max(1)));
+    (bytes > 0).then_some(bytes)
+}
+
+/// The machine's physical memory in bytes, or `None` if it can't be read.
+#[cfg(target_os = "windows")]
+pub fn total_memory_bytes() -> Option<u64> {
+    use windows::Win32::System::SystemInformation::{GlobalMemoryStatusEx, MEMORYSTATUSEX};
+    let mut status = MEMORYSTATUSEX {
+        dwLength: std::mem::size_of::<MEMORYSTATUSEX>() as u32,
+        ..Default::default()
+    };
+    // SAFETY: `status` is initialized with its own size, as the call requires.
+    unsafe { GlobalMemoryStatusEx(&mut status) }.ok()?;
+    (status.ullTotalPhys > 0).then_some(status.ullTotalPhys)
+}
+
+/// The machine's physical memory in bytes, or `None` if it can't be read.
+#[cfg(not(any(target_os = "macos", target_os = "linux", target_os = "windows")))]
+pub fn total_memory_bytes() -> Option<u64> {
+    None
+}
+
 /// Returns true when the environment variable is set to a truthy value
 /// (e.g. "1", "true", "yes", "on").
 /// "0", "false", "no", "off" and empty string are treated as falsy (case-insensitive).

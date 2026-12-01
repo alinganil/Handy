@@ -18,6 +18,8 @@ use std::fs::File;
 use std::io::BufWriter;
 use std::path::{Path, PathBuf};
 use system_audio::{SystemAudio, SystemFeed};
+
+use super::live::LiveFeed;
 use tauri::AppHandle;
 use tauri_specta::Event;
 
@@ -79,6 +81,8 @@ struct WavSink {
     mixed: Vec<f32>,
     /// Logged once; the recording carries on without the failed stage.
     dsp_failed: bool,
+    /// The live transcript, which sees every sample written.
+    live: Option<LiveFeed>,
 }
 
 impl WavSink {
@@ -102,6 +106,9 @@ impl WavSink {
             }
         }
         self.frames += samples.len() as u64;
+        if let Some(live) = &self.live {
+            live.push(samples);
+        }
 
         for &sample in samples {
             self.level_sum += sample * sample;
@@ -201,14 +208,22 @@ fn start_system_audio() -> Result<(SystemAudio, SystemMix)> {
 pub struct Recording {
     pub path: PathBuf,
     pub duration_secs: i64,
+    /// Samples written, at 16 kHz.
+    pub samples: u64,
 }
 
 impl MeetingRecorder {
     /// Opens `microphone` (by name; `None` or a missing device uses the
     /// system default) and starts writing to `path`. System audio and noise
     /// suppression follow the meeting settings; if system audio can't start,
-    /// the meeting records the microphone alone and raises a notice.
-    pub fn start(app: &AppHandle, microphone: Option<&str>, path: &Path) -> Result<Self> {
+    /// the meeting records the microphone alone and raises a notice. Every
+    /// sample written also goes to `live`, when given.
+    pub fn start(
+        app: &AppHandle,
+        microphone: Option<&str>,
+        path: &Path,
+        live: Option<LiveFeed>,
+    ) -> Result<Self> {
         let settings = get_settings(app);
         let device = microphone.and_then(|name| {
             list_input_devices()
@@ -278,6 +293,7 @@ impl MeetingRecorder {
             mic: Vec::new(),
             mixed: Vec::new(),
             dsp_failed: false,
+            live,
         };
         if let Err(e) = recorder.start(sink) {
             let _ = std::fs::remove_file(path);
@@ -339,6 +355,7 @@ impl MeetingRecorder {
         Ok(Recording {
             path: self.path,
             duration_secs: (sink.frames / SAMPLE_RATE as u64) as i64,
+            samples: sink.frames,
         })
     }
 }

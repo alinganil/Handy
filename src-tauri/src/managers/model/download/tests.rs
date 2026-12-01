@@ -577,3 +577,132 @@ async fn http_cancel_during_stalled_body_keeps_partial() {
         "bytes received before the cancel must be kept for resume"
     );
 }
+
+// ── Retry decisions ───────────────────────────────────────────────────────
+
+#[test]
+fn retry_policy_classifies_statuses() {
+    use reqwest::StatusCode;
+    for status in [
+        StatusCode::INTERNAL_SERVER_ERROR,
+        StatusCode::BAD_GATEWAY,
+        StatusCode::SERVICE_UNAVAILABLE,
+        StatusCode::GATEWAY_TIMEOUT,
+        StatusCode::REQUEST_TIMEOUT,
+        StatusCode::TOO_MANY_REQUESTS,
+    ] {
+        assert!(status_is_retryable(status), "{status} should retry");
+        assert!(is_retryable(&TransferError::Status(status).into()));
+    }
+    for status in [
+        StatusCode::BAD_REQUEST,
+        StatusCode::UNAUTHORIZED,
+        StatusCode::FORBIDDEN,
+        StatusCode::NOT_FOUND,
+        StatusCode::GONE,
+        StatusCode::RANGE_NOT_SATISFIABLE,
+    ] {
+        assert!(!status_is_retryable(status), "{status} must not retry");
+        assert!(!is_retryable(&TransferError::Status(status).into()));
+    }
+}
+
+#[test]
+fn retry_policy_classifies_local_and_network_errors() {
+    use std::io::{Error, ErrorKind};
+    assert!(is_retryable(&TransferError::Stalled.into()));
+    assert!(is_retryable(
+        &TransferError::Truncated {
+            expected: 10,
+            got: 5
+        }
+        .into()
+    ));
+    assert!(is_retryable(
+        &Error::from(ErrorKind::ConnectionReset).into()
+    ));
+    assert!(is_retryable(&Error::from(ErrorKind::TimedOut).into()));
+    // This machine's problems don't clear up by asking again.
+    assert!(!is_retryable(
+        &Error::from(ErrorKind::PermissionDenied).into()
+    ));
+    assert!(!is_retryable(&Error::from(ErrorKind::StorageFull).into()));
+    // Verification and protocol failures are plain errors: never retried.
+    assert!(!is_retryable(&anyhow::anyhow!("file is corrupt")));
+    // Context on top doesn't hide the cause.
+    let wrapped = anyhow::Error::new(TransferError::Stalled).context("mirror");
+    assert!(is_retryable(&wrapped));
+}
+
+#[test]
+fn retry_delay_backs_off_and_caps() {
+    let delays: Vec<u64> = (1..=6).map(|a| retry_delay(a).as_secs()).collect();
+    assert_eq!(delays, vec![1, 2, 4, 8, 8, 8]);
+}
+
+#[tokio::test]
+async fn http_404_fails_without_retry() {
+    let (url, _server) = serve_once(http_response("404 Not Found", &[], b"")).await;
+    let dir = TempDir::new().unwrap();
+    let partial = dir.path().join("m.partial");
+    let err = run_download(&url, &partial, Some(11), None, &CancellationToken::new())
+        .await
+        .unwrap_err();
+    assert!(!is_retryable(&err), "{err}");
+}
+
+#[tokio::test]
+async fn http_503_is_retryable() {
+    let (url, _server) = serve_once(http_response("503 Service Unavailable", &[], b"")).await;
+    let dir = TempDir::new().unwrap();
+    let partial = dir.path().join("m.partial");
+    let err = run_download(&url, &partial, Some(11), None, &CancellationToken::new())
+        .await
+        .unwrap_err();
+    assert!(is_retryable(&err), "{err}");
+}
+
+#[tokio::test]
+async fn http_short_body_keeps_partial_then_resumes() {
+    let full = b"hello world";
+    // No Content-Length: the server just closes after five bytes.
+    let (url, _server) = serve_once(http_response("200 OK", &[], &full[..5])).await;
+    let dir = TempDir::new().unwrap();
+    let partial = dir.path().join("m.partial");
+    let cancel = CancellationToken::new();
+
+    let err = run_download(
+        &url,
+        &partial,
+        Some(full.len() as u64),
+        Some(&sha_hex(full)),
+        &cancel,
+    )
+    .await
+    .unwrap_err();
+    assert!(is_retryable(&err), "{err}");
+    assert_eq!(fs::read(&partial).unwrap(), &full[..5], "partial is kept");
+
+    // The retry asks for the rest and finishes the same file.
+    let (url, server) = serve_once(http_response(
+        "206 Partial Content",
+        &[
+            format!("Content-Range: bytes 5-10/{}", full.len()),
+            "Content-Length: 6".to_string(),
+        ],
+        &full[5..],
+    ))
+    .await;
+    let out = run_download(
+        &url,
+        &partial,
+        Some(full.len() as u64),
+        Some(&sha_hex(full)),
+        &cancel,
+    )
+    .await
+    .unwrap();
+    assert!(matches!(out, HttpDownloadOutcome::Completed));
+    assert_eq!(fs::read(&partial).unwrap(), full);
+    assert!(server.await.unwrap().contains("range: bytes=5-"));
+}

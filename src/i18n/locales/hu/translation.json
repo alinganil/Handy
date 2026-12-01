@@ -11,7 +11,9 @@
     "secureInputWarning": "⚠ A Biztonságos bevitel letiltotta a billentyűparancsokat",
     "language": "Nyelv",
     "autoLanguage": "Automatikus",
-    "otherLanguages": "További nyelvek"
+    "otherLanguages": "További nyelvek",
+    "meetingDetected": "Megbeszélés: {{app}} · Jegyzetel?",
+    "meetingEnded": "Véget ért a megbeszélés · Leállítja a jegyzetelést?"
   },
   "sidebar": {
     "general": "Általános",
@@ -37,7 +39,8 @@
     },
     "snippets": "Szövegrészletek",
     "style": "Stílus",
-    "transforms": "Átalakítások"
+    "transforms": "Átalakítások",
+    "ask": "Kérdezd a Heedet"
   },
   "onboarding": {
     "customModelDescription": "Hivatalosan nem támogatott",
@@ -772,6 +775,10 @@
       "pasteWhenFocused": {
         "label": "Várakozás szövegmezőre",
         "description": "Ha nincs kijelölt szövegmező, a Heed a beillesztéssel megvárja, amíg egybe belekattint. Az Esc megszakítja."
+      },
+      "learnFromCorrections": {
+        "label": "Tanulás a javításaidból",
+        "description": "Miután a Heed beilleszt egy diktálást, egy ideig figyeli a szövegmezőt. Ha kijavítasz egy rosszul értett nevet, a Heed felveszi a Szótárba, és legközelebb úgy írja, ahogy te. Semmi sem hagyja el a Macedet."
       }
     },
     "postProcessing": {
@@ -1043,6 +1050,11 @@
           "title": "ggml",
           "description": "Nagy teljesítményű tenzorkönyvtár gépi tanulási modellek eszközön történő futtatásához",
           "details": "A Heed helyi beszédfelismerése a transcribe.cpp-re és a ggml-re épül. Köszönet Georgi Gerganov és a közreműködők csodálatos munkájáért."
+        },
+        "logoDev": {
+          "title": "Logo.dev",
+          "description": "A logókat a Logo.dev biztosítja",
+          "button": "Logo.dev megnyitása"
         }
       },
       "versionLine": "Heed v{{version}}"
@@ -1066,6 +1078,42 @@
   },
   "whatsNew": {
     "title": "A Heed v{{version}} újdonságai"
+  },
+  "modelControl": {
+    "ready": "A modell kész",
+    "loading": "Modell betöltése…",
+    "unloading": "Kiürítés…",
+    "offloaded": "Modell kiürítve",
+    "failed": "A modell nem töltődött be",
+    "online": "Online modell",
+    "offload": "Kiürítés",
+    "load": "Betöltés",
+    "offloadHint": "Felszabadítja a modell memóriáját. A következő diktáláskor újra betöltődik.",
+    "loadHint": "Töltsd be most a modellt, hogy a következő diktálás azonnal induljon.",
+    "offloadFailed": "Nem üríthető ki, amíg a Heed átír",
+    "openPanel": "{{state}}: memória és tárhely",
+    "panelTitle": "Memória és tárhely",
+    "memory": {
+      "title": "Memória",
+      "ofTotal": "/ {{total}}",
+      "model": "Modell",
+      "app": "Heed",
+      "notLoaded": "Nincs betöltve",
+      "estimate": "~{{size}}",
+      "meterLabel": "A Heed {{used}} memóriát használ ennyiből: {{total}}",
+      "unavailable": "A memóriahasználat ezen a rendszeren nem érhető el."
+    },
+    "storage": {
+      "title": "Tárhely",
+      "scanning": "Vizsgálat…",
+      "freeOf": "{{free}} szabad / {{total}}",
+      "recordings": "Felvételek",
+      "history": "Előzmények",
+      "free": "Szabad hely",
+      "offloadFirst": "A törléshez előbb ürítsd ki a modellt",
+      "meterLabel": "A Heed {{used}} lemezt használ, {{free}} szabad",
+      "unavailable": "Nem sikerült beolvasni a lemezhasználatot."
+    }
   },
   "common": {
     "playbackPosition": "Lejátszási pozíció",
@@ -1096,6 +1144,10 @@
     "recordingFailedTitle": "A felvétel indítása sikertelen",
     "modelLoadFailed": "A Heed nem tudta betölteni ezt a modellt. Próbáld újra, vagy válassz másikat.",
     "modelLoadFailedTitle": "A modell betöltése sikertelen",
+    "modelFallback": "A modelled nem töltődött be, ezért a Heed egy másik letöltött modellre váltott. Ha a fájlja sérült volt, a Heed eltávolította; töltsd le újra a Beállítások > Modellek részben.",
+    "modelFallbackTitle": "Modell lecserélve",
+    "notEnoughDiskSpace": "Szabadíts fel helyet, majd próbáld újra a letöltést.",
+    "notEnoughDiskSpaceTitle": "Nincs elég tárhely",
     "noModelSelected": "Tölts le vagy válassz modellt a Beállítások > Modellek részben.",
     "noModelSelectedTitle": "Nincs kiválasztott modell",
     "modelDownloadFailed": "A letöltés sikertelen",
@@ -1126,7 +1178,10 @@
     "transformNothingToEditTitle": "Nincs mit szerkeszteni",
     "transformNothingToEdit": "Előbb jelölj ki szöveget, vagy mondd el, mit írjon.",
     "transformFailedTitle": "A szerkesztés sikertelen",
-    "transformFailed": "Az MI-szolgáltató nem adott használható átírást, így a szöveged nem változott."
+    "transformFailed": "Az MI-szolgáltató nem adott használható átírást, így a szöveged nem változott.",
+    "meetingPromptFailedTitle": "Nem sikerült jegyzetelni",
+    "meetingBotFailedTitle": "A megbeszélésbot nem tudott csatlakozni",
+    "meetingBotFailed": "Nyisd meg a megbeszélést a Heedben, hogy lásd, miért."
   },
   "notices": {
     "errorOne": "{{n}} hiba",
@@ -1216,7 +1271,8 @@
       "tabs": {
         "notes": "Notes",
         "transcript": "Transcript",
-        "tasks": "Feladatok"
+        "tasks": "Feladatok",
+        "live": "Élő"
       },
       "progress": {
         "transcribing": "Transcribing the recording…",
@@ -1279,10 +1335,8 @@
     "bot": {
       "linkPlaceholder": "Paste a Teams, Meet or Zoom link",
       "send": "Send bot",
-      "description": "A bot named Heed joins the call and transcribes everyone, with names. Tell people it's there.",
       "needsSetup": "Connect Vexa to send a bot to Teams, Meet or Zoom calls.",
       "settings": "Meeting bot settings",
-      "setupTitle": "Meeting bot, powered by Vexa",
       "privacyHosted": "Hosted Vexa transcribes calls on Vexa's servers. Self-host Vexa to keep calls on your own machines.",
       "privacySelfHosted": "Calls are transcribed on your own Vexa server.",
       "url": "Vexa address",
@@ -1296,6 +1350,51 @@
       "state": {
         "joining": "The bot is joining. It may wait in the lobby until someone lets it in.",
         "recording": "The bot is in the call and transcribing."
+      },
+      "joinsAs": "{{name}} csatlakozik a híváshoz és átírja. Szólj a többieknek.",
+      "name": "A bot neve",
+      "disclosure": "Bemutatkozás a csevegésben",
+      "disclosureHint": "Elmondja, kinek a jegyzetelője, és hogy a „stop notes” beírása vagy eltávolítása leállítja.",
+      "mode": {
+        "label": "Hol fut a bot",
+        "local": "Ezen a Macen",
+        "server": "Saját szerver",
+        "vexa": "Vexa felhő"
+      },
+      "local": {
+        "found": "A háttérben fut a(z) {{browser}} böngészőben, fiók nélkül. A Mac ébren marad a hívás alatt.",
+        "missing": "Telepítsd a Google Chrome-ot, Chromiumot, Microsoft Edge-et vagy Brave-et, hogy botot küldhess erről a Macről."
+      },
+      "server": {
+        "hint": "A saját heed-bot-servered. Tartsd titokban az API-kulcsot, és használj HTTPS-t.",
+        "url": "Szervercím",
+        "test": "Kapcsolat tesztelése",
+        "testing": "Tesztelés…",
+        "connected": "Csatlakozva",
+        "failed": "A botszerver nem érhető el",
+        "needsSetup": "Add meg a botszerver címét és kulcsát a bot küldéséhez."
+      },
+      "phase": {
+        "joining": "Csatlakozik",
+        "waiting_room": "Beengedésre vár",
+        "in_call": "A hívásban, jegyzetel",
+        "left": "Kilépett a hívásból",
+        "failed": "Nem tudott csatlakozni"
+      },
+      "reason": {
+        "stopped": "Te állítottad le",
+        "stopped_from_chat": "Egy résztvevő leállította a csevegésből",
+        "removed": "Egy résztvevő eltávolította",
+        "meeting_ended": "A megbeszélés véget ért",
+        "alone": "Mindenki más kilépett",
+        "not_admitted": "Senki sem engedte be",
+        "lobby_timeout": "Senki sem engedte be időben",
+        "join_timeout": "A megbeszélés oldala nem töltődött be",
+        "guests_blocked": "Ez a megbeszélés nem enged be vendégeket",
+        "no_meeting": "A link nem vezet megbeszéléshez",
+        "cancelled": "Leállítva a belépés előtt",
+        "browser": "A böngésző nem tudott elindulni",
+        "unknown": "Hiba történt"
       }
     },
     "count_one": "{{count}} megbeszélés",
@@ -1313,7 +1412,31 @@
       "noiseSuppression": {
         "label": "Háttérzaj csökkentése",
         "description": "Átírás előtt kiszűri a ventilátor-, gépelési és szobazajt a mikrofonból."
+      },
+      "detection": {
+        "label": "Jegyzetelés felajánlása hívásoknál",
+        "description": "Ha a Zoom, a Teams, a Meet vagy más hívásalkalmazás használni kezdi a mikrofont, a Heed megkérdezi, jegyzeteljen-e."
+      },
+      "autoStop": {
+        "label": "Leállítás a hívás végén",
+        "description": "Kérdezés helyett leállítja a jegyzetelést egy perccel azután, hogy a hívás elengedte a mikrofont."
       }
+    },
+    "prompt": {
+      "started": "Megbeszélés: {{app}}",
+      "ended": "Véget ért a megbeszélés",
+      "takeNotesQuestion": "Jegyzetel?",
+      "stopNotesQuestion": "Leállítja a jegyzetelést?",
+      "takeNotes": "Jegyzetelés",
+      "sendBot": "Bot küldése",
+      "notNow": "Most nem",
+      "stopNotes": "Jegyzetelés leállítása",
+      "keepGoing": "Folytatás"
+    },
+    "live": {
+      "title": "Élő átirat",
+      "listening": "Figyel",
+      "waiting": "Az első sorok nagyjából fél perc múlva érkeznek."
     }
   },
   "home": {
@@ -1413,7 +1536,16 @@
     "chipHint": "Vessző vagy Enter minden szó után",
     "addCount": "{{count}} hozzáadása",
     "undone_one": "{{count}} szó eltávolítva",
-    "undone_other": "{{count}} szó eltávolítva"
+    "undone_other": "{{count}} szó eltávolítva",
+    "learned": {
+      "title": "A javításaidból tanulta",
+      "description": "Ha kijavítasz egy szót, amelyet a Heed rosszul hallott, ettől kezdve úgy írja, ahogy te.",
+      "toast": "Megtanulta: „{{word}}”",
+      "toastMany_one": "{{count}} szót tanult meg",
+      "toastMany_other": "{{count}} szót tanult meg",
+      "pair": "{{heard}} → {{written}}",
+      "remove": "{{heard}} → {{written}} elfelejtése"
+    }
   },
   "command": {
     "label": "Go to",
@@ -1424,8 +1556,10 @@
     "groups": {
       "actions": "Actions",
       "pages": "Pages",
-      "meetings": "Meetings"
-    }
+      "meetings": "Meetings",
+      "ask": "Kérdezd a Heedet"
+    },
+    "askAbout": "Kérdezd a Heedet: „{{query}}”"
   },
   "snippets": {
     "title": "Szövegrészletek",
@@ -1613,6 +1747,59 @@
     },
     "errors": {
       "generic": "Nem sikerült frissíteni az átalakításokat: {{error}}"
+    }
+  },
+  "ask": {
+    "title": "Kérdezd a Heedet",
+    "heading": "Kérdezz a megbeszéléseidről",
+    "headingMeeting": "Kérdezz erről a megbeszélésről",
+    "description": "A válaszok a megbeszélések jegyzeteiből és átirataiból jönnek, linkkel oda, ahol elhangzott.",
+    "placeholder": "Kérdezz a megbeszéléseidről…",
+    "placeholderMeeting": "Kérdezz erről a megbeszélésről…",
+    "send": "Kérdezés",
+    "stop": "Leállítás",
+    "newChat": "Új beszélgetés",
+    "thinking": "Olvasom a megbeszéléseidet…",
+    "cancelled": "Leállítva.",
+    "notFound": "Semmi sem egyezik a megbeszéléseidben. Próbálj más szavakat vagy más időszakot.",
+    "notFoundLive": "Ebben a megbeszélésben még semmi sem egyezik.",
+    "sources": "Források",
+    "jump": "{{title}} megnyitása itt: {{time}}",
+    "jumpNoTime": "{{title}} megnyitása",
+    "scope": {
+      "label": "Kérdés erről",
+      "all": "Minden megbeszélés",
+      "current": "Ez a megbeszélés",
+      "live": "Jelenlegi megbeszélés"
+    },
+    "suggestions": {
+      "decided": "Mit döntöttünk?",
+      "actionItems": "Mik a teendőim?",
+      "lastTenMinutes": "Foglald össze az utolsó 10 percet",
+      "summary": "Foglald össze ezt a megbeszélést",
+      "lastWeek": "Mit döntöttünk múlt héten?",
+      "yesterday": "Mi történt tegnap?"
+    },
+    "provider": {
+      "onDevice": "Ezen a számítógépen",
+      "cloud": "Válaszol: {{name}}"
+    },
+    "setup": {
+      "title": "Válassz MI-t a válaszhoz",
+      "description": "A Kérdezd a Heedet az Utófeldolgozásban beállított MI-t használja. Helyi modellel a megbeszélések ezen a gépen maradnak.",
+      "action": "MI beállítása"
+    },
+    "consent": {
+      "title": "Elküldöd a megbeszélés-részleteket ide: {{provider}}?",
+      "body": "A válaszhoz a Heed elküldi a(z) {{provider}} számára a kérdéshez illő részleteket és ezt a beszélgetést. Semmi sem megy el, amíg nem kérdezel.",
+      "local": "Ha mindent ezen a gépen tartanál, válaszd az Apple Intelligence-t vagy egy helyi modellt az Utófeldolgozásban.",
+      "cancel": "Mégse",
+      "confirm": "Küldés ide: {{provider}}"
+    },
+    "errors": {
+      "failed": "Az MI nem tudott válaszolni.",
+      "apple_unavailable": "Az Apple Intelligence most nem érhető el.",
+      "timed_out": "Az MI túl sokáig válaszolt."
     }
   }
 }

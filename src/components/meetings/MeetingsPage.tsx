@@ -9,7 +9,7 @@ import { commands, type Meeting } from "@/bindings";
 import { notify } from "@/stores/noticeStore";
 import { useTranscriptionJobsStore } from "@/stores/transcriptionJobsStore";
 import { MeetingDetailView } from "./MeetingDetail";
-import { BotSetup, useVexaConfig } from "./BotSetup";
+import { BotSetup, useBotConfig } from "./BotSetup";
 import { CaptureSettings } from "./CaptureSettings";
 import { NoiseBackground } from "../ui/noise-background";
 import { Button as StatefulButton } from "../ui/stateful-button";
@@ -25,6 +25,7 @@ import {
 import { cn } from "@/lib/utils/cn";
 import { onOpenMeeting, takePendingMeeting } from "@/lib/navigation";
 import { useActiveMeeting, useMeetingLevel, useMeetings } from "./useMeetings";
+import { LiveMeeting, useElapsed } from "./LiveTranscript";
 import {
   EASE_STANDARD,
   EmptyState,
@@ -59,16 +60,6 @@ const LevelMeter: React.FC<{ level: number }> = ({ level }) => {
       ))}
     </span>
   );
-};
-
-const useElapsed = (startedAt: number | null) => {
-  const [now, setNow] = useState(() => Date.now());
-  useEffect(() => {
-    if (startedAt === null) return;
-    const timer = setInterval(() => setNow(Date.now()), 1000);
-    return () => clearInterval(timer);
-  }, [startedAt]);
-  return startedAt === null ? 0 : Math.max(0, now / 1000 - startedAt);
 };
 
 const IS_MAC = type() === "macos";
@@ -130,9 +121,9 @@ const Recorder: React.FC<{ active: Meeting | null }> = ({ active }) => {
   const [mode, setMode] = useState<RecorderMode>("mic");
   const [link, setLink] = useState("");
   const [setupOpen, setSetupOpen] = useState(false);
-  const vexa = useVexaConfig();
+  const botConfig = useBotConfig();
   const linkBrand = linkPlatform(link);
-  const botReady = vexa.config?.has_key ?? false;
+  const botReady = botConfig.config?.ready ?? false;
   const level = useMeetingLevel(active !== null);
   const elapsed = useElapsed(active?.started_at ?? null);
 
@@ -191,10 +182,17 @@ const Recorder: React.FC<{ active: Meeting | null }> = ({ active }) => {
   );
 
   const bot = mode === "bot";
+  const botSetupNeeded = {
+    local: t("meetings.bot.local.missing"),
+    server: t("meetings.bot.server.needsSetup"),
+    vexa: t("meetings.bot.needsSetup"),
+  };
   const description = bot
     ? botReady
-      ? t("meetings.bot.description")
-      : t("meetings.bot.needsSetup")
+      ? t("meetings.bot.joinsAs", {
+          name: botConfig.config?.name || botConfig.config?.default_name,
+        })
+      : botSetupNeeded[botConfig.config?.mode ?? "local"]
     : t("meetings.recorder.description");
   const settingsLabel = bot
     ? t("meetings.bot.settings")
@@ -221,7 +219,7 @@ const Recorder: React.FC<{ active: Meeting | null }> = ({ active }) => {
           <AnimatePresence mode="wait" initial={false}>
             {bot ? (
               <motion.div key="send" {...fade}>
-                {/* Spins while Vexa answers, then checks off. */}
+                {/* Spins while the bot starts, then checks off. */}
                 <StatefulButton
                   onClick={sendBot}
                   disabled={busy || !link.trim()}
@@ -299,9 +297,9 @@ const Recorder: React.FC<{ active: Meeting | null }> = ({ active }) => {
       {bot && setupOpen && (
         <div className="mt-3">
           <BotSetup
-            config={vexa.config}
+            config={botConfig.config}
             onSaved={() => {
-              vexa.reload();
+              botConfig.reload();
               setSetupOpen(false);
             }}
           />
@@ -454,6 +452,9 @@ export const MeetingsPage: React.FC = () => {
         }
       />
       <Recorder active={active} />
+      {active && (
+        <LiveMeeting meeting={active} showListening={false} className="mt-4" />
+      )}
 
       {empty && (
         <>

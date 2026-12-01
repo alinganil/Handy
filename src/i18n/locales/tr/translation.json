@@ -11,7 +11,9 @@
     "secureInputWarning": "⚠ Kısayollar Secure Input tarafından engelleniyor",
     "language": "Dil",
     "autoLanguage": "Otomatik",
-    "otherLanguages": "Diğer Diller"
+    "otherLanguages": "Diğer Diller",
+    "meetingDetected": "{{app}} toplantısı · Not alınsın mı?",
+    "meetingEnded": "Toplantı bitti · Notlar durdurulsun mu?"
   },
   "sidebar": {
     "general": "Genel",
@@ -37,7 +39,8 @@
     },
     "snippets": "Kısayol metinler",
     "style": "Üslup",
-    "transforms": "Dönüşümler"
+    "transforms": "Dönüşümler",
+    "ask": "Heed'e sor"
   },
   "onboarding": {
     "customModelDescription": "Resmi olarak desteklenmiyor",
@@ -772,6 +775,10 @@
       "pasteWhenFocused": {
         "label": "Metin Alanını Bekle",
         "description": "Seçili metin alanı yoksa Heed yapıştırmadan önce bir alana tıklamanızı bekler. İptal etmek için Esc'ye basın."
+      },
+      "learnFromCorrections": {
+        "label": "Düzeltmelerinizden öğren",
+        "description": "Heed bir dikteyi yapıştırdıktan sonra o metin alanını kısa bir süre izler. Yanlış duyduğu bir adı düzelttiğinizde Heed onu Sözlüğünüze ekler ve bir dahaki sefere sizin yazdığınız gibi yazar. Hiçbir şey Mac'inizden çıkmaz."
       }
     },
     "postProcessing": {
@@ -1043,6 +1050,11 @@
           "title": "ggml",
           "description": "Cihaz üzerinde makine öğrenmesi çıkarımı için yüksek performanslı tensör kütüphanesi",
           "details": "Heed'nin yerel konuşmadan metne dönüştürme özelliği transcribe.cpp ve ggml üzerine kuruludur. Georgi Gerganov'a ve katkıda bulunanlara harika çalışmaları için teşekkür ederiz."
+        },
+        "logoDev": {
+          "title": "Logo.dev",
+          "description": "Logolar Logo.dev tarafından sağlanmıştır",
+          "button": "Logo.dev'i ziyaret et"
         }
       },
       "versionLine": "Heed v{{version}}"
@@ -1066,6 +1078,42 @@
   },
   "whatsNew": {
     "title": "Heed v{{version}} yenilikleri"
+  },
+  "modelControl": {
+    "ready": "Model hazır",
+    "loading": "Model yükleniyor…",
+    "unloading": "Boşaltılıyor…",
+    "offloaded": "Model boşaltıldı",
+    "failed": "Model yüklenemedi",
+    "online": "Çevrimiçi model",
+    "offload": "Boşalt",
+    "load": "Yükle",
+    "offloadHint": "Modelin belleğini serbest bırakır. Bir sonraki dikte sırasında yeniden yüklenir.",
+    "loadHint": "Bir sonraki dikte hemen başlasın diye modeli şimdi yükleyin.",
+    "offloadFailed": "Heed yazıya dökerken boşaltılamaz",
+    "openPanel": "{{state}}: bellek ve depolama",
+    "panelTitle": "Bellek ve depolama",
+    "memory": {
+      "title": "Bellek",
+      "ofTotal": "/ {{total}}",
+      "model": "Model",
+      "app": "Heed",
+      "notLoaded": "Yüklü değil",
+      "estimate": "~{{size}}",
+      "meterLabel": "Heed {{total}} belleğin {{used}} kadarını kullanıyor",
+      "unavailable": "Bu sistemde bellek kullanımı alınamıyor."
+    },
+    "storage": {
+      "title": "Depolama",
+      "scanning": "Taranıyor…",
+      "freeOf": "{{total}} alanın {{free}} kadarı boş",
+      "recordings": "Kayıtlar",
+      "history": "Geçmiş",
+      "free": "Boş alan",
+      "offloadFirst": "Silmek için önce modeli boşaltın",
+      "meterLabel": "Heed diskte {{used}} kullanıyor, {{free}} boş",
+      "unavailable": "Disk kullanımı okunamadı."
+    }
   },
   "common": {
     "playbackPosition": "Oynatma konumu",
@@ -1096,6 +1144,10 @@
     "recordingFailedTitle": "Kayıt başlatılamadı",
     "modelLoadFailed": "Heed bu modeli yükleyemedi. Yeniden deneyin veya başka bir model seçin.",
     "modelLoadFailedTitle": "Model yüklenemedi",
+    "modelFallback": "Modeliniz yüklenemedi, bu yüzden Heed indirilmiş başka bir modele geçti. Dosyası bozuksa Heed onu kaldırdı; Ayarlar > Modeller bölümünden yeniden indirin.",
+    "modelFallbackTitle": "Model değiştirildi",
+    "notEnoughDiskSpace": "Biraz yer açın ve indirmeyi yeniden deneyin.",
+    "notEnoughDiskSpaceTitle": "Yeterli disk alanı yok",
     "noModelSelected": "Ayarlar > Modeller bölümünden bir model indirin veya seçin.",
     "noModelSelectedTitle": "Model seçilmedi",
     "modelDownloadFailed": "İndirme başarısız oldu",
@@ -1126,7 +1178,10 @@
     "transformNothingToEditTitle": "Düzenlenecek Bir Şey Yok",
     "transformNothingToEdit": "Önce bir metin seçin ya da ne yazılmasını istediğinizi söyleyin.",
     "transformFailedTitle": "Düzenleme Başarısız",
-    "transformFailed": "Yapay zekâ sağlayıcısı kullanılabilir bir metin döndürmedi, bu yüzden metniniz değişmedi."
+    "transformFailed": "Yapay zekâ sağlayıcısı kullanılabilir bir metin döndürmedi, bu yüzden metniniz değişmedi.",
+    "meetingPromptFailedTitle": "Not alınamadı",
+    "meetingBotFailedTitle": "Toplantı botu katılamadı",
+    "meetingBotFailed": "Nedenini görmek için toplantıyı Heed'de açın."
   },
   "notices": {
     "errorOne": "{{n}} hata",
@@ -1216,7 +1271,8 @@
       "tabs": {
         "notes": "Notes",
         "transcript": "Transcript",
-        "tasks": "Görevler"
+        "tasks": "Görevler",
+        "live": "Canlı"
       },
       "progress": {
         "transcribing": "Transcribing the recording…",
@@ -1279,10 +1335,8 @@
     "bot": {
       "linkPlaceholder": "Paste a Teams, Meet or Zoom link",
       "send": "Send bot",
-      "description": "A bot named Heed joins the call and transcribes everyone, with names. Tell people it's there.",
       "needsSetup": "Connect Vexa to send a bot to Teams, Meet or Zoom calls.",
       "settings": "Meeting bot settings",
-      "setupTitle": "Meeting bot, powered by Vexa",
       "privacyHosted": "Hosted Vexa transcribes calls on Vexa's servers. Self-host Vexa to keep calls on your own machines.",
       "privacySelfHosted": "Calls are transcribed on your own Vexa server.",
       "url": "Vexa address",
@@ -1296,6 +1350,51 @@
       "state": {
         "joining": "The bot is joining. It may wait in the lobby until someone lets it in.",
         "recording": "The bot is in the call and transcribing."
+      },
+      "joinsAs": "{{name}} görüşmeye katılır ve metne döker. Katılımcılara haber verin.",
+      "name": "Bot adı",
+      "disclosure": "Sohbette kendini tanıt",
+      "disclosureHint": "Kimin not alıcısı olduğunu ve “stop notes” yazmanın ya da onu çıkarmanın durduracağını söyler.",
+      "mode": {
+        "label": "Bot nerede çalışır",
+        "local": "Bu Mac'te",
+        "server": "Sunucum",
+        "vexa": "Vexa bulut"
+      },
+      "local": {
+        "found": "Arka planda {{browser}} içinde, hesap olmadan çalışır. Mac'iniz görüşme boyunca uyumaz.",
+        "missing": "Bu Mac'ten bot göndermek için Google Chrome, Chromium, Microsoft Edge veya Brave yükleyin."
+      },
+      "server": {
+        "hint": "Kendi heed-bot-server'ınız. API anahtarını gizli tutun ve HTTPS kullanın.",
+        "url": "Sunucu adresi",
+        "test": "Bağlantıyı test et",
+        "testing": "Test ediliyor…",
+        "connected": "Bağlandı",
+        "failed": "Bot sunucusuna ulaşılamadı",
+        "needsSetup": "Bot göndermek için sunucunuzun adresini ve anahtarını ekleyin."
+      },
+      "phase": {
+        "joining": "Katılıyor",
+        "waiting_room": "İçeri alınmayı bekliyor",
+        "in_call": "Görüşmede, not alıyor",
+        "left": "Görüşmeden ayrıldı",
+        "failed": "Katılamadı"
+      },
+      "reason": {
+        "stopped": "Siz durdurdunuz",
+        "stopped_from_chat": "Bir katılımcı sohbetten durdurdu",
+        "removed": "Bir katılımcı onu çıkardı",
+        "meeting_ended": "Toplantı sona erdi",
+        "alone": "Diğer herkes ayrıldı",
+        "not_admitted": "Kimse içeri almadı",
+        "lobby_timeout": "Kimse zamanında içeri almadı",
+        "join_timeout": "Toplantı sayfası yüklenmedi",
+        "guests_blocked": "Bu toplantı misafir kabul etmiyor",
+        "no_meeting": "Bağlantı bir toplantıya gitmiyor",
+        "cancelled": "Girmeden önce durduruldu",
+        "browser": "Tarayıcı başlatılamadı",
+        "unknown": "Bir şeyler ters gitti"
       }
     },
     "count_one": "{{count}} toplantı",
@@ -1313,7 +1412,31 @@
       "noiseSuppression": {
         "label": "Arka plan gürültüsünü azalt",
         "description": "Yazıya dökmeden önce mikrofondaki fan, klavye ve oda gürültüsünü süzer."
+      },
+      "detection": {
+        "label": "Görüşmelerde not almayı öner",
+        "description": "Zoom, Teams, Meet veya başka bir görüşme uygulaması mikrofonunu kullanmaya başladığında Heed not alıp almayacağını sorar."
+      },
+      "autoStop": {
+        "label": "Görüşme bitince durdur",
+        "description": "Sormak yerine, görüşme mikrofonu bıraktıktan bir dakika sonra notları durdurur."
       }
+    },
+    "prompt": {
+      "started": "{{app}} toplantısı",
+      "ended": "Toplantı bitti",
+      "takeNotesQuestion": "Not alınsın mı?",
+      "stopNotesQuestion": "Notlar durdurulsun mu?",
+      "takeNotes": "Not al",
+      "sendBot": "Bot gönder",
+      "notNow": "Şimdi değil",
+      "stopNotes": "Notları durdur",
+      "keepGoing": "Devam et"
+    },
+    "live": {
+      "title": "Canlı döküm",
+      "listening": "Dinliyor",
+      "waiting": "İlk satırlar yaklaşık yarım dakika sonra gelir."
     }
   },
   "home": {
@@ -1413,7 +1536,16 @@
     "chipHint": "Her kelimeden sonra virgül veya Enter",
     "addCount": "{{count}} ekle",
     "undone_one": "{{count}} kelime kaldırıldı",
-    "undone_other": "{{count}} kelime kaldırıldı"
+    "undone_other": "{{count}} kelime kaldırıldı",
+    "learned": {
+      "title": "Düzeltmelerinizden öğrenilenler",
+      "description": "Heed'in yanlış duyduğu bir kelimeyi düzelttiğinizde, bundan sonra onu sizin gibi yazar.",
+      "toast": "“{{word}}” öğrenildi",
+      "toastMany_one": "{{count}} kelime öğrenildi",
+      "toastMany_other": "{{count}} kelime öğrenildi",
+      "pair": "{{heard}} → {{written}}",
+      "remove": "{{heard}} → {{written}} unut"
+    }
   },
   "command": {
     "label": "Go to",
@@ -1424,8 +1556,10 @@
     "groups": {
       "actions": "Actions",
       "pages": "Pages",
-      "meetings": "Meetings"
-    }
+      "meetings": "Meetings",
+      "ask": "Heed'e sor"
+    },
+    "askAbout": "Heed'e sor: “{{query}}”"
   },
   "snippets": {
     "title": "Kısayol metinler",
@@ -1613,6 +1747,59 @@
     },
     "errors": {
       "generic": "Dönüşümler güncellenemedi: {{error}}"
+    }
+  },
+  "ask": {
+    "title": "Heed'e sor",
+    "heading": "Toplantılarınız hakkında sorun",
+    "headingMeeting": "Bu toplantı hakkında sorun",
+    "description": "Yanıtlar toplantı notlarınızdan ve dökümlerinizden gelir; her noktanın söylendiği yere bağlantı verilir.",
+    "placeholder": "Toplantılarınız hakkında sorun…",
+    "placeholderMeeting": "Bu toplantı hakkında sorun…",
+    "send": "Sor",
+    "stop": "Durdur",
+    "newChat": "Yeni sohbet",
+    "thinking": "Toplantılarınız okunuyor…",
+    "cancelled": "Durduruldu.",
+    "notFound": "Toplantılarınızda eşleşen bir şey yok. Başka kelimeler veya başka bir dönem deneyin.",
+    "notFoundLive": "Bu toplantıda henüz eşleşen bir şey yok.",
+    "sources": "Kaynaklar",
+    "jump": "{{title}} toplantısını {{time}} anında aç",
+    "jumpNoTime": "{{title}} toplantısını aç",
+    "scope": {
+      "label": "Şunu sor",
+      "all": "Tüm toplantılar",
+      "current": "Bu toplantı",
+      "live": "Şu anki toplantı"
+    },
+    "suggestions": {
+      "decided": "Ne karar verdik?",
+      "actionItems": "Yapılacaklarım neler?",
+      "lastTenMinutes": "Son 10 dakikayı özetle",
+      "summary": "Bu toplantıyı özetle",
+      "lastWeek": "Geçen hafta ne karar verdik?",
+      "yesterday": "Dün ne oldu?"
+    },
+    "provider": {
+      "onDevice": "Bu bilgisayarda",
+      "cloud": "Yanıtlayan: {{name}}"
+    },
+    "setup": {
+      "title": "Yanıt için bir yapay zekâ seçin",
+      "description": "Heed'e sor, Son İşleme'de ayarladığınız yapay zekâyı kullanır. Yerel bir model toplantılarınızı bu bilgisayarda tutar.",
+      "action": "Yapay zekâyı ayarla"
+    },
+    "consent": {
+      "title": "Toplantı alıntıları {{provider}} hizmetine gönderilsin mi?",
+      "body": "Yanıt vermek için Heed, sorunuzla eşleşen toplantı bölümlerini ve bu sohbeti {{provider}} hizmetine gönderir. Siz sormadan hiçbir şey gönderilmez.",
+      "local": "Her şeyi bu bilgisayarda tutmak için Son İşleme'de Apple Intelligence'ı veya yerel bir model seçin.",
+      "cancel": "İptal",
+      "confirm": "{{provider}} hizmetine gönder"
+    },
+    "errors": {
+      "failed": "Yapay zekâ yanıt veremedi.",
+      "apple_unavailable": "Apple Intelligence şu anda kullanılamıyor.",
+      "timed_out": "Yapay zekâ yanıt vermekte çok gecikti."
     }
   }
 }

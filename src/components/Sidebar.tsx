@@ -9,6 +9,7 @@ import {
   Info,
   PenLine,
   Search,
+  Sparkles,
   SlidersHorizontal,
 } from "lucide-react";
 import {
@@ -45,7 +46,7 @@ import {
   useMeetings,
 } from "./meetings/useMeetings";
 import { useDictationStats } from "./home/useDictationStats";
-import { openCommandPalette } from "../lib/navigation";
+import { openAskBar, openCommandPalette } from "../lib/navigation";
 import type { AppSettings } from "@/bindings";
 
 export type SidebarSection = keyof typeof SECTIONS_CONFIG;
@@ -331,6 +332,16 @@ export const Sidebar: React.FC<SidebarProps> = ({
           </span>
           <kbd className="shrink-0 font-ui text-[11px] text-ink-3">
             {isMac ? "⌘K" : "Ctrl K"}
+          </kbd>
+        </button>
+        <button
+          onClick={() => openAskBar()}
+          className="mb-1 h-7 px-2 flex items-center gap-2 rounded-md text-[13px] font-medium text-ink-2 cursor-pointer transition-colors duration-100 hover:bg-wash hover:text-text"
+        >
+          <Sparkles size={16} strokeWidth={1.75} className="shrink-0" />
+          <span className="flex-1 truncate text-start">{t("sidebar.ask")}</span>
+          <kbd className="shrink-0 font-ui text-[11px] text-ink-3">
+            {isMac ? "⌘J" : "Ctrl J"}
           </kbd>
         </button>
         {sections.filter((s) => s.group === "work").map(row)}

@@ -26,9 +26,11 @@ import "./i18n";
 import { useModelStore } from "./stores/modelStore";
 import { useNoticeStore } from "./stores/noticeStore";
 import { useTranscriptionJobsStore } from "./stores/transcriptionJobsStore";
+import { listenForLearnedCorrections } from "./lib/correctionLearning";
 useModelStore.getState().initialize();
 useTranscriptionJobsStore.getState().initialize();
 useNoticeStore.getState().initialize();
+void listenForLearnedCorrections();
 
 ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
   <React.StrictMode>

@@ -9,12 +9,12 @@ use super::cloud::{CloudSession, JobModel};
 use super::stream::{self, Chunk, ChunkStream, DoneChunk, SampleSource};
 use super::{
     agreed_language, engine_error, post_process_transcription_text, real_time_factor, BatchContext,
-    Transcription, TranscriptionManager,
+    RunSetup, Transcription, TranscriptionManager,
 };
 use crate::audio_toolkit::chunking::Chunker;
 use crate::engine_supervisor::EngineError;
 use crate::managers::audio::create_detector;
-use crate::settings::get_settings;
+use crate::settings::{get_settings, AppSettings};
 
 /// Tries per chunk when a dictation's cancel interrupts it.
 const MAX_CHUNK_ATTEMPTS: usize = 3;
@@ -37,14 +37,35 @@ pub trait ChunkControl {
         Vec::new()
     }
     /// A chunk is transcribed; keeping it lets an interrupted run resume.
-    fn chunk_done(&self, _total: usize, _chunk: &DoneChunk) {}
+    /// `text` is the chunk as it reads in the transcript, post-processed.
+    fn chunk_done(&self, _total: usize, _chunk: &DoneChunk, _text: &str) {}
 }
 
-/// How a job's chunks are decoded.
+/// Where a background transcription's chunks are decoded.
 enum Decoder {
     /// On the engine, with the model loaded under this id.
     Local(String),
     Cloud(CloudSession),
+}
+
+/// What every chunk of one background transcription is decoded with: the
+/// model, the settings and the language, read once before the first chunk.
+/// A recording that is still going (a meeting's live transcript) keeps one
+/// for as long as the model it names stays loaded.
+pub struct ChunkDecoder {
+    settings: AppSettings,
+    setup: RunSetup,
+    decoder: Decoder,
+}
+
+impl ChunkDecoder {
+    /// The local model it decodes on; `None` for an online model.
+    pub fn local_model(&self) -> Option<&str> {
+        match &self.decoder {
+            Decoder::Local(model) => Some(model),
+            Decoder::Cloud(_) => None,
+        }
+    }
 }
 
 impl TranscriptionManager {
@@ -75,27 +96,7 @@ impl TranscriptionManager {
         }
         self.touch_activity();
         // Read once: the model can't change until the job ends.
-        let (settings, setup, decoder) = match self.job_model(meeting)? {
-            JobModel::Cloud(model) => {
-                let settings = get_settings(&self.app_handle);
-                let session = CloudSession::new(&self.app_handle, &settings, &model)?;
-                info!(
-                    "Transcribing in the background with online model '{}'",
-                    model.id()
-                );
-                (settings, session.setup(), Decoder::Cloud(session))
-            }
-            JobModel::Local(model_id) => {
-                self.initiate_load(model_id, false);
-                let BatchContext {
-                    settings,
-                    active_model,
-                    setup,
-                    ..
-                } = self.batch_context(&head)?;
-                (settings, setup, Decoder::Local(active_model))
-            }
-        };
+        let decoder = self.chunk_decoder(meeting, &head)?;
         drop(head);
 
         let mut done_chunks = stream::resumable(control.resumed(total), total);
@@ -108,7 +109,7 @@ impl TranscriptionManager {
             );
         }
 
-        let backend = settings.vad_backend;
+        let backend = decoder.settings.vad_backend;
         let app_handle = self.app_handle.clone();
         let chunker = Chunker::new(Box::new(move || create_detector(backend, &app_handle)));
         let mut chunks = ChunkStream::new(source, gain, resume_at, chunker)?;
@@ -122,52 +123,8 @@ impl TranscriptionManager {
             let (cut, last) = chunks.feed()?;
             for Chunk { start, audio } in cut {
                 let end = start + audio.len();
-                let (text, language) = match &decoder {
-                    Decoder::Local(active_model) => {
-                        let mut attempts = 0;
-                        let transcript = loop {
-                            if !control.proceed() {
-                                return Ok(None);
-                            }
-                            attempts += 1;
-                            // A fresh mark per chunk: a dictation's cancel stops
-                            // only the chunk it caught, which is then tried again.
-                            let mark = self.engine.cancel_mark();
-                            match self.run_batch(
-                                mark,
-                                audio.clone(),
-                                &setup.run_options,
-                                active_model,
-                            ) {
-                                Ok(transcript) => break transcript,
-                                Err(EngineError::Cancelled) if attempts < MAX_CHUNK_ATTEMPTS => {
-                                    warn!("A background chunk was cancelled; trying it again");
-                                }
-                                Err(e) => return Err(engine_error(e)),
-                            }
-                        };
-                        (transcript.text, transcript.language)
-                    }
-                    Decoder::Cloud(session) => {
-                        // Chunks are cut at 40 s at most, far inside any
-                        // provider's limit; split anyway if one isn't.
-                        let mut texts = Vec::new();
-                        let mut languages = Vec::new();
-                        for piece in crate::managers::cloud_stt::split_to_fit(
-                            &audio,
-                            session.max_request_samples(),
-                        ) {
-                            let Some(transcript) = session.transcribe_chunk(piece, control)? else {
-                                return Ok(None);
-                            };
-                            texts.push(transcript.text);
-                            languages.push(transcript.language);
-                        }
-                        (
-                            crate::audio_toolkit::chunking::join_transcripts(&texts),
-                            agreed_language(languages.iter().map(|l| l.as_deref())),
-                        )
-                    }
+                let Some((text, language)) = self.decode_chunk(&decoder, audio, control)? else {
+                    return Ok(None);
                 };
                 let done = DoneChunk {
                     start,
@@ -175,7 +132,8 @@ impl TranscriptionManager {
                     text,
                     language,
                 };
-                control.chunk_done(total, &done);
+                let shown = self.chunk_text(&decoder, done.text.clone(), done.language.clone());
+                control.chunk_done(total, &done, &shown);
                 done_chunks.push(done);
                 control.progress(end, total);
             }
@@ -186,19 +144,10 @@ impl TranscriptionManager {
 
         debug!("Transcribed {} chunks in the background", done_chunks.len());
         let detected = agreed_language(done_chunks.iter().map(|c| c.language.as_deref()));
-        let language = setup.spoken_language(detected.as_deref());
+        let language = decoder.setup.spoken_language(detected.as_deref());
         let paragraphs: Vec<String> = stream::paragraphs(&done_chunks)
             .into_iter()
-            .map(|(text, language)| {
-                let output_language = setup.output_language(&settings, language);
-                post_process_transcription_text(
-                    text,
-                    &settings,
-                    setup.custom_words_prompted(),
-                    &output_language,
-                    &setup.languages,
-                )
-            })
+            .map(|(text, language)| self.chunk_text(&decoder, text, language))
             .filter(|p| !p.trim().is_empty())
             .collect();
 
@@ -215,5 +164,117 @@ impl TranscriptionManager {
             text: paragraphs.join("\n\n"),
             language: Some(language),
         }))
+    }
+
+    /// Reads the model a background transcription decodes on, loading it if
+    /// it must, and resolves its language from `head`, the start of the
+    /// audio. A `meeting` stays on a local model when the user asked for that.
+    pub fn chunk_decoder(&self, meeting: bool, head: &[f32]) -> Result<ChunkDecoder> {
+        match self.job_model(meeting)? {
+            JobModel::Cloud(model) => {
+                let settings = get_settings(&self.app_handle);
+                let session = CloudSession::new(&self.app_handle, &settings, &model)?;
+                info!(
+                    "Transcribing in the background with online model '{}'",
+                    model.id()
+                );
+                Ok(ChunkDecoder {
+                    settings,
+                    setup: session.setup(),
+                    decoder: Decoder::Cloud(session),
+                })
+            }
+            JobModel::Local(model_id) => {
+                self.initiate_load(model_id, false);
+                let BatchContext {
+                    settings,
+                    active_model,
+                    setup,
+                    ..
+                } = self.batch_context(head)?;
+                Ok(ChunkDecoder {
+                    settings,
+                    setup,
+                    decoder: Decoder::Local(active_model),
+                })
+            }
+        }
+    }
+
+    /// Decodes one chunk: its raw text and the language the model reported.
+    /// A dictation's cancel that catches a local chunk runs it again. `None`
+    /// if `control` stopped it.
+    pub fn decode_chunk(
+        &self,
+        decoder: &ChunkDecoder,
+        audio: Vec<f32>,
+        control: &dyn ChunkControl,
+    ) -> Result<Option<(String, Option<String>)>> {
+        match &decoder.decoder {
+            Decoder::Local(active_model) => {
+                let mut attempts = 0;
+                loop {
+                    if !control.proceed() {
+                        return Ok(None);
+                    }
+                    attempts += 1;
+                    // A fresh mark per chunk: a dictation's cancel stops only
+                    // the chunk it caught, which is then tried again.
+                    let mark = self.engine.cancel_mark();
+                    match self.run_batch(
+                        mark,
+                        audio.clone(),
+                        &decoder.setup.run_options,
+                        active_model,
+                    ) {
+                        Ok(transcript) => return Ok(Some((transcript.text, transcript.language))),
+                        Err(EngineError::Cancelled) if attempts < MAX_CHUNK_ATTEMPTS => {
+                            warn!("A background chunk was cancelled; trying it again");
+                        }
+                        Err(e) => return Err(engine_error(e)),
+                    }
+                }
+            }
+            Decoder::Cloud(session) => {
+                // Chunks are cut at 40 s at most, far inside any provider's
+                // limit; split anyway if one isn't.
+                let mut texts = Vec::new();
+                let mut languages = Vec::new();
+                for piece in
+                    crate::managers::cloud_stt::split_to_fit(&audio, session.max_request_samples())
+                {
+                    let Some(transcript) = session.transcribe_chunk(piece, control)? else {
+                        return Ok(None);
+                    };
+                    texts.push(transcript.text);
+                    languages.push(transcript.language);
+                }
+                Ok(Some((
+                    crate::audio_toolkit::chunking::join_transcripts(&texts),
+                    agreed_language(languages.iter().map(|l| l.as_deref())),
+                )))
+            }
+        }
+    }
+
+    /// A chunk's raw text as it reads in the transcript: its output language
+    /// resolved, then post-processed (custom words, fillers, script).
+    pub fn chunk_text(
+        &self,
+        decoder: &ChunkDecoder,
+        raw: String,
+        language: Option<String>,
+    ) -> String {
+        let ChunkDecoder {
+            settings, setup, ..
+        } = decoder;
+        let output_language = setup.output_language(settings, language);
+        post_process_transcription_text(
+            raw,
+            settings,
+            setup.custom_words_prompted(),
+            &output_language,
+            &setup.languages,
+        )
     }
 }

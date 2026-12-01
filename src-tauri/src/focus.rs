@@ -5,6 +5,9 @@
 //! focus and sorts it with [`classify`]. It only says [`Editability::NotEditable`]
 //! when it is sure; anything it can't read is [`Editability::Unknown`], which
 //! pastes as before.
+//!
+//! [`TextField`] reads the text of the focused field, for learning from the
+//! user's corrections after a paste.
 
 /// What the focused element can do with a paste.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -154,6 +157,81 @@ pub fn current() -> Editability {
     }
 }
 
+/// The focused text field, read again while Heed watches what the user
+/// changes after a paste. It is tied to the thread that found it.
+pub struct TextField {
+    inner: platform::Field,
+}
+
+/// The focused field's text right after it was found.
+pub struct FieldSnapshot {
+    pub value: String,
+    /// Byte offset of the end of the selection, the caret, when the field
+    /// reports one.
+    pub caret: Option<usize>,
+}
+
+/// One later read of a watched field.
+#[derive(Debug, PartialEq, Eq)]
+pub enum FieldRead {
+    Value(String),
+    /// Focus is now somewhere else.
+    Moved,
+    /// The field can't be read, or shouldn't be: secure input is on, or the
+    /// text grew past the limit.
+    Unreadable,
+}
+
+impl TextField {
+    /// The focused element, if it's a text field Heed may read: Accessibility
+    /// is trusted, secure input is off, it isn't a password field or Heed's
+    /// own window, and its text is a string of at most `max_bytes`. Always
+    /// `None` off macOS.
+    pub fn focused(max_bytes: usize) -> Option<(Self, FieldSnapshot)> {
+        if crate::secure_input::is_enabled_now() {
+            return None;
+        }
+        let (inner, value, caret) = platform::focused_field(max_bytes)?;
+        Some((Self { inner }, FieldSnapshot { value, caret }))
+    }
+
+    /// Reads the field again, unless focus has left it.
+    pub fn read(&self, max_bytes: usize) -> FieldRead {
+        if crate::secure_input::is_enabled_now() {
+            return FieldRead::Unreadable;
+        }
+        match self.inner.is_focused() {
+            Some(true) => {}
+            Some(false) => return FieldRead::Moved,
+            None => return FieldRead::Unreadable,
+        }
+        self.read_anyway(max_bytes)
+            .map_or(FieldRead::Unreadable, FieldRead::Value)
+    }
+
+    /// Reads the field whether or not it still has focus, for a last look
+    /// once the watch ends.
+    pub fn read_anyway(&self, max_bytes: usize) -> Option<String> {
+        if crate::secure_input::is_enabled_now() {
+            return None;
+        }
+        self.inner.value(max_bytes)
+    }
+}
+
+/// The byte offset of `units` UTF-16 code units into `text`, the unit
+/// Accessibility counts text ranges in. `None` past the end.
+fn utf16_to_byte_offset(text: &str, units: usize) -> Option<usize> {
+    let mut seen = 0;
+    for (index, c) in text.char_indices() {
+        if seen >= units {
+            return Some(index);
+        }
+        seen += c.len_utf16();
+    }
+    (seen >= units).then_some(text.len())
+}
+
 #[cfg(target_os = "macos")]
 mod platform {
     use super::FocusFacts;
@@ -186,6 +264,18 @@ mod platform {
             attribute: *const c_void,
             settable: *mut u8,
         ) -> AXError;
+        fn AXValueGetValue(value: *const c_void, value_type: u32, out: *mut c_void) -> u8;
+    }
+
+    /// `kAXValueCFRangeType`.
+    const AX_VALUE_CF_RANGE: u32 = 4;
+
+    /// `CFRange`, as `AXValueGetValue` fills it.
+    #[repr(C)]
+    #[derive(Default)]
+    struct Range {
+        location: isize,
+        length: isize,
     }
 
     /// An owned `AXUIElementRef` or any other CF object.
@@ -286,6 +376,104 @@ mod platform {
             is_self,
         })
     }
+
+    /// Never read: password fields report one of these as role or subrole.
+    const SECURE_ROLE: &str = "AXSecureTextField";
+
+    /// A focused element and the system-wide element that found it.
+    pub struct Field {
+        system: CFRetained<CFType>,
+        element: CFRetained<CFType>,
+    }
+
+    impl Field {
+        /// Whether the element still has keyboard focus. `None` when
+        /// Accessibility doesn't answer.
+        pub fn is_focused(&self) -> Option<bool> {
+            match copy_attribute(&self.system, "AXFocusedUIElement") {
+                Ok(focused) => Some(*focused == *self.element),
+                Err(AX_NO_VALUE) => Some(false),
+                Err(_) => None,
+            }
+        }
+
+        pub fn value(&self, max_bytes: usize) -> Option<String> {
+            text_value(&self.element, max_bytes)
+        }
+    }
+
+    fn number_attribute(element: &CFType, name: &str) -> Option<i64> {
+        copy_attribute(element, name)
+            .ok()?
+            .downcast_ref::<objc2_core_foundation::CFNumber>()?
+            .as_i64()
+    }
+
+    /// The element's `AXValue` when it's a string of at most `max_bytes`.
+    /// The length is asked for first where the field reports it, so a huge
+    /// document isn't copied just to be thrown away.
+    fn text_value(element: &CFType, max_bytes: usize) -> Option<String> {
+        if let Some(chars) = number_attribute(element, "AXNumberOfCharacters") {
+            if usize::try_from(chars).map_or(true, |chars| chars > max_bytes) {
+                return None;
+            }
+        }
+        let value = string_attribute(element, "AXValue")?;
+        (value.len() <= max_bytes).then_some(value)
+    }
+
+    /// End of the selection, in UTF-16 code units.
+    fn selection_end(element: &CFType) -> Option<usize> {
+        let value = copy_attribute(element, "AXSelectedTextRange").ok()?;
+        let mut range = Range::default();
+        // SAFETY: `value` is a live AXValue; `range` matches the CFRange
+        // layout the call writes for `kAXValueCFRangeType`, and the call
+        // checks the value's type before writing.
+        let ok = unsafe {
+            AXValueGetValue(
+                as_ref(&value),
+                AX_VALUE_CF_RANGE,
+                &mut range as *mut Range as *mut c_void,
+            )
+        };
+        if ok == 0 {
+            return None;
+        }
+        usize::try_from(range.location.checked_add(range.length)?).ok()
+    }
+
+    /// The focused element with its text and caret, if it's a readable,
+    /// non-secure text field outside Heed.
+    pub fn focused_field(max_bytes: usize) -> Option<(Field, String, Option<usize>)> {
+        // SAFETY: takes no arguments and only reads the process's trust.
+        if unsafe { AXIsProcessTrusted() } == 0 {
+            return None;
+        }
+        let frontmost = NSWorkspace::sharedWorkspace().frontmostApplication()?;
+        if frontmost.processIdentifier() as u32 == std::process::id() {
+            return None;
+        }
+        // SAFETY: returns a +1 reference, which `owned` takes over.
+        let system = owned(unsafe { AXUIElementCreateSystemWide() })?;
+        // SAFETY: `system` is a live AXUIElement.
+        unsafe { AXUIElementSetMessagingTimeout(as_ref(&system), MESSAGING_TIMEOUT_SECS) };
+        let element = copy_attribute(&system, "AXFocusedUIElement").ok()?;
+
+        let secure = [
+            string_attribute(&element, "AXRole"),
+            string_attribute(&element, "AXSubrole"),
+        ]
+        .iter()
+        .flatten()
+        .any(|role| role == SECURE_ROLE);
+        if secure {
+            return None;
+        }
+        let value = text_value(&element, max_bytes)?;
+        let caret =
+            selection_end(&element).and_then(|end| super::utf16_to_byte_offset(&value, end));
+        Some((Field { system, element }, value, caret))
+    }
 }
 
 #[cfg(not(target_os = "macos"))]
@@ -294,6 +482,23 @@ mod platform {
 
     /// Only macOS loses a paste into nothing silently; elsewhere paste as before.
     pub fn focus_facts() -> Option<FocusFacts> {
+        None
+    }
+
+    /// Fields are only read on macOS.
+    pub enum Field {}
+
+    impl Field {
+        pub fn is_focused(&self) -> Option<bool> {
+            match *self {}
+        }
+
+        pub fn value(&self, _max_bytes: usize) -> Option<String> {
+            match *self {}
+        }
+    }
+
+    pub fn focused_field(_max_bytes: usize) -> Option<(Field, String, Option<usize>)> {
         None
     }
 }
@@ -309,6 +514,16 @@ mod tests {
             bundle_id: Some(bundle.into()),
             ..FocusFacts::default()
         }
+    }
+
+    #[test]
+    fn utf16_offsets_become_byte_offsets() {
+        assert_eq!(utf16_to_byte_offset("abc", 0), Some(0));
+        assert_eq!(utf16_to_byte_offset("abc", 3), Some(3));
+        assert_eq!(utf16_to_byte_offset("abc", 4), None);
+        // "á" is one UTF-16 unit and two bytes; the emoji two units, four bytes.
+        assert_eq!(utf16_to_byte_offset("Siobhán!", 7), Some(8));
+        assert_eq!(utf16_to_byte_offset("a\u{1F600}b", 3), Some(5));
     }
 
     #[test]

@@ -11,7 +11,9 @@
     "secureInputWarning": "⚠ Zkratky blokuje Secure Input",
     "language": "Jazyk",
     "autoLanguage": "Automaticky",
-    "otherLanguages": "Další jazyky"
+    "otherLanguages": "Další jazyky",
+    "meetingDetected": "Schůzka v {{app}} · Dělat poznámky?",
+    "meetingEnded": "Schůzka skončila · Zastavit poznámky?"
   },
   "sidebar": {
     "general": "Obecné",
@@ -37,7 +39,8 @@
     },
     "snippets": "Úryvky",
     "style": "Styl",
-    "transforms": "Transformace"
+    "transforms": "Transformace",
+    "ask": "Zeptat se Heed"
   },
   "onboarding": {
     "customModelDescription": "Oficiálně nepodporováno",
@@ -772,6 +775,10 @@
       "pasteWhenFocused": {
         "label": "Čekat na textové pole",
         "description": "Když není vybráno žádné textové pole, Heed před vložením počká, až do nějakého kliknete. Esc zruší."
+      },
+      "learnFromCorrections": {
+        "label": "Učit se z vašich oprav",
+        "description": "Když Heed vloží diktát, chvíli sleduje dané textové pole. Když opravíte jméno, které spletl, Heed ho přidá do Slovníku a příště ho napíše po vašem. Nic neopouští váš Mac."
       }
     },
     "postProcessing": {
@@ -1043,6 +1050,11 @@
           "title": "ggml",
           "description": "Vysoce výkonné inferenční zpracování modelu automatického rozpoznávání řeči Whisper od OpenAI",
           "details": "Heed používá ggml pro rychlé lokální zpracování řeči na text. Díky skvělé práci Georgiho Gerganova a přispěvatelů."
+        },
+        "logoDev": {
+          "title": "Logo.dev",
+          "description": "Loga poskytuje Logo.dev",
+          "button": "Navštívit Logo.dev"
         }
       },
       "versionLine": "Heed v{{version}}"
@@ -1066,6 +1078,42 @@
   },
   "whatsNew": {
     "title": "Novinky v Heed v{{version}}"
+  },
+  "modelControl": {
+    "ready": "Model připraven",
+    "loading": "Načítání modelu…",
+    "unloading": "Uvolňování…",
+    "offloaded": "Model uvolněn",
+    "failed": "Model se nenačetl",
+    "online": "Online model",
+    "offload": "Uvolnit",
+    "load": "Načíst",
+    "offloadHint": "Uvolní paměť modelu. Při dalším diktování se znovu načte.",
+    "loadHint": "Načte model hned, aby další diktování začalo okamžitě.",
+    "offloadFailed": "Nelze uvolnit, dokud Heed přepisuje",
+    "openPanel": "{{state}}: paměť a úložiště",
+    "panelTitle": "Paměť a úložiště",
+    "memory": {
+      "title": "Paměť",
+      "ofTotal": "z {{total}}",
+      "model": "Model",
+      "app": "Heed",
+      "notLoaded": "Nenačteno",
+      "estimate": "~{{size}}",
+      "meterLabel": "Heed používá {{used}} z {{total}} paměti",
+      "unavailable": "Využití paměti není v tomto systému k dispozici."
+    },
+    "storage": {
+      "title": "Úložiště",
+      "scanning": "Prohledávání…",
+      "freeOf": "{{free}} volných z {{total}}",
+      "recordings": "Nahrávky",
+      "history": "Historie",
+      "free": "Volné místo",
+      "offloadFirst": "Pro smazání model nejdřív uvolněte",
+      "meterLabel": "Heed zabírá {{used}} na disku, {{free}} volných",
+      "unavailable": "Využití disku se nepodařilo načíst."
+    }
   },
   "common": {
     "playbackPosition": "Pozice přehrávání",
@@ -1096,6 +1144,10 @@
     "recordingFailedTitle": "Nepodařilo se spustit nahrávání",
     "modelLoadFailed": "Heed nemohl načíst tento model. Zkuste to znovu nebo vyberte jiný.",
     "modelLoadFailedTitle": "Nepodařilo se načíst model",
+    "modelFallback": "Váš model se nepodařilo načíst, proto Heed přepnul na jiný stažený model. Pokud byl jeho soubor poškozený, Heed ho odstranil; stáhněte ho znovu v Nastavení > Modely.",
+    "modelFallbackTitle": "Model byl přepnut",
+    "notEnoughDiskSpace": "Uvolněte místo a zkuste stahování znovu.",
+    "notEnoughDiskSpaceTitle": "Nedostatek místa na disku",
     "noModelSelected": "Stáhněte nebo vyberte model v Nastavení > Modely.",
     "noModelSelectedTitle": "Není vybrán žádný model",
     "modelDownloadFailed": "Stahování selhalo",
@@ -1126,7 +1178,10 @@
     "transformNothingToEditTitle": "Není co upravit",
     "transformNothingToEdit": "Nejprve označte text, nebo řekněte, co se má napsat.",
     "transformFailedTitle": "Úprava se nezdařila",
-    "transformFailed": "Poskytovatel AI nevrátil použitelný přepis, takže se váš text nezměnil."
+    "transformFailed": "Poskytovatel AI nevrátil použitelný přepis, takže se váš text nezměnil.",
+    "meetingPromptFailedTitle": "Poznámky nelze pořídit",
+    "meetingBotFailedTitle": "Bot se nemohl připojit",
+    "meetingBotFailed": "Otevřete schůzku v Heed a zjistěte proč."
   },
   "notices": {
     "errorOne": "{{n}} chyba",
@@ -1216,7 +1271,8 @@
       "tabs": {
         "notes": "Notes",
         "transcript": "Transcript",
-        "tasks": "Úkoly"
+        "tasks": "Úkoly",
+        "live": "Živě"
       },
       "progress": {
         "transcribing": "Transcribing the recording…",
@@ -1279,10 +1335,8 @@
     "bot": {
       "linkPlaceholder": "Paste a Teams, Meet or Zoom link",
       "send": "Send bot",
-      "description": "A bot named Heed joins the call and transcribes everyone, with names. Tell people it's there.",
       "needsSetup": "Connect Vexa to send a bot to Teams, Meet or Zoom calls.",
       "settings": "Meeting bot settings",
-      "setupTitle": "Meeting bot, powered by Vexa",
       "privacyHosted": "Hosted Vexa transcribes calls on Vexa's servers. Self-host Vexa to keep calls on your own machines.",
       "privacySelfHosted": "Calls are transcribed on your own Vexa server.",
       "url": "Vexa address",
@@ -1296,6 +1350,51 @@
       "state": {
         "joining": "The bot is joining. It may wait in the lobby until someone lets it in.",
         "recording": "The bot is in the call and transcribing."
+      },
+      "joinsAs": "{{name}} se připojí k hovoru a přepíše ho. Dejte ostatním vědět.",
+      "name": "Jméno bota",
+      "disclosure": "Představit se v chatu",
+      "disclosureHint": "Řekne, čí je zapisovatel, a že napsání „stop notes“ nebo jeho odebrání ho zastaví.",
+      "mode": {
+        "label": "Kde bot běží",
+        "local": "Na tomto Macu",
+        "server": "Můj server",
+        "vexa": "Vexa cloud"
+      },
+      "local": {
+        "found": "Běží na pozadí v {{browser}}, bez účtu. Mac během hovoru neusne.",
+        "missing": "Nainstalujte Google Chrome, Chromium, Microsoft Edge nebo Brave, abyste mohli poslat bota z tohoto Macu."
+      },
+      "server": {
+        "hint": "Váš vlastní heed-bot-server. Klíč API držte v tajnosti a používejte HTTPS.",
+        "url": "Adresa serveru",
+        "test": "Otestovat připojení",
+        "testing": "Testování…",
+        "connected": "Připojeno",
+        "failed": "Server bota je nedostupný",
+        "needsSetup": "Přidejte adresu a klíč svého serveru, abyste mohli poslat bota."
+      },
+      "phase": {
+        "joining": "Připojuje se",
+        "waiting_room": "Čeká na vpuštění",
+        "in_call": "V hovoru, zapisuje",
+        "left": "Opustil hovor",
+        "failed": "Nemohl se připojit"
+      },
+      "reason": {
+        "stopped": "Zastavili jste ho",
+        "stopped_from_chat": "Účastník ho zastavil z chatu",
+        "removed": "Účastník ho odebral",
+        "meeting_ended": "Schůzka skončila",
+        "alone": "Všichni ostatní odešli",
+        "not_admitted": "Nikdo ho nevpustil",
+        "lobby_timeout": "Nikdo ho nevpustil včas",
+        "join_timeout": "Stránka schůzky se nenačetla",
+        "guests_blocked": "Tato schůzka nepouští hosty",
+        "no_meeting": "Odkaz nevede na žádnou schůzku",
+        "cancelled": "Zastaven před vstupem",
+        "browser": "Prohlížeč se nepodařilo spustit",
+        "unknown": "Něco se pokazilo"
       }
     },
     "count_one": "{{count}} schůzka",
@@ -1313,7 +1412,31 @@
       "noiseSuppression": {
         "label": "Potlačit šum v pozadí",
         "description": "Před přepisem odfiltruje z mikrofonu ventilátory, psaní a hluk místnosti."
+      },
+      "detection": {
+        "label": "Nabízet poznámky při hovorech",
+        "description": "Když Zoom, Teams, Meet nebo jiná aplikace pro hovory začne používat mikrofon, Heed se zeptá, zda dělat poznámky."
+      },
+      "autoStop": {
+        "label": "Zastavit po konci hovoru",
+        "description": "Zastaví poznámky minutu poté, co hovor uvolní mikrofon, místo aby se ptal."
       }
+    },
+    "prompt": {
+      "started": "Schůzka v {{app}}",
+      "ended": "Schůzka skončila",
+      "takeNotesQuestion": "Dělat poznámky?",
+      "stopNotesQuestion": "Zastavit poznámky?",
+      "takeNotes": "Dělat poznámky",
+      "sendBot": "Poslat bota",
+      "notNow": "Teď ne",
+      "stopNotes": "Zastavit poznámky",
+      "keepGoing": "Pokračovat"
+    },
+    "live": {
+      "title": "Přepis živě",
+      "listening": "Poslouchám",
+      "waiting": "První řádky dorazí asi po půl minutě."
     }
   },
   "home": {
@@ -1413,7 +1536,16 @@
     "chipHint": "Čárka nebo Enter za každým slovem",
     "addCount": "Přidat {{count}}",
     "undone_one": "Odebráno {{count}} slovo",
-    "undone_other": "Odebráno slov: {{count}}"
+    "undone_other": "Odebráno slov: {{count}}",
+    "learned": {
+      "title": "Naučeno z vašich oprav",
+      "description": "Když opravíte slovo, které Heed špatně slyšel, od té doby ho píše po vašem.",
+      "toast": "Naučeno „{{word}}“",
+      "toastMany_one": "Naučeno {{count}} slovo",
+      "toastMany_other": "Naučená slova: {{count}}",
+      "pair": "{{heard}} → {{written}}",
+      "remove": "Zapomenout {{heard}} → {{written}}"
+    }
   },
   "command": {
     "label": "Go to",
@@ -1424,8 +1556,10 @@
     "groups": {
       "actions": "Actions",
       "pages": "Pages",
-      "meetings": "Meetings"
-    }
+      "meetings": "Meetings",
+      "ask": "Zeptat se Heed"
+    },
+    "askAbout": "Zeptat se Heed: „{{query}}“"
   },
   "snippets": {
     "title": "Úryvky",
@@ -1613,6 +1747,59 @@
     },
     "errors": {
       "generic": "Transformace se nepodařilo aktualizovat: {{error}}"
+    }
+  },
+  "ask": {
+    "title": "Zeptat se Heed",
+    "heading": "Ptejte se na své schůzky",
+    "headingMeeting": "Ptejte se na tuto schůzku",
+    "description": "Odpovědi pocházejí z poznámek a přepisů schůzek, s odkazy na místo, kde to zaznělo.",
+    "placeholder": "Zeptejte se na své schůzky…",
+    "placeholderMeeting": "Zeptejte se na tuto schůzku…",
+    "send": "Zeptat se",
+    "stop": "Zastavit",
+    "newChat": "Nová konverzace",
+    "thinking": "Čtu vaše schůzky…",
+    "cancelled": "Zastaveno.",
+    "notFound": "Ve vašich schůzkách nic neodpovídá. Zkuste jiná slova nebo jiné období.",
+    "notFoundLive": "V této schůzce zatím nic neodpovídá.",
+    "sources": "Zdroje",
+    "jump": "Otevřít {{title}} v {{time}}",
+    "jumpNoTime": "Otevřít {{title}}",
+    "scope": {
+      "label": "Ptát se na",
+      "all": "Všechny schůzky",
+      "current": "Tato schůzka",
+      "live": "Probíhající schůzka"
+    },
+    "suggestions": {
+      "decided": "Co jsme rozhodli?",
+      "actionItems": "Jaké mám úkoly?",
+      "lastTenMinutes": "Shrň posledních 10 minut",
+      "summary": "Shrň tuto schůzku",
+      "lastWeek": "Co jsme rozhodli minulý týden?",
+      "yesterday": "Co se stalo včera?"
+    },
+    "provider": {
+      "onDevice": "Na tomto počítači",
+      "cloud": "Odpovídá {{name}}"
+    },
+    "setup": {
+      "title": "Vyberte AI, která odpoví",
+      "description": "Zeptat se Heed používá AI nastavenou v Následném zpracování. Místní model nechá schůzky na tomto počítači.",
+      "action": "Nastavit AI"
+    },
+    "consent": {
+      "title": "Poslat úryvky schůzek do {{provider}}?",
+      "body": "Pro odpověď Heed pošle do {{provider}} části schůzek odpovídající otázce a tuto konverzaci. Nic se neodešle, dokud se nezeptáte.",
+      "local": "Aby vše zůstalo na tomto počítači, zvolte v Následném zpracování Apple Intelligence nebo místní model.",
+      "cancel": "Zrušit",
+      "confirm": "Poslat do {{provider}}"
+    },
+    "errors": {
+      "failed": "AI nedokázala odpovědět.",
+      "apple_unavailable": "Apple Intelligence teď není k dispozici.",
+      "timed_out": "AI odpovídala příliš dlouho."
     }
   }
 }

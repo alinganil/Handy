@@ -11,7 +11,9 @@
     "secureInputWarning": "⚠ Secure Input でショートカットがブロック中",
     "language": "言語",
     "autoLanguage": "自動",
-    "otherLanguages": "その他の言語"
+    "otherLanguages": "その他の言語",
+    "meetingDetected": "{{app}} で会議中 · メモを取りますか?",
+    "meetingEnded": "会議が終了 · メモを停止しますか?"
   },
   "sidebar": {
     "general": "一般",
@@ -37,7 +39,8 @@
     },
     "snippets": "スニペット",
     "style": "スタイル",
-    "transforms": "トランスフォーム"
+    "transforms": "トランスフォーム",
+    "ask": "Heed に質問"
   },
   "onboarding": {
     "customModelDescription": "公式サポート対象外",
@@ -772,6 +775,10 @@
       "pasteWhenFocused": {
         "label": "入力欄を待つ",
         "description": "入力欄が選択されていないときは、クリックされるまで貼り付けを待ちます。Esc でキャンセルします。"
+      },
+      "learnFromCorrections": {
+        "label": "修正から学習",
+        "description": "Heed は音声入力を貼り付けたあと、そのテキストフィールドをしばらく見守ります。聞き間違えた名前をあなたが直すと、Heed はそれを辞書に追加し、次回からあなたの書き方で入力します。データが Mac の外に出ることはありません。"
       }
     },
     "postProcessing": {
@@ -1043,6 +1050,11 @@
           "title": "ggml",
           "description": "オンデバイス機械学習推論のための高性能テンソルライブラリ",
           "details": "Heed のローカルの音声からテキストへの文字起こしは transcribe.cpp と ggml を基盤としています。Georgi Gerganov 氏と貢献者の皆様の素晴らしい仕事に感謝します。"
+        },
+        "logoDev": {
+          "title": "Logo.dev",
+          "description": "ロゴは Logo.dev 提供",
+          "button": "Logo.dev を開く"
         }
       },
       "versionLine": "Heed v{{version}}"
@@ -1066,6 +1078,42 @@
   },
   "whatsNew": {
     "title": "Heed v{{version}} の新機能"
+  },
+  "modelControl": {
+    "ready": "モデル準備完了",
+    "loading": "モデルを読み込み中…",
+    "unloading": "解放中…",
+    "offloaded": "モデルを解放済み",
+    "failed": "モデルを読み込めませんでした",
+    "online": "オンラインモデル",
+    "offload": "解放",
+    "load": "読み込む",
+    "offloadHint": "モデルのメモリを解放します。次の音声入力で再び読み込まれます。",
+    "loadHint": "今モデルを読み込んで、次の音声入力をすぐに始められるようにします。",
+    "offloadFailed": "Heed の文字起こし中は解放できません",
+    "openPanel": "{{state}}：メモリとストレージ",
+    "panelTitle": "メモリとストレージ",
+    "memory": {
+      "title": "メモリ",
+      "ofTotal": "/ {{total}}",
+      "model": "モデル",
+      "app": "Heed",
+      "notLoaded": "未読み込み",
+      "estimate": "~{{size}}",
+      "meterLabel": "Heed は {{total}} のうち {{used}} のメモリを使用中",
+      "unavailable": "このシステムではメモリ使用量を取得できません。"
+    },
+    "storage": {
+      "title": "ストレージ",
+      "scanning": "スキャン中…",
+      "freeOf": "{{total}} 中 {{free}} 空き",
+      "recordings": "録音",
+      "history": "履歴",
+      "free": "空き容量",
+      "offloadFirst": "削除するには先にモデルを解放してください",
+      "meterLabel": "Heed はディスクを {{used}} 使用、空き {{free}}",
+      "unavailable": "ディスク使用量を読み取れませんでした。"
+    }
   },
   "common": {
     "playbackPosition": "再生位置",
@@ -1096,6 +1144,10 @@
     "recordingFailedTitle": "録音の開始に失敗しました",
     "modelLoadFailed": "このモデルを読み込めませんでした。もう一度試すか、別のモデルを選択してください。",
     "modelLoadFailedTitle": "モデルの読み込みに失敗しました",
+    "modelFallback": "選択したモデルを読み込めなかったため、ダウンロード済みの別のモデルに切り替えました。ファイルが破損していた場合は削除したので、設定 > モデルから再度ダウンロードしてください。",
+    "modelFallbackTitle": "モデルを切り替えました",
+    "notEnoughDiskSpace": "空き容量を確保してから、もう一度ダウンロードしてください。",
+    "notEnoughDiskSpaceTitle": "ディスク容量が不足しています",
     "noModelSelected": "設定 > モデルでモデルをダウンロードまたは選択してください。",
     "noModelSelectedTitle": "モデルが選択されていません",
     "modelDownloadFailed": "ダウンロードに失敗しました",
@@ -1126,7 +1178,10 @@
     "transformNothingToEditTitle": "編集する内容がありません",
     "transformNothingToEdit": "先にテキストを選択するか、書いてほしい内容を話してください。",
     "transformFailedTitle": "編集に失敗しました",
-    "transformFailed": "AIプロバイダーから使える書き換えが返らなかったため、テキストは変更されていません。"
+    "transformFailed": "AIプロバイダーから使える書き換えが返らなかったため、テキストは変更されていません。",
+    "meetingPromptFailedTitle": "メモを取れませんでした",
+    "meetingBotFailedTitle": "会議ボットが参加できませんでした",
+    "meetingBotFailed": "理由はHeedで会議を開いて確認できます。"
   },
   "notices": {
     "errorOne": "エラー {{n}} 件",
@@ -1216,7 +1271,8 @@
       "tabs": {
         "notes": "Notes",
         "transcript": "Transcript",
-        "tasks": "タスク"
+        "tasks": "タスク",
+        "live": "ライブ"
       },
       "progress": {
         "transcribing": "Transcribing the recording…",
@@ -1279,10 +1335,8 @@
     "bot": {
       "linkPlaceholder": "Paste a Teams, Meet or Zoom link",
       "send": "Send bot",
-      "description": "A bot named Heed joins the call and transcribes everyone, with names. Tell people it's there.",
       "needsSetup": "Connect Vexa to send a bot to Teams, Meet or Zoom calls.",
       "settings": "Meeting bot settings",
-      "setupTitle": "Meeting bot, powered by Vexa",
       "privacyHosted": "Hosted Vexa transcribes calls on Vexa's servers. Self-host Vexa to keep calls on your own machines.",
       "privacySelfHosted": "Calls are transcribed on your own Vexa server.",
       "url": "Vexa address",
@@ -1296,6 +1350,51 @@
       "state": {
         "joining": "The bot is joining. It may wait in the lobby until someone lets it in.",
         "recording": "The bot is in the call and transcribing."
+      },
+      "joinsAs": "{{name}}が通話に参加して文字起こしします。参加者に知らせてください。",
+      "name": "ボットの名前",
+      "disclosure": "チャットで自己紹介する",
+      "disclosureHint": "誰のメモ係かと、「stop notes」と入力するか退出させると止まることを伝えます。",
+      "mode": {
+        "label": "ボットの実行場所",
+        "local": "このMac",
+        "server": "自分のサーバー",
+        "vexa": "Vexaクラウド"
+      },
+      "local": {
+        "found": "{{browser}}でバックグラウンド実行します。アカウント不要。通話中はMacがスリープしません。",
+        "missing": "このMacからボットを送るには、Google Chrome、Chromium、Microsoft Edge、Braveのいずれかをインストールしてください。"
+      },
+      "server": {
+        "hint": "自分のheed-bot-server。APIキーは秘密にし、HTTPSで公開してください。",
+        "url": "サーバーのアドレス",
+        "test": "接続をテスト",
+        "testing": "テスト中…",
+        "connected": "接続しました",
+        "failed": "ボットサーバーに接続できません",
+        "needsSetup": "ボットを送るには、サーバーのアドレスとキーを追加してください。"
+      },
+      "phase": {
+        "joining": "参加中",
+        "waiting_room": "入室の許可を待っています",
+        "in_call": "通話中、メモを取っています",
+        "left": "通話から退出しました",
+        "failed": "参加できませんでした"
+      },
+      "reason": {
+        "stopped": "あなたが停止しました",
+        "stopped_from_chat": "参加者がチャットから停止しました",
+        "removed": "参加者が退出させました",
+        "meeting_ended": "会議が終了しました",
+        "alone": "ほかの全員が退出しました",
+        "not_admitted": "誰も入室を許可しませんでした",
+        "lobby_timeout": "時間内に入室が許可されませんでした",
+        "join_timeout": "会議ページを読み込めませんでした",
+        "guests_blocked": "この会議はゲストを受け付けていません",
+        "no_meeting": "リンク先に会議がありません",
+        "cancelled": "入室前に停止しました",
+        "browser": "ブラウザを起動できませんでした",
+        "unknown": "問題が発生しました"
       }
     },
     "count_one": "{{count}} 件の会議",
@@ -1313,7 +1412,31 @@
       "noiseSuppression": {
         "label": "背景ノイズを低減",
         "description": "文字起こしの前に、ファンやタイピング、部屋の雑音をマイク音声から取り除きます。"
+      },
+      "detection": {
+        "label": "通話中にメモを提案",
+        "description": "Zoom、Teams、Meet などの通話アプリがマイクを使い始めると、Heed がメモを取るか確認します。"
+      },
+      "autoStop": {
+        "label": "通話終了時に停止",
+        "description": "確認する代わりに、通話がマイクを解放してから 1 分後にメモを停止します。"
       }
+    },
+    "prompt": {
+      "started": "{{app}} で会議中",
+      "ended": "会議が終了",
+      "takeNotesQuestion": "メモを取りますか?",
+      "stopNotesQuestion": "メモを停止しますか?",
+      "takeNotes": "メモを取る",
+      "sendBot": "ボットを送る",
+      "notNow": "今はしない",
+      "stopNotes": "メモを停止",
+      "keepGoing": "続ける"
+    },
+    "live": {
+      "title": "ライブ文字起こし",
+      "listening": "聞き取り中",
+      "waiting": "最初の行は 30 秒ほどで表示されます。"
     }
   },
   "home": {
@@ -1413,7 +1536,16 @@
     "chipHint": "単語ごとにカンマか Enter",
     "addCount": "{{count}} 件を追加",
     "undone_one": "{{count}} 語を削除しました",
-    "undone_other": "{{count}} 語を削除しました"
+    "undone_other": "{{count}} 語を削除しました",
+    "learned": {
+      "title": "修正から学習した語",
+      "description": "Heed が聞き間違えた語を直すと、それ以降はあなたの書き方で入力します。",
+      "toast": "「{{word}}」を学習しました",
+      "toastMany_one": "{{count}} 語を学習しました",
+      "toastMany_other": "{{count}} 語を学習しました",
+      "pair": "{{heard}} → {{written}}",
+      "remove": "{{heard}} → {{written}} を削除"
+    }
   },
   "command": {
     "label": "Go to",
@@ -1424,8 +1556,10 @@
     "groups": {
       "actions": "Actions",
       "pages": "Pages",
-      "meetings": "Meetings"
-    }
+      "meetings": "Meetings",
+      "ask": "Heed に質問"
+    },
+    "askAbout": "Heed に質問:「{{query}}」"
   },
   "snippets": {
     "title": "スニペット",
@@ -1613,6 +1747,59 @@
     },
     "errors": {
       "generic": "トランスフォームを更新できませんでした：{{error}}"
+    }
+  },
+  "ask": {
+    "title": "Heed に質問",
+    "heading": "会議について質問",
+    "headingMeeting": "この会議について質問",
+    "description": "回答は会議のメモと文字起こしから作られ、発言箇所へのリンクが付きます。",
+    "placeholder": "会議について質問…",
+    "placeholderMeeting": "この会議について質問…",
+    "send": "質問",
+    "stop": "停止",
+    "newChat": "新しい会話",
+    "thinking": "会議を読んでいます…",
+    "cancelled": "停止しました。",
+    "notFound": "会議に一致する内容がありません。別の言葉や期間で試してください。",
+    "notFoundLive": "この会議にはまだ一致する内容がありません。",
+    "sources": "出典",
+    "jump": "{{title}} の {{time}} を開く",
+    "jumpNoTime": "{{title}} を開く",
+    "scope": {
+      "label": "質問の対象",
+      "all": "すべての会議",
+      "current": "この会議",
+      "live": "進行中の会議"
+    },
+    "suggestions": {
+      "decided": "何を決めましたか?",
+      "actionItems": "私のアクションアイテムは?",
+      "lastTenMinutes": "直近10分を要約して",
+      "summary": "この会議を要約して",
+      "lastWeek": "先週は何を決めましたか?",
+      "yesterday": "昨日は何がありましたか?"
+    },
+    "provider": {
+      "onDevice": "このコンピュータ上",
+      "cloud": "{{name}} が回答"
+    },
+    "setup": {
+      "title": "回答に使う AI を選択",
+      "description": "Heed に質問は、後処理で設定した AI を使います。ローカルモデルなら会議はこのコンピュータから出ません。",
+      "action": "AI を設定"
+    },
+    "consent": {
+      "title": "会議の抜粋を {{provider}} に送信しますか?",
+      "body": "回答のため、Heed は質問に合う会議の部分とこの会話を {{provider}} に送ります。質問するまで何も送信されません。",
+      "local": "すべてをこのコンピュータ内に留めるには、後処理で Apple Intelligence かローカルモデルを選んでください。",
+      "cancel": "キャンセル",
+      "confirm": "{{provider}} に送信"
+    },
+    "errors": {
+      "failed": "AI が回答できませんでした。",
+      "apple_unavailable": "Apple Intelligence は現在利用できません。",
+      "timed_out": "AI の回答に時間がかかりすぎました。"
     }
   }
 }

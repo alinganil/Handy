@@ -745,3 +745,21 @@
     animation: none;
   }
 }
+
+/* The usage meters' block colours (the model control's panel). Brand hues,
+   lifted for the dark sheet. */
+:root {
+  --meter-indigo: rgb(109 107 224);
+  --meter-vermilion: #ff6b52;
+  --meter-amber: rgb(242 196 109);
+  --meter-free: color-mix(in srgb, var(--color-moss) 30%, transparent);
+  --meter-socket: color-mix(in srgb, var(--color-line) 70%, transparent);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --meter-indigo: #a3a1f2;
+  }
+}
+:root[data-theme="dark"] {
+  --meter-indigo: #a3a1f2;
+}

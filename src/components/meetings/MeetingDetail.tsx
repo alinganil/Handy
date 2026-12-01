@@ -17,9 +17,13 @@ import {
 } from "lucide-react";
 import { commands, type Meeting, type MeetingDetail } from "@/bindings";
 import { notify } from "@/stores/noticeStore";
+import { cn } from "@/lib/utils/cn";
+import { onFocusTranscript, takeTranscriptFocus } from "@/lib/navigation";
 import { copyToClipboard } from "@/components/settings/history/clipboard";
 import { formatDateTime } from "@/utils/dateFormat";
 import { useMeetingDetail } from "./useMeetings";
+import { LiveMeeting, isLive } from "./LiveTranscript";
+import { botStatusText, useBotStatus } from "./BotSetup";
 import { IconButton, ListCard, Panel, UnderlineTabs } from "../ui/Surface";
 import { GlowGroup } from "../ui/GlowGroup";
 import { BrandLogo, hasBrandLogo } from "../icons/BrandLogo";
@@ -36,7 +40,7 @@ import {
   useTranscribePercent,
 } from "./parts";
 
-type Tab = "notes" | "tasks" | "transcript";
+type Tab = "live" | "notes" | "tasks" | "transcript";
 
 const taskLines = (tasks: MeetingDetail["tasks"]) =>
   tasks.map(
@@ -339,25 +343,71 @@ const VocabularyBlock: React.FC<{ meetingId: number; words: string[] }> = ({
   );
 };
 
-/** The transcript. A bot's has "Name: text" paragraphs; names get weight. */
-const Transcript: React.FC<{ text: string; speakers: boolean }> = ({
-  text,
-  speakers,
-}) => {
+const normalise = (text: string) =>
+  text
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim();
+
+/** The index of the paragraph holding `snippet`, matched on its first words
+ * so trimming and punctuation in the excerpt don't matter. */
+const findPassage = (paragraphs: string[], snippet: string) => {
+  const words = normalise(snippet).split(" ").filter(Boolean);
+  for (let take = Math.min(words.length, 8); take >= 3; take--) {
+    const probe = words.slice(0, take).join(" ");
+    const index = paragraphs.findIndex((p) => normalise(p).includes(probe));
+    if (index >= 0) return index;
+  }
+  return -1;
+};
+
+/** The transcript. A bot's has "Name: text" paragraphs; names get weight.
+ * `focus` scrolls to and briefly marks the paragraph holding that passage. */
+const Transcript: React.FC<{
+  text: string;
+  speakers: boolean;
+  focus?: string | null;
+}> = ({ text, speakers, focus }) => {
+  const marked = useRef<HTMLParagraphElement>(null);
+  const paragraphs = text.split("\n\n");
+  const target = focus ? findPassage(paragraphs, focus) : -1;
+
+  useEffect(() => {
+    marked.current?.scrollIntoView({ block: "center", behavior: "smooth" });
+  }, [target, focus]);
+
   if (!speakers) {
     return (
-      <p className="text-[15px] leading-6 whitespace-pre-wrap select-text">
-        {text}
-      </p>
+      <div className="flex flex-col gap-4 text-[15px] leading-6 select-text">
+        {paragraphs.map((paragraph, i) => (
+          <p
+            key={i}
+            ref={i === target ? marked : undefined}
+            className={cn(
+              "-mx-2 rounded-[8px] px-2 whitespace-pre-wrap transition-colors duration-700",
+              i === target && "bg-[rgb(242_196_109/0.22)]",
+            )}
+          >
+            {paragraph}
+          </p>
+        ))}
+      </div>
     );
   }
   return (
     <div className="flex flex-col gap-4 select-text">
-      {text.split("\n\n").map((paragraph, i) => {
+      {paragraphs.map((paragraph, i) => {
         const colon = paragraph.indexOf(": ");
         const named = colon > 0 && colon < 60;
         return (
-          <p key={i} className="text-[15px] leading-6">
+          <p
+            key={i}
+            ref={i === target ? marked : undefined}
+            className={cn(
+              "-mx-2 rounded-[8px] px-2 text-[15px] leading-6 transition-colors duration-700",
+              i === target && "bg-[rgb(242_196_109/0.22)]",
+            )}
+          >
             {named && (
               <span className="block text-[13px] font-semibold text-ink-2">
                 {paragraph.slice(0, colon)}
@@ -375,6 +425,8 @@ const Transcript: React.FC<{ text: string; speakers: boolean }> = ({
 const StatusLine: React.FC<{ meeting: Meeting }> = ({ meeting }) => {
   const { t } = useTranslation();
   const percent = useTranscribePercent(meeting);
+  // A bot on this computer says more than the meeting's status can.
+  const botStatus = useBotStatus(meeting.id);
   const retry = (
     <button
       onClick={() => commands.retryMeeting(meeting.id)}
@@ -394,7 +446,9 @@ const StatusLine: React.FC<{ meeting: Meeting }> = ({ meeting }) => {
           <span
             className={`size-1.5 rounded-full animate-breathe ${meeting.status === "recording" ? "bg-rec" : "bg-ink-3"}`}
           />
-          {t(`meetings.bot.state.${meeting.status}`)}
+          {botStatus
+            ? botStatusText(botStatus, t)
+            : t(`meetings.bot.state.${meeting.status}`)}
         </span>
         <button
           onClick={() => commands.stopMeetingBot(meeting.id)}
@@ -461,13 +515,32 @@ export const MeetingDetailView: React.FC<{
 }> = ({ meetingId, onBack }) => {
   const { t, i18n } = useTranslation();
   const detail = useMeetingDetail(meetingId);
-  const [tab, setTab] = useState<Tab>("notes");
+  const [tab, setTab] = useState<Tab | null>(null);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [copied, setCopied] = useState(false);
   const arrived = useNotesJustArrived(detail?.meeting);
+  // A passage Ask Heed cited: open the transcript at it.
+  const [focus, setFocus] = useState<string | null>(null);
+
+  useEffect(() => {
+    const show = (snippet: string) => {
+      setFocus(snippet);
+      setTab("transcript");
+    };
+    const pending = takeTranscriptFocus(meetingId);
+    if (pending) show(pending.snippet);
+    return onFocusTranscript((f) => {
+      if (f.meetingId === meetingId) show(f.snippet);
+    });
+  }, [meetingId]);
 
   if (!detail) return null;
   const { meeting, tasks, transcript } = detail;
+  const live = isLive(meeting);
+  // Live while the meeting runs, notes once it ends; a pick of the user's
+  // stands unless its tab went away.
+  const current: Tab =
+    tab && (tab !== "live" || live) ? tab : live ? "live" : "notes";
   const openTasks = tasks.filter((task) => !task.done).length;
   // Status lines already explain missing notes while they're on their way.
   const showEmptyNotes = meeting.status === "ready" && !meeting.notes_error;
@@ -479,7 +552,8 @@ export const MeetingDetailView: React.FC<{
       notes: notesAsMarkdown(detail, t),
       tasks: taskLines(tasks).join("\n"),
       transcript,
-    }[tab];
+      live: null,
+    }[current];
     if (text && (await copyToClipboard(text))) {
       setCopied(true);
       setTimeout(() => setCopied(false), 1500);
@@ -642,6 +716,14 @@ export const MeetingDetailView: React.FC<{
       <div className="mt-7">
         <UnderlineTabs
           items={[
+            ...(live
+              ? [
+                  {
+                    value: "live" as const,
+                    label: t("meetings.detail.tabs.live"),
+                  },
+                ]
+              : []),
             { value: "notes", label: t("meetings.detail.tabs.notes") },
             {
               value: "tasks",
@@ -657,7 +739,7 @@ export const MeetingDetailView: React.FC<{
               label: t("meetings.detail.tabs.transcript"),
             },
           ]}
-          value={tab}
+          value={current}
           onChange={setTab}
         />
       </div>
@@ -667,7 +749,9 @@ export const MeetingDetailView: React.FC<{
       </div>
 
       <div>
-        {tab === "notes" &&
+        {current === "live" && <LiveMeeting meeting={meeting} />}
+
+        {current === "notes" &&
           (blocks.length > 0 ? (
             <div className="flex flex-col gap-3">{blocks}</div>
           ) : (
@@ -678,7 +762,7 @@ export const MeetingDetailView: React.FC<{
             )
           ))}
 
-        {tab === "tasks" && (
+        {current === "tasks" && (
           <ListCard>
             <AnimatePresence initial={false}>
               {tasks.map((task, i) => (
@@ -694,12 +778,13 @@ export const MeetingDetailView: React.FC<{
           </ListCard>
         )}
 
-        {tab === "transcript" &&
+        {current === "transcript" &&
           (transcript ? (
             <Panel>
               <Transcript
                 text={transcript}
                 speakers={meeting.source === "bot"}
+                focus={focus}
               />
             </Panel>
           ) : (

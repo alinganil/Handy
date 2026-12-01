@@ -16,7 +16,7 @@ use crate::utils::{
     self, show_processing_overlay, show_recording_overlay, show_transcribing_overlay,
 };
 use crate::TranscriptionCoordinator;
-use log::{debug, error, warn};
+use log::{debug, error, info, warn};
 use once_cell::sync::Lazy;
 use serde::{Deserialize, Serialize};
 use specta::Type;
@@ -120,6 +120,19 @@ pub(crate) struct PasteJob {
     post_process_failed: bool,
     sample_count: usize,
     stop_time: Instant,
+    stages: Stages,
+}
+
+/// How long each step after the key was released took, for the one line a
+/// dictation logs about its latency.
+#[derive(Clone, Copy, Debug, Default)]
+struct Stages {
+    /// Stopping the recorder and collecting its samples.
+    samples: Duration,
+    /// The live decode's finalize, or a batch run.
+    transcribe: Duration,
+    /// Post-processing, text transforms and the user's hook.
+    process: Duration,
 }
 
 impl PasteJob {
@@ -135,10 +148,28 @@ impl PasteJob {
 
 /// Pastes a dictation and reports how it went. Call from a worker thread.
 pub(crate) fn deliver_paste(app: &AppHandle, text: String, job: PasteJob) {
+    let watched_text = text.clone();
     let paste_time = Instant::now();
-    let (outcome, notice) = match utils::paste(text, app.clone()) {
+    let pasted = utils::paste(text, app.clone());
+    let paste_duration = paste_time.elapsed();
+    let stages = job.stages;
+    info!(
+        "Dictation latency: release to pasted {} ms (samples {} ms, transcribe {} ms, \
+         process {} ms, paste {} ms, other {} ms)",
+        job.stop_time.elapsed().as_millis(),
+        stages.samples.as_millis(),
+        stages.transcribe.as_millis(),
+        stages.process.as_millis(),
+        paste_duration.as_millis(),
+        job.stop_time
+            .elapsed()
+            .saturating_sub(stages.samples + stages.transcribe + stages.process + paste_duration)
+            .as_millis()
+    );
+    let (outcome, notice) = match pasted {
         Ok(utils::PasteOutcome::Pasted) => {
-            debug!("Text pasted successfully in {:?}", paste_time.elapsed());
+            debug!("Text pasted successfully in {:?}", paste_duration);
+            crate::correction_watch::after_paste(app, &watched_text, job.session());
             // Leave a newer session's notice alone.
             if job.owns_ui() {
                 notices::clear(app, NoticeSource::Dictation);
@@ -977,7 +1008,9 @@ impl ShortcutAction for TranscribeAction {
             );
 
             let stop_recording_time = Instant::now();
+            let mut stages = Stages::default();
             if let Some(samples) = rm.stop_recording(&binding_id, cancel_generation) {
+                stages.samples = stop_recording_time.elapsed();
                 // Read now: by the time transcribing ends, another take may
                 // have replaced it.
                 let input_silent = rm.last_input_silent();
@@ -1018,6 +1051,7 @@ impl ShortcutAction for TranscribeAction {
                     // as an error, so it never starts a batch run.
                     let transcription_time = Instant::now();
                     let transcription_result = tm.transcribe_recording(samples);
+                    stages.transcribe = transcription_time.elapsed();
 
                     // Await WAV save and verify
                     let wav_saved = match wav_handle.await {
@@ -1068,6 +1102,7 @@ impl ShortcutAction for TranscribeAction {
                                     show_processing_overlay(&ah);
                                 }
                             }
+                            let process_time = Instant::now();
                             let target = crate::app_context::frontmost();
                             let Some(processed) = complete_unless_cancelled(
                                 process_transcription_output(
@@ -1093,19 +1128,25 @@ impl ShortcutAction for TranscribeAction {
                                 return;
                             }
 
-                            // Save to history if WAV was saved
+                            // Saved beside the paste, not before it: the
+                            // database write isn't something to wait for.
                             if wav_saved {
-                                if let Err(err) = hm.save_entry(
-                                    file_name,
-                                    transcription,
-                                    post_process,
-                                    processed.post_processed_text.clone(),
-                                    processed.post_process_prompt.clone(),
-                                    language,
-                                    target.as_ref(),
-                                ) {
-                                    error!("Failed to save history entry: {}", err);
-                                }
+                                let hm = Arc::clone(&hm);
+                                let post_processed_text = processed.post_processed_text.clone();
+                                let post_process_prompt = processed.post_process_prompt.clone();
+                                tauri::async_runtime::spawn_blocking(move || {
+                                    if let Err(err) = hm.save_entry(
+                                        file_name,
+                                        transcription,
+                                        post_process,
+                                        post_processed_text,
+                                        post_process_prompt,
+                                        language,
+                                        target.as_ref(),
+                                    ) {
+                                        error!("Failed to save history entry: {}", err);
+                                    }
+                                });
                             }
 
                             // The user's hook only changes what gets pasted;
@@ -1122,6 +1163,7 @@ impl ShortcutAction for TranscribeAction {
                                 return;
                             };
 
+                            stages.process = process_time.elapsed();
                             if final_text.is_empty() {
                                 finish_without_text(&ah, input_silent, sample_count, stop_time);
                             } else {
@@ -1134,6 +1176,7 @@ impl ShortcutAction for TranscribeAction {
                                     post_process_failed: processed.post_process_failed,
                                     sample_count,
                                     stop_time,
+                                    stages,
                                 };
                                 // Off the main thread: paste sleeps between steps, and a
                                 // paste into Handy's own windows needs the main thread free.

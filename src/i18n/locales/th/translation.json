@@ -11,7 +11,9 @@
     "secureInputWarning": "⚠ ปุ่มลัดถูกบล็อกโดย Secure Input",
     "language": "ภาษา",
     "autoLanguage": "อัตโนมัติ",
-    "otherLanguages": "ภาษาอื่น"
+    "otherLanguages": "ภาษาอื่น",
+    "meetingDetected": "ประชุมใน {{app}} · จดโน้ตไหม",
+    "meetingEnded": "ประชุมจบแล้ว · หยุดจดโน้ตไหม"
   },
   "sidebar": {
     "general": "ทั่วไป",
@@ -37,7 +39,8 @@
     },
     "snippets": "ข้อความลัด",
     "style": "สไตล์",
-    "transforms": "การแปลงข้อความ"
+    "transforms": "การแปลงข้อความ",
+    "ask": "ถาม Heed"
   },
   "onboarding": {
     "customModelDescription": "ไม่รองรับอย่างเป็นทางการ",
@@ -772,6 +775,10 @@
       "pasteWhenFocused": {
         "label": "รอช่องข้อความ",
         "description": "เมื่อไม่มีช่องข้อความที่เลือกอยู่ Heed จะรอให้คุณคลิกช่องข้อความก่อนวาง กด Esc เพื่อยกเลิก"
+      },
+      "learnFromCorrections": {
+        "label": "เรียนรู้จากการแก้ไขของคุณ",
+        "description": "หลังจาก Heed วางข้อความที่พูด จะคอยดูช่องข้อความนั้นสักครู่ เมื่อคุณแก้ชื่อที่ฟังผิด Heed จะเพิ่มลงในพจนานุกรมและเขียนแบบของคุณในครั้งถัดไป ไม่มีข้อมูลใดออกจาก Mac ของคุณ"
       }
     },
     "postProcessing": {
@@ -1043,6 +1050,11 @@
           "title": "ggml",
           "description": "ไลบรารีเทนเซอร์ประสิทธิภาพสูงสำหรับการประมวลผลแมชชีนเลิร์นนิงบนอุปกรณ์",
           "details": "ระบบแปลงเสียงเป็นข้อความบนเครื่องของ Heed พัฒนาขึ้นบน transcribe.cpp และ ggml ขอขอบคุณผลงานอันยอดเยี่ยมจาก Georgi Gerganov และผู้ร่วมพัฒนาทุกคน"
+        },
+        "logoDev": {
+          "title": "Logo.dev",
+          "description": "โลโก้จาก Logo.dev",
+          "button": "ไปที่ Logo.dev"
         }
       },
       "versionLine": "Heed v{{version}}"
@@ -1066,6 +1078,42 @@
   },
   "whatsNew": {
     "title": "มีอะไรใหม่ใน Heed v{{version}}"
+  },
+  "modelControl": {
+    "ready": "โมเดลพร้อม",
+    "loading": "กำลังโหลดโมเดล…",
+    "unloading": "กำลังปลดโมเดล…",
+    "offloaded": "ปลดโมเดลแล้ว",
+    "failed": "โหลดโมเดลไม่สำเร็จ",
+    "online": "โมเดลออนไลน์",
+    "offload": "ปลด",
+    "load": "โหลด",
+    "offloadHint": "คืนหน่วยความจำของโมเดล โมเดลจะโหลดอีกครั้งเมื่อคุณพิมพ์ด้วยเสียงครั้งถัดไป",
+    "loadHint": "โหลดโมเดลตอนนี้เพื่อให้การพิมพ์ด้วยเสียงครั้งถัดไปเริ่มทันที",
+    "offloadFailed": "ปลดไม่ได้ขณะที่ Heed กำลังถอดความ",
+    "openPanel": "{{state}}: หน่วยความจำและพื้นที่จัดเก็บ",
+    "panelTitle": "หน่วยความจำและพื้นที่จัดเก็บ",
+    "memory": {
+      "title": "หน่วยความจำ",
+      "ofTotal": "จาก {{total}}",
+      "model": "โมเดล",
+      "app": "Heed",
+      "notLoaded": "ยังไม่โหลด",
+      "estimate": "~{{size}}",
+      "meterLabel": "Heed ใช้หน่วยความจำ {{used}} จาก {{total}}",
+      "unavailable": "ระบบนี้ไม่มีข้อมูลการใช้หน่วยความจำ"
+    },
+    "storage": {
+      "title": "พื้นที่จัดเก็บ",
+      "scanning": "กำลังสแกน…",
+      "freeOf": "ว่าง {{free}} จาก {{total}}",
+      "recordings": "การบันทึกเสียง",
+      "history": "ประวัติ",
+      "free": "พื้นที่ว่าง",
+      "offloadFirst": "ปลดโมเดลก่อนจึงจะลบได้",
+      "meterLabel": "Heed ใช้ดิสก์ {{used}} ว่าง {{free}}",
+      "unavailable": "อ่านการใช้ดิสก์ไม่ได้"
+    }
   },
   "common": {
     "playbackPosition": "ตำแหน่งการเล่น",
@@ -1096,6 +1144,10 @@
     "recordingFailedTitle": "เริ่มการบันทึกเสียงไม่สำเร็จ",
     "modelLoadFailed": "Heed ไม่สามารถโหลดโมเดลนี้ได้ ลองอีกครั้งหรือเลือกโมเดลอื่น",
     "modelLoadFailedTitle": "โหลดโมเดลไม่สำเร็จ",
+    "modelFallback": "โหลดโมเดลของคุณไม่ได้ Heed จึงเปลี่ยนไปใช้โมเดลอื่นที่ดาวน์โหลดไว้ หากไฟล์เสียหาย Heed ได้ลบออกแล้ว ดาวน์โหลดใหม่ได้ที่ การตั้งค่า > โมเดล",
+    "modelFallbackTitle": "เปลี่ยนโมเดลแล้ว",
+    "notEnoughDiskSpace": "เพิ่มพื้นที่ว่าง แล้วลองดาวน์โหลดอีกครั้ง",
+    "notEnoughDiskSpaceTitle": "พื้นที่ดิสก์ไม่เพียงพอ",
     "noModelSelected": "ดาวน์โหลดหรือเลือกโมเดลใน การตั้งค่า > โมเดล",
     "noModelSelectedTitle": "ยังไม่ได้เลือกโมเดล",
     "modelDownloadFailed": "ดาวน์โหลดไม่สำเร็จ",
@@ -1126,7 +1178,10 @@
     "transformNothingToEditTitle": "ไม่มีอะไรให้แก้ไข",
     "transformNothingToEdit": "เลือกข้อความก่อน หรือพูดสิ่งที่อยากให้เขียน",
     "transformFailedTitle": "แก้ไขไม่สำเร็จ",
-    "transformFailed": "ผู้ให้บริการ AI ไม่ได้ส่งข้อความที่ใช้ได้กลับมา ข้อความของคุณจึงไม่เปลี่ยน"
+    "transformFailed": "ผู้ให้บริการ AI ไม่ได้ส่งข้อความที่ใช้ได้กลับมา ข้อความของคุณจึงไม่เปลี่ยน",
+    "meetingPromptFailedTitle": "จดโน้ตไม่ได้",
+    "meetingBotFailedTitle": "บอตประชุมเข้าร่วมไม่ได้",
+    "meetingBotFailed": "เปิดการประชุมใน Heed เพื่อดูสาเหตุ"
   },
   "notices": {
     "errorOne": "ข้อผิดพลาด {{n}} รายการ",
@@ -1216,7 +1271,8 @@
       "tabs": {
         "notes": "Notes",
         "transcript": "Transcript",
-        "tasks": "งาน"
+        "tasks": "งาน",
+        "live": "สด"
       },
       "progress": {
         "transcribing": "Transcribing the recording…",
@@ -1279,10 +1335,8 @@
     "bot": {
       "linkPlaceholder": "Paste a Teams, Meet or Zoom link",
       "send": "Send bot",
-      "description": "A bot named Heed joins the call and transcribes everyone, with names. Tell people it's there.",
       "needsSetup": "Connect Vexa to send a bot to Teams, Meet or Zoom calls.",
       "settings": "Meeting bot settings",
-      "setupTitle": "Meeting bot, powered by Vexa",
       "privacyHosted": "Hosted Vexa transcribes calls on Vexa's servers. Self-host Vexa to keep calls on your own machines.",
       "privacySelfHosted": "Calls are transcribed on your own Vexa server.",
       "url": "Vexa address",
@@ -1296,6 +1350,51 @@
       "state": {
         "joining": "The bot is joining. It may wait in the lobby until someone lets it in.",
         "recording": "The bot is in the call and transcribing."
+      },
+      "joinsAs": "{{name}} เข้าร่วมสายและถอดความ บอกผู้อื่นว่ามีบอตอยู่",
+      "name": "ชื่อบอต",
+      "disclosure": "แนะนำตัวในแชท",
+      "disclosureHint": "บอกว่าเป็นผู้จดบันทึกของใคร และพิมพ์ “stop notes” หรือนำออกเพื่อหยุด",
+      "mode": {
+        "label": "บอตทำงานที่ไหน",
+        "local": "บน Mac เครื่องนี้",
+        "server": "เซิร์ฟเวอร์ของฉัน",
+        "vexa": "Vexa คลาวด์"
+      },
+      "local": {
+        "found": "ทำงานใน {{browser}} เบื้องหลัง ไม่ต้องมีบัญชี Mac จะไม่พักเครื่องระหว่างสาย",
+        "missing": "ติดตั้ง Google Chrome, Chromium, Microsoft Edge หรือ Brave เพื่อส่งบอตจาก Mac เครื่องนี้"
+      },
+      "server": {
+        "hint": "heed-bot-server ของคุณเอง เก็บคีย์ API เป็นความลับและใช้ HTTPS",
+        "url": "ที่อยู่เซิร์ฟเวอร์",
+        "test": "ทดสอบการเชื่อมต่อ",
+        "testing": "กำลังทดสอบ…",
+        "connected": "เชื่อมต่อแล้ว",
+        "failed": "เข้าถึงเซิร์ฟเวอร์บอตไม่ได้",
+        "needsSetup": "เพิ่มที่อยู่และคีย์ของเซิร์ฟเวอร์เพื่อส่งบอต"
+      },
+      "phase": {
+        "joining": "กำลังเข้าร่วม",
+        "waiting_room": "รอให้รับเข้า",
+        "in_call": "อยู่ในสาย กำลังจดบันทึก",
+        "left": "ออกจากสายแล้ว",
+        "failed": "เข้าร่วมไม่ได้"
+      },
+      "reason": {
+        "stopped": "คุณหยุดบอต",
+        "stopped_from_chat": "ผู้เข้าร่วมหยุดบอตจากแชท",
+        "removed": "ผู้เข้าร่วมนำบอตออก",
+        "meeting_ended": "การประชุมสิ้นสุดแล้ว",
+        "alone": "ทุกคนออกไปแล้ว",
+        "not_admitted": "ไม่มีใครรับเข้า",
+        "lobby_timeout": "ไม่มีใครรับเข้าทันเวลา",
+        "join_timeout": "หน้าการประชุมโหลดไม่สำเร็จ",
+        "guests_blocked": "การประชุมนี้ไม่รับแขก",
+        "no_meeting": "ลิงก์ไม่ได้นำไปยังการประชุม",
+        "cancelled": "หยุดก่อนเข้าร่วม",
+        "browser": "เปิดเบราว์เซอร์ไม่ได้",
+        "unknown": "เกิดข้อผิดพลาด"
       }
     },
     "count_one": "{{count}} การประชุม",
@@ -1313,7 +1412,31 @@
       "noiseSuppression": {
         "label": "ลดเสียงรบกวนรอบข้าง",
         "description": "กรองเสียงพัดลม เสียงพิมพ์ และเสียงในห้องออกจากไมโครโฟนก่อนถอดความ"
+      },
+      "detection": {
+        "label": "เสนอให้จดโน้ตระหว่างการโทร",
+        "description": "เมื่อ Zoom, Teams, Meet หรือแอปโทรอื่นเริ่มใช้ไมโครโฟน Heed จะถามว่าจะจดโน้ตหรือไม่"
+      },
+      "autoStop": {
+        "label": "หยุดเมื่อการโทรจบ",
+        "description": "หยุดจดโน้ตหนึ่งนาทีหลังการโทรปล่อยไมโครโฟน แทนการถาม"
       }
+    },
+    "prompt": {
+      "started": "ประชุมใน {{app}}",
+      "ended": "ประชุมจบแล้ว",
+      "takeNotesQuestion": "จดโน้ตไหม",
+      "stopNotesQuestion": "หยุดจดโน้ตไหม",
+      "takeNotes": "จดโน้ต",
+      "sendBot": "ส่งบอท",
+      "notNow": "ไว้ทีหลัง",
+      "stopNotes": "หยุดจดโน้ต",
+      "keepGoing": "ทำต่อ"
+    },
+    "live": {
+      "title": "ถอดความสด",
+      "listening": "กำลังฟัง",
+      "waiting": "บรรทัดแรกจะมาในราวครึ่งนาที"
     }
   },
   "home": {
@@ -1413,7 +1536,16 @@
     "chipHint": "ใส่จุลภาคหรือ Enter หลังแต่ละคำ",
     "addCount": "เพิ่ม {{count}}",
     "undone_one": "ลบ {{count}} คำแล้ว",
-    "undone_other": "ลบ {{count}} คำแล้ว"
+    "undone_other": "ลบ {{count}} คำแล้ว",
+    "learned": {
+      "title": "เรียนรู้จากการแก้ไขของคุณ",
+      "description": "เมื่อคุณแก้คำที่ Heed ฟังผิด ต่อจากนั้นจะเขียนแบบของคุณ",
+      "toast": "เรียนรู้ “{{word}}” แล้ว",
+      "toastMany_one": "เรียนรู้ {{count}} คำแล้ว",
+      "toastMany_other": "เรียนรู้ {{count}} คำแล้ว",
+      "pair": "{{heard}} → {{written}}",
+      "remove": "ลืม {{heard}} → {{written}}"
+    }
   },
   "command": {
     "label": "Go to",
@@ -1424,8 +1556,10 @@
     "groups": {
       "actions": "Actions",
       "pages": "Pages",
-      "meetings": "Meetings"
-    }
+      "meetings": "Meetings",
+      "ask": "ถาม Heed"
+    },
+    "askAbout": "ถาม Heed: “{{query}}”"
   },
   "snippets": {
     "title": "ข้อความลัด",
@@ -1613,6 +1747,59 @@
     },
     "errors": {
       "generic": "อัปเดตการแปลงไม่ได้: {{error}}"
+    }
+  },
+  "ask": {
+    "title": "ถาม Heed",
+    "heading": "ถามเกี่ยวกับการประชุมของคุณ",
+    "headingMeeting": "ถามเกี่ยวกับการประชุมนี้",
+    "description": "คำตอบมาจากบันทึกและข้อความถอดเสียงการประชุม พร้อมลิงก์ไปยังจุดที่พูด",
+    "placeholder": "ถามเกี่ยวกับการประชุมของคุณ…",
+    "placeholderMeeting": "ถามเกี่ยวกับการประชุมนี้…",
+    "send": "ถาม",
+    "stop": "หยุด",
+    "newChat": "บทสนทนาใหม่",
+    "thinking": "กำลังอ่านการประชุมของคุณ…",
+    "cancelled": "หยุดแล้ว",
+    "notFound": "ไม่มีสิ่งใดในการประชุมที่ตรงกัน ลองใช้คำอื่นหรือช่วงเวลาอื่น",
+    "notFoundLive": "ยังไม่มีสิ่งใดในการประชุมนี้ที่ตรงกัน",
+    "sources": "แหล่งที่มา",
+    "jump": "เปิด {{title}} ที่ {{time}}",
+    "jumpNoTime": "เปิด {{title}}",
+    "scope": {
+      "label": "ถามเกี่ยวกับ",
+      "all": "การประชุมทั้งหมด",
+      "current": "การประชุมนี้",
+      "live": "การประชุมปัจจุบัน"
+    },
+    "suggestions": {
+      "decided": "เราตัดสินใจอะไรไปบ้าง?",
+      "actionItems": "งานที่ฉันต้องทำมีอะไรบ้าง?",
+      "lastTenMinutes": "สรุป 10 นาทีล่าสุด",
+      "summary": "สรุปการประชุมนี้",
+      "lastWeek": "สัปดาห์ที่แล้วเราตัดสินใจอะไร?",
+      "yesterday": "เมื่อวานเกิดอะไรขึ้น?"
+    },
+    "provider": {
+      "onDevice": "บนคอมพิวเตอร์เครื่องนี้",
+      "cloud": "ตอบโดย {{name}}"
+    },
+    "setup": {
+      "title": "เลือก AI ที่จะตอบ",
+      "description": "ถาม Heed ใช้ AI ที่คุณตั้งค่าไว้ในการประมวลผลภายหลัง โมเดลในเครื่องจะเก็บการประชุมไว้บนคอมพิวเตอร์นี้",
+      "action": "ตั้งค่า AI"
+    },
+    "consent": {
+      "title": "ส่งข้อความบางส่วนจากการประชุมไปยัง {{provider}} หรือไม่?",
+      "body": "เพื่อตอบคำถาม Heed จะส่งส่วนของการประชุมที่ตรงกับคำถามพร้อมบทสนทนานี้ไปยัง {{provider}} จะไม่มีการส่งสิ่งใดจนกว่าคุณจะถาม",
+      "local": "หากต้องการเก็บทุกอย่างไว้ในเครื่องนี้ ให้เลือก Apple Intelligence หรือโมเดลในเครื่องในการประมวลผลภายหลัง",
+      "cancel": "ยกเลิก",
+      "confirm": "ส่งไปยัง {{provider}}"
+    },
+    "errors": {
+      "failed": "AI ตอบไม่ได้",
+      "apple_unavailable": "Apple Intelligence ไม่พร้อมใช้งานในขณะนี้",
+      "timed_out": "AI ใช้เวลาตอบนานเกินไป"
     }
   }
 }

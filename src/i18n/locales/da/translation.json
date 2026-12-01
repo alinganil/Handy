@@ -11,7 +11,9 @@
     "secureInputWarning": "⚠ Genveje blokeret af Secure Input",
     "language": "Sprog",
     "autoLanguage": "Automatisk",
-    "otherLanguages": "Andre sprog"
+    "otherLanguages": "Andre sprog",
+    "meetingDetected": "Møde i {{app}} · Tage noter?",
+    "meetingEnded": "Møde slut · Stop noter?"
   },
   "sidebar": {
     "general": "Generelt",
@@ -37,7 +39,8 @@
     },
     "snippets": "Tekstbidder",
     "style": "Stil",
-    "transforms": "Transformationer"
+    "transforms": "Transformationer",
+    "ask": "Spørg Heed"
   },
   "onboarding": {
     "customModelDescription": "Ikke officielt understøttet",
@@ -772,6 +775,10 @@
       "pasteWhenFocused": {
         "label": "Vent på et tekstfelt",
         "description": "Når intet tekstfelt er i fokus, venter Heed på, at du klikker i et, før der indsættes. Tryk Esc for at annullere."
+      },
+      "learnFromCorrections": {
+        "label": "Lær af dine rettelser",
+        "description": "Når Heed har indsat en diktering, holder den øje med tekstfeltet et øjeblik. Når du retter et navn, den tog fejl af, føjer Heed det til din Ordbog og skriver det på din måde næste gang. Intet forlader din Mac."
       }
     },
     "postProcessing": {
@@ -1043,6 +1050,11 @@
           "title": "ggml",
           "description": "Højtydende tensor-bibliotek til maskinlæringsinferens på enheden",
           "details": "Handys lokale tale-til-tekst funktionalitet er bygget på transcribe.cpp og ggml. Tak for det fantastiske arbejde af Georgi Gerganov og bidragyderne."
+        },
+        "logoDev": {
+          "title": "Logo.dev",
+          "description": "Logoer leveret af Logo.dev",
+          "button": "Besøg Logo.dev"
         }
       },
       "versionLine": "Heed v{{version}}"
@@ -1066,6 +1078,42 @@
   },
   "whatsNew": {
     "title": "Nyt i Heed v{{version}}"
+  },
+  "modelControl": {
+    "ready": "Model klar",
+    "loading": "Indlæser model…",
+    "unloading": "Aflaster…",
+    "offloaded": "Model aflastet",
+    "failed": "Modellen blev ikke indlæst",
+    "online": "Onlinemodel",
+    "offload": "Aflast",
+    "load": "Indlæs",
+    "offloadHint": "Frigør modellens hukommelse. Den indlæses igen ved næste diktat.",
+    "loadHint": "Indlæs modellen nu, så næste diktat starter med det samme.",
+    "offloadFailed": "Kan ikke aflaste, mens Heed transskriberer",
+    "openPanel": "{{state}}: hukommelse og lagerplads",
+    "panelTitle": "Hukommelse og lagerplads",
+    "memory": {
+      "title": "Hukommelse",
+      "ofTotal": "af {{total}}",
+      "model": "Model",
+      "app": "Heed",
+      "notLoaded": "Ikke indlæst",
+      "estimate": "~{{size}}",
+      "meterLabel": "Heed bruger {{used}} af {{total}} hukommelse",
+      "unavailable": "Hukommelsesforbrug er ikke tilgængeligt på dette system."
+    },
+    "storage": {
+      "title": "Lagerplads",
+      "scanning": "Scanner…",
+      "freeOf": "{{free}} ledig af {{total}}",
+      "recordings": "Optagelser",
+      "history": "Historik",
+      "free": "Ledig plads",
+      "offloadFirst": "Aflast modellen for at slette den",
+      "meterLabel": "Heed bruger {{used}} disk, {{free}} ledig",
+      "unavailable": "Kunne ikke læse diskforbruget."
+    }
   },
   "common": {
     "playbackPosition": "Afspilningsposition",
@@ -1096,6 +1144,10 @@
     "recordingFailedTitle": "Kunne ikke starte optagelse",
     "modelLoadFailed": "Heed kunne ikke indlæse denne model. Prøv igen, eller vælg en anden.",
     "modelLoadFailedTitle": "Kunne ikke indlæse model",
+    "modelFallback": "Din model kunne ikke indlæses, så Heed skiftede til en anden downloadet model. Hvis filen var beskadiget, har Heed fjernet den; download den igen under Indstillinger > Modeller.",
+    "modelFallbackTitle": "Model skiftet",
+    "notEnoughDiskSpace": "Frigør noget plads, og prøv downloadet igen.",
+    "notEnoughDiskSpaceTitle": "Ikke nok diskplads",
     "noModelSelected": "Download eller vælg en model under Indstillinger > Modeller.",
     "noModelSelectedTitle": "Ingen model valgt",
     "modelDownloadFailed": "Download mislykkedes",
@@ -1126,7 +1178,10 @@
     "transformNothingToEditTitle": "Intet at redigere",
     "transformNothingToEdit": "Markér noget tekst først, eller sig hvad du vil have skrevet.",
     "transformFailedTitle": "Redigering mislykkedes",
-    "transformFailed": "AI-udbyderen returnerede ingen brugbar omskrivning, så din tekst er uændret."
+    "transformFailed": "AI-udbyderen returnerede ingen brugbar omskrivning, så din tekst er uændret.",
+    "meetingPromptFailedTitle": "Kunne ikke tage noter",
+    "meetingBotFailedTitle": "Mødebotten kunne ikke deltage",
+    "meetingBotFailed": "Åbn mødet i Heed for at se hvorfor."
   },
   "notices": {
     "errorOne": "{{n}} fejl",
@@ -1216,7 +1271,8 @@
       "tabs": {
         "notes": "Notes",
         "transcript": "Transcript",
-        "tasks": "Opgaver"
+        "tasks": "Opgaver",
+        "live": "Live"
       },
       "progress": {
         "transcribing": "Transcribing the recording…",
@@ -1279,10 +1335,8 @@
     "bot": {
       "linkPlaceholder": "Paste a Teams, Meet or Zoom link",
       "send": "Send bot",
-      "description": "A bot named Heed joins the call and transcribes everyone, with names. Tell people it's there.",
       "needsSetup": "Connect Vexa to send a bot to Teams, Meet or Zoom calls.",
       "settings": "Meeting bot settings",
-      "setupTitle": "Meeting bot, powered by Vexa",
       "privacyHosted": "Hosted Vexa transcribes calls on Vexa's servers. Self-host Vexa to keep calls on your own machines.",
       "privacySelfHosted": "Calls are transcribed on your own Vexa server.",
       "url": "Vexa address",
@@ -1296,6 +1350,51 @@
       "state": {
         "joining": "The bot is joining. It may wait in the lobby until someone lets it in.",
         "recording": "The bot is in the call and transcribing."
+      },
+      "joinsAs": "{{name}} deltager i opkaldet og transskriberer det. Fortæl de andre, at den er der.",
+      "name": "Bottens navn",
+      "disclosure": "Præsentér sig i chatten",
+      "disclosureHint": "Fortæller, hvis notetager den er, og at “stop notes” i chatten eller fjernelse stopper den.",
+      "mode": {
+        "label": "Hvor botten kører",
+        "local": "På denne Mac",
+        "server": "Min server",
+        "vexa": "Vexa-sky"
+      },
+      "local": {
+        "found": "Kører i {{browser}} i baggrunden uden konto. Din Mac holdes vågen under opkaldet.",
+        "missing": "Installér Google Chrome, Chromium, Microsoft Edge eller Brave for at sende en bot fra denne Mac."
+      },
+      "server": {
+        "hint": "Din egen heed-bot-server. Hold API-nøglen hemmelig, og brug HTTPS.",
+        "url": "Serveradresse",
+        "test": "Test forbindelse",
+        "testing": "Tester…",
+        "connected": "Forbundet",
+        "failed": "Kunne ikke nå botserveren",
+        "needsSetup": "Tilføj din botservers adresse og nøgle for at sende en bot."
+      },
+      "phase": {
+        "joining": "Deltager",
+        "waiting_room": "Venter på at blive lukket ind",
+        "in_call": "I opkaldet, tager noter",
+        "left": "Forlod opkaldet",
+        "failed": "Kunne ikke deltage"
+      },
+      "reason": {
+        "stopped": "Du stoppede den",
+        "stopped_from_chat": "En deltager stoppede den fra chatten",
+        "removed": "En deltager fjernede den",
+        "meeting_ended": "Mødet sluttede",
+        "alone": "Alle andre gik",
+        "not_admitted": "Ingen lukkede den ind",
+        "lobby_timeout": "Ingen lukkede den ind i tide",
+        "join_timeout": "Mødesiden indlæste ikke",
+        "guests_blocked": "Dette møde tillader ikke gæster",
+        "no_meeting": "Linket fører ikke til et møde",
+        "cancelled": "Stoppet før den kom ind",
+        "browser": "Browseren kunne ikke starte",
+        "unknown": "Noget gik galt"
       }
     },
     "count_one": "{{count}} møde",
@@ -1313,7 +1412,31 @@
       "noiseSuppression": {
         "label": "Reducer baggrundsstøj",
         "description": "Fjerner blæsere, tastning og rumstøj fra din mikrofon før transskribering."
+      },
+      "detection": {
+        "label": "Tilbyd noter i opkald",
+        "description": "Når Zoom, Teams, Meet eller en anden opkaldsapp begynder at bruge din mikrofon, spørger Heed, om den skal tage noter."
+      },
+      "autoStop": {
+        "label": "Stop når opkaldet slutter",
+        "description": "Stopper noterne et minut efter, at opkaldet har sluppet din mikrofon, i stedet for at spørge."
       }
+    },
+    "prompt": {
+      "started": "Møde i {{app}}",
+      "ended": "Møde slut",
+      "takeNotesQuestion": "Tage noter?",
+      "stopNotesQuestion": "Stop noter?",
+      "takeNotes": "Tag noter",
+      "sendBot": "Send bot",
+      "notNow": "Ikke nu",
+      "stopNotes": "Stop noter",
+      "keepGoing": "Fortsæt"
+    },
+    "live": {
+      "title": "Live-transskription",
+      "listening": "Lytter",
+      "waiting": "De første linjer kommer efter cirka et halvt minut."
     }
   },
   "home": {
@@ -1413,7 +1536,16 @@
     "chipHint": "Komma eller Enter efter hvert ord",
     "addCount": "Tilføj {{count}}",
     "undone_one": "{{count}} ord fjernet",
-    "undone_other": "{{count}} ord fjernet"
+    "undone_other": "{{count}} ord fjernet",
+    "learned": {
+      "title": "Lært af dine rettelser",
+      "description": "Når du retter et ord, Heed hørte forkert, skriver den det på din måde fremover.",
+      "toast": "Lærte “{{word}}”",
+      "toastMany_one": "Lærte {{count}} ord",
+      "toastMany_other": "Lærte {{count}} ord",
+      "pair": "{{heard}} → {{written}}",
+      "remove": "Glem {{heard}} → {{written}}"
+    }
   },
   "command": {
     "label": "Go to",
@@ -1424,8 +1556,10 @@
     "groups": {
       "actions": "Actions",
       "pages": "Pages",
-      "meetings": "Meetings"
-    }
+      "meetings": "Meetings",
+      "ask": "Spørg Heed"
+    },
+    "askAbout": "Spørg Heed: “{{query}}”"
   },
   "snippets": {
     "title": "Tekstbidder",
@@ -1613,6 +1747,59 @@
     },
     "errors": {
       "generic": "Kunne ikke opdatere transformationer: {{error}}"
+    }
+  },
+  "ask": {
+    "title": "Spørg Heed",
+    "heading": "Spørg om dine møder",
+    "headingMeeting": "Spørg om dette møde",
+    "description": "Svarene kommer fra dine mødenoter og transskriptioner, med links til hvor det blev sagt.",
+    "placeholder": "Spørg om dine møder…",
+    "placeholderMeeting": "Spørg om dette møde…",
+    "send": "Spørg",
+    "stop": "Stop",
+    "newChat": "Ny samtale",
+    "thinking": "Læser dine møder…",
+    "cancelled": "Stoppet.",
+    "notFound": "Intet i dine møder passer. Prøv andre ord eller en anden periode.",
+    "notFoundLive": "Intet i dette møde passer endnu.",
+    "sources": "Kilder",
+    "jump": "Åbn {{title}} ved {{time}}",
+    "jumpNoTime": "Åbn {{title}}",
+    "scope": {
+      "label": "Spørg om",
+      "all": "Alle møder",
+      "current": "Dette møde",
+      "live": "Aktuelt møde"
+    },
+    "suggestions": {
+      "decided": "Hvad besluttede vi?",
+      "actionItems": "Hvad er mine opgaver?",
+      "lastTenMinutes": "Opsummer de sidste 10 minutter",
+      "summary": "Opsummer dette møde",
+      "lastWeek": "Hvad besluttede vi i sidste uge?",
+      "yesterday": "Hvad skete der i går?"
+    },
+    "provider": {
+      "onDevice": "På denne computer",
+      "cloud": "Svar fra {{name}}"
+    },
+    "setup": {
+      "title": "Vælg en AI til at svare",
+      "description": "Spørg Heed bruger den AI, du har sat op under Efterbehandling. En lokal model holder dine møder på denne computer.",
+      "action": "Opsæt AI"
+    },
+    "consent": {
+      "title": "Send mødeuddrag til {{provider}}?",
+      "body": "For at svare sender Heed de dele af dine møder, der passer til spørgsmålet, og denne samtale til {{provider}}. Intet sendes, før du spørger.",
+      "local": "Vælg Apple Intelligence eller en lokal model under Efterbehandling for at holde alt på denne computer.",
+      "cancel": "Annuller",
+      "confirm": "Send til {{provider}}"
+    },
+    "errors": {
+      "failed": "AI'en kunne ikke svare.",
+      "apple_unavailable": "Apple Intelligence er ikke tilgængelig lige nu.",
+      "timed_out": "AI'en var for lang tid om at svare."
     }
   }
 }

@@ -11,7 +11,9 @@
     "secureInputWarning": "⚠ 快捷鍵被 Secure Input 阻擋",
     "language": "語言",
     "autoLanguage": "自動",
-    "otherLanguages": "其他語言"
+    "otherLanguages": "其他語言",
+    "meetingDetected": "{{app}} 會議中 · 記筆記？",
+    "meetingEnded": "會議已結束 · 停止記筆記？"
   },
   "sidebar": {
     "general": "一般",
@@ -37,7 +39,8 @@
     },
     "snippets": "文字片段",
     "style": "風格",
-    "transforms": "轉換"
+    "transforms": "轉換",
+    "ask": "問 Heed"
   },
   "onboarding": {
     "customModelDescription": "官方不支援",
@@ -772,6 +775,10 @@
       "pasteWhenFocused": {
         "label": "等待文字欄位",
         "description": "沒有選取文字欄位時，Heed 會等你點選一個文字欄位後再貼上。按 Esc 取消。"
+      },
+      "learnFromCorrections": {
+        "label": "從你的修改中學習",
+        "description": "Heed 貼上聽寫內容後，會短暫留意那個文字欄位。當你改正它聽錯的名字時，Heed 會將它加入詞典，下次依你的寫法輸入。所有資料都不會離開你的 Mac。"
       }
     },
     "postProcessing": {
@@ -1043,6 +1050,11 @@
           "title": "ggml",
           "description": "針對 OpenAI Whisper 自動語音辨識模型的高效能推理引擎",
           "details": "Heed 使用 ggml 進行快速的本機語音轉文字處理。感謝 Georgi Gerganov 和貢獻者們的傑出工作"
+        },
+        "logoDev": {
+          "title": "Logo.dev",
+          "description": "標誌由 Logo.dev 提供",
+          "button": "前往 Logo.dev"
         }
       },
       "versionLine": "Heed v{{version}}"
@@ -1066,6 +1078,42 @@
   },
   "whatsNew": {
     "title": "Heed v{{version}} 新功能"
+  },
+  "modelControl": {
+    "ready": "模型已就緒",
+    "loading": "正在載入模型…",
+    "unloading": "正在卸載…",
+    "offloaded": "模型已卸載",
+    "failed": "模型未能載入",
+    "online": "線上模型",
+    "offload": "卸載",
+    "load": "載入",
+    "offloadHint": "釋放模型占用的記憶體。下次聽寫時會重新載入。",
+    "loadHint": "現在載入模型，讓下次聽寫立即開始。",
+    "offloadFailed": "Heed 轉錄時無法卸載",
+    "openPanel": "{{state}}：記憶體與儲存空間",
+    "panelTitle": "記憶體與儲存空間",
+    "memory": {
+      "title": "記憶體",
+      "ofTotal": "/ {{total}}",
+      "model": "模型",
+      "app": "Heed",
+      "notLoaded": "未載入",
+      "estimate": "~{{size}}",
+      "meterLabel": "Heed 正在使用 {{total}} 中的 {{used}} 記憶體",
+      "unavailable": "此系統無法取得記憶體使用情況。"
+    },
+    "storage": {
+      "title": "儲存空間",
+      "scanning": "正在掃描…",
+      "freeOf": "{{total}} 中可用 {{free}}",
+      "recordings": "錄音",
+      "history": "歷史記錄",
+      "free": "可用空間",
+      "offloadFirst": "先卸載模型才能刪除",
+      "meterLabel": "Heed 占用磁碟 {{used}}，可用 {{free}}",
+      "unavailable": "無法讀取磁碟使用情況。"
+    }
   },
   "common": {
     "playbackPosition": "播放位置",
@@ -1096,6 +1144,10 @@
     "recordingFailedTitle": "錄音啟動失敗",
     "modelLoadFailed": "Heed 無法載入此模型。請再試一次或選擇其他模型。",
     "modelLoadFailedTitle": "載入模型失敗",
+    "modelFallback": "無法載入你的模型，Heed 已改用另一個已下載的模型。若檔案已損毀，Heed 已將其移除；請在 設定 > 模型 中重新下載。",
+    "modelFallbackTitle": "已切換模型",
+    "notEnoughDiskSpace": "請釋放一些空間後再重新下載。",
+    "notEnoughDiskSpaceTitle": "磁碟空間不足",
     "noModelSelected": "請在 設定 > 模型 中下載或選擇模型。",
     "noModelSelectedTitle": "未選擇模型",
     "modelDownloadFailed": "下載失敗",
@@ -1126,7 +1178,10 @@
     "transformNothingToEditTitle": "沒有可編輯的內容",
     "transformNothingToEdit": "請先選取文字，或說出想寫的內容。",
     "transformFailedTitle": "編輯失敗",
-    "transformFailed": "AI 供應商沒有傳回可用的改寫，文字維持不變。"
+    "transformFailed": "AI 供應商沒有傳回可用的改寫，文字維持不變。",
+    "meetingPromptFailedTitle": "無法記筆記",
+    "meetingBotFailedTitle": "會議機器人無法加入",
+    "meetingBotFailed": "在 Heed 中開啟會議查看原因。"
   },
   "notices": {
     "errorOne": "{{n}} 個錯誤",
@@ -1216,7 +1271,8 @@
       "tabs": {
         "notes": "Notes",
         "transcript": "Transcript",
-        "tasks": "待辦"
+        "tasks": "待辦",
+        "live": "即時"
       },
       "progress": {
         "transcribing": "Transcribing the recording…",
@@ -1279,10 +1335,8 @@
     "bot": {
       "linkPlaceholder": "Paste a Teams, Meet or Zoom link",
       "send": "Send bot",
-      "description": "A bot named Heed joins the call and transcribes everyone, with names. Tell people it's there.",
       "needsSetup": "Connect Vexa to send a bot to Teams, Meet or Zoom calls.",
       "settings": "Meeting bot settings",
-      "setupTitle": "Meeting bot, powered by Vexa",
       "privacyHosted": "Hosted Vexa transcribes calls on Vexa's servers. Self-host Vexa to keep calls on your own machines.",
       "privacySelfHosted": "Calls are transcribed on your own Vexa server.",
       "url": "Vexa address",
@@ -1296,6 +1350,51 @@
       "state": {
         "joining": "The bot is joining. It may wait in the lobby until someone lets it in.",
         "recording": "The bot is in the call and transcribing."
+      },
+      "joinsAs": "{{name}} 會加入通話並轉寫內容。請告知其他人。",
+      "name": "機器人名稱",
+      "disclosure": "在聊天中自我介紹",
+      "disclosureHint": "說明它是誰的記錄員，以及輸入「stop notes」或將其移出即可停止。",
+      "mode": {
+        "label": "機器人執行位置",
+        "local": "在這台 Mac 上",
+        "server": "我的伺服器",
+        "vexa": "Vexa 雲端"
+      },
+      "local": {
+        "found": "在 {{browser}} 背景執行，無需帳號。通話期間 Mac 不會進入睡眠。",
+        "missing": "安裝 Google Chrome、Chromium、Microsoft Edge 或 Brave 後才能從這台 Mac 傳送機器人。"
+      },
+      "server": {
+        "hint": "你自己的 heed-bot-server。請妥善保管 API 金鑰並使用 HTTPS。",
+        "url": "伺服器位址",
+        "test": "測試連線",
+        "testing": "測試中…",
+        "connected": "已連線",
+        "failed": "無法連線至機器人伺服器",
+        "needsSetup": "新增伺服器位址與金鑰後即可傳送機器人。"
+      },
+      "phase": {
+        "joining": "正在加入",
+        "waiting_room": "等待准許進入",
+        "in_call": "通話中，正在記錄",
+        "left": "已離開通話",
+        "failed": "無法加入"
+      },
+      "reason": {
+        "stopped": "你已停止",
+        "stopped_from_chat": "參與者從聊天中停止了它",
+        "removed": "參與者將其移出",
+        "meeting_ended": "會議已結束",
+        "alone": "其他人都已離開",
+        "not_admitted": "沒有人准許它進入",
+        "lobby_timeout": "沒有人及時准許它進入",
+        "join_timeout": "會議頁面無法載入",
+        "guests_blocked": "此會議不允許訪客加入",
+        "no_meeting": "連結沒有指向任何會議",
+        "cancelled": "進入前已停止",
+        "browser": "瀏覽器無法啟動",
+        "unknown": "發生問題"
       }
     },
     "count_one": "{{count}} 場會議",
@@ -1313,7 +1412,31 @@
       "noiseSuppression": {
         "label": "降低背景噪音",
         "description": "轉寫前從麥克風濾除風扇、打字和房間噪音。"
+      },
+      "detection": {
+        "label": "通話時提示記筆記",
+        "description": "當 Zoom、Teams、Meet 或其他通話 App 開始使用麥克風時，Heed 會詢問是否記筆記。"
+      },
+      "autoStop": {
+        "label": "通話結束時停止",
+        "description": "在通話釋放麥克風一分鐘後自動停止記筆記，而不是詢問。"
       }
+    },
+    "prompt": {
+      "started": "{{app}} 會議中",
+      "ended": "會議已結束",
+      "takeNotesQuestion": "記筆記？",
+      "stopNotesQuestion": "停止記筆記？",
+      "takeNotes": "記筆記",
+      "sendBot": "派出機器人",
+      "notNow": "暫不",
+      "stopNotes": "停止記筆記",
+      "keepGoing": "繼續"
+    },
+    "live": {
+      "title": "即時轉錄",
+      "listening": "正在聆聽",
+      "waiting": "第一行大約半分鐘後出現。"
     }
   },
   "home": {
@@ -1413,7 +1536,16 @@
     "chipHint": "每個字詞後按逗號或 Enter",
     "addCount": "加入 {{count}} 個",
     "undone_one": "已移除 {{count}} 個字詞",
-    "undone_other": "已移除 {{count}} 個字詞"
+    "undone_other": "已移除 {{count}} 個字詞",
+    "learned": {
+      "title": "從你的修改中學到的",
+      "description": "當你改正 Heed 聽錯的詞後，它此後會依你的寫法輸入。",
+      "toast": "已學會「{{word}}」",
+      "toastMany_one": "已學會 {{count}} 個詞",
+      "toastMany_other": "已學會 {{count}} 個詞",
+      "pair": "{{heard}} → {{written}}",
+      "remove": "忘記 {{heard}} → {{written}}"
+    }
   },
   "command": {
     "label": "Go to",
@@ -1424,8 +1556,10 @@
     "groups": {
       "actions": "Actions",
       "pages": "Pages",
-      "meetings": "Meetings"
-    }
+      "meetings": "Meetings",
+      "ask": "問 Heed"
+    },
+    "askAbout": "問 Heed:「{{query}}」"
   },
   "snippets": {
     "title": "文字片段",
@@ -1613,6 +1747,59 @@
     },
     "errors": {
       "generic": "無法更新轉換：{{error}}"
+    }
+  },
+  "ask": {
+    "title": "問 Heed",
+    "heading": "詢問你的會議",
+    "headingMeeting": "詢問這場會議",
+    "description": "答案來自會議筆記與逐字稿,並連結到每處內容的出處。",
+    "placeholder": "詢問你的會議…",
+    "placeholderMeeting": "詢問這場會議…",
+    "send": "提問",
+    "stop": "停止",
+    "newChat": "新對話",
+    "thinking": "正在閱讀你的會議…",
+    "cancelled": "已停止。",
+    "notFound": "你的會議中沒有相符的內容。試試換個說法或時段。",
+    "notFoundLive": "這場會議中暫時沒有相符的內容。",
+    "sources": "來源",
+    "jump": "在 {{time}} 開啟 {{title}}",
+    "jumpNoTime": "開啟 {{title}}",
+    "scope": {
+      "label": "詢問範圍",
+      "all": "所有會議",
+      "current": "這場會議",
+      "live": "目前的會議"
+    },
+    "suggestions": {
+      "decided": "我們決定了什麼?",
+      "actionItems": "我的待辦事項有哪些?",
+      "lastTenMinutes": "總結最近 10 分鐘",
+      "summary": "總結這場會議",
+      "lastWeek": "我們上週決定了什麼?",
+      "yesterday": "昨天發生了什麼?"
+    },
+    "provider": {
+      "onDevice": "在這台電腦上",
+      "cloud": "由 {{name}} 回答"
+    },
+    "setup": {
+      "title": "選擇用來回答的 AI",
+      "description": "「問 Heed」使用你在後處理中設定的 AI。使用本機模型,會議內容會留在這台電腦上。",
+      "action": "設定 AI"
+    },
+    "consent": {
+      "title": "要將會議摘錄傳送給 {{provider}} 嗎?",
+      "body": "為了回答,Heed 會把與你問題相關的會議片段以及這段對話傳送給 {{provider}}。在你提問之前不會傳送任何內容。",
+      "local": "若想全部留在這台電腦上,請在後處理中選擇 Apple Intelligence 或本機模型。",
+      "cancel": "取消",
+      "confirm": "傳送給 {{provider}}"
+    },
+    "errors": {
+      "failed": "AI 無法回答。",
+      "apple_unavailable": "Apple Intelligence 目前無法使用。",
+      "timed_out": "AI 回答逾時。"
     }
   }
 }

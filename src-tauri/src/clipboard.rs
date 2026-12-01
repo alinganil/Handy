@@ -82,20 +82,28 @@ fn finish_clipboard_paste(
     paste_result
 }
 
-/// Pastes text using the clipboard: saves current content, writes text, sends paste keystroke, restores clipboard.
+/// Pastes text using the clipboard: saves current content, writes text, sends
+/// paste keystroke, restores clipboard. With `keep_transcript` the transcript
+/// stays on the clipboard instead, so there is nothing to save, and no wait
+/// for a slow reader before restoring it.
 fn paste_via_clipboard(
     text: &str,
     app_handle: &AppHandle,
     paste_method: &PasteMethod,
     paste_delay_ms: u64,
     paste_delay_after_ms: u64,
+    keep_transcript: bool,
 ) -> Result<(), String> {
     let clipboard = app_handle.clipboard();
-    let saved_text = clipboard.read_text().ok().filter(|t| !t.is_empty());
+    let saved_text = if keep_transcript {
+        None
+    } else {
+        clipboard.read_text().ok().filter(|t| !t.is_empty())
+    };
     // Only probe for an image when there is no text to restore. Text is by far the
     // common case, and reading an image decodes the full bitmap, so this keeps the
     // text path exactly as cheap as it was before.
-    let saved_image = if saved_text.is_none() {
+    let saved_image = if saved_text.is_none() && !keep_transcript {
         clipboard.read_image().ok().map(|image| image.to_owned())
     } else {
         None
@@ -155,19 +163,30 @@ fn paste_via_clipboard(
         Ok(())
     })();
 
+    #[cfg(target_os = "linux")]
+    let restores_anything = !keep_transcript || saved_primary.is_some();
+    #[cfg(not(target_os = "linux"))]
+    let restores_anything = !keep_transcript;
+    if !restores_anything {
+        return paste_result;
+    }
+
     finish_clipboard_paste(paste_result, paste_delay_after_ms, || {
         // Restore original clipboard content even when key injection failed.
         // Text takes priority so this path stays identical to the previous behavior;
         // an image is only restored when the clipboard held no text at all, which is
         // the case that used to silently wipe screenshots.
-        if let Some(clipboard_content) = saved_text {
-            let _ = write_text_to_clipboard(app_handle, &clipboard_content);
-        } else if let Some(image) = saved_image {
-            info!("Restoring image to clipboard");
-            let _ = clipboard.write_image(&image);
-        } else {
-            // Nothing was there to begin with — don't leave the transcription behind.
-            let _ = clipboard.clear();
+        // A kept transcript stays; only the primary selection below goes back.
+        if !keep_transcript {
+            if let Some(clipboard_content) = saved_text {
+                let _ = write_text_to_clipboard(app_handle, &clipboard_content);
+            } else if let Some(image) = saved_image {
+                info!("Restoring image to clipboard");
+                let _ = clipboard.write_image(&image);
+            } else {
+                // Nothing was there to begin with — don't leave the transcription behind.
+                let _ = clipboard.clear();
+            }
         }
         #[cfg(target_os = "linux")]
         if let Some(saved) = saved_primary {
@@ -1003,6 +1022,7 @@ fn paste_as_configured(
                 &paste_method,
                 paste_delay_ms,
                 paste_delay_after_ms,
+                settings.clipboard_handling == ClipboardHandling::CopyToClipboard,
             )?
         }
         PasteMethod::ExternalScript => {

@@ -1,35 +1,33 @@
 import React from "react";
-import anthropic from "@/assets/logos/anthropic.png";
-import apple from "@/assets/logos/apple.png";
-import aws from "@/assets/logos/aws.png";
-import cerebras from "@/assets/logos/cerebras.png";
-import deepgram from "@/assets/logos/deepgram.svg";
-import elevenlabs from "@/assets/logos/elevenlabs.svg";
-import googleMeet from "@/assets/logos/google_meet.png";
-import groq from "@/assets/logos/groq.svg";
-import openai from "@/assets/logos/openai.svg";
-import openrouter from "@/assets/logos/openrouter.png";
-import teams from "@/assets/logos/teams.png";
-import zai from "@/assets/logos/zai.svg";
-import zoom from "@/assets/logos/zoom.png";
 import { cn } from "@/lib/utils/cn";
 
-/** Official icons shipped with the app (see assets/logos/SOURCES.md), keyed
- * by the ids the backend uses for meeting platforms and providers. */
+/** Logos shipped with the app (see assets/logos/SOURCES.md), keyed by file
+ * name. `scripts/fetch-brand-logos.ts` writes them; nothing loads at runtime. */
+const FILES = import.meta.glob<string>("@/assets/logos/*.{png,svg}", {
+  eager: true,
+  import: "default",
+});
+
+const BY_STEM: Record<string, string> = Object.fromEntries(
+  Object.entries(FILES).map(([path, src]) => [
+    path.slice(path.lastIndexOf("/") + 1, path.lastIndexOf(".")),
+    src,
+  ]),
+);
+
+/** Backend ids whose logo is filed under another brand. */
+const ALIASES: Record<string, string> = {
+  apple_intelligence: "apple",
+  bedrock_mantle: "aws",
+};
+
 const LOGOS: Record<string, string> = {
-  anthropic,
-  apple_intelligence: apple,
-  bedrock_mantle: aws,
-  cerebras,
-  deepgram,
-  elevenlabs,
-  google_meet: googleMeet,
-  groq,
-  openai,
-  openrouter,
-  teams,
-  zai,
-  zoom,
+  ...BY_STEM,
+  ...Object.fromEntries(
+    Object.entries(ALIASES)
+      .filter(([, stem]) => stem in BY_STEM)
+      .map(([id, stem]) => [id, BY_STEM[stem]]),
+  ),
 };
 
 export const hasBrandLogo = (id: string | null | undefined) =>

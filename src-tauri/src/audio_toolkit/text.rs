@@ -1,6 +1,8 @@
 use natural::phonetics::soundex;
 use once_cell::sync::Lazy;
 use regex::Regex;
+use std::collections::HashMap;
+use std::sync::{Arc, RwLock};
 use strsim::levenshtein;
 
 /// Builds an n-gram string by cleaning and concatenating words
@@ -165,6 +167,16 @@ pub(crate) fn apply_custom_words_with(
     threshold: f64,
     protect_common_words: bool,
 ) -> String {
+    // Learned aliases first: they're exact, so the fuzzy pass below then
+    // sees the user's own spelling.
+    let aliases = current_word_aliases();
+    let aliased;
+    let text = if aliases.is_empty() {
+        text
+    } else {
+        aliased = apply_word_aliases(text, &aliases);
+        aliased.as_str()
+    };
     if custom_words.is_empty() {
         return text.to_string();
     }
@@ -263,6 +275,114 @@ pub(crate) fn apply_custom_words_with(
     }
 
     result.join(" ")
+}
+
+/// Longest misheard phrase, in words, an alias can match.
+const MAX_ALIAS_WORDS: usize = 3;
+
+/// Misheard phrases and how the user writes them, learned from their fixes
+/// to pasted dictations. Matched whole-word and ignoring case.
+#[derive(Debug, Default)]
+pub struct WordAliases {
+    /// Lowercased misheard words joined by single spaces, to the written form.
+    by_heard: HashMap<String, String>,
+    longest: usize,
+}
+
+impl WordAliases {
+    /// Builds the table from (heard, written) pairs. A later pair for the
+    /// same heard phrase wins; blank or over-long phrases are skipped.
+    pub fn new<'a>(pairs: impl IntoIterator<Item = (&'a str, &'a str)>) -> Self {
+        let mut aliases = Self::default();
+        for (heard, written) in pairs {
+            let words: Vec<String> = heard
+                .split_whitespace()
+                .map(|word| strip_word_edges(word).to_lowercase())
+                .filter(|word| !word.is_empty())
+                .collect();
+            let written = written.trim();
+            if words.is_empty() || words.len() > MAX_ALIAS_WORDS || written.is_empty() {
+                continue;
+            }
+            aliases.longest = aliases.longest.max(words.len());
+            aliases
+                .by_heard
+                .insert(words.join(" "), written.to_string());
+        }
+        aliases
+    }
+
+    pub fn is_empty(&self) -> bool {
+        self.by_heard.is_empty()
+    }
+}
+
+fn strip_word_edges(word: &str) -> &str {
+    word.trim_matches(|c: char| !c.is_alphanumeric())
+}
+
+/// Replaces each misheard phrase in `text` with how the user writes it.
+/// Whole words only, ignoring case, keeping the punctuation around the
+/// phrase; longer phrases win. A phrase doesn't run across punctuation.
+pub fn apply_word_aliases(text: &str, aliases: &WordAliases) -> String {
+    if aliases.is_empty() {
+        return text.to_string();
+    }
+    let words: Vec<&str> = text.split_whitespace().collect();
+    let mut result: Vec<String> = Vec::with_capacity(words.len());
+    let mut i = 0;
+    while i < words.len() {
+        let mut replaced = false;
+        for n in (1..=aliases.longest.min(words.len() - i)).rev() {
+            let phrase = &words[i..i + n];
+            let closed_inside = phrase.iter().enumerate().any(|(k, word)| {
+                let (prefix, suffix) = extract_punctuation(word);
+                (k > 0 && !prefix.is_empty()) || (k + 1 < n && !suffix.is_empty())
+            });
+            if closed_inside {
+                continue;
+            }
+            let key = phrase
+                .iter()
+                .map(|word| strip_word_edges(word).to_lowercase())
+                .collect::<Vec<_>>()
+                .join(" ");
+            if let Some(written) = aliases.by_heard.get(&key) {
+                let (prefix, _) = extract_punctuation(phrase[0]);
+                let (_, suffix) = extract_punctuation(phrase[n - 1]);
+                result.push(format!("{prefix}{written}{suffix}"));
+                i += n;
+                replaced = true;
+                break;
+            }
+        }
+        if !replaced {
+            result.push(words[i].to_string());
+            i += 1;
+        }
+    }
+    result.join(" ")
+}
+
+/// The aliases transcription applies, kept here so the correction step can
+/// read them without the settings store. Set from settings whenever they're
+/// loaded or saved.
+static WORD_ALIASES: Lazy<RwLock<Arc<WordAliases>>> =
+    Lazy::new(|| RwLock::new(Arc::new(WordAliases::default())));
+
+/// Replaces the aliases transcription applies.
+pub fn set_word_aliases(aliases: WordAliases) {
+    match WORD_ALIASES.write() {
+        Ok(mut current) => *current = Arc::new(aliases),
+        Err(poisoned) => *poisoned.into_inner() = Arc::new(aliases),
+    }
+}
+
+fn current_word_aliases() -> Arc<WordAliases> {
+    match WORD_ALIASES.read() {
+        Ok(current) => Arc::clone(&current),
+        Err(poisoned) => Arc::clone(&poisoned.into_inner()),
+    }
 }
 
 /// Preserves the case pattern of the original word (or words) when applying
@@ -535,6 +655,43 @@ pub fn normalize_transcription_output(text: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn aliases(pairs: &[(&str, &str)]) -> WordAliases {
+        WordAliases::new(pairs.iter().copied())
+    }
+
+    #[test]
+    fn aliases_replace_whole_words_ignoring_case() {
+        let table = aliases(&[("shivan", "Siobhán"), ("linked in", "LinkedIn")]);
+        assert_eq!(
+            apply_word_aliases("Thanks, SHIVAN! Ping me on Linked In.", &table),
+            "Thanks, Siobhán! Ping me on LinkedIn."
+        );
+        // Not inside another word, and not across punctuation.
+        assert_eq!(
+            apply_word_aliases("Shivani linked, in time", &table),
+            "Shivani linked, in time"
+        );
+        assert_eq!(
+            apply_word_aliases("no change here", &table),
+            "no change here"
+        );
+    }
+
+    #[test]
+    fn the_longest_alias_wins_and_blank_ones_are_skipped() {
+        let table = aliases(&[
+            ("charge", "Charge"),
+            ("charge b", "ChargeBee"),
+            ("", "x"),
+            ("y", " "),
+        ]);
+        assert_eq!(
+            apply_word_aliases("we use charge b for billing", &table),
+            "we use ChargeBee for billing"
+        );
+        assert_eq!(table.by_heard.len(), 2);
+    }
 
     /// Exercise the complete cleanup sequence with an explicitly selected
     /// language. Individual tests below predate the split between filler

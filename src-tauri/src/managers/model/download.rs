@@ -77,6 +77,98 @@ impl RateMeter {
     }
 }
 
+/// Attempts per download source before moving on (the next mirror, or
+/// reporting the failure). Each attempt resumes from the `.partial`.
+pub(super) const HTTP_ATTEMPTS: u32 = 4;
+
+/// Wait before retry `attempt` (1-based: the wait after the first failure is
+/// `retry_delay(1)`): 1 s, 2 s, 4 s, capped at 8 s.
+pub(super) fn retry_delay(attempt: u32) -> Duration {
+    Duration::from_secs(1u64 << attempt.saturating_sub(1).min(3))
+}
+
+/// A transfer failure the caller can classify; see [`is_retryable`].
+#[derive(Debug)]
+pub(super) enum TransferError {
+    /// The server answered with a non-success status.
+    Status(reqwest::StatusCode),
+    /// No headers or body bytes for [`DOWNLOAD_STALL_TIMEOUT`].
+    Stalled,
+    /// The body ended before the expected size. The partial is kept, so a
+    /// retry resumes from where it stopped.
+    Truncated { expected: u64, got: u64 },
+}
+
+impl std::fmt::Display for TransferError {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            Self::Status(status) => write!(f, "server returned HTTP {status}"),
+            Self::Stalled => write!(
+                f,
+                "transfer stalled: no data for {}s",
+                DOWNLOAD_STALL_TIMEOUT.as_secs()
+            ),
+            Self::Truncated { expected, got } => {
+                write!(f, "download ended early: got {got} of {expected} bytes")
+            }
+        }
+    }
+}
+
+impl std::error::Error for TransferError {}
+
+/// Whether an HTTP status is worth retrying: server errors, timeouts and
+/// rate limits are; every other 4xx means the request itself is wrong and
+/// will fail the same way again.
+pub(super) fn status_is_retryable(status: reqwest::StatusCode) -> bool {
+    status.is_server_error()
+        || status == reqwest::StatusCode::REQUEST_TIMEOUT
+        || status == reqwest::StatusCode::TOO_MANY_REQUESTS
+}
+
+/// Whether an I/O error is the network's fault (and may clear up) rather
+/// than this machine's (a full disk, a permission problem).
+pub(super) fn io_error_is_transient(kind: std::io::ErrorKind) -> bool {
+    use std::io::ErrorKind::*;
+    matches!(
+        kind,
+        ConnectionReset
+            | ConnectionAborted
+            | ConnectionRefused
+            | NotConnected
+            | BrokenPipe
+            | TimedOut
+            | Interrupted
+            | UnexpectedEof
+    )
+}
+
+/// Whether a failed transfer should be tried again from the same source:
+/// timeouts, stalls, dropped connections, 5xx/408/429 and a body cut short.
+/// A 4xx, a checksum or size mismatch, a misbehaving server and local disk
+/// errors are not: repeating them only wastes the user's bandwidth.
+pub(super) fn is_retryable(error: &anyhow::Error) -> bool {
+    for cause in error.chain() {
+        if let Some(transfer) = cause.downcast_ref::<TransferError>() {
+            return match transfer {
+                TransferError::Status(status) => status_is_retryable(*status),
+                TransferError::Stalled | TransferError::Truncated { .. } => true,
+            };
+        }
+        if let Some(http) = cause.downcast_ref::<reqwest::Error>() {
+            return match http.status() {
+                Some(status) => status_is_retryable(status),
+                // A builder error is a bug, not the network.
+                None => !http.is_builder(),
+            };
+        }
+        if let Some(io) = cause.downcast_ref::<std::io::Error>() {
+            return io_error_is_transient(io.kind());
+        }
+    }
+    false
+}
+
 /// Start offset of a `Content-Range: bytes <start>-<end>/<total>` header.
 fn content_range_start(value: &str) -> Option<u64> {
     let range = value.trim().strip_prefix("bytes")?.trim_start();
@@ -105,7 +197,11 @@ impl ModelManager {
     /// On mismatch or read error the partial file is deleted and an error is returned,
     /// so the next download attempt always starts from a clean state.
     /// When `expected_sha256` is `None` (custom user models) verification is skipped.
-    fn verify_sha256(path: &Path, expected_sha256: Option<&str>, model_id: &str) -> Result<()> {
+    pub(super) fn verify_sha256(
+        path: &Path,
+        expected_sha256: Option<&str>,
+        model_id: &str,
+    ) -> Result<()> {
         let Some(expected) = expected_sha256 else {
             return Ok(());
         };
@@ -137,7 +233,7 @@ impl ModelManager {
     }
 
     /// Computes the SHA256 hex digest of a file, reading in 64KB chunks to handle large models.
-    fn compute_sha256(path: &Path) -> Result<String> {
+    pub(super) fn compute_sha256(path: &Path) -> Result<String> {
         let mut file = File::open(path)?;
         let mut hasher = Sha256::new();
         let mut buffer = [0u8; 65536];
@@ -213,6 +309,56 @@ impl ModelManager {
         .await
     }
 
+    /// [`Self::download_http_resumable`] from one source, retried with
+    /// backoff while the failure is transient (see [`is_retryable`]). Each
+    /// retry resumes from the `.partial`. A cancel during the wait ends it
+    /// as cancelled.
+    pub(super) async fn download_http_with_retry(
+        &self,
+        target: &ProgressTarget,
+        url: &str,
+        partial_path: &Path,
+        expected_size: Option<u64>,
+        expected_sha256: Option<&str>,
+        cancel_token: &CancellationToken,
+    ) -> Result<HttpDownloadOutcome> {
+        let mut attempt = 1;
+        loop {
+            let error = match self
+                .download_http_resumable(
+                    target,
+                    url,
+                    partial_path,
+                    expected_size,
+                    expected_sha256,
+                    cancel_token,
+                )
+                .await
+            {
+                Ok(outcome) => return Ok(outcome),
+                Err(error) => error,
+            };
+            if attempt >= HTTP_ATTEMPTS || !is_retryable(&error) {
+                return Err(error);
+            }
+            let delay = retry_delay(attempt);
+            warn!(
+                "Download attempt {}/{} of {} from {} failed: {:#}; retrying in {}s",
+                attempt,
+                HTTP_ATTEMPTS,
+                target.model_id,
+                url,
+                error,
+                delay.as_secs()
+            );
+            tokio::select! {
+                _ = tokio::time::sleep(delay) => {}
+                _ = cancel_token.cancelled() => return Ok(HttpDownloadOutcome::Cancelled),
+            }
+            attempt += 1;
+        }
+    }
+
     /// The one resumable HTTP downloader, shared by the mirror fallback and
     /// URL-sourced models: fetch `url` into `partial_path`, resuming what's
     /// already there, and leave verified bytes in `partial_path` on success —
@@ -282,10 +428,7 @@ impl ModelManager {
         }
         let response = tokio::select! {
             r = tokio::time::timeout(DOWNLOAD_STALL_TIMEOUT, request.send()) => r
-                .map_err(|_| anyhow::anyhow!(
-                    "no response within {}s from {}",
-                    DOWNLOAD_STALL_TIMEOUT.as_secs(), url
-                ))??,
+                .map_err(|_| anyhow::Error::new(TransferError::Stalled))??,
             _ = cancel_token.cancelled() => return Ok(HttpDownloadOutcome::Cancelled),
         };
 
@@ -313,10 +456,7 @@ impl ModelManager {
             resume_from = 0;
         }
         if !response.status().is_success() {
-            return Err(anyhow::anyhow!(
-                "server returned HTTP {}",
-                response.status()
-            ));
+            return Err(TransferError::Status(response.status()).into());
         }
         // On a 206, trust but verify the offset: a reply starting anywhere but
         // exactly our partial's end would silently corrupt the file on append.
@@ -389,10 +529,7 @@ impl ModelManager {
             let chunk = tokio::select! {
                 c = tokio::time::timeout_at(stall_deadline, stream.next()) => match c {
                     // Stalled mid-body: keep the partial for resume.
-                    Err(_) => return Err(anyhow::anyhow!(
-                        "transfer stalled: no data for {}s",
-                        DOWNLOAD_STALL_TIMEOUT.as_secs()
-                    )),
+                    Err(_) => return Err(TransferError::Stalled.into()),
                     Ok(None) => break,
                     Ok(Some(chunk)) => chunk?,
                 },
@@ -433,18 +570,18 @@ impl ModelManager {
             }
         }
         file.flush()?;
+        // On disk before the caller renames it into place, so a crash right
+        // after can't leave a complete-looking file with missing bytes.
+        file.sync_all()?;
         drop(file);
         emit_progress(downloaded, rate.sample(downloaded, Instant::now()));
 
         if let Some(expected) = known_total {
-            let actual = partial_path.metadata()?.len();
-            if actual != expected {
-                let _ = fs::remove_file(partial_path);
-                return Err(anyhow::anyhow!(
-                    "download incomplete: expected {} bytes, got {}",
-                    expected,
-                    actual
-                ));
+            let got = partial_path.metadata()?.len();
+            // Overshoot is cut off above, so this is a connection that closed
+            // early: keep what arrived for the retry to resume from.
+            if got < expected {
+                return Err(TransferError::Truncated { expected, got }.into());
             }
         }
 

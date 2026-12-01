@@ -371,6 +371,40 @@ pub static LANGUAGE_DETECTOR: Lazy<Option<LanguageDetectorFile>> = Lazy::new(|| 
     })
 });
 
+impl LanguageDetectorFile {
+    /// The detector file's catalog size and hash, for verifying a download.
+    pub fn digest(&self) -> FileDigest {
+        FileDigest {
+            size_bytes: self.size_bytes,
+            sha256: self.sha256.clone(),
+        }
+    }
+}
+
+/// What a catalog file must look like on disk: its exact size and SHA-256.
+/// The catalog is compiled into the binary, so this is the trust anchor for
+/// every download source, Hugging Face included.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct FileDigest {
+    pub size_bytes: u64,
+    pub sha256: String,
+}
+
+/// The digest of `filename` in the catalog repository `repo_id`, at any
+/// listed quant, or `None` when the catalog doesn't list that file (custom
+/// and foreign files can't be verified).
+pub fn file_digest(repo_id: &str, filename: &str) -> Option<FileDigest> {
+    ROOT.models
+        .iter()
+        .filter(|m| m.repository == repo_id)
+        .flat_map(|m| m.files.values())
+        .find(|f| f.filename == filename)
+        .map(|f| FileDigest {
+            size_bytes: f.size,
+            sha256: f.sha256.to_ascii_lowercase(),
+        })
+}
+
 /// A mirror copy of a catalog model's file, with the expected content hash for
 /// end-to-end verification. Mirrors are untrusted bit-pipes: the sha256 here
 /// (from the catalog compiled into the binary) is the trust anchor.
@@ -644,5 +678,21 @@ mod tests {
             .find(|m| m.id == "whisper-tiny")
             .unwrap();
         assert!(generated_description(whisper).contains("-language speech-to-text with"));
+    }
+
+    #[test]
+    fn every_offered_file_has_a_digest() {
+        for d in CATALOG.iter() {
+            let ModelSource::HuggingFace { repo_id, .. } = &d.source else {
+                continue;
+            };
+            for file in &d.files {
+                let digest = file_digest(repo_id, &file.filename)
+                    .unwrap_or_else(|| panic!("{}: no digest for {}", d.id, file.filename));
+                assert_eq!(digest.size_bytes, file.size_bytes, "{}", d.id);
+                assert_eq!(digest.sha256.len(), 64, "{}", d.id);
+            }
+        }
+        assert!(file_digest("someone/else", "model.gguf").is_none());
     }
 }

@@ -10,7 +10,7 @@ import { EASE_GLIDE } from "./parts";
 export const CaptureSettings: React.FC = () => {
   const { t } = useTranslation();
   const { getSetting, updateSetting, isUpdating } = useSettings();
-  // System audio capture is macOS-only for now.
+  // System audio capture and call detection are macOS-only for now.
   const isMac = type() === "macos";
 
   return (
@@ -44,6 +44,30 @@ export const CaptureSettings: React.FC = () => {
         descriptionMode="inline"
         grouped
       />
+      {isMac && (
+        <ToggleSwitch
+          checked={getSetting("meeting_detection_enabled") ?? true}
+          onChange={(enabled) =>
+            updateSetting("meeting_detection_enabled", enabled)
+          }
+          isUpdating={isUpdating("meeting_detection_enabled")}
+          label={t("meetings.capture.detection.label")}
+          description={t("meetings.capture.detection.description")}
+          descriptionMode="inline"
+          grouped
+        />
+      )}
+      {isMac && (getSetting("meeting_detection_enabled") ?? true) && (
+        <ToggleSwitch
+          checked={getSetting("meeting_auto_stop") ?? false}
+          onChange={(enabled) => updateSetting("meeting_auto_stop", enabled)}
+          isUpdating={isUpdating("meeting_auto_stop")}
+          label={t("meetings.capture.autoStop.label")}
+          description={t("meetings.capture.autoStop.description")}
+          descriptionMode="inline"
+          grouped
+        />
+      )}
     </motion.div>
   );
 };

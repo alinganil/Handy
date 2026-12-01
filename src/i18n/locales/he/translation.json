@@ -11,7 +11,9 @@
     "secureInputWarning": "⚠ קיצורי המקשים חסומים על ידי Secure Input",
     "language": "שפה",
     "autoLanguage": "אוטומטי",
-    "otherLanguages": "שפות אחרות"
+    "otherLanguages": "שפות אחרות",
+    "meetingDetected": "פגישה ב-{{app}} · לרשום הערות?",
+    "meetingEnded": "הפגישה הסתיימה · לעצור את ההערות?"
   },
   "sidebar": {
     "general": "כללי",
@@ -37,7 +39,8 @@
     },
     "snippets": "קטעים",
     "style": "סגנון",
-    "transforms": "המרות"
+    "transforms": "המרות",
+    "ask": "לשאול את Heed"
   },
   "onboarding": {
     "customModelDescription": "לא נתמך באופן רשמי",
@@ -772,6 +775,10 @@
       "pasteWhenFocused": {
         "label": "המתן לשדה טקסט",
         "description": "כשאין שדה טקסט בפוקוס, Heed ממתין שתלחץ על אחד לפני ההדבקה. לחץ Esc לביטול."
+      },
+      "learnFromCorrections": {
+        "label": "ללמוד מהתיקונים שלך",
+        "description": "אחרי ש-Heed מדביק הכתבה, הוא עוקב אחרי שדה הטקסט לרגע. כשאתה מתקן שם שהוא טעה בו, Heed מוסיף אותו למילון וכותב אותו בפעם הבאה בדרך שלך. שום דבר לא יוצא מה-Mac שלך."
       }
     },
     "postProcessing": {
@@ -1043,6 +1050,11 @@
           "title": "ggml",
           "description": "הסקה מהירה לביצועים גבוהים עבור מודל זיהוי הדיבור Whisper של OpenAI",
           "details": "Heed משתמש ב-ggml לתמלול מהיר ומקומי. תודה לעבודה המדהימה של Georgi Gerganov וכל התורמים."
+        },
+        "logoDev": {
+          "title": "Logo.dev",
+          "description": "הלוגואים מסופקים על ידי Logo.dev",
+          "button": "מעבר ל-Logo.dev"
         }
       },
       "versionLine": "Heed v{{version}}"
@@ -1066,6 +1078,42 @@
   },
   "whatsNew": {
     "title": "חדש ב-Heed v{{version}}"
+  },
+  "modelControl": {
+    "ready": "המודל מוכן",
+    "loading": "טוען מודל…",
+    "unloading": "פורק…",
+    "offloaded": "המודל נפרק",
+    "failed": "המודל לא נטען",
+    "online": "מודל מקוון",
+    "offload": "פריקה",
+    "load": "טעינה",
+    "offloadHint": "משחרר את הזיכרון של המודל. הוא ייטען שוב בהכתבה הבאה.",
+    "loadHint": "טען את המודל עכשיו כדי שההכתבה הבאה תתחיל מיד.",
+    "offloadFailed": "אי אפשר לפרוק בזמן ש-Heed מתמלל",
+    "openPanel": "{{state}}: זיכרון ואחסון",
+    "panelTitle": "זיכרון ואחסון",
+    "memory": {
+      "title": "זיכרון",
+      "ofTotal": "מתוך {{total}}",
+      "model": "מודל",
+      "app": "Heed",
+      "notLoaded": "לא טעון",
+      "estimate": "~{{size}}",
+      "meterLabel": "Heed משתמש ב-{{used}} מתוך {{total}} זיכרון",
+      "unavailable": "נתוני שימוש בזיכרון אינם זמינים במערכת זו."
+    },
+    "storage": {
+      "title": "אחסון",
+      "scanning": "סורק…",
+      "freeOf": "{{free}} פנויים מתוך {{total}}",
+      "recordings": "הקלטות",
+      "history": "היסטוריה",
+      "free": "שטח פנוי",
+      "offloadFirst": "פרוק את המודל כדי למחוק אותו",
+      "meterLabel": "Heed תופס {{used}} בדיסק, {{free}} פנויים",
+      "unavailable": "לא ניתן היה לקרוא את השימוש בדיסק."
+    }
   },
   "common": {
     "playbackPosition": "מיקום ההשמעה",
@@ -1096,6 +1144,10 @@
     "recordingFailedTitle": "הפעלת ההקלטה נכשלה",
     "modelLoadFailed": "Heed לא הצליח לטעון את המודל הזה. נסו שוב או בחרו מודל אחר.",
     "modelLoadFailedTitle": "טעינת המודל נכשלה",
+    "modelFallback": "לא ניתן היה לטעון את המודל שלך, לכן Heed עבר למודל אחר שהורד. אם הקובץ שלו היה פגום, Heed הסיר אותו; הורידו אותו שוב בהגדרות > מודלים.",
+    "modelFallbackTitle": "המודל הוחלף",
+    "notEnoughDiskSpace": "פנו מקום ונסו להוריד שוב.",
+    "notEnoughDiskSpaceTitle": "אין מספיק מקום בדיסק",
     "noModelSelected": "הורידו או בחרו מודל בהגדרות > מודלים.",
     "noModelSelectedTitle": "לא נבחר מודל",
     "modelDownloadFailed": "ההורדה נכשלה",
@@ -1126,7 +1178,10 @@
     "transformNothingToEditTitle": "אין מה לערוך",
     "transformNothingToEdit": "סמנו קודם טקסט, או אמרו מה לכתוב.",
     "transformFailedTitle": "העריכה נכשלה",
-    "transformFailed": "ספק ה-AI לא החזיר ניסוח שמיש, ולכן הטקסט שלכם לא השתנה."
+    "transformFailed": "ספק ה-AI לא החזיר ניסוח שמיש, ולכן הטקסט שלכם לא השתנה.",
+    "meetingPromptFailedTitle": "לא ניתן לרשום הערות",
+    "meetingBotFailedTitle": "בוט הפגישה לא הצליח להצטרף",
+    "meetingBotFailed": "פתחו את הפגישה ב-Heed כדי לראות למה."
   },
   "notices": {
     "errorOne": "{{n}} שגיאה",
@@ -1216,7 +1271,8 @@
       "tabs": {
         "notes": "Notes",
         "transcript": "Transcript",
-        "tasks": "משימות"
+        "tasks": "משימות",
+        "live": "חי"
       },
       "progress": {
         "transcribing": "Transcribing the recording…",
@@ -1279,10 +1335,8 @@
     "bot": {
       "linkPlaceholder": "Paste a Teams, Meet or Zoom link",
       "send": "Send bot",
-      "description": "A bot named Heed joins the call and transcribes everyone, with names. Tell people it's there.",
       "needsSetup": "Connect Vexa to send a bot to Teams, Meet or Zoom calls.",
       "settings": "Meeting bot settings",
-      "setupTitle": "Meeting bot, powered by Vexa",
       "privacyHosted": "Hosted Vexa transcribes calls on Vexa's servers. Self-host Vexa to keep calls on your own machines.",
       "privacySelfHosted": "Calls are transcribed on your own Vexa server.",
       "url": "Vexa address",
@@ -1296,6 +1350,51 @@
       "state": {
         "joining": "The bot is joining. It may wait in the lobby until someone lets it in.",
         "recording": "The bot is in the call and transcribing."
+      },
+      "joinsAs": "{{name}} מצטרף לשיחה ומתמלל אותה. ספרו למשתתפים שהוא שם.",
+      "name": "שם הבוט",
+      "disclosure": "להציג את עצמו בצ'אט",
+      "disclosureHint": "אומר של מי רושם ההערות, ושכתיבת “stop notes” או הסרתו עוצרת אותו.",
+      "mode": {
+        "label": "איפה הבוט רץ",
+        "local": "ב-Mac הזה",
+        "server": "השרת שלי",
+        "vexa": "הענן של Vexa"
+      },
+      "local": {
+        "found": "רץ ב-{{browser}} ברקע, בלי חשבון. ה-Mac נשאר ער במהלך השיחה.",
+        "missing": "התקינו Google Chrome‏, Chromium‏, Microsoft Edge או Brave כדי לשלוח בוט מה-Mac הזה."
+      },
+      "server": {
+        "hint": "heed-bot-server משלכם. שמרו את מפתח ה-API בסוד והשתמשו ב-HTTPS.",
+        "url": "כתובת השרת",
+        "test": "בדיקת חיבור",
+        "testing": "בודק…",
+        "connected": "מחובר",
+        "failed": "אין גישה לשרת הבוט",
+        "needsSetup": "הוסיפו את הכתובת והמפתח של השרת כדי לשלוח בוט."
+      },
+      "phase": {
+        "joining": "מצטרף",
+        "waiting_room": "ממתין שיכניסו אותו",
+        "in_call": "בשיחה, רושם הערות",
+        "left": "עזב את השיחה",
+        "failed": "לא הצליח להצטרף"
+      },
+      "reason": {
+        "stopped": "אתם עצרתם אותו",
+        "stopped_from_chat": "משתתף עצר אותו מהצ'אט",
+        "removed": "משתתף הסיר אותו",
+        "meeting_ended": "הפגישה הסתיימה",
+        "alone": "כל השאר עזבו",
+        "not_admitted": "אף אחד לא הכניס אותו",
+        "lobby_timeout": "אף אחד לא הכניס אותו בזמן",
+        "join_timeout": "דף הפגישה לא נטען",
+        "guests_blocked": "הפגישה הזו לא מכניסה אורחים",
+        "no_meeting": "הקישור לא מוביל לפגישה",
+        "cancelled": "נעצר לפני שנכנס",
+        "browser": "הדפדפן לא הצליח לפעול",
+        "unknown": "משהו השתבש"
       }
     },
     "count_one": "פגישה אחת",
@@ -1313,7 +1412,31 @@
       "noiseSuppression": {
         "label": "הפחתת רעשי רקע",
         "description": "מסנן מאווררים, הקלדה ורעשי חדר מהמיקרופון לפני התמלול."
+      },
+      "detection": {
+        "label": "הצעה לרשום הערות בשיחות",
+        "description": "כש-Zoom,‏ Teams,‏ Meet או אפליקציית שיחות אחרת מתחילה להשתמש במיקרופון, Heed שואל אם לרשום הערות."
+      },
+      "autoStop": {
+        "label": "עצירה בסיום השיחה",
+        "description": "עוצר את ההערות דקה אחרי שהשיחה משחררת את המיקרופון, במקום לשאול."
       }
+    },
+    "prompt": {
+      "started": "פגישה ב-{{app}}",
+      "ended": "הפגישה הסתיימה",
+      "takeNotesQuestion": "לרשום הערות?",
+      "stopNotesQuestion": "לעצור את ההערות?",
+      "takeNotes": "רישום הערות",
+      "sendBot": "שליחת בוט",
+      "notNow": "לא עכשיו",
+      "stopNotes": "עצירת ההערות",
+      "keepGoing": "להמשיך"
+    },
+    "live": {
+      "title": "תמלול חי",
+      "listening": "מקשיב",
+      "waiting": "השורות הראשונות מגיעות אחרי כחצי דקה."
     }
   },
   "home": {
@@ -1413,7 +1536,16 @@
     "chipHint": "פסיק או Enter אחרי כל מילה",
     "addCount": "הוספת {{count}}",
     "undone_one": "הוסרו מילים: {{count}}",
-    "undone_other": "הוסרו מילים: {{count}}"
+    "undone_other": "הוסרו מילים: {{count}}",
+    "learned": {
+      "title": "נלמד מהתיקונים שלך",
+      "description": "כשאתה מתקן מילה ש-Heed שמע לא נכון, מעכשיו הוא כותב אותה בדרך שלך.",
+      "toast": "נלמד: \"{{word}}\"",
+      "toastMany_one": "נלמדה מילה {{count}}",
+      "toastMany_other": "נלמדו {{count}} מילים",
+      "pair": "{{heard}} → {{written}}",
+      "remove": "לשכוח {{heard}} → {{written}}"
+    }
   },
   "command": {
     "label": "Go to",
@@ -1424,8 +1556,10 @@
     "groups": {
       "actions": "Actions",
       "pages": "Pages",
-      "meetings": "Meetings"
-    }
+      "meetings": "Meetings",
+      "ask": "לשאול את Heed"
+    },
+    "askAbout": "לשאול את Heed: ״{{query}}״"
   },
   "snippets": {
     "title": "קטעים",
@@ -1613,6 +1747,59 @@
     },
     "errors": {
       "generic": "לא ניתן לעדכן את ההמרות: {{error}}"
+    }
+  },
+  "ask": {
+    "title": "לשאול את Heed",
+    "heading": "שאלו על הפגישות שלכם",
+    "headingMeeting": "שאלו על הפגישה הזו",
+    "description": "התשובות מגיעות מהסיכומים והתמלולים של הפגישות, עם קישורים למקום שבו הדברים נאמרו.",
+    "placeholder": "שאלו על הפגישות שלכם…",
+    "placeholderMeeting": "שאלו על הפגישה הזו…",
+    "send": "לשאול",
+    "stop": "עצירה",
+    "newChat": "שיחה חדשה",
+    "thinking": "קורא את הפגישות שלכם…",
+    "cancelled": "נעצר.",
+    "notFound": "שום דבר בפגישות לא תואם. נסו מילים אחרות או תקופה אחרת.",
+    "notFoundLive": "עדיין שום דבר בפגישה הזו לא תואם.",
+    "sources": "מקורות",
+    "jump": "פתיחת {{title}} ב-{{time}}",
+    "jumpNoTime": "פתיחת {{title}}",
+    "scope": {
+      "label": "לשאול על",
+      "all": "כל הפגישות",
+      "current": "הפגישה הזו",
+      "live": "הפגישה הנוכחית"
+    },
+    "suggestions": {
+      "decided": "מה החלטנו?",
+      "actionItems": "מהן המשימות שלי?",
+      "lastTenMinutes": "סכם את 10 הדקות האחרונות",
+      "summary": "סכם את הפגישה הזו",
+      "lastWeek": "מה החלטנו בשבוע שעבר?",
+      "yesterday": "מה קרה אתמול?"
+    },
+    "provider": {
+      "onDevice": "במחשב הזה",
+      "cloud": "עונה: {{name}}"
+    },
+    "setup": {
+      "title": "בחרו בינה מלאכותית שתענה",
+      "description": "״לשאול את Heed״ משתמש בבינה המלאכותית שהגדרתם בעיבוד לאחר. מודל מקומי משאיר את הפגישות במחשב הזה.",
+      "action": "הגדרת בינה מלאכותית"
+    },
+    "consent": {
+      "title": "לשלוח קטעים מהפגישות אל {{provider}}?",
+      "body": "כדי לענות, Heed שולח אל {{provider}} את חלקי הפגישות שמתאימים לשאלה, יחד עם השיחה הזו. שום דבר לא נשלח עד שתשאלו.",
+      "local": "כדי שהכול יישאר במחשב הזה, בחרו ב-Apple Intelligence או במודל מקומי בעיבוד לאחר.",
+      "cancel": "ביטול",
+      "confirm": "שליחה אל {{provider}}"
+    },
+    "errors": {
+      "failed": "הבינה המלאכותית לא הצליחה לענות.",
+      "apple_unavailable": "Apple Intelligence אינו זמין כרגע.",
+      "timed_out": "לבינה המלאכותית לקח יותר מדי זמן לענות."
     }
   }
 }

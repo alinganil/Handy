@@ -31,12 +31,14 @@ import { FileDropOverlay } from "./components/FileDropOverlay";
 import { Sidebar, SidebarSection, SECTIONS_CONFIG } from "./components/Sidebar";
 import { onNavigate } from "./lib/navigation";
 import { CommandPalette } from "./components/command/CommandPalette";
+import { AskBar } from "./components/ask/AskBar";
 import { WhatsNewGate } from "./components/whats-new";
 import { useSettings } from "./hooks/useSettings";
 import { useSettingsStore } from "./stores/settingsStore";
 import { commands } from "@/bindings";
 import { deleteRetiredModel } from "@/lib/models/retired";
 import { NoticePanel } from "@/components/notices/NoticePanel";
+import { ModelControl } from "@/components/model-control/ModelControl";
 import { getLanguageDirection, initializeRTL } from "@/lib/utils/rtl";
 
 // flow is first-run onboarding; the rest are single screens for returning users.
@@ -382,6 +384,11 @@ function App() {
                 data-tauri-drag-region
                 className="heed-titlebar-strip absolute inset-x-0 top-0 z-10 h-0"
               />
+              {/* The model's state and its offload control, in the title
+                  bar's corner above every page. */}
+              <div className="absolute end-3 top-2.5 z-20">
+                <ModelControl />
+              </div>
               <div ref={settingsScrollRef} className="flex-1 overflow-y-auto">
                 {/* Models fills the window: its table scrolls, not the page. */}
                 <div
@@ -404,6 +411,7 @@ function App() {
         {/* Fixed footer at bottom */}
         <Footer onShowHistory={showHistory} />
         <CommandPalette />
+        <AskBar />
         <FileDropOverlay onDropped={showHistory} />
       </div>
     );

@@ -11,7 +11,9 @@
     "secureInputWarning": "⚠ Dreceres blocades per l'entrada segura",
     "language": "Llengua",
     "autoLanguage": "Automàtica",
-    "otherLanguages": "Altres llengües"
+    "otherLanguages": "Altres llengües",
+    "meetingDetected": "Reunió a {{app}} · Prendre notes?",
+    "meetingEnded": "Reunió acabada · Aturar les notes?"
   },
   "sidebar": {
     "general": "General",
@@ -37,7 +39,8 @@
     },
     "snippets": "Fragments",
     "style": "Estil",
-    "transforms": "Transformacions"
+    "transforms": "Transformacions",
+    "ask": "Pregunta a Heed"
   },
   "onboarding": {
     "customModelDescription": "Sense suport oficial",
@@ -772,6 +775,10 @@
       "pasteWhenFocused": {
         "label": "Espera un camp de text",
         "description": "Quan no hi ha cap camp de text seleccionat, Heed espera que en facis clic en un abans d'enganxar. Prem Esc per cancel·lar."
+      },
+      "learnFromCorrections": {
+        "label": "Aprèn de les teves correccions",
+        "description": "Després que Heed enganxi un dictat, vigila aquell camp de text una estona. Quan corregeixes un nom que ha entès malament, Heed l'afegeix al Diccionari i la propera vegada l'escriu com tu. Res no surt del teu Mac."
       }
     },
     "postProcessing": {
@@ -1043,6 +1050,11 @@
           "title": "ggml",
           "description": "Biblioteca de tensors d'alt rendiment per a la inferència d'aprenentatge automàtic al dispositiu",
           "details": "La transcripció local de veu a text del Heed es basa en el transcribe.cpp i el ggml. Gràcies a la gran feina de Georgi Gerganov i dels col·laboradors."
+        },
+        "logoDev": {
+          "title": "Logo.dev",
+          "description": "Logotips proporcionats per Logo.dev",
+          "button": "Visita Logo.dev"
         }
       },
       "versionLine": "Heed v{{version}}"
@@ -1066,6 +1078,42 @@
   },
   "whatsNew": {
     "title": "Novetats del Heed v{{version}}"
+  },
+  "modelControl": {
+    "ready": "Model a punt",
+    "loading": "Carregant el model…",
+    "unloading": "Alliberant…",
+    "offloaded": "Model alliberat de la memòria",
+    "failed": "El model no s’ha carregat",
+    "online": "Model en línia",
+    "offload": "Allibera",
+    "load": "Carrega",
+    "offloadHint": "Allibera la memòria del model. Es torna a carregar al proper dictat.",
+    "loadHint": "Carrega el model ara perquè el proper dictat comenci de seguida.",
+    "offloadFailed": "No es pot alliberar mentre Heed transcriu",
+    "openPanel": "{{state}}: memòria i emmagatzematge",
+    "panelTitle": "Memòria i emmagatzematge",
+    "memory": {
+      "title": "Memòria",
+      "ofTotal": "de {{total}}",
+      "model": "Model",
+      "app": "Heed",
+      "notLoaded": "No carregat",
+      "estimate": "~{{size}}",
+      "meterLabel": "Heed fa servir {{used}} de {{total}} de memòria",
+      "unavailable": "L’ús de memòria no està disponible en aquest sistema."
+    },
+    "storage": {
+      "title": "Emmagatzematge",
+      "scanning": "Analitzant…",
+      "freeOf": "{{free}} lliures de {{total}}",
+      "recordings": "Enregistraments",
+      "history": "Historial",
+      "free": "Espai lliure",
+      "offloadFirst": "Allibera el model per eliminar-lo",
+      "meterLabel": "Heed fa servir {{used}} de disc, {{free}} lliures",
+      "unavailable": "No s’ha pogut llegir l’ús del disc."
+    }
   },
   "common": {
     "playbackPosition": "Posició de reproducció",
@@ -1096,6 +1144,10 @@
     "recordingFailedTitle": "No s'ha pogut iniciar l'enregistrament",
     "modelLoadFailed": "Heed no ha pogut carregar aquest model. Torna-ho a provar o tria'n un altre.",
     "modelLoadFailedTitle": "No s'ha pogut carregar el model",
+    "modelFallback": "El teu model no s'ha pogut carregar, així que Heed n'ha triat un altre de baixat. Si el fitxer estava malmès, Heed l'ha eliminat; torna'l a baixar a Configuració > Models.",
+    "modelFallbackTitle": "S'ha canviat de model",
+    "notEnoughDiskSpace": "Allibera espai i torna a provar la baixada.",
+    "notEnoughDiskSpaceTitle": "No hi ha prou espai al disc",
     "noModelSelected": "Baixa o tria un model a Configuració > Models.",
     "noModelSelectedTitle": "Cap model seleccionat",
     "modelDownloadFailed": "Ha fallat la baixada",
@@ -1126,7 +1178,10 @@
     "transformNothingToEditTitle": "Res a editar",
     "transformNothingToEdit": "Primer selecciona text o digues què vols que s'escrigui.",
     "transformFailedTitle": "No s'ha pogut editar",
-    "transformFailed": "El proveïdor d'IA no ha retornat cap reescriptura útil, així que el text no ha canviat."
+    "transformFailed": "El proveïdor d'IA no ha retornat cap reescriptura útil, així que el text no ha canviat.",
+    "meetingPromptFailedTitle": "No s'han pogut prendre notes",
+    "meetingBotFailedTitle": "El bot no s'ha pogut unir",
+    "meetingBotFailed": "Obre la reunió a Heed per veure'n el motiu."
   },
   "notices": {
     "errorOne": "{{n}} error",
@@ -1216,7 +1271,8 @@
       "tabs": {
         "notes": "Notes",
         "transcript": "Transcript",
-        "tasks": "Tasques"
+        "tasks": "Tasques",
+        "live": "En directe"
       },
       "progress": {
         "transcribing": "Transcribing the recording…",
@@ -1279,10 +1335,8 @@
     "bot": {
       "linkPlaceholder": "Paste a Teams, Meet or Zoom link",
       "send": "Send bot",
-      "description": "A bot named Heed joins the call and transcribes everyone, with names. Tell people it's there.",
       "needsSetup": "Connect Vexa to send a bot to Teams, Meet or Zoom calls.",
       "settings": "Meeting bot settings",
-      "setupTitle": "Meeting bot, powered by Vexa",
       "privacyHosted": "Hosted Vexa transcribes calls on Vexa's servers. Self-host Vexa to keep calls on your own machines.",
       "privacySelfHosted": "Calls are transcribed on your own Vexa server.",
       "url": "Vexa address",
@@ -1296,6 +1350,51 @@
       "state": {
         "joining": "The bot is joining. It may wait in the lobby until someone lets it in.",
         "recording": "The bot is in the call and transcribing."
+      },
+      "joinsAs": "{{name}} s'uneix a la trucada i la transcriu. Avisa els altres.",
+      "name": "Nom del bot",
+      "disclosure": "Presentar-se al xat",
+      "disclosureHint": "Diu de qui és l'assistent de notes i que escriure “stop notes” o treure'l l'atura.",
+      "mode": {
+        "label": "On s'executa el bot",
+        "local": "En aquest Mac",
+        "server": "El meu servidor",
+        "vexa": "Vexa al núvol"
+      },
+      "local": {
+        "found": "S'executa a {{browser}} en segon pla, sense compte. El Mac no s'adormirà durant la trucada.",
+        "missing": "Instal·la Google Chrome, Chromium, Microsoft Edge o Brave per enviar un bot des d'aquest Mac."
+      },
+      "server": {
+        "hint": "El teu propi heed-bot-server. Mantén la clau d'API en secret i fes servir HTTPS.",
+        "url": "Adreça del servidor",
+        "test": "Prova la connexió",
+        "testing": "Provant…",
+        "connected": "Connectat",
+        "failed": "No s'ha pogut connectar amb el servidor del bot",
+        "needsSetup": "Afegeix l'adreça i la clau del teu servidor per enviar un bot."
+      },
+      "phase": {
+        "joining": "S'està unint",
+        "waiting_room": "Esperant que l'admetin",
+        "in_call": "A la trucada, prenent notes",
+        "left": "Ha sortit de la trucada",
+        "failed": "No s'ha pogut unir"
+      },
+      "reason": {
+        "stopped": "L'has aturat tu",
+        "stopped_from_chat": "Un participant l'ha aturat des del xat",
+        "removed": "Un participant l'ha tret",
+        "meeting_ended": "La reunió ha acabat",
+        "alone": "Tots els altres han marxat",
+        "not_admitted": "Ningú l'ha admès",
+        "lobby_timeout": "Ningú l'ha admès a temps",
+        "join_timeout": "La pàgina de la reunió no s'ha carregat",
+        "guests_blocked": "Aquesta reunió no admet convidats",
+        "no_meeting": "L'enllaç no porta a cap reunió",
+        "cancelled": "Aturat abans d'entrar",
+        "browser": "El navegador no s'ha pogut iniciar",
+        "unknown": "Alguna cosa ha anat malament"
       }
     },
     "count_one": "{{count}} reunió",
@@ -1313,7 +1412,31 @@
       "noiseSuppression": {
         "label": "Redueix el soroll de fons",
         "description": "Filtra ventiladors, teclejat i soroll de la sala del micròfon abans de transcriure."
+      },
+      "detection": {
+        "label": "Oferir prendre notes a les trucades",
+        "description": "Quan Zoom, Teams, Meet o una altra app de trucades comença a fer servir el micròfon, Heed pregunta si ha de prendre notes."
+      },
+      "autoStop": {
+        "label": "Aturar quan acabi la trucada",
+        "description": "Atura les notes un minut després que la trucada alliberi el micròfon, en lloc de preguntar."
       }
+    },
+    "prompt": {
+      "started": "Reunió a {{app}}",
+      "ended": "Reunió acabada",
+      "takeNotesQuestion": "Prendre notes?",
+      "stopNotesQuestion": "Aturar les notes?",
+      "takeNotes": "Pren notes",
+      "sendBot": "Envia el bot",
+      "notNow": "Ara no",
+      "stopNotes": "Atura les notes",
+      "keepGoing": "Continua"
+    },
+    "live": {
+      "title": "Transcripció en directe",
+      "listening": "Escoltant",
+      "waiting": "Les primeres línies arriben al cap d'uns trenta segons."
     }
   },
   "home": {
@@ -1413,7 +1536,16 @@
     "chipHint": "Coma o Retorn després de cada paraula",
     "addCount": "Afegeix {{count}}",
     "undone_one": "{{count}} paraula eliminada",
-    "undone_other": "{{count}} paraules eliminades"
+    "undone_other": "{{count}} paraules eliminades",
+    "learned": {
+      "title": "Après de les teves correccions",
+      "description": "Quan corregeixes una paraula que Heed ha entès malament, a partir d'aleshores l'escriu com tu.",
+      "toast": "Après «{{word}}»",
+      "toastMany_one": "{{count}} paraula apresa",
+      "toastMany_other": "{{count}} paraules apreses",
+      "pair": "{{heard}} → {{written}}",
+      "remove": "Oblida {{heard}} → {{written}}"
+    }
   },
   "command": {
     "label": "Go to",
@@ -1424,8 +1556,10 @@
     "groups": {
       "actions": "Actions",
       "pages": "Pages",
-      "meetings": "Meetings"
-    }
+      "meetings": "Meetings",
+      "ask": "Pregunta a Heed"
+    },
+    "askAbout": "Pregunta a Heed: «{{query}}»"
   },
   "snippets": {
     "title": "Fragments",
@@ -1613,6 +1747,59 @@
     },
     "errors": {
       "generic": "No s'han pogut actualitzar les transformacions: {{error}}"
+    }
+  },
+  "ask": {
+    "title": "Pregunta a Heed",
+    "heading": "Pregunta sobre les teves reunions",
+    "headingMeeting": "Pregunta sobre aquesta reunió",
+    "description": "Les respostes surten de les notes i transcripcions de les reunions, amb enllaços a on es va dir.",
+    "placeholder": "Pregunta sobre les teves reunions…",
+    "placeholderMeeting": "Pregunta sobre aquesta reunió…",
+    "send": "Pregunta",
+    "stop": "Atura",
+    "newChat": "Conversa nova",
+    "thinking": "Llegint les teves reunions…",
+    "cancelled": "Aturat.",
+    "notFound": "Res de les teves reunions hi coincideix. Prova altres paraules o un altre període.",
+    "notFoundLive": "Encara no hi coincideix res d’aquesta reunió.",
+    "sources": "Fonts",
+    "jump": "Obre {{title}} a {{time}}",
+    "jumpNoTime": "Obre {{title}}",
+    "scope": {
+      "label": "Pregunta sobre",
+      "all": "Totes les reunions",
+      "current": "Aquesta reunió",
+      "live": "Reunió actual"
+    },
+    "suggestions": {
+      "decided": "Què vam decidir?",
+      "actionItems": "Quines són les meves tasques?",
+      "lastTenMinutes": "Resumeix els últims 10 minuts",
+      "summary": "Resumeix aquesta reunió",
+      "lastWeek": "Què vam decidir la setmana passada?",
+      "yesterday": "Què va passar ahir?"
+    },
+    "provider": {
+      "onDevice": "En aquest ordinador",
+      "cloud": "Respon {{name}}"
+    },
+    "setup": {
+      "title": "Tria una IA per respondre",
+      "description": "Pregunta a Heed fa servir la IA que has configurat a Postprocessament. Un model local manté les reunions en aquest ordinador.",
+      "action": "Configura la IA"
+    },
+    "consent": {
+      "title": "Vols enviar fragments de reunions a {{provider}}?",
+      "body": "Per respondre, Heed envia a {{provider}} les parts de les reunions que coincideixen amb la pregunta, i aquesta conversa. No s’envia res fins que preguntis.",
+      "local": "Per mantenir-ho tot en aquest ordinador, tria Apple Intelligence o un model local a Postprocessament.",
+      "cancel": "Cancel·la",
+      "confirm": "Envia a {{provider}}"
+    },
+    "errors": {
+      "failed": "La IA no ha pogut respondre.",
+      "apple_unavailable": "Apple Intelligence no està disponible ara mateix.",
+      "timed_out": "La IA ha trigat massa a respondre."
     }
   }
 }

@@ -11,7 +11,9 @@
     "secureInputWarning": "⚠ Tastenkürzel durch Secure Input blockiert",
     "language": "Sprache",
     "autoLanguage": "Automatisch",
-    "otherLanguages": "Weitere Sprachen"
+    "otherLanguages": "Weitere Sprachen",
+    "meetingDetected": "Meeting in {{app}} · Notizen machen?",
+    "meetingEnded": "Meeting beendet · Notizen stoppen?"
   },
   "sidebar": {
     "general": "Allgemein",
@@ -37,7 +39,8 @@
     },
     "snippets": "Textbausteine",
     "style": "Stil",
-    "transforms": "Transformationen"
+    "transforms": "Transformationen",
+    "ask": "Heed fragen"
   },
   "onboarding": {
     "customModelDescription": "Nicht offiziell unterstützt",
@@ -772,6 +775,10 @@
       "pasteWhenFocused": {
         "label": "Auf ein Textfeld warten",
         "description": "Ist kein Textfeld ausgewählt, wartet Heed mit dem Einfügen, bis du in eines klickst. Esc bricht ab."
+      },
+      "learnFromCorrections": {
+        "label": "Aus Korrekturen lernen",
+        "description": "Nachdem Heed ein Diktat eingefügt hat, beobachtet es das Textfeld kurz. Korrigierst du einen Namen, den es falsch verstanden hat, fügt Heed ihn deinem Wörterbuch hinzu und schreibt ihn beim nächsten Mal so wie du. Nichts verlässt deinen Mac."
       }
     },
     "postProcessing": {
@@ -1043,6 +1050,11 @@
           "title": "ggml",
           "description": "Hochleistungs-Inferenz des Whisper-Spracherkennungsmodells von OpenAI",
           "details": "Heed verwendet ggml für schnelle, lokale Sprach-zu-Text-Verarbeitung. Dank an Georgi Gerganov und die Mitwirkenden für ihre großartige Arbeit."
+        },
+        "logoDev": {
+          "title": "Logo.dev",
+          "description": "Logos bereitgestellt von Logo.dev",
+          "button": "Logo.dev besuchen"
         }
       },
       "versionLine": "Heed v{{version}}"
@@ -1066,6 +1078,42 @@
   },
   "whatsNew": {
     "title": "Neu in Heed v{{version}}"
+  },
+  "modelControl": {
+    "ready": "Modell bereit",
+    "loading": "Modell wird geladen…",
+    "unloading": "Wird entladen…",
+    "offloaded": "Modell entladen",
+    "failed": "Modell nicht geladen",
+    "online": "Online-Modell",
+    "offload": "Entladen",
+    "load": "Laden",
+    "offloadHint": "Gibt den Speicher des Modells frei. Beim nächsten Diktat wird es neu geladen.",
+    "loadHint": "Lädt das Modell jetzt, damit dein nächstes Diktat sofort startet.",
+    "offloadFailed": "Entladen nicht möglich, während Heed transkribiert",
+    "openPanel": "{{state}}: Arbeitsspeicher und Speicherplatz",
+    "panelTitle": "Arbeitsspeicher und Speicherplatz",
+    "memory": {
+      "title": "Arbeitsspeicher",
+      "ofTotal": "von {{total}}",
+      "model": "Modell",
+      "app": "Heed",
+      "notLoaded": "Nicht geladen",
+      "estimate": "~{{size}}",
+      "meterLabel": "Heed belegt {{used}} von {{total}} Arbeitsspeicher",
+      "unavailable": "Die Speichernutzung ist auf diesem System nicht verfügbar."
+    },
+    "storage": {
+      "title": "Speicherplatz",
+      "scanning": "Wird gescannt…",
+      "freeOf": "{{free}} von {{total}} frei",
+      "recordings": "Aufnahmen",
+      "history": "Verlauf",
+      "free": "Freier Speicher",
+      "offloadFirst": "Entlade das Modell, um es zu löschen",
+      "meterLabel": "Heed belegt {{used}} auf dem Datenträger, {{free}} frei",
+      "unavailable": "Speicherbelegung konnte nicht gelesen werden."
+    }
   },
   "common": {
     "playbackPosition": "Wiedergabeposition",
@@ -1096,6 +1144,10 @@
     "recordingFailedTitle": "Aufnahmestart fehlgeschlagen",
     "modelLoadFailed": "Heed konnte dieses Modell nicht laden. Versuche es erneut oder wähle ein anderes.",
     "modelLoadFailedTitle": "Modell konnte nicht geladen werden",
+    "modelFallback": "Dein Modell konnte nicht geladen werden, daher hat Heed zu einem anderen heruntergeladenen Modell gewechselt. War die Datei beschädigt, hat Heed sie entfernt; lade sie unter Einstellungen > Modelle erneut herunter.",
+    "modelFallbackTitle": "Modell gewechselt",
+    "notEnoughDiskSpace": "Gib etwas Speicherplatz frei und versuche den Download erneut.",
+    "notEnoughDiskSpaceTitle": "Nicht genug Speicherplatz",
     "noModelSelected": "Lade ein Modell herunter oder wähle eines unter Einstellungen > Modelle.",
     "noModelSelectedTitle": "Kein Modell ausgewählt",
     "modelDownloadFailed": "Download fehlgeschlagen",
@@ -1126,7 +1178,10 @@
     "transformNothingToEditTitle": "Nichts zu bearbeiten",
     "transformNothingToEdit": "Markiere zuerst Text oder sag, was geschrieben werden soll.",
     "transformFailedTitle": "Bearbeitung fehlgeschlagen",
-    "transformFailed": "Der KI-Anbieter hat keine brauchbare Umformulierung geliefert, dein Text bleibt unverändert."
+    "transformFailed": "Der KI-Anbieter hat keine brauchbare Umformulierung geliefert, dein Text bleibt unverändert.",
+    "meetingPromptFailedTitle": "Notizen nicht möglich",
+    "meetingBotFailedTitle": "Meeting-Bot konnte nicht beitreten",
+    "meetingBotFailed": "Öffne das Meeting in Heed, um den Grund zu sehen."
   },
   "notices": {
     "errorOne": "{{n}} Fehler",
@@ -1216,7 +1271,8 @@
       "tabs": {
         "notes": "Notes",
         "transcript": "Transcript",
-        "tasks": "Aufgaben"
+        "tasks": "Aufgaben",
+        "live": "Live"
       },
       "progress": {
         "transcribing": "Transcribing the recording…",
@@ -1279,10 +1335,8 @@
     "bot": {
       "linkPlaceholder": "Paste a Teams, Meet or Zoom link",
       "send": "Send bot",
-      "description": "A bot named Heed joins the call and transcribes everyone, with names. Tell people it's there.",
       "needsSetup": "Connect Vexa to send a bot to Teams, Meet or Zoom calls.",
       "settings": "Meeting bot settings",
-      "setupTitle": "Meeting bot, powered by Vexa",
       "privacyHosted": "Hosted Vexa transcribes calls on Vexa's servers. Self-host Vexa to keep calls on your own machines.",
       "privacySelfHosted": "Calls are transcribed on your own Vexa server.",
       "url": "Vexa address",
@@ -1296,6 +1350,51 @@
       "state": {
         "joining": "The bot is joining. It may wait in the lobby until someone lets it in.",
         "recording": "The bot is in the call and transcribing."
+      },
+      "joinsAs": "{{name}} tritt dem Anruf bei und transkribiert ihn. Sag den anderen Bescheid.",
+      "name": "Name des Bots",
+      "disclosure": "Im Chat vorstellen",
+      "disclosureHint": "Sagt, wessen Notizbot er ist und dass „stop notes“ im Chat oder Entfernen ihn stoppt.",
+      "mode": {
+        "label": "Wo der Bot läuft",
+        "local": "Auf diesem Mac",
+        "server": "Mein Server",
+        "vexa": "Vexa Cloud"
+      },
+      "local": {
+        "found": "Läuft unsichtbar in {{browser}}, ohne Konto. Dein Mac bleibt während des Anrufs wach.",
+        "missing": "Installiere Google Chrome, Chromium, Microsoft Edge oder Brave, um einen Bot von diesem Mac zu senden."
+      },
+      "server": {
+        "hint": "Dein eigener heed-bot-server. Halte den API-Schlüssel geheim und nutze HTTPS.",
+        "url": "Serveradresse",
+        "test": "Verbindung testen",
+        "testing": "Wird getestet…",
+        "connected": "Verbunden",
+        "failed": "Bot-Server nicht erreichbar",
+        "needsSetup": "Gib die Adresse und den Schlüssel deines Bot-Servers ein, um einen Bot zu senden."
+      },
+      "phase": {
+        "joining": "Tritt bei",
+        "waiting_room": "Wartet auf Einlass",
+        "in_call": "Im Anruf, schreibt mit",
+        "left": "Hat den Anruf verlassen",
+        "failed": "Konnte nicht beitreten"
+      },
+      "reason": {
+        "stopped": "Du hast ihn gestoppt",
+        "stopped_from_chat": "Eine Person hat ihn über den Chat gestoppt",
+        "removed": "Eine Person hat ihn entfernt",
+        "meeting_ended": "Das Meeting wurde beendet",
+        "alone": "Alle anderen sind gegangen",
+        "not_admitted": "Niemand hat ihn eingelassen",
+        "lobby_timeout": "Niemand hat ihn rechtzeitig eingelassen",
+        "join_timeout": "Die Meeting-Seite wurde nicht geladen",
+        "guests_blocked": "Dieses Meeting lässt keine Gäste zu",
+        "no_meeting": "Der Link führt zu keinem Meeting",
+        "cancelled": "Vor dem Beitritt gestoppt",
+        "browser": "Der Browser konnte nicht starten",
+        "unknown": "Etwas ist schiefgelaufen"
       }
     },
     "count_one": "{{count}} Meeting",
@@ -1313,7 +1412,31 @@
       "noiseSuppression": {
         "label": "Hintergrundgeräusche reduzieren",
         "description": "Filtert Lüfter, Tippen und Raumgeräusche aus deinem Mikrofon, bevor transkribiert wird."
+      },
+      "detection": {
+        "label": "In Anrufen Notizen anbieten",
+        "description": "Wenn Zoom, Teams, Meet oder eine andere Anruf-App dein Mikrofon nutzt, fragt Heed, ob es Notizen machen soll."
+      },
+      "autoStop": {
+        "label": "Beim Ende des Anrufs stoppen",
+        "description": "Stoppt die Notizen eine Minute, nachdem der Anruf dein Mikrofon freigegeben hat, statt zu fragen."
       }
+    },
+    "prompt": {
+      "started": "Meeting in {{app}}",
+      "ended": "Meeting beendet",
+      "takeNotesQuestion": "Notizen machen?",
+      "stopNotesQuestion": "Notizen stoppen?",
+      "takeNotes": "Notizen machen",
+      "sendBot": "Bot senden",
+      "notNow": "Nicht jetzt",
+      "stopNotes": "Notizen stoppen",
+      "keepGoing": "Weitermachen"
+    },
+    "live": {
+      "title": "Live-Transkript",
+      "listening": "Hört zu",
+      "waiting": "Die ersten Zeilen kommen nach etwa einer halben Minute."
     }
   },
   "home": {
@@ -1413,7 +1536,16 @@
     "chipHint": "Komma oder Enter nach jedem Wort",
     "addCount": "{{count}} hinzufügen",
     "undone_one": "{{count}} Wort entfernt",
-    "undone_other": "{{count}} Wörter entfernt"
+    "undone_other": "{{count}} Wörter entfernt",
+    "learned": {
+      "title": "Aus deinen Korrekturen gelernt",
+      "description": "Wenn du ein Wort korrigierst, das Heed falsch verstanden hat, schreibt es dieses ab dann so wie du.",
+      "toast": "„{{word}}“ gelernt",
+      "toastMany_one": "{{count}} Wort gelernt",
+      "toastMany_other": "{{count}} Wörter gelernt",
+      "pair": "{{heard}} → {{written}}",
+      "remove": "{{heard}} → {{written}} vergessen"
+    }
   },
   "command": {
     "label": "Go to",
@@ -1424,8 +1556,10 @@
     "groups": {
       "actions": "Actions",
       "pages": "Pages",
-      "meetings": "Meetings"
-    }
+      "meetings": "Meetings",
+      "ask": "Heed fragen"
+    },
+    "askAbout": "Heed fragen: „{{query}}“"
   },
   "snippets": {
     "title": "Textbausteine",
@@ -1613,6 +1747,59 @@
     },
     "errors": {
       "generic": "Transformationen konnten nicht aktualisiert werden: {{error}}"
+    }
+  },
+  "ask": {
+    "title": "Heed fragen",
+    "heading": "Fragen zu deinen Meetings",
+    "headingMeeting": "Fragen zu diesem Meeting",
+    "description": "Antworten stammen aus deinen Meeting-Notizen und Transkripten, mit Links zur jeweiligen Stelle.",
+    "placeholder": "Frag etwas zu deinen Meetings…",
+    "placeholderMeeting": "Frag etwas zu diesem Meeting…",
+    "send": "Fragen",
+    "stop": "Stopp",
+    "newChat": "Neue Unterhaltung",
+    "thinking": "Lese deine Meetings…",
+    "cancelled": "Angehalten.",
+    "notFound": "Nichts in deinen Meetings passt dazu. Versuch andere Wörter oder einen anderen Zeitraum.",
+    "notFoundLive": "Noch passt nichts in diesem Meeting dazu.",
+    "sources": "Quellen",
+    "jump": "{{title}} bei {{time}} öffnen",
+    "jumpNoTime": "{{title}} öffnen",
+    "scope": {
+      "label": "Fragen zu",
+      "all": "Alle Meetings",
+      "current": "Dieses Meeting",
+      "live": "Aktuelles Meeting"
+    },
+    "suggestions": {
+      "decided": "Was haben wir entschieden?",
+      "actionItems": "Was sind meine Aufgaben?",
+      "lastTenMinutes": "Fass die letzten 10 Minuten zusammen",
+      "summary": "Fass dieses Meeting zusammen",
+      "lastWeek": "Was haben wir letzte Woche entschieden?",
+      "yesterday": "Was ist gestern passiert?"
+    },
+    "provider": {
+      "onDevice": "Auf diesem Computer",
+      "cloud": "Antwort von {{name}}"
+    },
+    "setup": {
+      "title": "Wähle eine KI zum Antworten",
+      "description": "Heed fragen nutzt die KI, die du unter Nachbearbeitung eingerichtet hast. Ein lokales Modell lässt deine Meetings auf diesem Computer.",
+      "action": "KI einrichten"
+    },
+    "consent": {
+      "title": "Meeting-Auszüge an {{provider}} senden?",
+      "body": "Für die Antwort sendet Heed die Teile deiner Meetings, die zu deiner Frage passen, und diese Unterhaltung an {{provider}}. Erst wenn du fragst, wird etwas gesendet.",
+      "local": "Damit alles auf diesem Computer bleibt, wähle unter Nachbearbeitung Apple Intelligence oder ein lokales Modell.",
+      "cancel": "Abbrechen",
+      "confirm": "An {{provider}} senden"
+    },
+    "errors": {
+      "failed": "Die KI konnte nicht antworten.",
+      "apple_unavailable": "Apple Intelligence ist gerade nicht verfügbar.",
+      "timed_out": "Die KI hat zu lange gebraucht."
     }
   }
 }

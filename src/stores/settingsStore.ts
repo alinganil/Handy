@@ -11,6 +11,7 @@ import type {
   VadBackend,
   LanguageDetectionMode,
   WritingStyles,
+  WordAlias,
 } from "@/bindings";
 import { commands } from "@/bindings";
 import { notify } from "@/stores/noticeStore";
@@ -103,6 +104,10 @@ const settingUpdaters: {
     commands.changeMeetingCaptureSystemAudioSetting(value as boolean),
   meeting_noise_suppression: (value) =>
     commands.changeMeetingNoiseSuppressionSetting(value as boolean),
+  meeting_detection_enabled: (value) =>
+    commands.changeMeetingDetectionSetting(value as boolean),
+  meeting_auto_stop: (value) =>
+    commands.changeMeetingAutoStopSetting(value as boolean),
   meetings_use_local_model: (value) =>
     commands.changeMeetingsUseLocalModelSetting(value as boolean),
   autostart_enabled: (value) =>
@@ -153,6 +158,9 @@ const settingUpdaters: {
     commands.changeOverlayPositionSetting(value as string),
   debug_mode: (value) => commands.changeDebugModeSetting(value as boolean),
   custom_words: (value) => commands.updateCustomWords(value as string[]),
+  word_aliases: (value) => commands.updateWordAliases(value as WordAlias[]),
+  learn_from_corrections: (value) =>
+    commands.changeLearnFromCorrectionsSetting(value as boolean),
   writing_styles: (value) =>
     commands.changeWritingStyles(value as WritingStyles),
   word_correction_threshold: (value) =>

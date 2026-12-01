@@ -71,6 +71,17 @@ pub enum NoticeCode {
     TransformFailed,
     /// No text field took focus in time, so the dictation was copied instead.
     PasteWaitExpired,
+    /// The selected model couldn't load, so another downloaded one was
+    /// selected in its place.
+    ModelFallback,
+    /// A model download didn't start: the disk can't hold it.
+    NotEnoughDiskSpace,
+    /// The meeting prompt's choice (take notes, send the bot, stop the
+    /// notes) failed.
+    MeetingPromptFailed,
+    /// Heed's meeting bot didn't get into the call: nobody let it in, the
+    /// meeting turns guests away, or no browser could start it.
+    MeetingBotFailed,
 }
 
 impl NoticeCode {
@@ -92,11 +103,15 @@ impl NoticeCode {
             | Self::CloudUnreachable
             | Self::TransformNoProvider
             | Self::TransformNothingToEdit
-            | Self::TransformFailed => NoticeLevel::Error,
+            | Self::TransformFailed
+            | Self::NotEnoughDiskSpace
+            | Self::MeetingPromptFailed
+            | Self::MeetingBotFailed => NoticeLevel::Error,
             Self::PostProcessFailed
             | Self::FilePostProcessFailed
             | Self::SystemAudioUnavailable
-            | Self::PasteWaitExpired => NoticeLevel::Warning,
+            | Self::PasteWaitExpired
+            | Self::ModelFallback => NoticeLevel::Warning,
         }
     }
 
@@ -124,6 +139,10 @@ impl NoticeCode {
             Self::TransformNothingToEdit => &strings.transform_nothing_to_edit_title,
             Self::TransformFailed => &strings.transform_failed_title,
             Self::PasteWaitExpired => &strings.paste_wait_expired_title,
+            Self::ModelFallback => &strings.model_fallback_title,
+            Self::NotEnoughDiskSpace => &strings.not_enough_disk_space_title,
+            Self::MeetingPromptFailed => &strings.meeting_prompt_failed_title,
+            Self::MeetingBotFailed => &strings.meeting_bot_failed_title,
         }
     }
 }

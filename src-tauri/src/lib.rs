@@ -4,6 +4,7 @@ mod app_context;
 mod app_icon;
 #[cfg(all(target_os = "macos", target_arch = "aarch64"))]
 mod apple_intelligence;
+mod ask;
 mod audio_feedback;
 pub mod audio_toolkit;
 mod autostart;
@@ -12,6 +13,7 @@ mod chinese_script;
 pub mod cli;
 mod clipboard;
 mod commands;
+mod correction_watch;
 pub mod engine_supervisor;
 mod focus;
 mod helpers;
@@ -240,6 +242,8 @@ fn initialize_core_logic(app_handle: &AppHandle) {
     app_handle.manage(
         meetings::MeetingManager::new(app_handle).expect("Failed to initialize meeting notes"),
     );
+    meetings::detect::start(app_handle);
+    app_handle.manage(ask::AskState::new(app_handle).expect("Failed to initialize Ask Heed"));
     mcp::init(app_handle);
 
     // Note: Shortcuts are NOT initialized here.
@@ -751,6 +755,9 @@ pub fn run(cli_args: CliArgs) {
             shortcut::delete_post_process_prompt,
             shortcut::set_post_process_selected_prompt,
             shortcut::update_custom_words,
+            correction_watch::update_word_aliases,
+            correction_watch::forget_learned_corrections,
+            correction_watch::change_learn_from_corrections_setting,
             shortcut::suspend_all_bindings,
             shortcut::resume_all_bindings,
             shortcut::change_mute_while_recording_setting,
@@ -847,11 +854,16 @@ pub fn run(cli_args: CliArgs) {
             commands::transcription::get_model_load_status,
             commands::transcription::get_language_status,
             commands::transcription::unload_model_manually,
+            commands::device::get_device_usage,
+            commands::device::get_storage_usage,
+            commands::device::load_selected_model,
             meetings::start_meeting,
             meetings::stop_meeting,
             meetings::get_active_meeting,
-            meetings::get_vexa_config,
-            meetings::set_vexa_config,
+            meetings::get_meeting_bot_config,
+            meetings::set_meeting_bot_config,
+            meetings::test_meeting_bot_server,
+            meetings::get_meeting_bot_status,
             meetings::send_meeting_bot,
             meetings::stop_meeting_bot,
             meetings::list_meetings,
@@ -865,6 +877,15 @@ pub fn run(cli_args: CliArgs) {
             meetings::delete_meeting_task,
             meetings::learn_meeting_words,
             meetings::dismiss_meeting_words,
+            meetings::get_meeting_transcript_chunks,
+            meetings::change_meeting_detection_setting,
+            meetings::change_meeting_auto_stop_setting,
+            meetings::detect::get_meeting_prompt,
+            meetings::detect::answer_meeting_prompt,
+            ask::get_ask_provider,
+            ask::consent_ask_provider,
+            ask::ask_question,
+            ask::cancel_ask,
             mcp::get_mcp_status,
             mcp::set_mcp_enabled,
             mcp::set_mcp_port,
@@ -900,12 +921,17 @@ pub fn run(cli_args: CliArgs) {
             managers::history::HistoryUpdatePayload,
             managers::transcription_jobs::TranscriptionJob,
             meetings::MeetingsChanged,
+            meetings::MeetingBotStatus,
             meetings::MeetingLevel,
+            meetings::MeetingTranscriptChunk,
+            meetings::MeetingPrompt,
+            ask::AskToken,
             managers::transcription::StreamTextEvent,
             managers::transcription::StreamPhaseEvent,
             transcription_coordinator::RecordingStateEvent,
             actions::TranscriptionCompleteEvent,
             notices::NoticesChanged,
+            correction_watch::CorrectionsLearned,
         ]);
 
     #[cfg(debug_assertions)] // <- Only export on non-release builds

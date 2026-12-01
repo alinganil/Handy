@@ -368,6 +368,18 @@ async updateCustomWords(words: string[]) : Promise<Result<null, string>> {
     else return { status: "error", error: e  as any };
 }
 },
+async updateWordAliases(aliases: WordAlias[]) : Promise<void> {
+    await TAURI_INVOKE("update_word_aliases", { aliases });
+},
+/**
+ * Undoes corrections just learned, from the toast's Undo.
+ */
+async forgetLearnedCorrections(learned: LearnedCorrection[]) : Promise<void> {
+    await TAURI_INVOKE("forget_learned_corrections", { learned });
+},
+async changeLearnFromCorrectionsSetting(enabled: boolean) : Promise<void> {
+    await TAURI_INVOKE("change_learn_from_corrections_setting", { enabled });
+},
 /**
  * Temporarily unregister all bindings while the user is recording a
  * shortcut in the UI. This avoids firing actions while keys are recorded.
@@ -979,10 +991,11 @@ async rescanLocalModels() : Promise<Result<null, string>> {
 }
 },
 /**
- * The model to suggest for the user's spoken languages on this machine, by
- * id, or `None` when nothing in the catalog fits.
+ * The model to suggest for the user's dictation languages on this
+ * machine, with a short reason code the UI can show, or `None` when
+ * nothing in the catalog fits.
  */
-async getRecommendedModel() : Promise<Result<string | null, string>> {
+async getRecommendedModel() : Promise<Result<ModelRecommendation | null, string>> {
     try {
     return { status: "ok", data: await TAURI_INVOKE("get_recommended_model") };
 } catch (e) {
@@ -1157,6 +1170,38 @@ async unloadModelManually() : Promise<Result<null, string>> {
     else return { status: "error", error: e  as any };
 }
 },
+/**
+ * Memory Heed and its loaded model are using. Cheap enough to call when a
+ * panel opens or the model state changes.
+ */
+async getDeviceUsage() : Promise<DeviceUsage> {
+    return await TAURI_INVOKE("get_device_usage");
+},
+/**
+ * Disk Heed's data takes, and the space left beside it. Walks the
+ * recordings folders, so it runs off the async workers.
+ */
+async getStorageUsage() : Promise<Result<StorageUsage, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("get_storage_usage") };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * Starts loading the selected model in the background, as a dictation
+ * would. Progress arrives as `model-state-changed` events. An online model
+ * has nothing to load, so this does nothing for one.
+ */
+async loadSelectedModel() : Promise<Result<null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("load_selected_model") };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
 async startMeeting(title: string | null) : Promise<Result<Meeting, string>> {
     try {
     return { status: "ok", data: await TAURI_INVOKE("start_meeting", { title }) };
@@ -1176,16 +1221,33 @@ async stopMeeting() : Promise<Result<Meeting, string>> {
 async getActiveMeeting() : Promise<Meeting | null> {
     return await TAURI_INVOKE("get_active_meeting");
 },
-async getVexaConfig() : Promise<VexaConfig> {
-    return await TAURI_INVOKE("get_vexa_config");
+async getMeetingBotConfig() : Promise<MeetingBotConfig> {
+    return await TAURI_INVOKE("get_meeting_bot_config");
 },
-async setVexaConfig(url: string, apiKey: string | null) : Promise<Result<null, string>> {
+async setMeetingBotConfig(update: MeetingBotConfigUpdate) : Promise<Result<null, string>> {
     try {
-    return { status: "ok", data: await TAURI_INVOKE("set_vexa_config", { url, apiKey }) };
+    return { status: "ok", data: await TAURI_INVOKE("set_meeting_bot_config", { update }) };
 } catch (e) {
     if(e instanceof Error) throw e;
     else return { status: "error", error: e  as any };
 }
+},
+/**
+ * Calls `GET /bots/status` on a heed-bot-server. Returns its running bots.
+ */
+async testMeetingBotServer(url: string, key: string | null) : Promise<Result<number, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("test_meeting_bot_server", { url, key }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * A bot on this computer's status, while it runs.
+ */
+async getMeetingBotStatus(meetingId: number) : Promise<MeetingBotStatus | null> {
+    return await TAURI_INVOKE("get_meeting_bot_status", { meetingId });
 },
 async sendMeetingBot(link: string, title: string | null) : Promise<Result<Meeting, string>> {
     try {
@@ -1285,6 +1347,72 @@ async dismissMeetingWords(meetingId: number, words: string[]) : Promise<Result<n
     if(e instanceof Error) throw e;
     else return { status: "error", error: e  as any };
 }
+},
+async getMeetingTranscriptChunks(meetingId: number) : Promise<Result<MeetingTranscriptChunk[], string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("get_meeting_transcript_chunks", { meetingId }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async changeMeetingDetectionSetting(enabled: boolean) : Promise<Result<null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("change_meeting_detection_setting", { enabled }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async changeMeetingAutoStopSetting(enabled: boolean) : Promise<Result<null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("change_meeting_auto_stop_setting", { enabled }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async getMeetingPrompt() : Promise<MeetingPrompt | null> {
+    return await TAURI_INVOKE("get_meeting_prompt");
+},
+async answerMeetingPrompt(answer: MeetingPromptAnswer) : Promise<Result<null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("answer_meeting_prompt", { answer }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+async getAskProvider() : Promise<AskProviderStatus> {
+    return await TAURI_INVOKE("get_ask_provider");
+},
+/**
+ * Records that the user agreed to send meeting excerpts to a provider.
+ */
+async consentAskProvider(providerId: string) : Promise<void> {
+    await TAURI_INVOKE("consent_ask_provider", { providerId });
+},
+/**
+ * Answers a question about one meeting (`scope.meeting_id`) or all of them.
+ * `history` is the panel's earlier turns, oldest first. The answer streams
+ * as `ask-token` events carrying `request_id`, then comes back whole with
+ * its citations. Errors are codes the UI knows (`no_provider`,
+ * `consent_required`, `apple_unavailable`, `cancelled`, `timed_out`,
+ * `empty_question`) or the provider's own message.
+ */
+async askQuestion(question: string, scope: AskScope, history: AskTurn[], requestId: string) : Promise<Result<AskAnswer, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("ask_question", { question, scope, history, requestId }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * Stops an answer in progress. Its `ask_question` returns `cancelled`.
+ */
+async cancelAsk(requestId: string) : Promise<void> {
+    await TAURI_INVOKE("cancel_ask", { requestId });
 },
 async getMcpStatus() : Promise<McpStatus> {
     return await TAURI_INVOKE("get_mcp_status");
@@ -1551,8 +1679,13 @@ async copyLastTransformOriginal() : Promise<Result<null, string>> {
 
 
 export const events = __makeEvents__<{
+askToken: AskToken,
+correctionsLearned: CorrectionsLearned,
 historyUpdatePayload: HistoryUpdatePayload,
+meetingBotStatus: MeetingBotStatus,
 meetingLevel: MeetingLevel,
+meetingPrompt: MeetingPrompt,
+meetingTranscriptChunk: MeetingTranscriptChunk,
 meetingsChanged: MeetingsChanged,
 noticesChanged: NoticesChanged,
 recordingStateEvent: RecordingStateEvent,
@@ -1561,8 +1694,13 @@ streamTextEvent: StreamTextEvent,
 transcriptionCompleteEvent: TranscriptionCompleteEvent,
 transcriptionJob: TranscriptionJob
 }>({
+askToken: "ask-token",
+correctionsLearned: "corrections-learned",
 historyUpdatePayload: "history-update-payload",
+meetingBotStatus: "meeting-bot-status",
 meetingLevel: "meeting-level",
+meetingPrompt: "meeting-prompt",
+meetingTranscriptChunk: "meeting-transcript-chunk",
 meetingsChanged: "meetings-changed",
 noticesChanged: "notices-changed",
 recordingStateEvent: "recording-state-event",
@@ -1578,13 +1716,6 @@ transcriptionJob: "transcription-job"
 
 /** user-defined types **/
 
-/**
- * The container-level `serde(default)` (backed by the `Default` impl below)
- * guarantees every field — including ones added in the future — falls back to
- * its `get_default_settings()` value when missing from a stored settings
- * object, so a partial store can never fail the whole load (#1619).
- * Field-level defaults below take precedence where present.
- */
 export type AppSettings = { 
 /**
  * Internal settings schema marker for one-time migrations. Fresh installs
@@ -1625,6 +1756,16 @@ selected_channel?: number | null; clamshell_microphone?: string | null; selected
  */
 spoken_languages?: string[]; overlay_position?: OverlayPosition; debug_mode?: boolean; log_level?: LogLevel; custom_words?: string[]; 
 /**
+ * Misheard phrases and how the user writes them, learned from their
+ * fixes to pasted dictations and applied to every transcript.
+ */
+word_aliases?: WordAlias[]; 
+/**
+ * Watch the field after a dictation is pasted and learn the names the
+ * user corrects. macOS only.
+ */
+learn_from_corrections?: boolean; 
+/**
  * Cleanup writes for the app being dictated into (email, chat, code).
  */
 app_aware_style?: boolean; 
@@ -1639,7 +1780,20 @@ writing_styles?: WritingStyles;
 /**
  * The Vexa server that sends meeting bots: hosted, or self-hosted.
  */
-vexa_url?: string; vexa_api_key?: SecretString; 
+vexa_url?: string; vexa_api_key?: SecretString; meeting_bot_mode?: MeetingBotMode; 
+/**
+ * The name the call shows for the bot. Empty uses "<first name>'s
+ * Notetaker".
+ */
+meeting_bot_name?: string; 
+/**
+ * The bot says in the chat who it is and how to stop it.
+ */
+meeting_bot_disclosure?: boolean; 
+/**
+ * The user's heed-bot-server, for `MeetingBotMode::Server`.
+ */
+meeting_bot_server_url?: string; meeting_bot_server_key?: SecretString; 
 /**
  * Mix what the computer plays (the other people on a call) into meeting
  * recordings. macOS only.
@@ -1649,6 +1803,16 @@ meeting_capture_system_audio?: boolean;
  * Run RNNoise on the meeting microphone.
  */
 meeting_noise_suppression?: boolean; 
+/**
+ * Watch for a call (another app using the microphone in a meeting app
+ * or tab) and offer to take notes. macOS only.
+ */
+meeting_detection_enabled?: boolean; 
+/**
+ * Stop a meeting's notes on its own once its call has let go of the
+ * microphone for a minute, instead of asking.
+ */
+meeting_auto_stop?: boolean; 
 /**
  * Serve meetings, transcripts and tasks to AI agents over MCP.
  */
@@ -1733,6 +1897,11 @@ last_local_model?: string;
  */
 cloud_stt_consented?: string[]; 
 /**
+ * Post-processing providers the user agreed to send meeting excerpts
+ * to when asking Heed, by provider id.
+ */
+ask_cloud_consented?: string[]; 
+/**
  * A custom OpenAI-compatible transcription endpoint (API root).
  */
 cloud_stt_custom_base_url?: string; cloud_stt_custom_model?: string; 
@@ -1752,6 +1921,68 @@ export type AppUsage = { app_id: string;
  * The name last seen for the app.
  */
 app_name: string; words: number }
+export type AskAnswer = { request_id: string; 
+/**
+ * Empty when nothing in the meetings matched; see `found`.
+ */
+answer: string; citations: AskCitation[]; provider: AskProvider; 
+/**
+ * Whether any excerpts were found. When none are, the AI isn't asked.
+ */
+found: boolean }
+/**
+ * Where an answer's `[n]` points.
+ */
+export type AskCitation = { 
+/**
+ * The `n` of `[n]` in the answer.
+ */
+index: number; meeting_id: number; title: string; 
+/**
+ * Unix seconds.
+ */
+started_at: number; 
+/**
+ * Where the excerpt starts in the recording, when known. A whole
+ * transcript's is estimated from its place in the text.
+ */
+start_secs: number | null; 
+/**
+ * `summary`, `key_point`, `decision`, `task`, `chunk` or `transcript`.
+ */
+kind: string; snippet: string }
+/**
+ * Which AI answers, as the UI shows it.
+ */
+export type AskProvider = { id: string; label: string; model: string; 
+/**
+ * Runs on this computer: Apple Intelligence, or a server on localhost.
+ */
+on_device: boolean }
+/**
+ * Who would answer a question now.
+ */
+export type AskProviderStatus = { 
+/**
+ * `None` until a provider and model are set up.
+ */
+provider: AskProvider | null; 
+/**
+ * The user agreed to send excerpts to this provider, or it's on-device.
+ */
+consented: boolean }
+/**
+ * What to search: one meeting, or all of them.
+ */
+export type AskScope = { meeting_id: number | null }
+/**
+ * A piece of an answer as it streams in.
+ */
+export type AskToken = { request_id: string; delta: string }
+/**
+ * An earlier question and answer in the same panel.
+ */
+export type AskTurn = { question: string; answer: string }
 export type AudioDevice = { index: string; name: string; is_default: boolean }
 export type AutoSubmitKey = "enter" | "ctrl_enter" | "cmd_enter"
 export type AutoUnavailableReason = 
@@ -1769,6 +2000,14 @@ export type AutoUnavailableReason =
 { kind: "no_match" }
 export type AvailableAccelerators = { transcribe: string[]; gpu_devices: GpuDeviceOption[] }
 export type BindingResponse = { success: boolean; binding: ShortcutBinding | null; error: string | null }
+/**
+ * Where a bot on this computer is in its call.
+ */
+export type BotPhase = "joining" | 
+/**
+ * Asked to join; waiting for someone to let it in.
+ */
+"waiting_room" | "in_call" | "left" | "failed"
 /**
  * Script applied to Mandarin and Cantonese output. Traditional carries its region
  * (Taiwan vs Hong Kong forms, e.g. 裡/裏) rather than guessing it.
@@ -1864,6 +2103,7 @@ export type CloudSttError =
  */
 { kind: "consent_required" }
 export type CloudSttOverview = { providers: CloudProviderInfo[]; key_storage: KeyStorage }
+export type CorrectionsLearned = { learned: LearnedCorrection[] }
 export type CustomSounds = { start: boolean; stop: boolean }
 /**
  * Words dictated on one local day, for the Home page's activity grid.
@@ -1873,6 +2113,31 @@ export type DayActivity = {
  * Local date as `YYYY-MM-DD`.
  */
 day: string; words: number }
+/**
+ * Memory use, in bytes.
+ */
+export type DeviceUsage = { 
+/**
+ * Physical memory installed.
+ */
+total_memory: number | null; 
+/**
+ * Heed's own process: the window, audio and everything but the model.
+ */
+app_memory: number | null; 
+/**
+ * Heed's worker processes, which hold the model while it's loaded.
+ */
+engine_memory: number | null; 
+/**
+ * The model the worker holds now, if any.
+ */
+loaded_model_id: string | null; 
+/**
+ * That model's size on disk: an estimate of its memory where the
+ * platform can't report `engine_memory`.
+ */
+loaded_model_size: number | null }
 /**
  * Running totals of dictation, kept apart from History so they survive its
  * retention limit. Counts only; no text.
@@ -2015,6 +2280,22 @@ export type LanguageStatus =
  * Auto can't work here; `language` is used instead.
  */
 { kind: "auto_unavailable"; language: string; reason: AutoUnavailableReason }
+/**
+ * What was learned from one dictation, for the toast and its Undo.
+ */
+export type LearnedCorrection = { heard: string; written: string; 
+/**
+ * `written` was new to the Dictionary.
+ */
+added_word: boolean; 
+/**
+ * An alias from `heard` to `written` was stored.
+ */
+added_alias: boolean; 
+/**
+ * What the alias for `heard` wrote before, if this one replaced it.
+ */
+replaced: string | null }
 export type LogLevel = "trace" | "debug" | "info" | "warn" | "error"
 export type McpStatus = { enabled: boolean; running: boolean; 
 /**
@@ -2042,11 +2323,92 @@ vocabulary: string[]; open_tasks: number; source: MeetingSource;
  * The call app of a bot meeting: `google_meet`, `teams` or `zoom`.
  */
 platform: string | null }
+/**
+ * How meeting bots are set up, without the keys.
+ */
+export type MeetingBotConfig = { mode: MeetingBotMode; 
+/**
+ * The name the user chose; empty for the default.
+ */
+name: string; 
+/**
+ * The name used when `name` is empty: "<first name>'s Notetaker".
+ */
+default_name: string; disclosure: boolean; 
+/**
+ * The browser a bot on this computer would use; `None` if none is
+ * installed.
+ */
+browser: string | null; server_url: string; server_has_key: boolean; vexa_url: string; vexa_has_key: boolean; 
+/**
+ * The chosen mode has what it needs to send a bot.
+ */
+ready: boolean }
+/**
+ * Changes to the bot setup. A `None` key keeps the saved one.
+ */
+export type MeetingBotConfigUpdate = { mode: MeetingBotMode; name: string; disclosure: boolean; server_url: string; server_key: string | null; vexa_url: string; vexa_key: string | null }
+/**
+ * Where a meeting bot runs.
+ */
+export type MeetingBotMode = 
+/**
+ * Heed's bot in a browser on this computer. Needs no account.
+ */
+"local" | 
+/**
+ * The user's own heed-bot-server.
+ */
+"server" | 
+/**
+ * Vexa's hosted bots, or a self-hosted Vexa.
+ */
+"vexa"
+/**
+ * A local bot's status. Also the `meeting-bot-status` event.
+ */
+export type MeetingBotStatus = { meeting_id: number; phase: BotPhase; 
+/**
+ * Why it left or failed, as a code the UI translates: `stopped`,
+ * `stopped_from_chat`, `removed`, `meeting_ended`, `alone`,
+ * `not_admitted`, `lobby_timeout`, `join_timeout`, `guests_blocked`,
+ * `no_meeting`, `cancelled`, `browser`.
+ */
+reason: string | null; 
+/**
+ * A participant ended the bot's stay: from the chat, or by removing it.
+ */
+by_participant: boolean }
 export type MeetingDetail = { meeting: Meeting; tasks: MeetingTask[]; transcript: string | null }
 /**
  * Meeting loudness while it records, from 0 to 1.
  */
 export type MeetingLevel = { level: number }
+/**
+ * What the panel asks. Sent to it as the `meeting-prompt` event.
+ */
+export type MeetingPrompt = { kind: MeetingPromptKind; 
+/**
+ * The call app's product name ("Zoom", "Google Meet").
+ */
+app: string; 
+/**
+ * A Vexa key is set and the call's link is known.
+ */
+can_send_bot: boolean }
+/**
+ * What the user chose on the prompt.
+ */
+export type MeetingPromptAnswer = "take_notes" | "send_bot" | "not_now" | "stop_notes" | "keep_going"
+export type MeetingPromptKind = 
+/**
+ * A call started: take notes?
+ */
+"started" | 
+/**
+ * The call of the meeting being recorded ended: stop the notes?
+ */
+"ended"
 export type MeetingSource = 
 /**
  * Recorded from this computer's microphone.
@@ -2063,11 +2425,54 @@ export type MeetingStatus =
 "joining" | "recording" | "transcribing" | "summarizing" | "ready" | "failed"
 export type MeetingTask = { id: number; meeting_id: number; text: string; owner: string | null; done: boolean }
 /**
+ * One finished piece of a meeting's transcript while the meeting is still
+ * going: a recording's chunk, transcribed about every 15-30 s, or a bot's
+ * completed segment. It is also the `meeting-transcript-chunk` event.
+ * 
+ * The rows live in `meeting_transcript_chunks`, which other parts of Heed
+ * (Ask Heed) read directly. These columns are the contract:
+ * 
+ * - `meeting_id`: the meeting the chunk belongs to.
+ * - `seq`: its order in the meeting, from 0. Unique per meeting; it can
+ * skip numbers.
+ * - `start_secs`, `end_secs`: where it sits, in seconds from the start of
+ * the meeting (virtual columns, from `start_sample` and `end_sample` at
+ * 16 kHz).
+ * - `text`: the words, post-processed as the final transcript will be. It
+ * is empty for a stretch with no speech; skip those rows.
+ * - `speaker`: who spoke, when known (a bot meeting's names). `NULL` for a
+ * recording, which mixes everyone into one track.
+ * - `language`: what the model detected, if it said.
+ * 
+ * The rest is bookkeeping for the final transcription, not for readers:
+ * `history_entry_id` is `-meeting_id` while a recording is still going and
+ * for every bot chunk, then the recording's history entry once it is
+ * queued; `total_samples` is 0 until the recording's length is known;
+ * `raw_text` is what the model returned, which a resumed transcription
+ * builds on. Rows are deleted and inserted, never updated in place, so
+ * triggers on inserts and deletes see every change.
+ * 
+ * Lifetime: a recording's chunks carry over into its final transcription,
+ * which resumes after them instead of transcribing them again, and are
+ * deleted once it finishes; the whole transcript in History takes over. A
+ * bot's chunks are deleted when the bot meeting finishes; the transcript
+ * saved on the meeting takes over.
+ */
+export type MeetingTranscriptChunk = { meeting_id: number; seq: number; 
+/**
+ * Seconds from the start of the meeting.
+ */
+start: number; end: number; text: string; speaker: string | null }
+/**
  * Something about a meeting or its tasks changed; the UI reloads.
  */
 export type MeetingsChanged = { meeting_id: number | null }
 export type ModelInfo = { id: string; name: string; description: string; filename: string; source: ModelSource; size_mb: number; is_downloaded: boolean; is_downloading: boolean; partial_size: number; accuracy_score: number; speed_score: number; supports_translation: boolean; is_recommended: boolean; supported_languages: string[]; supports_language_selection: boolean; is_custom: boolean; supports_streaming: boolean; supports_language_detection: boolean }
 export type ModelLoadStatus = { is_loaded: boolean; current_model: string | null }
+/**
+ * The suggested model and why.
+ */
+export type ModelRecommendation = { model_id: string; reason: RecommendationReason }
 /**
  * Where a model comes from and how Handy obtains it — the routing discriminant
  * for downloading and on-disk resolution.
@@ -2092,6 +2497,14 @@ sha256: string | null } } |
  * in a shared cache. Nothing to download.
  */
 "Local"
+/**
+ * One downloaded model's footprint on disk.
+ */
+export type ModelStorage = { id: string; name: string; bytes: number }
+/**
+ * How long an idle model stays loaded. The default depends on the machine's
+ * memory.
+ */
 export type ModelUnloadTimeout = "never" | "immediately" | "min_2" | "min_5" | "min_10" | "min_15" | "hour_1" | "sec_15"
 export type Notice = { code: NoticeCode; level: NoticeLevel; source: NoticeSource; 
 /**
@@ -2137,7 +2550,26 @@ export type NoticeCode = "TranscriptionFailed" | "PasteFailed" | "PasteBlockedEl
 /**
  * No text field took focus in time, so the dictation was copied instead.
  */
-"PasteWaitExpired"
+"PasteWaitExpired" | 
+/**
+ * The selected model couldn't load, so another downloaded one was
+ * selected in its place.
+ */
+"ModelFallback" | 
+/**
+ * A model download didn't start: the disk can't hold it.
+ */
+"NotEnoughDiskSpace" | 
+/**
+ * The meeting prompt's choice (take notes, send the bot, stop the
+ * notes) failed.
+ */
+"MeetingPromptFailed" | 
+/**
+ * Heed's meeting bot didn't get into the call: nobody let it in, the
+ * meeting turns guests away, or no browser could start it.
+ */
+"MeetingBotFailed"
 export type NoticeLevel = 
 /**
  * Nothing came out, or Handy can't do its job.
@@ -2192,6 +2624,39 @@ export type PostProcessProvider = { id: string; label: string; base_url: string;
  * A macOS privacy permission Heed can ask for again.
  */
 export type PrivacyService = "Accessibility" | "Microphone"
+/**
+ * Why a model was suggested, short enough for the UI to show as a hint.
+ */
+export type RecommendationReason = 
+/**
+ * English dictation: Parakeet Unified is the most accurate English model.
+ */
+"english_parakeet" | 
+/**
+ * Other languages: the largest multilingual Whisper this machine runs well.
+ */
+"multilingual_whisper" | 
+/**
+ * A smaller model, because the machine has little memory.
+ */
+"limited_memory" | 
+/**
+ * A smaller model, because there's no GPU to run a larger one quickly.
+ */
+"no_gpu" | 
+/**
+ * A smaller model, because the disk is nearly full.
+ */
+"limited_disk" | 
+/**
+ * The suggested model doesn't fit on the disk either; free up space.
+ */
+"insufficient_disk" | 
+/**
+ * The model hearing the most of the user's languages, where neither the
+ * English nor the Whisper rule applies.
+ */
+"language_coverage"
 /**
  * Recording phase events for windows that follow along (onboarding's Try it).
  */
@@ -2290,6 +2755,30 @@ export type SnippetImport = { added: number;
  */
 skipped: number; snippets: Snippet[] }
 export type SoundTheme = "marimba" | "pop" | "custom"
+/**
+ * Disk use, in bytes.
+ */
+export type StorageUsage = { 
+/**
+ * Downloaded models, largest first.
+ */
+models: ModelStorage[]; 
+/**
+ * Kept dictation audio and meeting recordings.
+ */
+recordings: number; 
+/**
+ * The history and meetings databases.
+ */
+history: number; 
+/**
+ * Space left on the volume that holds Heed's data.
+ */
+free: number | null; 
+/**
+ * That volume's capacity.
+ */
+volume_total: number | null }
 /**
  * Phase of the streaming overlay card, emitted to drive its UI state.
  */
@@ -2408,11 +2897,16 @@ name: string | null;
 instruction: string | null; before: string; after: string; segments: DiffSegment[] }
 export type TypingTool = "auto" | "wtype" | "kwtype" | "dotool" | "ydotool" | "xdotool"
 export type VadBackend = "silero" | "earshot"
-/**
- * The meeting bot's server, without the key.
- */
-export type VexaConfig = { url: string; has_key: boolean }
 export type WindowsMicrophonePermissionStatus = { supported: boolean; overall_access: PermissionAccess; device_access: PermissionAccess; app_access: PermissionAccess; desktop_app_access: PermissionAccess }
+/**
+ * The container-level `serde(default)` (backed by the `Default` impl below)
+ * guarantees every field — including ones added in the future — falls back to
+ * its `get_default_settings()` value when missing from a stored settings
+ * object, so a partial store can never fail the whole load (#1619).
+ * Field-level defaults below take precedence where present.
+ * A misheard phrase and the way the user wrote it instead.
+ */
+export type WordAlias = { heard: string; written: string }
 export type WritingStyle = { preset: StylePreset; 
 /**
  * Instructions for `Custom`. Kept when another preset is picked, so

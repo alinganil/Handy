@@ -94,6 +94,21 @@ const NOTICE_DISPLAY: Record<NoticeCode, NoticeDisplay> = {
     title: "errors.pasteWaitExpiredTitle",
     explanation: (t) => t("errors.pasteWaitExpired"),
   },
+  ModelFallback: {
+    title: "errors.modelFallbackTitle",
+    explanation: (t) => t("errors.modelFallback"),
+  },
+  NotEnoughDiskSpace: {
+    title: "errors.notEnoughDiskSpaceTitle",
+    explanation: (t) => t("errors.notEnoughDiskSpace"),
+  },
+  MeetingPromptFailed: {
+    title: "errors.meetingPromptFailedTitle",
+  },
+  MeetingBotFailed: {
+    title: "errors.meetingBotFailedTitle",
+    explanation: (t) => t("errors.meetingBotFailed"),
+  },
 };
 
 export const noticeDisplay = (code: NoticeCode) => NOTICE_DISPLAY[code];

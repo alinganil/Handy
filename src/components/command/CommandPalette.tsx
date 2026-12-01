@@ -1,13 +1,20 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { AudioLines, CornerDownLeft, FileText, Search } from "lucide-react";
+import {
+  AudioLines,
+  CornerDownLeft,
+  FileText,
+  Search,
+  Sparkles,
+} from "lucide-react";
 import { commands } from "@/bindings";
 import { useSettings } from "@/hooks/useSettings";
 import { notify } from "@/stores/noticeStore";
 import {
   navigateTo,
   onOpenCommandPalette,
+  openAskBar,
   openMeeting,
 } from "@/lib/navigation";
 import { SECTIONS_CONFIG, type SidebarSection } from "../Sidebar";
@@ -17,7 +24,7 @@ import { MeetingsIcon } from "../icons/SectionIcons";
 
 interface Item {
   id: string;
-  group: "actions" | "pages" | "meetings";
+  group: "actions" | "pages" | "meetings" | "ask";
   label: string;
   hint?: string;
   icon: React.ElementType;
@@ -107,6 +114,17 @@ export const CommandPalette: React.FC = () => {
 
   const shown = useMemo(() => {
     const q = query.trim().toLowerCase();
+    // Typed words can always go to Ask Heed, below the matches.
+    const ask: Item = {
+      id: "ask",
+      group: "ask",
+      label: t("command.askAbout", { query: query.trim() }),
+      icon: Sparkles,
+      run: () => {
+        setOpen(false);
+        openAskBar(query.trim());
+      },
+    };
     if (!q) {
       return items.filter(
         (item, i, all) =>
@@ -124,7 +142,7 @@ export const CommandPalette: React.FC = () => {
     };
     // Groups stay together, in their usual order; best matches lead each.
     const order: Item["group"][] = ["actions", "pages", "meetings"];
-    return items
+    const matches = items
       .map((item) => ({ item, s: score(item.label) }))
       .filter(({ s }) => s >= 0)
       .sort(
@@ -133,7 +151,8 @@ export const CommandPalette: React.FC = () => {
           a.s - b.s,
       )
       .map(({ item }) => item);
-  }, [items, query]);
+    return [...matches, ask];
+  }, [items, query, t]);
 
   useEffect(() => setIndex(0), [query]);
   useEffect(() => {
@@ -162,6 +181,7 @@ export const CommandPalette: React.FC = () => {
     actions: t("command.groups.actions"),
     pages: t("command.groups.pages"),
     meetings: t("command.groups.meetings"),
+    ask: t("command.groups.ask"),
   };
 
   return (
@@ -211,7 +231,7 @@ export const CommandPalette: React.FC = () => {
               role="listbox"
               className="min-h-0 flex-1 overflow-y-auto p-1.5"
             >
-              {shown.length === 0 && (
+              {shown.every((item) => item.group === "ask") && (
                 <p className="px-3 py-6 text-center text-[13px] text-ink-2">
                   {t("command.empty")}
                 </p>

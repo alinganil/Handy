@@ -94,6 +94,20 @@ export const AboutSettings: React.FC = () => {
             {t("settings.about.acknowledgments.ggml.details")}
           </div>
         </SettingContainer>
+        <SettingContainer
+          title={t("settings.about.acknowledgments.logoDev.title")}
+          description={t("settings.about.acknowledgments.logoDev.description")}
+          descriptionMode="inline"
+          grouped={true}
+        >
+          <Button
+            variant="secondary"
+            size="md"
+            onClick={() => openUrl("https://logo.dev")}
+          >
+            {t("settings.about.acknowledgments.logoDev.button")}
+          </Button>
+        </SettingContainer>
       </SettingsGroup>
     </div>
   );

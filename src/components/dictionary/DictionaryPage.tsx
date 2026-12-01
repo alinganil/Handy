@@ -4,6 +4,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   ArrowDownAZ,
   ArrowDownWideNarrow,
+  ArrowRight,
   Plus,
   Search,
   X,
@@ -25,6 +26,7 @@ import { isComposingKeyEvent } from "@/lib/utils/keyboard";
 import { notify } from "@/stores/noticeStore";
 import { useSettingsStore } from "@/stores/settingsStore";
 import { cn } from "@/lib/utils/cn";
+import type { WordAlias } from "@/bindings";
 
 const MAX_WORD = 50;
 const RECENT_COUNT = 20;
@@ -39,6 +41,7 @@ const ARRIVAL_MS = 900;
 const EXAMPLES = ["Siobhán", "Kubernetes", "OKRs", "Nguyen"];
 
 const NO_WORDS: string[] = [];
+const NO_ALIASES: WordAlias[] = [];
 
 type Tab = "all" | "recent";
 type Sort = "alpha" | "newest";
@@ -66,6 +69,9 @@ export const DictionaryPage: React.FC = () => {
   // Oldest first: words learned from meetings are appended as they come in.
   const words = getSetting("custom_words") ?? NO_WORDS;
   const busy = isUpdating("custom_words");
+  // What Heed heard, and how the user wrote it, learned from their fixes.
+  const aliases = getSetting("word_aliases") ?? NO_ALIASES;
+  const learnedHeadingId = useId();
 
   const [tab, setTab] = useState<Tab>("all");
   const [sort, setSort] = useState<Sort>("alpha");
@@ -202,10 +208,24 @@ export const DictionaryPage: React.FC = () => {
     });
   };
 
-  const remove = (target: string) =>
+  const remove = (target: string) => {
     updateSetting(
       "custom_words",
       words.filter((w) => w !== target),
+    );
+    // An alias to a word that's gone would keep writing it.
+    if (aliases.some((alias) => alias.written === target)) {
+      updateSetting(
+        "word_aliases",
+        aliases.filter((alias) => alias.written !== target),
+      );
+    }
+  };
+
+  const forgetAlias = (target: WordAlias) =>
+    updateSetting(
+      "word_aliases",
+      aliases.filter((alias) => alias !== target),
     );
 
   const importFile = async (file: File) => {
@@ -550,6 +570,52 @@ export const DictionaryPage: React.FC = () => {
             </ListRow>
           )}
         </ListCard>
+      )}
+
+      {aliases.length > 0 && (
+        <section aria-labelledby={learnedHeadingId} className="mt-8">
+          <h2
+            id={learnedHeadingId}
+            className="text-[14px] font-medium text-text"
+          >
+            {t("dictionary.learned.title")}
+          </h2>
+          <p className="mb-3 mt-1 text-[12.5px] text-ink-2">
+            {t("dictionary.learned.description")}
+          </p>
+          <ListCard>
+            {aliases.map((alias) => {
+              const label = t("dictionary.learned.remove", {
+                heard: alias.heard,
+                written: alias.written,
+              });
+              return (
+                <ListRow key={`${alias.heard}|${alias.written}`}>
+                  <span className="min-w-0 truncate text-ink-2">
+                    {alias.heard}
+                  </span>
+                  <ArrowRight
+                    size={14}
+                    strokeWidth={1.75}
+                    aria-hidden
+                    className="shrink-0 text-ink-3 rtl:rotate-180"
+                  />
+                  <span className="min-w-0 truncate">{alias.written}</span>
+                  <span className="flex-1" />
+                  <IconButton
+                    onClick={() => forgetAlias(alias)}
+                    disabled={isUpdating("word_aliases")}
+                    title={label}
+                    aria-label={label}
+                    className="size-7 opacity-0 group-hover:opacity-100 focus-visible:opacity-100"
+                  >
+                    <X size={14} strokeWidth={1.75} />
+                  </IconButton>
+                </ListRow>
+              );
+            })}
+          </ListCard>
+        </section>
       )}
     </div>
   );

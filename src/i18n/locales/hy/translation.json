@@ -11,7 +11,9 @@
     "secureInputWarning": "⚠ Secure Input-ն արգելափակում է դյուրանցումները",
     "language": "Լեզու",
     "autoLanguage": "Ավտոմատ",
-    "otherLanguages": "Այլ լեզուներ"
+    "otherLanguages": "Այլ լեզուներ",
+    "meetingDetected": "Հանդիպում {{app}}-ում · Նշումներ անե՞լ",
+    "meetingEnded": "Հանդիպումն ավարտվեց · Դադարեցնե՞լ նշումները"
   },
   "sidebar": {
     "general": "Ընդհանուր",
@@ -37,7 +39,8 @@
     },
     "snippets": "Հատվածներ",
     "style": "Ոճ",
-    "transforms": "Փոխակերպումներ"
+    "transforms": "Փոխակերպումներ",
+    "ask": "Հարցնել Heed-ին"
   },
   "onboarding": {
     "customModelDescription": "Պաշտոնապես չի աջակցվում",
@@ -772,6 +775,10 @@
       "pasteWhenFocused": {
         "label": "Սպասել տեքստային դաշտի",
         "description": "Երբ ոչ մի տեքստային դաշտ ընտրված չէ, Heed-ը սպասում է, մինչև սեղմեք որևէ մեկի վրա։ Չեղարկելու համար սեղմեք Esc։"
+      },
+      "learnFromCorrections": {
+        "label": "Սովորել ձեր ուղղումներից",
+        "description": "Երբ Heed-ը տեղադրում է թելադրանքը, որոշ ժամանակ հետևում է այդ տեքստային դաշտին։ Երբ ուղղում եք սխալ լսված անունը, Heed-ը այն ավելացնում է Բառարանին և հաջորդ անգամ գրում է ձեր ձևով։ Ոչինչ չի լքում ձեր Mac-ը։"
       }
     },
     "postProcessing": {
@@ -1043,6 +1050,11 @@
           "title": "ggml",
           "description": "Բարձր արտադրողականությամբ թենզորային գրադարան՝ սարքի վրա մեքենայական ուսուցման արտածման համար",
           "details": "Heed-ի տեղային խոսքից տեքստ փոխակերպումը կառուցված է transcribe.cpp-ի և ggml-ի վրա։ Շնորհակալություն Գեորգի Գերգանովին և մշակման մասնակիցներին՝ հրաշալի աշխատանքի համար։"
+        },
+        "logoDev": {
+          "title": "Logo.dev",
+          "description": "Լոգոները տրամադրված են Logo.dev-ի կողմից",
+          "button": "Այցելել Logo.dev"
         }
       },
       "versionLine": "Heed v{{version}}"
@@ -1066,6 +1078,42 @@
   },
   "whatsNew": {
     "title": "Նորույթներ Heed v{{version}}-ում"
+  },
+  "modelControl": {
+    "ready": "Մոդելը պատրաստ է",
+    "loading": "Մոդելը բեռնվում է…",
+    "unloading": "Բեռնաթափվում է…",
+    "offloaded": "Մոդելը բեռնաթափված է",
+    "failed": "Մոդելը չբեռնվեց",
+    "online": "Առցանց մոդել",
+    "offload": "Բեռնաթափել",
+    "load": "Բեռնել",
+    "offloadHint": "Ազատում է մոդելի հիշողությունը։ Այն կրկին կբեռնվի հաջորդ թելադրության ժամանակ։",
+    "loadHint": "Բեռնեք մոդելը հիմա, որպեսզի հաջորդ թելադրությունը սկսվի անմիջապես։",
+    "offloadFailed": "Հնարավոր չէ բեռնաթափել, մինչ Heed-ը տառադարձում է",
+    "openPanel": "{{state}}՝ հիշողություն և պահոց",
+    "panelTitle": "Հիշողություն և պահոց",
+    "memory": {
+      "title": "Հիշողություն",
+      "ofTotal": "{{total}}-ից",
+      "model": "Մոդել",
+      "app": "Heed",
+      "notLoaded": "Բեռնված չէ",
+      "estimate": "~{{size}}",
+      "meterLabel": "Heed-ն օգտագործում է {{used}} {{total}} հիշողությունից",
+      "unavailable": "Հիշողության օգտագործումը հասանելի չէ այս համակարգում։"
+    },
+    "storage": {
+      "title": "Պահոց",
+      "scanning": "Սկանավորում…",
+      "freeOf": "{{free}} ազատ {{total}}-ից",
+      "recordings": "Ձայնագրություններ",
+      "history": "Պատմություն",
+      "free": "Ազատ տարածք",
+      "offloadFirst": "Ջնջելու համար նախ բեռնաթափեք մոդելը",
+      "meterLabel": "Heed-ը սկավառակում զբաղեցնում է {{used}}, ազատ է {{free}}",
+      "unavailable": "Չհաջողվեց կարդալ սկավառակի օգտագործումը։"
+    }
   },
   "common": {
     "playbackPosition": "Նվագարկման դիրք",
@@ -1096,6 +1144,10 @@
     "recordingFailedTitle": "Ձայնագրումը չսկսվեց",
     "modelLoadFailed": "Heed-ն չկարողացավ բեռնել այս մոդելը։ Կրկին փորձեք կամ ընտրեք այլ մոդել։",
     "modelLoadFailedTitle": "Մոդելը չբեռնվեց",
+    "modelFallback": "Ձեր մոդելը չբեռնվեց, ուստի Heed-ն անցավ մեկ այլ ներբեռնված մոդելի։ Եթե դրա ֆայլը վնասված էր, Heed-ն այն հեռացրեց․ կրկին ներբեռնեք այն Կարգավորումներ > Մոդելներ բաժնում։",
+    "modelFallbackTitle": "Մոդելը փոխվեց",
+    "notEnoughDiskSpace": "Ազատեք տեղ և կրկին փորձեք ներբեռնել։",
+    "notEnoughDiskSpaceTitle": "Սկավառակում բավարար տեղ չկա",
     "noModelSelected": "Ներբեռնեք կամ ընտրեք մոդել Կարգավորումներ > Մոդելներ բաժնում։",
     "noModelSelectedTitle": "Մոդել ընտրված չէ",
     "modelDownloadFailed": "Ներբեռնումը ձախողվեց",
@@ -1126,7 +1178,10 @@
     "transformNothingToEditTitle": "Խմբագրելու բան չկա",
     "transformNothingToEdit": "Նախ ընտրեք տեքստ կամ ասեք, թե ինչ գրել։",
     "transformFailedTitle": "Խմբագրումը ձախողվեց",
-    "transformFailed": "AI մատակարարը պիտանի տարբերակ չվերադարձրեց, ուստի ձեր տեքստը չփոխվեց։"
+    "transformFailed": "AI մատակարարը պիտանի տարբերակ չվերադարձրեց, ուստի ձեր տեքստը չփոխվեց։",
+    "meetingPromptFailedTitle": "Չհաջողվեց նշումներ անել",
+    "meetingBotFailedTitle": "Հանդիպման բոտը չկարողացավ միանալ",
+    "meetingBotFailed": "Բացեք հանդիպումը Heed-ում՝ պատճառը տեսնելու համար։"
   },
   "notices": {
     "errorOne": "{{n}} սխալ",
@@ -1216,7 +1271,8 @@
       "tabs": {
         "notes": "Notes",
         "transcript": "Transcript",
-        "tasks": "Առաջադրանքներ"
+        "tasks": "Առաջադրանքներ",
+        "live": "Ուղիղ"
       },
       "progress": {
         "transcribing": "Transcribing the recording…",
@@ -1279,10 +1335,8 @@
     "bot": {
       "linkPlaceholder": "Paste a Teams, Meet or Zoom link",
       "send": "Send bot",
-      "description": "A bot named Heed joins the call and transcribes everyone, with names. Tell people it's there.",
       "needsSetup": "Connect Vexa to send a bot to Teams, Meet or Zoom calls.",
       "settings": "Meeting bot settings",
-      "setupTitle": "Meeting bot, powered by Vexa",
       "privacyHosted": "Hosted Vexa transcribes calls on Vexa's servers. Self-host Vexa to keep calls on your own machines.",
       "privacySelfHosted": "Calls are transcribed on your own Vexa server.",
       "url": "Vexa address",
@@ -1296,6 +1350,51 @@
       "state": {
         "joining": "The bot is joining. It may wait in the lobby until someone lets it in.",
         "recording": "The bot is in the call and transcribing."
+      },
+      "joinsAs": "{{name}}-ը միանում է զանգին և սղագրում այն։ Տեղեկացրեք մասնակիցներին։",
+      "name": "Բոտի անունը",
+      "disclosure": "Ներկայանալ զրուցարանում",
+      "disclosureHint": "Ասում է, թե ում նշումներ անողն է, և որ «stop notes» գրելը կամ այն հեռացնելը կանգնեցնում է։",
+      "mode": {
+        "label": "Որտեղ է աշխատում բոտը",
+        "local": "Այս Mac-ում",
+        "server": "Իմ սերվերը",
+        "vexa": "Vexa ամպ"
+      },
+      "local": {
+        "found": "Աշխատում է {{browser}}-ում ֆոնային ռեժիմով, առանց հաշվի։ Mac-ը զանգի ընթացքում չի քնի։",
+        "missing": "Տեղադրեք Google Chrome, Chromium, Microsoft Edge կամ Brave՝ այս Mac-ից բոտ ուղարկելու համար։"
+      },
+      "server": {
+        "hint": "Ձեր սեփական heed-bot-server-ը։ Պահեք API բանալին գաղտնի և օգտագործեք HTTPS։",
+        "url": "Սերվերի հասցեն",
+        "test": "Ստուգել կապը",
+        "testing": "Ստուգվում է…",
+        "connected": "Միացված է",
+        "failed": "Բոտի սերվերը հասանելի չէ",
+        "needsSetup": "Ավելացրեք ձեր սերվերի հասցեն և բանալին՝ բոտ ուղարկելու համար։"
+      },
+      "phase": {
+        "joining": "Միանում է",
+        "waiting_room": "Սպասում է թույլտվության",
+        "in_call": "Զանգում է, նշումներ է անում",
+        "left": "Լքեց զանգը",
+        "failed": "Չկարողացավ միանալ"
+      },
+      "reason": {
+        "stopped": "Դուք կանգնեցրիք այն",
+        "stopped_from_chat": "Մասնակիցը կանգնեցրեց այն զրուցարանից",
+        "removed": "Մասնակիցը հեռացրեց այն",
+        "meeting_ended": "Հանդիպումն ավարտվեց",
+        "alone": "Բոլորը հեռացան",
+        "not_admitted": "Ոչ ոք չթույլատրեց մուտքը",
+        "lobby_timeout": "Ոչ ոք ժամանակին չթույլատրեց մուտքը",
+        "join_timeout": "Հանդիպման էջը չբեռնվեց",
+        "guests_blocked": "Այս հանդիպումը հյուրեր չի ընդունում",
+        "no_meeting": "Հղումը հանդիպման չի տանում",
+        "cancelled": "Կանգնեցվեց մինչև մուտքը",
+        "browser": "Դիտարկիչը չկարողացավ գործարկվել",
+        "unknown": "Ինչ-որ բան սխալ գնաց"
       }
     },
     "count_one": "{{count}} հանդիպում",
@@ -1313,7 +1412,31 @@
       "noiseSuppression": {
         "label": "Նվազեցնել ֆոնային աղմուկը",
         "description": "Տառադարձելուց առաջ խոսափողից հեռացնում է օդափոխիչների, տպելու և սենյակի աղմուկը։"
+      },
+      "detection": {
+        "label": "Առաջարկել նշումներ զանգերի ժամանակ",
+        "description": "Երբ Zoom-ը, Teams-ը, Meet-ը կամ զանգերի այլ հավելված սկսում է օգտագործել խոսափողը, Heed-ը հարցնում է՝ նշումներ անի՞։"
+      },
+      "autoStop": {
+        "label": "Դադարեցնել զանգի ավարտին",
+        "description": "Հարցնելու փոխարեն դադարեցնում է նշումները զանգի կողմից խոսափողն ազատելուց մեկ րոպե անց։"
       }
+    },
+    "prompt": {
+      "started": "Հանդիպում {{app}}-ում",
+      "ended": "Հանդիպումն ավարտվեց",
+      "takeNotesQuestion": "Նշումներ անե՞լ",
+      "stopNotesQuestion": "Դադարեցնե՞լ նշումները",
+      "takeNotes": "Նշումներ անել",
+      "sendBot": "Ուղարկել բոտ",
+      "notNow": "Ոչ հիմա",
+      "stopNotes": "Դադարեցնել նշումները",
+      "keepGoing": "Շարունակել"
+    },
+    "live": {
+      "title": "Ուղիղ տառադարձում",
+      "listening": "Լսում է",
+      "waiting": "Առաջին տողերը գալիս են մոտ կես րոպեից։"
     }
   },
   "home": {
@@ -1413,7 +1536,16 @@
     "chipHint": "Ստորակետ կամ Enter յուրաքանչյուր բառից հետո",
     "addCount": "Ավելացնել {{count}}",
     "undone_one": "Հեռացված բառեր՝ {{count}}",
-    "undone_other": "Հեռացված բառեր՝ {{count}}"
+    "undone_other": "Հեռացված բառեր՝ {{count}}",
+    "learned": {
+      "title": "Սովորած ձեր ուղղումներից",
+      "description": "Երբ ուղղում եք Heed-ի սխալ լսած բառը, այսուհետ այն գրվում է ձեր ձևով։",
+      "toast": "Սովորեց «{{word}}»",
+      "toastMany_one": "Սովորեց {{count}} բառ",
+      "toastMany_other": "Սովորեց {{count}} բառ",
+      "pair": "{{heard}} → {{written}}",
+      "remove": "Մոռանալ {{heard}} → {{written}}"
+    }
   },
   "command": {
     "label": "Go to",
@@ -1424,8 +1556,10 @@
     "groups": {
       "actions": "Actions",
       "pages": "Pages",
-      "meetings": "Meetings"
-    }
+      "meetings": "Meetings",
+      "ask": "Հարցնել Heed-ին"
+    },
+    "askAbout": "Հարցնել Heed-ին՝ «{{query}}»"
   },
   "snippets": {
     "title": "Հատվածներ",
@@ -1613,6 +1747,59 @@
     },
     "errors": {
       "generic": "Չհաջողվեց թարմացնել փոխակերպումները՝ {{error}}"
+    }
+  },
+  "ask": {
+    "title": "Հարցնել Heed-ին",
+    "heading": "Հարցրեք ձեր հանդիպումների մասին",
+    "headingMeeting": "Հարցրեք այս հանդիպման մասին",
+    "description": "Պատասխանները գալիս են հանդիպումների նշումներից և սղագրություններից՝ հղումներով այն տեղին, որտեղ դա ասվել է։",
+    "placeholder": "Հարցրեք ձեր հանդիպումների մասին…",
+    "placeholderMeeting": "Հարցրեք այս հանդիպման մասին…",
+    "send": "Հարցնել",
+    "stop": "Կանգնեցնել",
+    "newChat": "Նոր զրույց",
+    "thinking": "Կարդում եմ ձեր հանդիպումները…",
+    "cancelled": "Կանգնեցված է։",
+    "notFound": "Ձեր հանդիպումներում համընկնող բան չկա։ Փորձեք այլ բառեր կամ այլ ժամանակահատված։",
+    "notFoundLive": "Այս հանդիպման մեջ դեռ համընկնող բան չկա։",
+    "sources": "Աղբյուրներ",
+    "jump": "Բացել {{title}}-ը {{time}}-ին",
+    "jumpNoTime": "Բացել {{title}}-ը",
+    "scope": {
+      "label": "Հարցնել",
+      "all": "Բոլոր հանդիպումները",
+      "current": "Այս հանդիպումը",
+      "live": "Ընթացիկ հանդիպումը"
+    },
+    "suggestions": {
+      "decided": "Ի՞նչ որոշեցինք։",
+      "actionItems": "Որո՞նք են իմ առաջադրանքները։",
+      "lastTenMinutes": "Ամփոփիր վերջին 10 րոպեն",
+      "summary": "Ամփոփիր այս հանդիպումը",
+      "lastWeek": "Ի՞նչ որոշեցինք անցյալ շաբաթ։",
+      "yesterday": "Ի՞նչ եղավ երեկ։"
+    },
+    "provider": {
+      "onDevice": "Այս համակարգչում",
+      "cloud": "Պատասխանում է {{name}}-ը"
+    },
+    "setup": {
+      "title": "Ընտրեք պատասխանող AI",
+      "description": "«Հարցնել Heed-ին»-ն օգտագործում է Հետմշակման մեջ կարգավորված AI-ը։ Տեղային մոդելը հանդիպումները պահում է այս համակարգչում։",
+      "action": "Կարգավորել AI-ը"
+    },
+    "consent": {
+      "title": "Ուղարկե՞լ հանդիպումների հատվածներ {{provider}}-ին։",
+      "body": "Պատասխանելու համար Heed-ը {{provider}}-ին ուղարկում է հարցին համապատասխան հատվածները և այս զրույցը։ Ոչինչ չի ուղարկվում, մինչև չհարցնեք։",
+      "local": "Ամեն ինչ այս համակարգչում պահելու համար Հետմշակման մեջ ընտրեք Apple Intelligence կամ տեղային մոդել։",
+      "cancel": "Չեղարկել",
+      "confirm": "Ուղարկել {{provider}}-ին"
+    },
+    "errors": {
+      "failed": "AI-ը չկարողացավ պատասխանել։",
+      "apple_unavailable": "Apple Intelligence-ը հիմա հասանելի չէ։",
+      "timed_out": "AI-ը չափազանց երկար էր պատասխանում։"
     }
   }
 }

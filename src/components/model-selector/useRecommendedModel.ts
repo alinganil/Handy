@@ -24,7 +24,8 @@ export const useRecommendedModel = (): ModelInfo | null => {
     commands
       .getRecommendedModel()
       .then((result) => {
-        if (live && result.status === "ok") setId(result.data);
+        if (live && result.status === "ok")
+          setId(result.data?.model_id ?? null);
       })
       .catch(() => {
         if (live) setId(null);

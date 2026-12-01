@@ -11,7 +11,9 @@
     "secureInputWarning": "⚠ Secure Input ने शॉर्टकट ब्लॉक किए हैं",
     "language": "भाषा",
     "autoLanguage": "ऑटो",
-    "otherLanguages": "अन्य भाषाएँ"
+    "otherLanguages": "अन्य भाषाएँ",
+    "meetingDetected": "{{app}} में मीटिंग · नोट्स लें?",
+    "meetingEnded": "मीटिंग खत्म · नोट्स रोकें?"
   },
   "sidebar": {
     "general": "सामान्य",
@@ -37,7 +39,8 @@
     },
     "snippets": "स्निपेट",
     "style": "शैली",
-    "transforms": "ट्रांसफ़ॉर्म"
+    "transforms": "ट्रांसफ़ॉर्म",
+    "ask": "Heed से पूछें"
   },
   "onboarding": {
     "customModelDescription": "आधिकारिक रूप से समर्थित नहीं",
@@ -772,6 +775,10 @@
       "pasteWhenFocused": {
         "label": "टेक्स्ट फ़ील्ड का इंतज़ार करें",
         "description": "जब कोई टेक्स्ट फ़ील्ड चुना न हो, तो Heed पेस्ट करने से पहले आपके किसी फ़ील्ड पर क्लिक करने का इंतज़ार करता है। रद्द करने के लिए Esc दबाएँ।"
+      },
+      "learnFromCorrections": {
+        "label": "आपके सुधारों से सीखें",
+        "description": "Heed के डिक्टेशन पेस्ट करने के बाद, वह उस टेक्स्ट फ़ील्ड पर कुछ देर नज़र रखता है। जब आप कोई गलत सुना गया नाम ठीक करते हैं, तो Heed उसे आपके शब्दकोश में जोड़ देता है और अगली बार आपके तरीके से लिखता है। कुछ भी आपके Mac से बाहर नहीं जाता।"
       }
     },
     "postProcessing": {
@@ -1043,6 +1050,11 @@
           "title": "ggml",
           "description": "डिवाइस पर ही मशीन लर्निंग इन्फ़रेंस के लिए हाई-परफ़ॉर्मेंस टेंसर लाइब्रेरी",
           "details": "Heed का लोकल स्पीच-टू-टेक्स्ट transcribe.cpp और ggml पर आधारित है. Georgi Gerganov और योगदान देने वालों के शानदार काम के लिए धन्यवाद."
+        },
+        "logoDev": {
+          "title": "Logo.dev",
+          "description": "लोगो Logo.dev द्वारा प्रदान किए गए",
+          "button": "Logo.dev पर जाएँ"
         }
       },
       "versionLine": "Heed v{{version}}"
@@ -1066,6 +1078,42 @@
   },
   "whatsNew": {
     "title": "Heed v{{version}} में नया क्या है"
+  },
+  "modelControl": {
+    "ready": "मॉडल तैयार",
+    "loading": "मॉडल लोड हो रहा है…",
+    "unloading": "ऑफ़लोड हो रहा है…",
+    "offloaded": "मॉडल ऑफ़लोड हुआ",
+    "failed": "मॉडल लोड नहीं हुआ",
+    "online": "ऑनलाइन मॉडल",
+    "offload": "ऑफ़लोड",
+    "load": "लोड करें",
+    "offloadHint": "मॉडल की मेमोरी खाली करता है। अगली डिक्टेशन पर यह फिर से लोड होगा।",
+    "loadHint": "मॉडल अभी लोड करें ताकि अगली डिक्टेशन तुरंत शुरू हो।",
+    "offloadFailed": "Heed के ट्रांसक्राइब करते समय ऑफ़लोड नहीं हो सकता",
+    "openPanel": "{{state}}: मेमोरी और स्टोरेज",
+    "panelTitle": "मेमोरी और स्टोरेज",
+    "memory": {
+      "title": "मेमोरी",
+      "ofTotal": "{{total}} में से",
+      "model": "मॉडल",
+      "app": "Heed",
+      "notLoaded": "लोड नहीं है",
+      "estimate": "~{{size}}",
+      "meterLabel": "Heed {{total}} में से {{used}} मेमोरी इस्तेमाल कर रहा है",
+      "unavailable": "इस सिस्टम पर मेमोरी उपयोग उपलब्ध नहीं है।"
+    },
+    "storage": {
+      "title": "स्टोरेज",
+      "scanning": "स्कैन हो रहा है…",
+      "freeOf": "{{total}} में से {{free}} खाली",
+      "recordings": "रिकॉर्डिंग",
+      "history": "इतिहास",
+      "free": "खाली जगह",
+      "offloadFirst": "हटाने के लिए पहले मॉडल ऑफ़लोड करें",
+      "meterLabel": "Heed डिस्क पर {{used}} इस्तेमाल करता है, {{free}} खाली",
+      "unavailable": "डिस्क उपयोग नहीं पढ़ा जा सका।"
+    }
   },
   "common": {
     "playbackPosition": "प्लेबैक का स्थान",
@@ -1096,6 +1144,10 @@
     "recordingFailedTitle": "रिकॉर्डिंग शुरू नहीं हो सकी",
     "modelLoadFailed": "Heed इस मॉडल को लोड नहीं कर सका। फिर से कोशिश करें या कोई दूसरा मॉडल चुनें।",
     "modelLoadFailedTitle": "मॉडल लोड नहीं हो सका",
+    "modelFallback": "आपका मॉडल लोड नहीं हो सका, इसलिए Heed ने डाउनलोड किया हुआ दूसरा मॉडल चुन लिया। अगर उसकी फ़ाइल खराब थी तो Heed ने उसे हटा दिया है; सेटिंग > मॉडल में उसे फिर से डाउनलोड करें।",
+    "modelFallbackTitle": "मॉडल बदला गया",
+    "notEnoughDiskSpace": "कुछ जगह खाली करें, फिर डाउनलोड दोबारा करें।",
+    "notEnoughDiskSpaceTitle": "डिस्क में पर्याप्त जगह नहीं",
     "noModelSelected": "सेटिंग > मॉडल में कोई मॉडल डाउनलोड करें या चुनें।",
     "noModelSelectedTitle": "कोई मॉडल नहीं चुना गया",
     "modelDownloadFailed": "डाउनलोड विफल रहा",
@@ -1126,7 +1178,10 @@
     "transformNothingToEditTitle": "संपादित करने को कुछ नहीं",
     "transformNothingToEdit": "पहले कुछ टेक्स्ट चुनें, या बोलें कि क्या लिखना है।",
     "transformFailedTitle": "संपादन विफल",
-    "transformFailed": "AI प्रदाता ने उपयोग लायक नया पाठ नहीं लौटाया, इसलिए आपका टेक्स्ट नहीं बदला।"
+    "transformFailed": "AI प्रदाता ने उपयोग लायक नया पाठ नहीं लौटाया, इसलिए आपका टेक्स्ट नहीं बदला।",
+    "meetingPromptFailedTitle": "नोट्स नहीं ले सके",
+    "meetingBotFailedTitle": "मीटिंग बॉट शामिल नहीं हो सका",
+    "meetingBotFailed": "कारण देखने के लिए Heed में मीटिंग खोलें।"
   },
   "notices": {
     "errorOne": "{{n}} त्रुटि",
@@ -1216,7 +1271,8 @@
       "tabs": {
         "notes": "Notes",
         "transcript": "Transcript",
-        "tasks": "काम"
+        "tasks": "काम",
+        "live": "लाइव"
       },
       "progress": {
         "transcribing": "Transcribing the recording…",
@@ -1279,10 +1335,8 @@
     "bot": {
       "linkPlaceholder": "Paste a Teams, Meet or Zoom link",
       "send": "Send bot",
-      "description": "A bot named Heed joins the call and transcribes everyone, with names. Tell people it's there.",
       "needsSetup": "Connect Vexa to send a bot to Teams, Meet or Zoom calls.",
       "settings": "Meeting bot settings",
-      "setupTitle": "Meeting bot, powered by Vexa",
       "privacyHosted": "Hosted Vexa transcribes calls on Vexa's servers. Self-host Vexa to keep calls on your own machines.",
       "privacySelfHosted": "Calls are transcribed on your own Vexa server.",
       "url": "Vexa address",
@@ -1296,6 +1350,51 @@
       "state": {
         "joining": "The bot is joining. It may wait in the lobby until someone lets it in.",
         "recording": "The bot is in the call and transcribing."
+      },
+      "joinsAs": "{{name}} कॉल में शामिल होकर उसे ट्रांसक्राइब करता है। सबको बता दें कि वह वहाँ है।",
+      "name": "बॉट का नाम",
+      "disclosure": "चैट में अपना परिचय दे",
+      "disclosureHint": "बताता है कि वह किसका नोटटेकर है, और “stop notes” लिखने या हटाने से वह रुक जाता है।",
+      "mode": {
+        "label": "बॉट कहाँ चलता है",
+        "local": "इस Mac पर",
+        "server": "मेरा सर्वर",
+        "vexa": "Vexa क्लाउड"
+      },
+      "local": {
+        "found": "बिना खाते के, पृष्ठभूमि में {{browser}} में चलता है। कॉल के दौरान आपका Mac जागा रहता है।",
+        "missing": "इस Mac से बॉट भेजने के लिए Google Chrome, Chromium, Microsoft Edge या Brave इंस्टॉल करें।"
+      },
+      "server": {
+        "hint": "आपका अपना heed-bot-server। API कुंजी गुप्त रखें और HTTPS का उपयोग करें।",
+        "url": "सर्वर का पता",
+        "test": "कनेक्शन जाँचें",
+        "testing": "जाँच हो रही है…",
+        "connected": "कनेक्ट हो गया",
+        "failed": "बॉट सर्वर तक नहीं पहुँच सके",
+        "needsSetup": "बॉट भेजने के लिए अपने सर्वर का पता और कुंजी जोड़ें।"
+      },
+      "phase": {
+        "joining": "शामिल हो रहा है",
+        "waiting_room": "अंदर आने की प्रतीक्षा में",
+        "in_call": "कॉल में, नोट्स ले रहा है",
+        "left": "कॉल छोड़ दी",
+        "failed": "शामिल नहीं हो सका"
+      },
+      "reason": {
+        "stopped": "आपने इसे रोका",
+        "stopped_from_chat": "एक प्रतिभागी ने चैट से इसे रोका",
+        "removed": "एक प्रतिभागी ने इसे हटा दिया",
+        "meeting_ended": "मीटिंग समाप्त हो गई",
+        "alone": "बाकी सब चले गए",
+        "not_admitted": "किसी ने अंदर नहीं आने दिया",
+        "lobby_timeout": "किसी ने समय पर अंदर नहीं आने दिया",
+        "join_timeout": "मीटिंग पेज लोड नहीं हुआ",
+        "guests_blocked": "यह मीटिंग मेहमानों को अनुमति नहीं देती",
+        "no_meeting": "लिंक किसी मीटिंग तक नहीं ले जाता",
+        "cancelled": "अंदर आने से पहले रोका गया",
+        "browser": "ब्राउज़र शुरू नहीं हो सका",
+        "unknown": "कुछ गलत हो गया"
       }
     },
     "count_one": "{{count}} मीटिंग",
@@ -1313,7 +1412,31 @@
       "noiseSuppression": {
         "label": "बैकग्राउंड शोर कम करें",
         "description": "ट्रांसक्राइब करने से पहले माइक्रोफ़ोन से पंखे, टाइपिंग और कमरे का शोर हटाता है।"
+      },
+      "detection": {
+        "label": "कॉल में नोट्स लेने का सुझाव दें",
+        "description": "जब Zoom, Teams, Meet या कोई और कॉल ऐप आपका माइक्रोफ़ोन इस्तेमाल करने लगे, तो Heed पूछता है कि नोट्स लें या नहीं।"
+      },
+      "autoStop": {
+        "label": "कॉल खत्म होने पर रोकें",
+        "description": "पूछने के बजाय, कॉल के माइक्रोफ़ोन छोड़ने के एक मिनट बाद नोट्स रोक देता है।"
       }
+    },
+    "prompt": {
+      "started": "{{app}} में मीटिंग",
+      "ended": "मीटिंग खत्म",
+      "takeNotesQuestion": "नोट्स लें?",
+      "stopNotesQuestion": "नोट्स रोकें?",
+      "takeNotes": "नोट्स लें",
+      "sendBot": "बॉट भेजें",
+      "notNow": "अभी नहीं",
+      "stopNotes": "नोट्स रोकें",
+      "keepGoing": "जारी रखें"
+    },
+    "live": {
+      "title": "लाइव ट्रांसक्रिप्ट",
+      "listening": "सुन रहा है",
+      "waiting": "पहली पंक्तियाँ लगभग आधे मिनट में आती हैं।"
     }
   },
   "home": {
@@ -1413,7 +1536,16 @@
     "chipHint": "हर शब्द के बाद कॉमा या Enter",
     "addCount": "{{count}} जोड़ें",
     "undone_one": "{{count}} शब्द हटाया गया",
-    "undone_other": "{{count}} शब्द हटाए गए"
+    "undone_other": "{{count}} शब्द हटाए गए",
+    "learned": {
+      "title": "आपके सुधारों से सीखा गया",
+      "description": "जब आप Heed द्वारा गलत सुना गया कोई शब्द ठीक करते हैं, तो वह उसके बाद उसे आपके तरीके से लिखता है।",
+      "toast": "“{{word}}” सीखा",
+      "toastMany_one": "{{count}} शब्द सीखा",
+      "toastMany_other": "{{count}} शब्द सीखे",
+      "pair": "{{heard}} → {{written}}",
+      "remove": "{{heard}} → {{written}} भूल जाएँ"
+    }
   },
   "command": {
     "label": "Go to",
@@ -1424,8 +1556,10 @@
     "groups": {
       "actions": "Actions",
       "pages": "Pages",
-      "meetings": "Meetings"
-    }
+      "meetings": "Meetings",
+      "ask": "Heed से पूछें"
+    },
+    "askAbout": "Heed से पूछें: “{{query}}”"
   },
   "snippets": {
     "title": "स्निपेट",
@@ -1613,6 +1747,59 @@
     },
     "errors": {
       "generic": "ट्रांसफ़ॉर्म अपडेट नहीं हो सके: {{error}}"
+    }
+  },
+  "ask": {
+    "title": "Heed से पूछें",
+    "heading": "अपनी मीटिंग्स के बारे में पूछें",
+    "headingMeeting": "इस मीटिंग के बारे में पूछें",
+    "description": "जवाब आपकी मीटिंग के नोट्स और ट्रांसक्रिप्ट से आते हैं, साथ में उस जगह का लिंक जहाँ बात कही गई।",
+    "placeholder": "अपनी मीटिंग्स के बारे में पूछें…",
+    "placeholderMeeting": "इस मीटिंग के बारे में पूछें…",
+    "send": "पूछें",
+    "stop": "रोकें",
+    "newChat": "नई बातचीत",
+    "thinking": "आपकी मीटिंग्स पढ़ी जा रही हैं…",
+    "cancelled": "रोक दिया गया।",
+    "notFound": "आपकी मीटिंग्स में कुछ मेल नहीं खाता। दूसरे शब्द या कोई और समय आज़माएँ।",
+    "notFoundLive": "इस मीटिंग में अभी कुछ मेल नहीं खाता।",
+    "sources": "स्रोत",
+    "jump": "{{title}} को {{time}} पर खोलें",
+    "jumpNoTime": "{{title}} खोलें",
+    "scope": {
+      "label": "इसके बारे में पूछें",
+      "all": "सभी मीटिंग्स",
+      "current": "यह मीटिंग",
+      "live": "चल रही मीटिंग"
+    },
+    "suggestions": {
+      "decided": "हमने क्या तय किया?",
+      "actionItems": "मेरे एक्शन आइटम क्या हैं?",
+      "lastTenMinutes": "पिछले 10 मिनट का सार दें",
+      "summary": "इस मीटिंग का सार दें",
+      "lastWeek": "पिछले हफ़्ते हमने क्या तय किया?",
+      "yesterday": "कल क्या हुआ?"
+    },
+    "provider": {
+      "onDevice": "इस कंप्यूटर पर",
+      "cloud": "जवाब: {{name}}"
+    },
+    "setup": {
+      "title": "जवाब देने के लिए AI चुनें",
+      "description": "Heed से पूछें वही AI इस्तेमाल करता है जो आपने पोस्ट प्रोसेस में सेट किया है। लोकल मॉडल से मीटिंग्स इसी कंप्यूटर पर रहती हैं।",
+      "action": "AI सेट करें"
+    },
+    "consent": {
+      "title": "मीटिंग के अंश {{provider}} को भेजें?",
+      "body": "जवाब देने के लिए Heed आपके सवाल से जुड़े मीटिंग के हिस्से और यह बातचीत {{provider}} को भेजता है। आपके पूछने तक कुछ नहीं भेजा जाता।",
+      "local": "सब कुछ इसी कंप्यूटर पर रखने के लिए पोस्ट प्रोसेस में Apple Intelligence या कोई लोकल मॉडल चुनें।",
+      "cancel": "रद्द करें",
+      "confirm": "{{provider}} को भेजें"
+    },
+    "errors": {
+      "failed": "AI जवाब नहीं दे सका।",
+      "apple_unavailable": "Apple Intelligence अभी उपलब्ध नहीं है।",
+      "timed_out": "AI ने जवाब देने में बहुत देर लगाई।"
     }
   }
 }

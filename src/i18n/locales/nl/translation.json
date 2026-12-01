@@ -11,7 +11,9 @@
     "secureInputWarning": "⚠ Sneltoetsen geblokkeerd door Secure Input",
     "language": "Taal",
     "autoLanguage": "Automatisch",
-    "otherLanguages": "Andere talen"
+    "otherLanguages": "Andere talen",
+    "meetingDetected": "Vergadering in {{app}} · Notities maken?",
+    "meetingEnded": "Vergadering voorbij · Notities stoppen?"
   },
   "sidebar": {
     "general": "Algemeen",
@@ -37,7 +39,8 @@
     },
     "snippets": "Snippets",
     "style": "Stijl",
-    "transforms": "Transformaties"
+    "transforms": "Transformaties",
+    "ask": "Vraag het Heed"
   },
   "onboarding": {
     "customModelDescription": "Niet officieel ondersteund",
@@ -772,6 +775,10 @@
       "pasteWhenFocused": {
         "label": "Wachten op een tekstveld",
         "description": "Als er geen tekstveld is geselecteerd, wacht Heed met plakken tot je er een aanklikt. Druk op Esc om te annuleren."
+      },
+      "learnFromCorrections": {
+        "label": "Leren van je correcties",
+        "description": "Nadat Heed een dictaat heeft geplakt, houdt het dat tekstveld even in de gaten. Als je een naam verbetert die verkeerd is verstaan, zet Heed die in je Woordenboek en schrijft hem de volgende keer zoals jij. Er verlaat niets je Mac."
       }
     },
     "postProcessing": {
@@ -1043,6 +1050,11 @@
           "title": "ggml",
           "description": "Krachtige tensorbibliotheek voor lokale AI-verwerking",
           "details": "Heed's lokale spraak-naar-tekst is gebouwd op transcribe.cpp en ggml. Met dank aan het geweldige werk van Georgi Gerganov en alle bijdragers."
+        },
+        "logoDev": {
+          "title": "Logo.dev",
+          "description": "Logo's geleverd door Logo.dev",
+          "button": "Naar Logo.dev"
         }
       },
       "versionLine": "Heed v{{version}}"
@@ -1066,6 +1078,42 @@
   },
   "whatsNew": {
     "title": "Nieuw in Heed v{{version}}"
+  },
+  "modelControl": {
+    "ready": "Model klaar",
+    "loading": "Model laden…",
+    "unloading": "Ontladen…",
+    "offloaded": "Model ontladen",
+    "failed": "Model niet geladen",
+    "online": "Onlinemodel",
+    "offload": "Ontladen",
+    "load": "Laden",
+    "offloadHint": "Maakt het geheugen van het model vrij. Bij je volgende dictaat laadt het opnieuw.",
+    "loadHint": "Laad het model nu, zodat je volgende dictaat meteen start.",
+    "offloadFailed": "Ontladen kan niet terwijl Heed transcribeert",
+    "openPanel": "{{state}}: geheugen en opslag",
+    "panelTitle": "Geheugen en opslag",
+    "memory": {
+      "title": "Geheugen",
+      "ofTotal": "van {{total}}",
+      "model": "Model",
+      "app": "Heed",
+      "notLoaded": "Niet geladen",
+      "estimate": "~{{size}}",
+      "meterLabel": "Heed gebruikt {{used}} van {{total}} geheugen",
+      "unavailable": "Geheugengebruik is op dit systeem niet beschikbaar."
+    },
+    "storage": {
+      "title": "Opslag",
+      "scanning": "Scannen…",
+      "freeOf": "{{free}} vrij van {{total}}",
+      "recordings": "Opnames",
+      "history": "Geschiedenis",
+      "free": "Vrije ruimte",
+      "offloadFirst": "Ontlaad het model om het te verwijderen",
+      "meterLabel": "Heed gebruikt {{used}} schijfruimte, {{free}} vrij",
+      "unavailable": "Schijfgebruik kon niet worden gelezen."
+    }
   },
   "common": {
     "playbackPosition": "Afspeelpositie",
@@ -1096,6 +1144,10 @@
     "recordingFailedTitle": "Opname starten mislukt",
     "modelLoadFailed": "Heed kon dit model niet laden. Probeer het opnieuw of kies een ander model.",
     "modelLoadFailedTitle": "Model laden mislukt",
+    "modelFallback": "Je model kon niet worden geladen, dus Heed is overgestapt op een ander gedownload model. Als het bestand beschadigd was, heeft Heed het verwijderd; download het opnieuw via Instellingen > Modellen.",
+    "modelFallbackTitle": "Ander model gekozen",
+    "notEnoughDiskSpace": "Maak ruimte vrij en probeer de download opnieuw.",
+    "notEnoughDiskSpaceTitle": "Niet genoeg schijfruimte",
     "noModelSelected": "Download of kies een model via Instellingen > Modellen.",
     "noModelSelectedTitle": "Geen model geselecteerd",
     "modelDownloadFailed": "Downloaden mislukt",
@@ -1126,7 +1178,10 @@
     "transformNothingToEditTitle": "Niets te bewerken",
     "transformNothingToEdit": "Selecteer eerst tekst, of zeg wat je geschreven wilt hebben.",
     "transformFailedTitle": "Bewerken mislukt",
-    "transformFailed": "De AI-provider gaf geen bruikbare herschrijving terug, dus je tekst is niet veranderd."
+    "transformFailed": "De AI-provider gaf geen bruikbare herschrijving terug, dus je tekst is niet veranderd.",
+    "meetingPromptFailedTitle": "Kan geen notities maken",
+    "meetingBotFailedTitle": "Meetingbot kon niet deelnemen",
+    "meetingBotFailed": "Open de meeting in Heed om te zien waarom."
   },
   "notices": {
     "errorOne": "{{n}} fout",
@@ -1216,7 +1271,8 @@
       "tabs": {
         "notes": "Notes",
         "transcript": "Transcript",
-        "tasks": "Taken"
+        "tasks": "Taken",
+        "live": "Live"
       },
       "progress": {
         "transcribing": "Transcribing the recording…",
@@ -1279,10 +1335,8 @@
     "bot": {
       "linkPlaceholder": "Paste a Teams, Meet or Zoom link",
       "send": "Send bot",
-      "description": "A bot named Heed joins the call and transcribes everyone, with names. Tell people it's there.",
       "needsSetup": "Connect Vexa to send a bot to Teams, Meet or Zoom calls.",
       "settings": "Meeting bot settings",
-      "setupTitle": "Meeting bot, powered by Vexa",
       "privacyHosted": "Hosted Vexa transcribes calls on Vexa's servers. Self-host Vexa to keep calls on your own machines.",
       "privacySelfHosted": "Calls are transcribed on your own Vexa server.",
       "url": "Vexa address",
@@ -1296,6 +1350,51 @@
       "state": {
         "joining": "The bot is joining. It may wait in the lobby until someone lets it in.",
         "recording": "The bot is in the call and transcribing."
+      },
+      "joinsAs": "{{name}} neemt deel aan het gesprek en transcribeert het. Laat anderen het weten.",
+      "name": "Naam van de bot",
+      "disclosure": "Zich voorstellen in de chat",
+      "disclosureHint": "Zegt van wie de notulist is, en dat “stop notes” typen of hem verwijderen hem stopt.",
+      "mode": {
+        "label": "Waar de bot draait",
+        "local": "Op deze Mac",
+        "server": "Mijn server",
+        "vexa": "Vexa-cloud"
+      },
+      "local": {
+        "found": "Draait op de achtergrond in {{browser}}, zonder account. Je Mac blijft wakker tijdens het gesprek.",
+        "missing": "Installeer Google Chrome, Chromium, Microsoft Edge of Brave om een bot vanaf deze Mac te sturen."
+      },
+      "server": {
+        "hint": "Je eigen heed-bot-server. Houd de API-sleutel geheim en gebruik HTTPS.",
+        "url": "Serveradres",
+        "test": "Verbinding testen",
+        "testing": "Testen…",
+        "connected": "Verbonden",
+        "failed": "Botserver niet bereikbaar",
+        "needsSetup": "Voeg het adres en de sleutel van je botserver toe om een bot te sturen."
+      },
+      "phase": {
+        "joining": "Neemt deel",
+        "waiting_room": "Wacht om binnengelaten te worden",
+        "in_call": "In het gesprek, maakt notities",
+        "left": "Heeft het gesprek verlaten",
+        "failed": "Kon niet deelnemen"
+      },
+      "reason": {
+        "stopped": "Jij hebt hem gestopt",
+        "stopped_from_chat": "Een deelnemer stopte hem via de chat",
+        "removed": "Een deelnemer heeft hem verwijderd",
+        "meeting_ended": "De meeting is beëindigd",
+        "alone": "Alle anderen zijn vertrokken",
+        "not_admitted": "Niemand liet hem binnen",
+        "lobby_timeout": "Niemand liet hem op tijd binnen",
+        "join_timeout": "De meetingpagina laadde niet",
+        "guests_blocked": "Deze meeting laat geen gasten toe",
+        "no_meeting": "De link leidt niet naar een meeting",
+        "cancelled": "Gestopt voordat hij binnen was",
+        "browser": "De browser kon niet starten",
+        "unknown": "Er ging iets mis"
       }
     },
     "count_one": "{{count}} vergadering",
@@ -1313,7 +1412,31 @@
       "noiseSuppression": {
         "label": "Achtergrondgeluid verminderen",
         "description": "Filtert ventilatoren, typen en kamergeluid uit je microfoon voordat er wordt getranscribeerd."
+      },
+      "detection": {
+        "label": "Aanbieden om notities te maken bij gesprekken",
+        "description": "Als Zoom, Teams, Meet of een andere belapp je microfoon gaat gebruiken, vraagt Heed of het notities moet maken."
+      },
+      "autoStop": {
+        "label": "Stoppen als het gesprek eindigt",
+        "description": "Stopt de notities een minuut nadat het gesprek je microfoon heeft vrijgegeven, in plaats van te vragen."
       }
+    },
+    "prompt": {
+      "started": "Vergadering in {{app}}",
+      "ended": "Vergadering voorbij",
+      "takeNotesQuestion": "Notities maken?",
+      "stopNotesQuestion": "Notities stoppen?",
+      "takeNotes": "Notities maken",
+      "sendBot": "Bot sturen",
+      "notNow": "Niet nu",
+      "stopNotes": "Notities stoppen",
+      "keepGoing": "Doorgaan"
+    },
+    "live": {
+      "title": "Live transcript",
+      "listening": "Luistert",
+      "waiting": "De eerste regels komen na ongeveer een halve minuut."
     }
   },
   "home": {
@@ -1413,7 +1536,16 @@
     "chipHint": "Komma of Enter na elk woord",
     "addCount": "{{count}} toevoegen",
     "undone_one": "{{count}} woord verwijderd",
-    "undone_other": "{{count}} woorden verwijderd"
+    "undone_other": "{{count}} woorden verwijderd",
+    "learned": {
+      "title": "Geleerd van je correcties",
+      "description": "Als je een woord verbetert dat Heed verkeerd verstond, schrijft het dat voortaan zoals jij.",
+      "toast": "“{{word}}” geleerd",
+      "toastMany_one": "{{count}} woord geleerd",
+      "toastMany_other": "{{count}} woorden geleerd",
+      "pair": "{{heard}} → {{written}}",
+      "remove": "{{heard}} → {{written}} vergeten"
+    }
   },
   "command": {
     "label": "Go to",
@@ -1424,8 +1556,10 @@
     "groups": {
       "actions": "Actions",
       "pages": "Pages",
-      "meetings": "Meetings"
-    }
+      "meetings": "Meetings",
+      "ask": "Vraag het Heed"
+    },
+    "askAbout": "Vraag het Heed: ‘{{query}}’"
   },
   "snippets": {
     "title": "Snippets",
@@ -1613,6 +1747,59 @@
     },
     "errors": {
       "generic": "Kan transformaties niet bijwerken: {{error}}"
+    }
+  },
+  "ask": {
+    "title": "Vraag het Heed",
+    "heading": "Vraag iets over je vergaderingen",
+    "headingMeeting": "Vraag iets over deze vergadering",
+    "description": "Antwoorden komen uit je vergadernotities en transcripties, met links naar waar het gezegd is.",
+    "placeholder": "Vraag iets over je vergaderingen…",
+    "placeholderMeeting": "Vraag iets over deze vergadering…",
+    "send": "Vragen",
+    "stop": "Stop",
+    "newChat": "Nieuw gesprek",
+    "thinking": "Je vergaderingen lezen…",
+    "cancelled": "Gestopt.",
+    "notFound": "Niets in je vergaderingen past hierbij. Probeer andere woorden of een andere periode.",
+    "notFoundLive": "Nog niets in deze vergadering past hierbij.",
+    "sources": "Bronnen",
+    "jump": "{{title}} openen op {{time}}",
+    "jumpNoTime": "{{title}} openen",
+    "scope": {
+      "label": "Vragen over",
+      "all": "Alle vergaderingen",
+      "current": "Deze vergadering",
+      "live": "Huidige vergadering"
+    },
+    "suggestions": {
+      "decided": "Wat hebben we besloten?",
+      "actionItems": "Wat zijn mijn actiepunten?",
+      "lastTenMinutes": "Vat de laatste 10 minuten samen",
+      "summary": "Vat deze vergadering samen",
+      "lastWeek": "Wat hebben we vorige week besloten?",
+      "yesterday": "Wat is er gisteren gebeurd?"
+    },
+    "provider": {
+      "onDevice": "Op deze computer",
+      "cloud": "Beantwoord door {{name}}"
+    },
+    "setup": {
+      "title": "Kies een AI om te antwoorden",
+      "description": "Vraag het Heed gebruikt de AI die je bij Nabewerking hebt ingesteld. Met een lokaal model blijven je vergaderingen op deze computer.",
+      "action": "AI instellen"
+    },
+    "consent": {
+      "title": "Vergaderfragmenten naar {{provider}} sturen?",
+      "body": "Om te antwoorden stuurt Heed {{provider}} de delen van je vergaderingen die bij je vraag passen, plus dit gesprek. Er wordt niets verstuurd tot je iets vraagt.",
+      "local": "Kies bij Nabewerking Apple Intelligence of een lokaal model om alles op deze computer te houden.",
+      "cancel": "Annuleren",
+      "confirm": "Naar {{provider}} sturen"
+    },
+    "errors": {
+      "failed": "De AI kon niet antwoorden.",
+      "apple_unavailable": "Apple Intelligence is nu niet beschikbaar.",
+      "timed_out": "De AI deed er te lang over."
     }
   }
 }

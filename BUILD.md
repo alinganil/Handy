@@ -1,6 +1,6 @@
 # Build Instructions
 
-This guide covers how to set up the development environment and build Handy from source across different platforms.
+This guide covers how to set up the development environment and build Heed from source. Heed is a fork of [Handy](https://github.com/cjpais/Handy) and keeps its cross-platform build setup; Heed's own releases are macOS (Apple Silicon) only.
 
 ## Prerequisites
 
@@ -75,7 +75,7 @@ This guide covers how to set up the development environment and build Handy from
 ### 1. Clone the Repository
 
 ```bash
-git clone git@github.com:cjpais/Handy.git
+git clone git@github.com:alinganil/Handy.git
 cd Handy
 ```
 
@@ -89,6 +89,15 @@ bun install
 
 ```bash
 bun tauri dev
+# If CMake fails with a policy-version error on macOS:
+CMAKE_POLICY_VERSION_MINIMUM=3.5 bun run tauri dev
+```
+
+The app also needs the Silero VAD model in `src-tauri/resources/models`:
+
+```bash
+mkdir -p src-tauri/resources/models
+curl -L -o src-tauri/resources/models/silero-vad-v6.2-F32.gguf https://huggingface.co/handy-computer/silero-vad-v6.2-gguf/resolve/main/silero-vad-v6.2-F32.gguf
 ```
 
 ### 4. Build for Production
@@ -133,15 +142,15 @@ Resources only need re-copying if they change upstream (new icons, sounds, model
 
 Local builds use the ad-hoc `signingIdentity: "-"`. A rebuild can have a new macOS code
 identity while the old **System Settings > Privacy & Security > Accessibility** entry
-remains visibly enabled, leaving Handy on `Waiting...`.
+remains visibly enabled, leaving Heed on `Waiting...`.
 
-After installing the final bundle at `/Applications/Handy.app`, quit Handy, clear only its
+After installing the final bundle at `/Applications/Heed.app`, quit Heed, clear only its
 stale Accessibility record, then reopen it:
 
 ```bash
-osascript -e 'tell application id "com.pais.handy" to quit' || true
-tccutil reset Accessibility com.pais.handy
-open /Applications/Handy.app
+osascript -e 'tell application id "io.github.alinganil.heed" to quit' || true
+tccutil reset Accessibility io.github.alinganil.heed
+open /Applications/Heed.app
 ```
 
 Grant Accessibility again when prompted. This does not reset Microphone or other TCC
@@ -151,8 +160,8 @@ For optional diagnosis, compare the designated requirements of the previous and 
 bundles:
 
 ```bash
-codesign -dr - /path/to/previous/Handy.app 2>&1
-codesign -dr - /Applications/Handy.app 2>&1
+codesign -dr - /path/to/previous/Heed.app 2>&1
+codesign -dr - /Applications/Heed.app 2>&1
 ```
 
 An ad-hoc requirement contains a `cdhash`; a changed requirement confirms the rebuild is

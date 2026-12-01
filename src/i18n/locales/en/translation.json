@@ -11,7 +11,9 @@
     "secureInputWarning": "⚠ Shortcuts blocked by Secure Input",
     "language": "Language",
     "autoLanguage": "Auto",
-    "otherLanguages": "Other Languages"
+    "otherLanguages": "Other Languages",
+    "meetingDetected": "Meeting in {{app}} · Take notes?",
+    "meetingEnded": "Meeting ended · Stop notes?"
   },
   "sidebar": {
     "general": "General",
@@ -37,7 +39,8 @@
     },
     "snippets": "Snippets",
     "style": "Style",
-    "transforms": "Transforms"
+    "transforms": "Transforms",
+    "ask": "Ask Heed"
   },
   "onboarding": {
     "customModelDescription": "Not officially supported",
@@ -772,6 +775,10 @@
       "pasteWhenFocused": {
         "label": "Wait for a Text Field",
         "description": "When no text field is focused, Heed waits for you to click one before pasting. Press Esc to cancel."
+      },
+      "learnFromCorrections": {
+        "label": "Learn from your corrections",
+        "description": "After Heed pastes a dictation, it watches that text field for a moment. When you fix a name it got wrong, Heed adds it to your Dictionary and writes it your way next time. Nothing leaves your Mac."
       }
     },
     "postProcessing": {
@@ -1043,6 +1050,11 @@
           "title": "ggml",
           "description": "High-performance tensor library for on-device machine learning inference",
           "details": "Heed's local speech-to-text is built on transcribe.cpp and ggml. Thanks to the amazing work by Georgi Gerganov and contributors."
+        },
+        "logoDev": {
+          "title": "Logo.dev",
+          "description": "Logos provided by Logo.dev",
+          "button": "Visit Logo.dev"
         }
       },
       "versionLine": "Heed v{{version}}"
@@ -1066,6 +1078,42 @@
   },
   "whatsNew": {
     "title": "New in Heed v{{version}}"
+  },
+  "modelControl": {
+    "ready": "Model ready",
+    "loading": "Loading model…",
+    "unloading": "Offloading…",
+    "offloaded": "Model offloaded",
+    "failed": "Model didn’t load",
+    "online": "Online model",
+    "offload": "Offload",
+    "load": "Load",
+    "offloadHint": "Free the model’s memory. It loads again when you next dictate.",
+    "loadHint": "Load the model now so your next dictation starts at once.",
+    "offloadFailed": "Can’t offload while Heed is transcribing",
+    "openPanel": "{{state}}: memory and storage",
+    "panelTitle": "Memory and storage",
+    "memory": {
+      "title": "Memory",
+      "ofTotal": "of {{total}}",
+      "model": "Model",
+      "app": "Heed",
+      "notLoaded": "Not loaded",
+      "estimate": "~{{size}}",
+      "meterLabel": "Heed is using {{used}} of {{total}} memory",
+      "unavailable": "Memory use isn’t available on this system."
+    },
+    "storage": {
+      "title": "Storage",
+      "scanning": "Scanning…",
+      "freeOf": "{{free}} free of {{total}}",
+      "recordings": "Recordings",
+      "history": "History",
+      "free": "Free space",
+      "offloadFirst": "Offload the model to delete it",
+      "meterLabel": "Heed uses {{used}} of disk, {{free}} free",
+      "unavailable": "Couldn’t read disk use."
+    }
   },
   "common": {
     "playbackPosition": "Playback position",
@@ -1096,6 +1144,10 @@
     "recordingFailedTitle": "Recording Didn't Start",
     "modelLoadFailed": "Heed couldn't load this model. Try again or choose a different one.",
     "modelLoadFailedTitle": "Failed to Load Model",
+    "modelFallback": "Your model couldn't load, so Heed switched to another downloaded one. If its file was damaged, Heed removed it; download it again in Settings > Models.",
+    "modelFallbackTitle": "Switched Models",
+    "notEnoughDiskSpace": "Free up some space, then try the download again.",
+    "notEnoughDiskSpaceTitle": "Not Enough Disk Space",
     "noModelSelected": "Download or select a model in Settings > Models.",
     "noModelSelectedTitle": "No Model Selected",
     "modelDownloadFailed": "Download failed",
@@ -1126,7 +1178,10 @@
     "transformNothingToEditTitle": "Nothing to Edit",
     "transformNothingToEdit": "Select some text first, or say what you want written.",
     "transformFailedTitle": "Edit Failed",
-    "transformFailed": "The AI provider didn't return a usable rewrite, so your text wasn't changed."
+    "transformFailed": "The AI provider didn't return a usable rewrite, so your text wasn't changed.",
+    "meetingPromptFailedTitle": "Couldn't Take Notes",
+    "meetingBotFailedTitle": "Meeting Bot Couldn't Join",
+    "meetingBotFailed": "Open the meeting in Heed to see why."
   },
   "notices": {
     "errorOne": "{{n}} error",
@@ -1216,7 +1271,8 @@
       "tabs": {
         "notes": "Notes",
         "transcript": "Transcript",
-        "tasks": "Tasks"
+        "tasks": "Tasks",
+        "live": "Live"
       },
       "progress": {
         "transcribing": "Transcribing the recording…",
@@ -1279,10 +1335,8 @@
     "bot": {
       "linkPlaceholder": "Paste a Teams, Meet or Zoom link",
       "send": "Send bot",
-      "description": "A bot named Heed joins the call and transcribes everyone, with names. Tell people it's there.",
       "needsSetup": "Connect Vexa to send a bot to Teams, Meet or Zoom calls.",
       "settings": "Meeting bot settings",
-      "setupTitle": "Meeting bot, powered by Vexa",
       "privacyHosted": "Hosted Vexa transcribes calls on Vexa's servers. Self-host Vexa to keep calls on your own machines.",
       "privacySelfHosted": "Calls are transcribed on your own Vexa server.",
       "url": "Vexa address",
@@ -1296,6 +1350,51 @@
       "state": {
         "joining": "The bot is joining. It may wait in the lobby until someone lets it in.",
         "recording": "The bot is in the call and transcribing."
+      },
+      "joinsAs": "{{name}} joins the call and transcribes it. Tell people it's there.",
+      "name": "Bot name",
+      "disclosure": "Introduce itself in the chat",
+      "disclosureHint": "Says whose notetaker it is, and that typing “stop notes” or removing it stops it.",
+      "mode": {
+        "label": "Where the bot runs",
+        "local": "On this Mac",
+        "server": "My server",
+        "vexa": "Vexa cloud"
+      },
+      "local": {
+        "found": "Runs in {{browser}} in the background, with no account. Your Mac stays awake during the call.",
+        "missing": "Install Google Chrome, Chromium, Microsoft Edge or Brave to send a bot from this Mac."
+      },
+      "server": {
+        "hint": "Your own heed-bot-server. Keep its API key secret and serve it over HTTPS.",
+        "url": "Server address",
+        "test": "Test connection",
+        "testing": "Testing…",
+        "connected": "Connected",
+        "failed": "Couldn't Reach the Bot Server",
+        "needsSetup": "Add your bot server's address and key to send a bot."
+      },
+      "phase": {
+        "joining": "Joining",
+        "waiting_room": "Waiting to be let in",
+        "in_call": "In the call, taking notes",
+        "left": "Left the call",
+        "failed": "Couldn't join"
+      },
+      "reason": {
+        "stopped": "You stopped it",
+        "stopped_from_chat": "A participant stopped it from the chat",
+        "removed": "A participant removed it",
+        "meeting_ended": "The meeting ended",
+        "alone": "Everyone else left",
+        "not_admitted": "Nobody let it in",
+        "lobby_timeout": "Nobody let it in in time",
+        "join_timeout": "The meeting page didn't load",
+        "guests_blocked": "This meeting doesn't let guests in",
+        "no_meeting": "The link doesn't lead to a meeting",
+        "cancelled": "Stopped before it got in",
+        "browser": "The browser couldn't start",
+        "unknown": "Something went wrong"
       }
     },
     "count_one": "{{count}} meeting",
@@ -1313,7 +1412,31 @@
       "noiseSuppression": {
         "label": "Reduce background noise",
         "description": "Filters out fans, typing and room noise from your microphone before transcribing."
+      },
+      "detection": {
+        "label": "Offer to take notes in calls",
+        "description": "When Zoom, Teams, Meet or another call app starts using your microphone, Heed asks whether to take notes."
+      },
+      "autoStop": {
+        "label": "Stop when the call ends",
+        "description": "Stops the notes a minute after the call lets go of your microphone, instead of asking."
       }
+    },
+    "prompt": {
+      "started": "Meeting in {{app}}",
+      "ended": "Meeting ended",
+      "takeNotesQuestion": "Take notes?",
+      "stopNotesQuestion": "Stop notes?",
+      "takeNotes": "Take notes",
+      "sendBot": "Send bot",
+      "notNow": "Not now",
+      "stopNotes": "Stop notes",
+      "keepGoing": "Keep going"
+    },
+    "live": {
+      "title": "Live transcript",
+      "listening": "Listening",
+      "waiting": "The first lines arrive about half a minute in."
     }
   },
   "home": {
@@ -1413,7 +1536,16 @@
     "chipHint": "Comma or Enter after each word",
     "addCount": "Add {{count}}",
     "undone_one": "Removed {{count}} word",
-    "undone_other": "Removed {{count}} words"
+    "undone_other": "Removed {{count}} words",
+    "learned": {
+      "title": "Learned from your corrections",
+      "description": "When you fix a word Heed misheard, it writes it your way from then on.",
+      "toast": "Learned “{{word}}”",
+      "toastMany_one": "Learned {{count}} word",
+      "toastMany_other": "Learned {{count}} words",
+      "pair": "{{heard}} → {{written}}",
+      "remove": "Forget {{heard}} → {{written}}"
+    }
   },
   "command": {
     "label": "Go to",
@@ -1424,8 +1556,10 @@
     "groups": {
       "actions": "Actions",
       "pages": "Pages",
-      "meetings": "Meetings"
-    }
+      "meetings": "Meetings",
+      "ask": "Ask Heed"
+    },
+    "askAbout": "Ask Heed: “{{query}}”"
   },
   "snippets": {
     "title": "Snippets",
@@ -1613,6 +1747,59 @@
     },
     "errors": {
       "generic": "Couldn't update transforms: {{error}}"
+    }
+  },
+  "ask": {
+    "title": "Ask Heed",
+    "heading": "Ask about your meetings",
+    "headingMeeting": "Ask about this meeting",
+    "description": "Answers come from your meeting notes and transcripts, with links to where each point was made.",
+    "placeholder": "Ask about your meetings…",
+    "placeholderMeeting": "Ask about this meeting…",
+    "send": "Ask",
+    "stop": "Stop",
+    "newChat": "New conversation",
+    "thinking": "Reading your meetings…",
+    "cancelled": "Stopped.",
+    "notFound": "Nothing in your meetings matches that. Try other words, or another time.",
+    "notFoundLive": "Nothing in this meeting matches that yet.",
+    "sources": "Sources",
+    "jump": "Open {{title}} at {{time}}",
+    "jumpNoTime": "Open {{title}}",
+    "scope": {
+      "label": "Ask about",
+      "all": "All meetings",
+      "current": "This meeting",
+      "live": "Current meeting"
+    },
+    "suggestions": {
+      "decided": "What did we decide?",
+      "actionItems": "What are my action items?",
+      "lastTenMinutes": "Summarise the last 10 minutes",
+      "summary": "Summarise this meeting",
+      "lastWeek": "What did we decide last week?",
+      "yesterday": "What happened yesterday?"
+    },
+    "provider": {
+      "onDevice": "On this computer",
+      "cloud": "Answered by {{name}}"
+    },
+    "setup": {
+      "title": "Choose an AI to answer",
+      "description": "Ask Heed uses the AI you set up in Post Process. A local model keeps your meetings on this computer.",
+      "action": "Set up AI"
+    },
+    "consent": {
+      "title": "Send meeting excerpts to {{provider}}?",
+      "body": "To answer, Heed sends {{provider}} the parts of your meetings that match your question, along with this conversation. Nothing is sent until you ask.",
+      "local": "To keep everything on this computer, pick Apple Intelligence or a local model in Post Process.",
+      "cancel": "Cancel",
+      "confirm": "Send to {{provider}}"
+    },
+    "errors": {
+      "failed": "The AI couldn't answer.",
+      "apple_unavailable": "Apple Intelligence isn't available right now.",
+      "timed_out": "The AI took too long to answer."
     }
   }
 }

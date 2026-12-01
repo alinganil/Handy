@@ -16,13 +16,20 @@ use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 use tauri::{AppHandle, Emitter, Manager};
 
+mod disk;
 mod download;
+mod integrity;
 mod recommend;
+mod selection;
 
-pub use recommend::{recommend_model, MachineTier};
+pub use integrity::FileCheck;
+pub use recommend::{
+    dictation_languages, recommend_model, Chip, MachineProfile, ModelRecommendation,
+};
 
 use download::{
-    HttpDownloadOutcome, RateMeter, DOWNLOAD_STALL_TIMEOUT, PROGRESS_THROTTLE, PROGRESS_TICK,
+    io_error_is_transient, status_is_retryable, HttpDownloadOutcome, RateMeter,
+    DOWNLOAD_STALL_TIMEOUT, PROGRESS_THROTTLE, PROGRESS_TICK,
 };
 
 /// Where a model comes from and how Handy obtains it — the routing discriminant
@@ -583,6 +590,23 @@ struct FileTransfer<'a> {
     filename: &'a str,
     mirrors: Vec<crate::catalog::MirrorFile>,
     progress: ProgressTarget,
+    /// The catalog's size and hash for the file. hf-hub doesn't verify what
+    /// it downloads, so this is checked after it finishes.
+    digest: Option<crate::catalog::FileDigest>,
+}
+
+/// Whether a Hugging Face failure would only repeat on retry: a 4xx other
+/// than 408/429 (the file or revision is gone, or access is refused), or a
+/// local I/O error such as a full disk. Everything else (5xx, resets,
+/// timeouts, a flaky proxy's malformed headers) is worth another attempt.
+fn hf_error_is_permanent(error: &hf_hub::api::tokio::ApiError) -> bool {
+    use hf_hub::api::tokio::ApiError;
+    match error {
+        ApiError::RequestError(e) => e.status().is_some_and(|s| !status_is_retryable(s)),
+        ApiError::IoError(e) => !io_error_is_transient(e.kind()),
+        ApiError::TooManyRetries(inner) => hf_error_is_permanent(inner),
+        _ => false,
+    }
 }
 
 /// Bridges hf-hub's async download progress to Handy's `model-download-progress`
@@ -878,7 +902,41 @@ pub struct ModelManager {
     /// One language detector transfer at a time, however many downloads
     /// want it.
     detector_download: tokio::sync::Mutex<()>,
+    /// Which models have loaded on this machine this session, and which
+    /// failed to: what a load failure falls back to.
+    health: Mutex<ModelHealth>,
 }
+
+/// Load outcomes this session. Kept in memory: a failure from a previous run
+/// (a GPU driver since updated, a file since re-downloaded) shouldn't rule a
+/// model out forever.
+#[derive(Default)]
+struct ModelHealth {
+    loaded: HashSet<String>,
+    failed: HashSet<String>,
+}
+
+/// Why a download didn't start: the volume can't hold it.
+#[derive(Debug)]
+pub struct NotEnoughDiskSpace {
+    pub model_name: String,
+    pub required: u64,
+    pub available: u64,
+}
+
+impl std::fmt::Display for NotEnoughDiskSpace {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(
+            f,
+            "Not enough disk space for {}: it needs {} free, {} available",
+            self.model_name,
+            disk::gigabytes(self.required),
+            disk::gigabytes(self.available)
+        )
+    }
+}
+
+impl std::error::Error for NotEnoughDiskSpace {}
 
 impl ModelManager {
     pub fn new(app_handle: &AppHandle) -> Result<Self> {
@@ -1082,6 +1140,7 @@ impl ModelManager {
             cancel_flags: Arc::new(Mutex::new(HashMap::new())),
             is_rescanning: Arc::new(AtomicBool::new(false)),
             detector_download: tokio::sync::Mutex::new(()),
+            health: Mutex::new(ModelHealth::default()),
         };
 
         // Migrate any bundled models to user directory
@@ -1096,14 +1155,94 @@ impl ModelManager {
         Ok(manager)
     }
 
-    /// The model to suggest for `preferred_languages` on a `tier` machine; see
+    /// The model to suggest for `preferred_languages` on `profile`; see
     /// [`recommend_model`] for the rules.
-    pub fn recommended_model_id(
+    pub fn recommend(
         &self,
         preferred_languages: &[String],
-        tier: MachineTier,
+        profile: &MachineProfile,
+    ) -> Option<ModelRecommendation> {
+        recommend_model(&self.get_available_models(), preferred_languages, profile)
+    }
+
+    /// Records that `model_id` loaded, so a later failure elsewhere prefers it.
+    pub fn record_load_success(&self, model_id: &str) {
+        let mut health = self.health.lock().unwrap_or_else(|e| e.into_inner());
+        health.failed.remove(model_id);
+        health.loaded.insert(model_id.to_string());
+    }
+
+    /// Records that `model_id` failed to load, so no fallback picks it again
+    /// this session.
+    pub fn record_load_failure(&self, model_id: &str) {
+        let mut health = self.health.lock().unwrap_or_else(|e| e.into_inner());
+        health.loaded.remove(model_id);
+        health.failed.insert(model_id.to_string());
+    }
+
+    /// The downloaded model to load instead of `failed`; see
+    /// [`selection::choose_fallback`].
+    pub fn choose_fallback(
+        &self,
+        failed: &str,
+        prefer: Option<&str>,
+        languages: &[String],
     ) -> Option<String> {
-        recommend_model(&self.get_available_models(), preferred_languages, tier)
+        let models = self.get_available_models();
+        let health = self.health.lock().unwrap_or_else(|e| e.into_inner());
+        selection::choose_fallback(
+            &models,
+            failed,
+            prefer,
+            languages,
+            &health.loaded,
+            &health.failed,
+        )
+    }
+
+    /// Re-checks a model's file on disk against the catalog (size, then
+    /// SHA-256), after it failed to load. Blocking: hashing a large model
+    /// takes a few seconds.
+    pub fn recheck_model_file(&self, model_id: &str) -> FileCheck {
+        let Some(model) = self.get_model_info(model_id) else {
+            return FileCheck::Missing;
+        };
+        match &model.source {
+            ModelSource::HuggingFace { repo_id, revision } => {
+                let path = hf_cached_path(repo_id, revision, &model.filename).or_else(|| {
+                    let local = self.models_dir.join(&model.filename);
+                    local.is_file().then_some(local)
+                });
+                let Some(path) = path else {
+                    return FileCheck::Missing;
+                };
+                let digest = crate::catalog::file_digest(repo_id, &model.filename);
+                integrity::check_file(&path, digest.as_ref(), None)
+            }
+            ModelSource::Url { sha256, .. } => integrity::check_file(
+                &self.models_dir.join(&model.filename),
+                None,
+                sha256.as_deref(),
+            ),
+            ModelSource::Local => {
+                let path = self.models_dir.join(&model.filename);
+                integrity::check_file(&path, None, None)
+            }
+        }
+    }
+
+    /// Deletes a catalog model's file that failed verification, so it reads
+    /// as not downloaded and the UI offers to download it again. Custom
+    /// files have nothing to verify against and are never deleted here.
+    pub fn discard_corrupt_model(&self, model_id: &str) -> Result<()> {
+        let is_custom = self
+            .get_model_info(model_id)
+            .is_none_or(|model| model.is_custom);
+        if is_custom {
+            return Ok(());
+        }
+        warn!("Deleting the damaged file of model {}", model_id);
+        self.delete_model(model_id)
     }
 
     pub fn get_available_models(&self) -> Vec<ModelInfo> {
@@ -1458,31 +1597,61 @@ impl ModelManager {
         Ok(deleted)
     }
 
+    /// Repairs the persisted selection at startup (see
+    /// [`selection::fix_selection`]), then, once onboarding is done, selects
+    /// the recommended downloaded model when none is selected.
     fn auto_select_model_if_needed(&self) -> Result<()> {
         let mut settings = get_settings(&self.app_handle);
+        let selected = settings.selected_model.clone();
+        let is_cloud = crate::managers::cloud_stt::is_cloud_id(&selected);
+        let is_available = {
+            let models = self.available_models.lock().unwrap();
+            Self::selected_model_is_available(&models, &selected)
+        };
+        let retired = RETIRED_ONNX_MODELS
+            .iter()
+            .find(|model| model.id == selected)
+            .map(|model| selection::RetiredSelection {
+                on_disk: self.is_retired_on_disk(model),
+                downloaded_replacement: self
+                    .get_available_models()
+                    .into_iter()
+                    .find(|m| {
+                        m.is_downloaded
+                            && matches!(&m.source, ModelSource::HuggingFace { repo_id, .. }
+                                if repo_id == model.replacement_repo)
+                    })
+                    .map(|m| m.id),
+            });
+        // While onboarding is pending its model step presents the choice
+        // explicitly, so a stale selection is cleared rather than replaced.
+        let recommended = settings
+            .onboarding_completed
+            .then(|| self.recommend_downloaded(&settings))
+            .flatten();
 
-        // A model cannot remain selected after its files disappear. Catalog
-        // entries stay in the registry so they can be downloaded again, so
-        // checking only whether the id exists is not sufficient. An online
-        // model has no files; it is checked when used.
-        if !settings.selected_model.is_empty()
-            && !crate::managers::cloud_stt::is_cloud_id(&settings.selected_model)
-        {
-            let is_available = {
-                let models = self.available_models.lock().unwrap();
-                Self::selected_model_is_available(&models, &settings.selected_model)
-            };
-
-            // A retired model on disk stays selected so the frontend can
-            // offer its replacement. It can't load: it isn't in the registry.
-            let is_retired = RETIRED_ONNX_MODELS
-                .iter()
-                .any(|model| model.id == settings.selected_model && self.is_retired_on_disk(model));
-
-            if !is_available && !is_retired {
+        let fix = selection::fix_selection(
+            &selected,
+            is_cloud,
+            is_available,
+            retired.as_ref(),
+            recommended.as_deref(),
+        );
+        match fix {
+            selection::SelectionFix::Keep => {}
+            selection::SelectionFix::Replace(id) => {
+                info!(
+                    "Selected model '{}' is no longer available; migrating to '{}'",
+                    selected, id
+                );
+                settings.selected_model = id.clone();
+                settings.last_local_model = id;
+                write_settings(&self.app_handle, settings.clone());
+            }
+            selection::SelectionFix::Clear => {
                 info!(
                     "Selected model '{}' is not available on disk; clearing selection",
-                    settings.selected_model
+                    selected
                 );
                 settings.selected_model = String::new();
                 write_settings(&self.app_handle, settings.clone());
@@ -1497,29 +1666,41 @@ impl ModelManager {
             return Ok(());
         }
 
-        // If no model is selected, pick the first downloaded one using the same
-        // ranked order the UI receives.
         if settings.selected_model.is_empty() {
-            if let Some(available_model) = self
-                .get_available_models()
-                .into_iter()
-                .find(|model| model.is_downloaded)
-            {
-                info!(
-                    "Auto-selecting model: {} ({})",
-                    available_model.id, available_model.name
-                );
-
-                // Update settings with the selected model
-                let mut updated_settings = settings;
-                updated_settings.selected_model = available_model.id.clone();
-                write_settings(&self.app_handle, updated_settings);
-
-                info!("Successfully auto-selected model: {}", available_model.id);
+            if let Some(id) = recommended {
+                info!("Auto-selecting model: {}", id);
+                settings.selected_model = id;
+                write_settings(&self.app_handle, settings);
             }
         }
 
         Ok(())
+    }
+
+    /// The recommendation among the models already downloaded, for a
+    /// selection that has to change without asking. Startup can't probe the
+    /// GPU (the engine isn't up yet), so only Apple Silicon counts as
+    /// accelerated here; among downloaded models that rarely matters.
+    fn recommend_downloaded(&self, settings: &crate::settings::AppSettings) -> Option<String> {
+        let downloaded: Vec<ModelInfo> = self
+            .get_available_models()
+            .into_iter()
+            .filter(|m| m.is_downloaded)
+            .collect();
+        let chip = Chip::host();
+        let profile = MachineProfile {
+            chip,
+            gpu: chip == Chip::AppleSilicon
+                && settings.transcribe_accelerator
+                    != crate::settings::TranscribeAcceleratorSetting::Cpu,
+            total_ram_bytes: crate::utils::total_memory_bytes(),
+            free_disk_bytes: None,
+        };
+        let languages =
+            dictation_languages(&settings.selected_language, &settings.spoken_languages);
+        recommend_model(&downloaded, &languages, &profile)
+            .map(|r| r.model_id)
+            .or_else(|| downloaded.first().map(|m| m.id.clone()))
     }
 
     /// Discover custom Whisper-family models in the models directory: legacy
@@ -1850,6 +2031,21 @@ impl ModelManager {
             return Ok(());
         }
 
+        let model_bytes = if model_present {
+            0
+        } else {
+            crate::catalog::file_digest(&repo_id, &filename)
+                .map(|d| d.size_bytes)
+                .unwrap_or(model_info.size_mb * 1024 * 1024)
+        };
+        let detector_bytes = detector.map_or(0, |d| d.size_bytes);
+        self.ensure_disk_space(
+            model_info,
+            model_bytes + detector_bytes,
+            0,
+            Cache::from_env().path(),
+        )?;
+
         // Mark downloading; the guard resets the flag on any error path.
         {
             let mut models = self.available_models.lock().unwrap();
@@ -1877,13 +2073,6 @@ impl ModelManager {
         // first, out of both files' total.
         let mut offset = 0;
         if let Some(detector) = detector {
-            let model_bytes = if model_present {
-                0
-            } else {
-                crate::catalog::file_in_catalog(&filename, Some(&repo_id))
-                    .map(|(_, file)| file.size_bytes)
-                    .unwrap_or(model_info.size_mb * 1024 * 1024)
-            };
             let progress = ProgressTarget {
                 model_id: model_id.clone(),
                 offset: 0,
@@ -1917,6 +2106,7 @@ impl ModelManager {
                     offset,
                     total: None,
                 },
+                digest: crate::catalog::file_digest(&repo_id, &filename),
             };
             if !self.fetch_hf_file(&transfer, &cancel_token).await? {
                 return Ok(());
@@ -1998,6 +2188,7 @@ impl ModelManager {
             filename: &detector.filename,
             mirrors: crate::catalog::language_detector_mirrors(),
             progress,
+            digest: Some(detector.digest()),
         };
         self.fetch_hf_file(&transfer, cancel_token).await
     }
@@ -2110,7 +2301,13 @@ impl ModelManager {
             watchdog.abort();
 
             match result {
-                Ok(_) => break None,
+                Ok(path) => match self.verify_hf_download(transfer, &path).await {
+                    Ok(()) => break None,
+                    // The damaged file is gone; a mirror (verified against the
+                    // same digest) gets a fresh copy rather than Hugging Face
+                    // serving the same bytes again.
+                    Err(e) => break Some(e),
+                },
                 Err(hf_hub::api::tokio::ApiError::Cancelled) if cancel_token.is_cancelled() => {
                     // User cancelled. hf-hub leaves the partially downloaded
                     // `.sync.part` in the shared cache, so a later attempt resumes
@@ -2155,8 +2352,15 @@ impl ModelManager {
                 Err(e) => {
                     // {:?} keeps the error source chain (reset vs TLS vs timeout);
                     // Display truncates it to "error sending request".
+                    let permanent = hf_error_is_permanent(&e);
                     let err = anyhow::anyhow!("{:?}", e);
-                    if attempt >= ATTEMPT_STREAMS.len() {
+                    if permanent || attempt >= ATTEMPT_STREAMS.len() {
+                        if permanent {
+                            warn!(
+                                "HF download of {} failed permanently, not retrying: {}",
+                                model_id, err
+                            );
+                        }
                         break Some(err);
                     }
                     let delay = Duration::from_secs(1_u64 << attempt);
@@ -2236,6 +2440,51 @@ impl ModelManager {
         Ok(true)
     }
 
+    /// Check a file hf-hub just fetched against the catalog digest. On a
+    /// mismatch the cached copy is deleted (so it can never be loaded) and
+    /// an error returned. A file without a digest passes unchecked.
+    async fn verify_hf_download(&self, transfer: &FileTransfer<'_>, path: &Path) -> Result<()> {
+        let Some(digest) = transfer.digest.clone() else {
+            return Ok(());
+        };
+        let id = transfer.progress.model_id.clone();
+        let _ = self.app_handle.emit("model-verification-started", &id);
+        let file = path.to_path_buf();
+        let check =
+            tokio::task::spawn_blocking(move || integrity::check_file(&file, Some(&digest), None))
+                .await
+                .map_err(|e| anyhow::anyhow!("verification task panicked: {}", e))?;
+        let _ = self.app_handle.emit("model-verification-completed", &id);
+        match check {
+            FileCheck::Intact | FileCheck::Unverified => Ok(()),
+            FileCheck::Missing => Err(anyhow::anyhow!(
+                "{} vanished from the Hugging Face cache right after downloading",
+                transfer.label
+            )),
+            FileCheck::Corrupt(why) => {
+                warn!(
+                    "Hugging Face download of {} failed verification ({}); deleting it",
+                    transfer.label, why
+                );
+                if let Err(e) = Self::delete_hf_cache_file(
+                    transfer.repo_id,
+                    transfer.revision,
+                    transfer.filename,
+                ) {
+                    warn!(
+                        "Couldn't delete the damaged download of {}: {}",
+                        transfer.label, e
+                    );
+                }
+                Err(anyhow::anyhow!(
+                    "Download of {} is corrupt ({}) and was deleted",
+                    transfer.label,
+                    why
+                ))
+            }
+        }
+    }
+
     /// Direct-HTTP download of a catalog model's file from a mirror into the
     /// models dir (HF-model resolution accepts that location too). Returns
     /// `Ok(true)` on completion, `Ok(false)` if cancelled (partial kept).
@@ -2255,7 +2504,7 @@ impl ModelManager {
         }
 
         match self
-            .download_http_resumable(
+            .download_http_with_retry(
                 progress,
                 &mirror.url,
                 &partial_path,
@@ -2275,6 +2524,43 @@ impl ModelManager {
                 Ok(true)
             }
         }
+    }
+
+    /// Refuses a download of `bytes` (with `already` of it in a resumable
+    /// partial) into `dir` when the volume can't hold it plus 10% headroom.
+    /// Unknown free space lets the download go ahead.
+    fn ensure_disk_space(
+        &self,
+        model: &ModelInfo,
+        bytes: u64,
+        already: u64,
+        dir: &Path,
+    ) -> Result<()> {
+        if bytes == 0 {
+            return Ok(());
+        }
+        let Some(available) = disk::available_bytes(dir) else {
+            warn!(
+                "Couldn't read free disk space at {:?}; downloading anyway",
+                dir
+            );
+            return Ok(());
+        };
+        if disk::shortfall(bytes, already, available).is_some() {
+            return Err(NotEnoughDiskSpace {
+                model_name: model.name.clone(),
+                required: disk::required_bytes(bytes, already),
+                available,
+            }
+            .into());
+        }
+        Ok(())
+    }
+
+    /// Free space where models are downloaded (the Hugging Face cache), for
+    /// the recommendation. `None` when it can't be read.
+    pub fn download_free_bytes(&self) -> Option<u64> {
+        disk::available_bytes(Cache::from_env().path())
     }
 
     pub async fn download_model(&self, model_id: &str) -> Result<()> {
@@ -2312,6 +2598,14 @@ impl ModelManager {
             return Ok(());
         }
 
+        let already = partial_path.metadata().map(|m| m.len()).unwrap_or(0);
+        self.ensure_disk_space(
+            &model_info,
+            model_info.size_mb * 1024 * 1024,
+            already,
+            &self.models_dir,
+        )?;
+
         // Mark as downloading
         {
             let mut models = self.available_models.lock().unwrap();
@@ -2339,7 +2633,7 @@ impl ModelManager {
         // URL sources carry no authoritative size, so the helper falls back to
         // the server's content-length for progress and completeness checks.
         match self
-            .download_http_resumable(
+            .download_http_with_retry(
                 &ProgressTarget::own(model_id),
                 &url,
                 &partial_path,
@@ -2577,8 +2871,13 @@ impl ModelManager {
                 model_id
             ));
         }
-        if partial_path.exists() {
-            return Err(anyhow::anyhow!("Model file is incomplete: {}", model_id));
+        // As above: the complete file is only ever renamed into place after
+        // verification, so a `.partial` beside it is a leftover, not a sign
+        // the file is incomplete. Refusing to load over it would strand the
+        // model until the user deleted the partial by hand. A custom model's
+        // folder is the user's own, so nothing is deleted there.
+        if !model_info.is_custom && partial_path.exists() {
+            let _ = fs::remove_file(&partial_path);
         }
         Ok(model_path)
     }

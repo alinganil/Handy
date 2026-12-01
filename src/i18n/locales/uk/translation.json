@@ -11,7 +11,9 @@
     "secureInputWarning": "⚠ Комбінації клавіш заблоковано Secure Input",
     "language": "Мова",
     "autoLanguage": "Авто",
-    "otherLanguages": "Інші мови"
+    "otherLanguages": "Інші мови",
+    "meetingDetected": "Зустріч у {{app}} · Вести нотатки?",
+    "meetingEnded": "Зустріч завершилася · Зупинити нотатки?"
   },
   "sidebar": {
     "general": "Загальні",
@@ -37,7 +39,8 @@
     },
     "snippets": "Фрагменти",
     "style": "Стиль",
-    "transforms": "Перетворення"
+    "transforms": "Перетворення",
+    "ask": "Запитати Heed"
   },
   "onboarding": {
     "customModelDescription": "Офіційно не підтримується",
@@ -772,6 +775,10 @@
       "pasteWhenFocused": {
         "label": "Чекати на поле введення",
         "description": "Якщо жодне поле введення не вибране, Heed чекає, доки ви клацнете поле, і лише тоді вставляє. Esc скасовує."
+      },
+      "learnFromCorrections": {
+        "label": "Вчитися з ваших виправлень",
+        "description": "Вставивши диктування, Heed деякий час стежить за цим текстовим полем. Коли ви виправляєте ім'я, яке він почув неправильно, Heed додає його до Словника і наступного разу пише так, як ви. Ніщо не залишає ваш Mac."
       }
     },
     "postProcessing": {
@@ -1043,6 +1050,11 @@
           "title": "ggml",
           "description": "Високопродуктивний інференс моделі автоматичного розпізнавання мовлення Whisper від OpenAI",
           "details": "Heed використовує ggml для швидкої локальної обробки мовлення в текст. Дякуємо за чудову роботу Георгію Герганову та контриб'юторам."
+        },
+        "logoDev": {
+          "title": "Logo.dev",
+          "description": "Логотипи надано Logo.dev",
+          "button": "Перейти на Logo.dev"
         }
       },
       "versionLine": "Heed v{{version}}"
@@ -1066,6 +1078,42 @@
   },
   "whatsNew": {
     "title": "Нове в Heed v{{version}}"
+  },
+  "modelControl": {
+    "ready": "Модель готова",
+    "loading": "Завантаження моделі…",
+    "unloading": "Вивантаження…",
+    "offloaded": "Модель вивантажено",
+    "failed": "Модель не завантажилася",
+    "online": "Онлайн-модель",
+    "offload": "Вивантажити",
+    "load": "Завантажити",
+    "offloadHint": "Звільняє пам’ять моделі. Вона знову завантажиться під час наступного диктування.",
+    "loadHint": "Завантажте модель зараз, щоб наступне диктування почалося одразу.",
+    "offloadFailed": "Неможливо вивантажити, поки Heed транскрибує",
+    "openPanel": "{{state}}: пам’ять і сховище",
+    "panelTitle": "Пам’ять і сховище",
+    "memory": {
+      "title": "Пам’ять",
+      "ofTotal": "з {{total}}",
+      "model": "Модель",
+      "app": "Heed",
+      "notLoaded": "Не завантажено",
+      "estimate": "~{{size}}",
+      "meterLabel": "Heed використовує {{used}} з {{total}} пам’яті",
+      "unavailable": "Дані про використання пам’яті недоступні в цій системі."
+    },
+    "storage": {
+      "title": "Сховище",
+      "scanning": "Сканування…",
+      "freeOf": "Вільно {{free}} з {{total}}",
+      "recordings": "Записи",
+      "history": "Історія",
+      "free": "Вільно",
+      "offloadFirst": "Вивантажте модель, щоб видалити її",
+      "meterLabel": "Heed займає {{used}} на диску, вільно {{free}}",
+      "unavailable": "Не вдалося прочитати використання диска."
+    }
   },
   "common": {
     "playbackPosition": "Позиція відтворення",
@@ -1096,6 +1144,10 @@
     "recordingFailedTitle": "Не вдалося розпочати запис",
     "modelLoadFailed": "Heed не вдалося завантажити цю модель. Спробуйте ще раз або виберіть іншу.",
     "modelLoadFailedTitle": "Не вдалося завантажити модель",
+    "modelFallback": "Не вдалося завантажити вашу модель, тож Heed перейшов на іншу завантажену. Якщо її файл був пошкоджений, Heed його видалив; завантажте модель знову в розділі Налаштування > Моделі.",
+    "modelFallbackTitle": "Модель замінено",
+    "notEnoughDiskSpace": "Звільніть місце й повторіть завантаження.",
+    "notEnoughDiskSpaceTitle": "Недостатньо місця на диску",
     "noModelSelected": "Завантажте або виберіть модель у розділі Налаштування > Моделі.",
     "noModelSelectedTitle": "Модель не вибрано",
     "modelDownloadFailed": "Помилка завантаження",
@@ -1126,7 +1178,10 @@
     "transformNothingToEditTitle": "Нічого редагувати",
     "transformNothingToEdit": "Спершу виділіть текст або скажіть, що треба написати.",
     "transformFailedTitle": "Не вдалося змінити",
-    "transformFailed": "ШІ-провайдер не повернув придатного варіанта, тож текст не змінився."
+    "transformFailed": "ШІ-провайдер не повернув придатного варіанта, тож текст не змінився.",
+    "meetingPromptFailedTitle": "Не вдалося вести нотатки",
+    "meetingBotFailedTitle": "Бот не зміг приєднатися",
+    "meetingBotFailed": "Відкрийте зустріч у Heed, щоб дізнатися причину."
   },
   "notices": {
     "errorOne": "{{n}} помилка",
@@ -1216,7 +1271,8 @@
       "tabs": {
         "notes": "Notes",
         "transcript": "Transcript",
-        "tasks": "Завдання"
+        "tasks": "Завдання",
+        "live": "Наживо"
       },
       "progress": {
         "transcribing": "Transcribing the recording…",
@@ -1279,10 +1335,8 @@
     "bot": {
       "linkPlaceholder": "Paste a Teams, Meet or Zoom link",
       "send": "Send bot",
-      "description": "A bot named Heed joins the call and transcribes everyone, with names. Tell people it's there.",
       "needsSetup": "Connect Vexa to send a bot to Teams, Meet or Zoom calls.",
       "settings": "Meeting bot settings",
-      "setupTitle": "Meeting bot, powered by Vexa",
       "privacyHosted": "Hosted Vexa transcribes calls on Vexa's servers. Self-host Vexa to keep calls on your own machines.",
       "privacySelfHosted": "Calls are transcribed on your own Vexa server.",
       "url": "Vexa address",
@@ -1296,6 +1350,51 @@
       "state": {
         "joining": "The bot is joining. It may wait in the lobby until someone lets it in.",
         "recording": "The bot is in the call and transcribing."
+      },
+      "joinsAs": "{{name}} приєднується до дзвінка і розшифровує його. Попередьте учасників.",
+      "name": "Ім'я бота",
+      "disclosure": "Представитися в чаті",
+      "disclosureHint": "Повідомляє, чий це помічник, і що «stop notes» у чаті або видалення бота зупинить його.",
+      "mode": {
+        "label": "Де працює бот",
+        "local": "На цьому Mac",
+        "server": "Мій сервер",
+        "vexa": "Хмара Vexa"
+      },
+      "local": {
+        "found": "Працює у фоні в {{browser}}, без облікового запису. Mac не засне під час дзвінка.",
+        "missing": "Установіть Google Chrome, Chromium, Microsoft Edge або Brave, щоб надіслати бота з цього Mac."
+      },
+      "server": {
+        "hint": "Ваш власний heed-bot-server. Тримайте API-ключ у таємниці та використовуйте HTTPS.",
+        "url": "Адреса сервера",
+        "test": "Перевірити з'єднання",
+        "testing": "Перевірка…",
+        "connected": "З'єднано",
+        "failed": "Не вдалося зв'язатися із сервером бота",
+        "needsSetup": "Додайте адресу та ключ сервера, щоб надіслати бота."
+      },
+      "phase": {
+        "joining": "Приєднується",
+        "waiting_room": "Чекає, доки впустять",
+        "in_call": "У дзвінку, веде нотатки",
+        "left": "Залишив дзвінок",
+        "failed": "Не зміг приєднатися"
+      },
+      "reason": {
+        "stopped": "Ви його зупинили",
+        "stopped_from_chat": "Учасник зупинив його з чату",
+        "removed": "Учасник видалив його",
+        "meeting_ended": "Зустріч завершилася",
+        "alone": "Усі інші вийшли",
+        "not_admitted": "Ніхто його не впустив",
+        "lobby_timeout": "Ніхто не впустив його вчасно",
+        "join_timeout": "Сторінка зустрічі не завантажилася",
+        "guests_blocked": "Ця зустріч не пускає гостей",
+        "no_meeting": "Посилання не веде на зустріч",
+        "cancelled": "Зупинено до входу",
+        "browser": "Не вдалося запустити браузер",
+        "unknown": "Щось пішло не так"
       }
     },
     "count_one": "{{count}} зустріч",
@@ -1313,7 +1412,31 @@
       "noiseSuppression": {
         "label": "Зменшувати фоновий шум",
         "description": "Прибирає з мікрофона шум вентиляторів, клавіатури й кімнати перед розшифруванням."
+      },
+      "detection": {
+        "label": "Пропонувати нотатки під час дзвінків",
+        "description": "Коли Zoom, Teams, Meet чи інший застосунок для дзвінків починає використовувати мікрофон, Heed питає, чи вести нотатки."
+      },
+      "autoStop": {
+        "label": "Зупиняти після дзвінка",
+        "description": "Зупиняє нотатки через хвилину після того, як дзвінок звільнить мікрофон, без запитання."
       }
+    },
+    "prompt": {
+      "started": "Зустріч у {{app}}",
+      "ended": "Зустріч завершилася",
+      "takeNotesQuestion": "Вести нотатки?",
+      "stopNotesQuestion": "Зупинити нотатки?",
+      "takeNotes": "Вести нотатки",
+      "sendBot": "Надіслати бота",
+      "notNow": "Не зараз",
+      "stopNotes": "Зупинити нотатки",
+      "keepGoing": "Продовжити"
+    },
+    "live": {
+      "title": "Транскрипція наживо",
+      "listening": "Слухаю",
+      "waiting": "Перші рядки з'являться приблизно за пів хвилини."
     }
   },
   "home": {
@@ -1413,7 +1536,16 @@
     "chipHint": "Кома або Enter після кожного слова",
     "addCount": "Додати {{count}}",
     "undone_one": "Вилучено слів: {{count}}",
-    "undone_other": "Вилучено слів: {{count}}"
+    "undone_other": "Вилучено слів: {{count}}",
+    "learned": {
+      "title": "Вивчено з ваших виправлень",
+      "description": "Коли ви виправляєте слово, яке Heed почув неправильно, далі він пише його так, як ви.",
+      "toast": "Вивчено «{{word}}»",
+      "toastMany_one": "Вивчено слів: {{count}}",
+      "toastMany_other": "Вивчено слів: {{count}}",
+      "pair": "{{heard}} → {{written}}",
+      "remove": "Забути {{heard}} → {{written}}"
+    }
   },
   "command": {
     "label": "Go to",
@@ -1424,8 +1556,10 @@
     "groups": {
       "actions": "Actions",
       "pages": "Pages",
-      "meetings": "Meetings"
-    }
+      "meetings": "Meetings",
+      "ask": "Запитати Heed"
+    },
+    "askAbout": "Запитати Heed: «{{query}}»"
   },
   "snippets": {
     "title": "Фрагменти",
@@ -1613,6 +1747,59 @@
     },
     "errors": {
       "generic": "Не вдалося оновити перетворення: {{error}}"
+    }
+  },
+  "ask": {
+    "title": "Запитати Heed",
+    "heading": "Запитайте про свої зустрічі",
+    "headingMeeting": "Запитайте про цю зустріч",
+    "description": "Відповіді беруться з нотаток і розшифровок зустрічей, з посиланнями на місце, де це прозвучало.",
+    "placeholder": "Запитайте про свої зустрічі…",
+    "placeholderMeeting": "Запитайте про цю зустріч…",
+    "send": "Запитати",
+    "stop": "Зупинити",
+    "newChat": "Нова розмова",
+    "thinking": "Читаю ваші зустрічі…",
+    "cancelled": "Зупинено.",
+    "notFound": "У ваших зустрічах нічого не збігається. Спробуйте інші слова або інший період.",
+    "notFoundLive": "У цій зустрічі поки нічого не збігається.",
+    "sources": "Джерела",
+    "jump": "Відкрити {{title}} на {{time}}",
+    "jumpNoTime": "Відкрити {{title}}",
+    "scope": {
+      "label": "Питати про",
+      "all": "Усі зустрічі",
+      "current": "Ця зустріч",
+      "live": "Поточна зустріч"
+    },
+    "suggestions": {
+      "decided": "Що ми вирішили?",
+      "actionItems": "Які в мене завдання?",
+      "lastTenMinutes": "Підсумуй останні 10 хвилин",
+      "summary": "Підсумуй цю зустріч",
+      "lastWeek": "Що ми вирішили минулого тижня?",
+      "yesterday": "Що сталося вчора?"
+    },
+    "provider": {
+      "onDevice": "На цьому комп’ютері",
+      "cloud": "Відповідає {{name}}"
+    },
+    "setup": {
+      "title": "Виберіть ШІ для відповідей",
+      "description": "«Запитати Heed» використовує ШІ, налаштований у Постобробці. З локальною моделлю зустрічі лишаються на цьому комп’ютері.",
+      "action": "Налаштувати ШІ"
+    },
+    "consent": {
+      "title": "Надіслати фрагменти зустрічей до {{provider}}?",
+      "body": "Щоб відповісти, Heed надсилає до {{provider}} відповідні до питання фрагменти зустрічей і цю розмову. Нічого не надсилається, доки ви не запитаєте.",
+      "local": "Щоб усе лишалося на цьому комп’ютері, виберіть Apple Intelligence або локальну модель у Постобробці.",
+      "cancel": "Скасувати",
+      "confirm": "Надіслати до {{provider}}"
+    },
+    "errors": {
+      "failed": "ШІ не зміг відповісти.",
+      "apple_unavailable": "Apple Intelligence зараз недоступний.",
+      "timed_out": "ШІ відповідав надто довго."
     }
   }
 }

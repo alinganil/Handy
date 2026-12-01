@@ -1,0 +1,18 @@
+services:
+  heed-bot:
+    build: .
+    image: heed-bot
+    restart: unless-stopped
+    env_file: .env
+    # Only on localhost: put a TLS reverse proxy (Caddy, nginx) in front.
+    ports:
+      - "127.0.0.1:8056:8056"
+    volumes:
+      - heed-bot-data:/data
+    # Chromium uses shared memory for every tab.
+    shm_size: 1gb
+    # Time for bots to leave their calls and finish transcripts.
+    stop_grace_period: 2m
+
+volumes:
+  heed-bot-data:

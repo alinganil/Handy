@@ -11,7 +11,9 @@
     "secureInputWarning": "⚠ Pintasan diblokir oleh Secure Input",
     "language": "Bahasa",
     "autoLanguage": "Otomatis",
-    "otherLanguages": "Bahasa Lain"
+    "otherLanguages": "Bahasa Lain",
+    "meetingDetected": "Rapat di {{app}} · Buat catatan?",
+    "meetingEnded": "Rapat selesai · Hentikan catatan?"
   },
   "sidebar": {
     "general": "Umum",
@@ -37,7 +39,8 @@
     },
     "snippets": "Snippet",
     "style": "Gaya",
-    "transforms": "Transformasi"
+    "transforms": "Transformasi",
+    "ask": "Tanya Heed"
   },
   "onboarding": {
     "customModelDescription": "Tidak didukung secara resmi",
@@ -772,6 +775,10 @@
       "pasteWhenFocused": {
         "label": "Tunggu Kolom Teks",
         "description": "Jika tidak ada kolom teks yang aktif, Heed menunggu Anda mengeklik salah satu sebelum menempel. Tekan Esc untuk membatalkan."
+      },
+      "learnFromCorrections": {
+        "label": "Belajar dari koreksi Anda",
+        "description": "Setelah Heed menempelkan dikte, Heed memperhatikan kolom teks itu sebentar. Saat Anda membetulkan nama yang salah didengar, Heed menambahkannya ke Kamus dan menuliskannya dengan cara Anda lain kali. Tidak ada yang keluar dari Mac Anda."
       }
     },
     "postProcessing": {
@@ -1043,6 +1050,11 @@
           "title": "ggml",
           "description": "Pustaka tensor berkinerja tinggi untuk inferensi pembelajaran mesin di perangkat",
           "details": "Fitur ucapan-ke-teks lokal Heed dibangun menggunakan transcribe.cpp dan ggml. Terima kasih kepada Georgi Gerganov dan para kontributor atas karya luar biasa mereka."
+        },
+        "logoDev": {
+          "title": "Logo.dev",
+          "description": "Logo disediakan oleh Logo.dev",
+          "button": "Kunjungi Logo.dev"
         }
       },
       "versionLine": "Heed v{{version}}"
@@ -1066,6 +1078,42 @@
   },
   "whatsNew": {
     "title": "Baru di Heed v{{version}}"
+  },
+  "modelControl": {
+    "ready": "Model siap",
+    "loading": "Memuat model…",
+    "unloading": "Melepas…",
+    "offloaded": "Model dilepas",
+    "failed": "Model gagal dimuat",
+    "online": "Model online",
+    "offload": "Lepas",
+    "load": "Muat",
+    "offloadHint": "Membebaskan memori model. Model dimuat lagi saat Anda mendikte berikutnya.",
+    "loadHint": "Muat model sekarang agar dikte berikutnya langsung dimulai.",
+    "offloadFailed": "Tidak bisa melepas saat Heed sedang mentranskripsi",
+    "openPanel": "{{state}}: memori dan penyimpanan",
+    "panelTitle": "Memori dan penyimpanan",
+    "memory": {
+      "title": "Memori",
+      "ofTotal": "dari {{total}}",
+      "model": "Model",
+      "app": "Heed",
+      "notLoaded": "Tidak dimuat",
+      "estimate": "~{{size}}",
+      "meterLabel": "Heed memakai {{used}} dari {{total}} memori",
+      "unavailable": "Penggunaan memori tidak tersedia di sistem ini."
+    },
+    "storage": {
+      "title": "Penyimpanan",
+      "scanning": "Memindai…",
+      "freeOf": "{{free}} kosong dari {{total}}",
+      "recordings": "Rekaman",
+      "history": "Riwayat",
+      "free": "Ruang kosong",
+      "offloadFirst": "Lepas model untuk menghapusnya",
+      "meterLabel": "Heed memakai {{used}} disk, {{free}} kosong",
+      "unavailable": "Tidak dapat membaca penggunaan disk."
+    }
   },
   "common": {
     "playbackPosition": "Posisi pemutaran",
@@ -1096,6 +1144,10 @@
     "recordingFailedTitle": "Gagal Memulai Perekaman",
     "modelLoadFailed": "Heed tidak dapat memuat model ini. Coba lagi atau pilih model lain.",
     "modelLoadFailedTitle": "Gagal Memuat Model",
+    "modelFallback": "Model Anda gagal dimuat, jadi Heed beralih ke model lain yang sudah diunduh. Jika filenya rusak, Heed telah menghapusnya; unduh lagi di Pengaturan > Model.",
+    "modelFallbackTitle": "Model Diganti",
+    "notEnoughDiskSpace": "Kosongkan sebagian ruang, lalu coba unduh lagi.",
+    "notEnoughDiskSpaceTitle": "Ruang Disk Tidak Cukup",
     "noModelSelected": "Unduh atau pilih model di Pengaturan > Model.",
     "noModelSelectedTitle": "Tidak Ada Model Dipilih",
     "modelDownloadFailed": "Unduhan gagal",
@@ -1126,7 +1178,10 @@
     "transformNothingToEditTitle": "Tidak Ada yang Diedit",
     "transformNothingToEdit": "Pilih teks dulu, atau ucapkan apa yang ingin ditulis.",
     "transformFailedTitle": "Edit Gagal",
-    "transformFailed": "Penyedia AI tidak mengembalikan hasil yang bisa dipakai, jadi teks Anda tidak berubah."
+    "transformFailed": "Penyedia AI tidak mengembalikan hasil yang bisa dipakai, jadi teks Anda tidak berubah.",
+    "meetingPromptFailedTitle": "Tidak dapat membuat catatan",
+    "meetingBotFailedTitle": "Bot rapat tidak bisa bergabung",
+    "meetingBotFailed": "Buka rapat di Heed untuk melihat alasannya."
   },
   "notices": {
     "errorOne": "{{n}} kesalahan",
@@ -1216,7 +1271,8 @@
       "tabs": {
         "notes": "Notes",
         "transcript": "Transcript",
-        "tasks": "Tugas"
+        "tasks": "Tugas",
+        "live": "Langsung"
       },
       "progress": {
         "transcribing": "Transcribing the recording…",
@@ -1279,10 +1335,8 @@
     "bot": {
       "linkPlaceholder": "Paste a Teams, Meet or Zoom link",
       "send": "Send bot",
-      "description": "A bot named Heed joins the call and transcribes everyone, with names. Tell people it's there.",
       "needsSetup": "Connect Vexa to send a bot to Teams, Meet or Zoom calls.",
       "settings": "Meeting bot settings",
-      "setupTitle": "Meeting bot, powered by Vexa",
       "privacyHosted": "Hosted Vexa transcribes calls on Vexa's servers. Self-host Vexa to keep calls on your own machines.",
       "privacySelfHosted": "Calls are transcribed on your own Vexa server.",
       "url": "Vexa address",
@@ -1296,6 +1350,51 @@
       "state": {
         "joining": "The bot is joining. It may wait in the lobby until someone lets it in.",
         "recording": "The bot is in the call and transcribing."
+      },
+      "joinsAs": "{{name}} bergabung ke panggilan dan mentranskripsikannya. Beri tahu peserta lain.",
+      "name": "Nama bot",
+      "disclosure": "Memperkenalkan diri di chat",
+      "disclosureHint": "Menyebut milik siapa pencatat ini, dan bahwa mengetik “stop notes” atau mengeluarkannya akan menghentikannya.",
+      "mode": {
+        "label": "Tempat bot berjalan",
+        "local": "Di Mac ini",
+        "server": "Server saya",
+        "vexa": "Vexa cloud"
+      },
+      "local": {
+        "found": "Berjalan di {{browser}} di latar belakang, tanpa akun. Mac tetap menyala selama panggilan.",
+        "missing": "Instal Google Chrome, Chromium, Microsoft Edge, atau Brave untuk mengirim bot dari Mac ini."
+      },
+      "server": {
+        "hint": "heed-bot-server milik Anda sendiri. Rahasiakan kunci API dan gunakan HTTPS.",
+        "url": "Alamat server",
+        "test": "Uji koneksi",
+        "testing": "Menguji…",
+        "connected": "Terhubung",
+        "failed": "Tidak bisa menjangkau server bot",
+        "needsSetup": "Tambahkan alamat dan kunci server Anda untuk mengirim bot."
+      },
+      "phase": {
+        "joining": "Bergabung",
+        "waiting_room": "Menunggu diizinkan masuk",
+        "in_call": "Di panggilan, mencatat",
+        "left": "Keluar dari panggilan",
+        "failed": "Tidak bisa bergabung"
+      },
+      "reason": {
+        "stopped": "Anda menghentikannya",
+        "stopped_from_chat": "Peserta menghentikannya dari chat",
+        "removed": "Peserta mengeluarkannya",
+        "meeting_ended": "Rapat berakhir",
+        "alone": "Semua orang lain keluar",
+        "not_admitted": "Tidak ada yang mengizinkannya masuk",
+        "lobby_timeout": "Tidak ada yang mengizinkannya masuk tepat waktu",
+        "join_timeout": "Halaman rapat tidak termuat",
+        "guests_blocked": "Rapat ini tidak menerima tamu",
+        "no_meeting": "Tautan tidak mengarah ke rapat",
+        "cancelled": "Dihentikan sebelum masuk",
+        "browser": "Browser tidak bisa dimulai",
+        "unknown": "Terjadi kesalahan"
       }
     },
     "count_one": "{{count}} rapat",
@@ -1313,7 +1412,31 @@
       "noiseSuppression": {
         "label": "Kurangi kebisingan latar",
         "description": "Menyaring suara kipas, ketikan, dan kebisingan ruangan dari mikrofon sebelum ditranskripsi."
+      },
+      "detection": {
+        "label": "Tawarkan catatan saat panggilan",
+        "description": "Saat Zoom, Teams, Meet, atau aplikasi panggilan lain mulai memakai mikrofon, Heed bertanya apakah perlu membuat catatan."
+      },
+      "autoStop": {
+        "label": "Berhenti saat panggilan berakhir",
+        "description": "Menghentikan catatan semenit setelah panggilan melepas mikrofon, tanpa bertanya."
       }
+    },
+    "prompt": {
+      "started": "Rapat di {{app}}",
+      "ended": "Rapat selesai",
+      "takeNotesQuestion": "Buat catatan?",
+      "stopNotesQuestion": "Hentikan catatan?",
+      "takeNotes": "Buat catatan",
+      "sendBot": "Kirim bot",
+      "notNow": "Nanti saja",
+      "stopNotes": "Hentikan catatan",
+      "keepGoing": "Lanjutkan"
+    },
+    "live": {
+      "title": "Transkrip langsung",
+      "listening": "Mendengarkan",
+      "waiting": "Baris pertama muncul sekitar setengah menit kemudian."
     }
   },
   "home": {
@@ -1413,7 +1536,16 @@
     "chipHint": "Koma atau Enter setelah setiap kata",
     "addCount": "Tambahkan {{count}}",
     "undone_one": "{{count}} kata dihapus",
-    "undone_other": "{{count}} kata dihapus"
+    "undone_other": "{{count}} kata dihapus",
+    "learned": {
+      "title": "Dipelajari dari koreksi Anda",
+      "description": "Saat Anda membetulkan kata yang salah didengar Heed, sejak itu Heed menuliskannya dengan cara Anda.",
+      "toast": "Mempelajari “{{word}}”",
+      "toastMany_one": "Mempelajari {{count}} kata",
+      "toastMany_other": "Mempelajari {{count}} kata",
+      "pair": "{{heard}} → {{written}}",
+      "remove": "Lupakan {{heard}} → {{written}}"
+    }
   },
   "command": {
     "label": "Go to",
@@ -1424,8 +1556,10 @@
     "groups": {
       "actions": "Actions",
       "pages": "Pages",
-      "meetings": "Meetings"
-    }
+      "meetings": "Meetings",
+      "ask": "Tanya Heed"
+    },
+    "askAbout": "Tanya Heed: “{{query}}”"
   },
   "snippets": {
     "title": "Snippet",
@@ -1613,6 +1747,59 @@
     },
     "errors": {
       "generic": "Tidak dapat memperbarui transformasi: {{error}}"
+    }
+  },
+  "ask": {
+    "title": "Tanya Heed",
+    "heading": "Tanyakan tentang rapat Anda",
+    "headingMeeting": "Tanyakan tentang rapat ini",
+    "description": "Jawaban berasal dari catatan dan transkrip rapat, dengan tautan ke tempat hal itu dikatakan.",
+    "placeholder": "Tanyakan tentang rapat Anda…",
+    "placeholderMeeting": "Tanyakan tentang rapat ini…",
+    "send": "Tanya",
+    "stop": "Berhenti",
+    "newChat": "Percakapan baru",
+    "thinking": "Membaca rapat Anda…",
+    "cancelled": "Dihentikan.",
+    "notFound": "Tidak ada yang cocok di rapat Anda. Coba kata lain atau periode lain.",
+    "notFoundLive": "Belum ada yang cocok di rapat ini.",
+    "sources": "Sumber",
+    "jump": "Buka {{title}} di {{time}}",
+    "jumpNoTime": "Buka {{title}}",
+    "scope": {
+      "label": "Tanya tentang",
+      "all": "Semua rapat",
+      "current": "Rapat ini",
+      "live": "Rapat saat ini"
+    },
+    "suggestions": {
+      "decided": "Apa yang kita putuskan?",
+      "actionItems": "Apa saja tugas saya?",
+      "lastTenMinutes": "Ringkas 10 menit terakhir",
+      "summary": "Ringkas rapat ini",
+      "lastWeek": "Apa yang kita putuskan minggu lalu?",
+      "yesterday": "Apa yang terjadi kemarin?"
+    },
+    "provider": {
+      "onDevice": "Di komputer ini",
+      "cloud": "Dijawab oleh {{name}}"
+    },
+    "setup": {
+      "title": "Pilih AI untuk menjawab",
+      "description": "Tanya Heed memakai AI yang Anda atur di Pascaproses. Model lokal menjaga rapat Anda tetap di komputer ini.",
+      "action": "Atur AI"
+    },
+    "consent": {
+      "title": "Kirim kutipan rapat ke {{provider}}?",
+      "body": "Untuk menjawab, Heed mengirim bagian rapat yang cocok dengan pertanyaan Anda, beserta percakapan ini, ke {{provider}}. Tidak ada yang dikirim sampai Anda bertanya.",
+      "local": "Agar semuanya tetap di komputer ini, pilih Apple Intelligence atau model lokal di Pascaproses.",
+      "cancel": "Batal",
+      "confirm": "Kirim ke {{provider}}"
+    },
+    "errors": {
+      "failed": "AI tidak dapat menjawab.",
+      "apple_unavailable": "Apple Intelligence sedang tidak tersedia.",
+      "timed_out": "AI terlalu lama menjawab."
     }
   }
 }

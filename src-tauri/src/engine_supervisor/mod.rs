@@ -27,6 +27,9 @@ mod protocol;
 mod supervisor;
 mod worker;
 
+#[cfg(test)]
+pub(crate) use worker::warm_up;
+
 pub use protocol::{DeviceInfo, DeviceSelector, LoadedInfo};
 pub use supervisor::{
     CancelMark, EngineError, EngineSupervisor, Finalized, LoadSpec, StreamHandle, StreamProgress,

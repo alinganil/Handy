@@ -49,7 +49,9 @@ pub enum TranscriptionJobStatus {
 /// samples; chunks saved for another length don't belong to it.
 pub trait TranscriptCheckpoints: Send + Sync {
     fn load(&self, entry_id: i64, total: usize) -> Vec<DoneChunk>;
-    fn save(&self, entry_id: i64, total: usize, chunk: &DoneChunk);
+    /// `text` is the chunk as it reads in the transcript, post-processed;
+    /// the chunk itself holds what the model returned.
+    fn save(&self, entry_id: i64, total: usize, chunk: &DoneChunk, text: &str);
     /// The transcription finished or was cancelled.
     fn clear(&self, entry_id: i64);
     /// Whether the entry is a meeting's recording.
@@ -151,12 +153,27 @@ impl TranscriptionJobManager {
     }
 
     /// [`transcribe_file`](Self::transcribe_file) for a meeting's recording,
-    /// which may have to stay on a local model.
-    pub fn transcribe_meeting_file(&self, path: PathBuf) -> Result<HistoryEntry> {
-        self.transcribe_file_as(path, true)
+    /// which may have to stay on a local model. `before_queue` runs once the
+    /// entry exists and before its job can start, so the meeting can link to
+    /// it and hand over the chunks it already transcribed live.
+    pub fn transcribe_meeting_file(
+        &self,
+        path: PathBuf,
+        before_queue: impl FnOnce(&HistoryEntry),
+    ) -> Result<HistoryEntry> {
+        self.transcribe_file_with(path, true, before_queue)
     }
 
     fn transcribe_file_as(&self, path: PathBuf, meeting: bool) -> Result<HistoryEntry> {
+        self.transcribe_file_with(path, meeting, |_| {})
+    }
+
+    fn transcribe_file_with(
+        &self,
+        path: PathBuf,
+        meeting: bool,
+        before_queue: impl FnOnce(&HistoryEntry),
+    ) -> Result<HistoryEntry> {
         let hm = self.app.state::<Arc<HistoryManager>>();
         let file_name = format!("handy-file-{}.wav", chrono::Utc::now().timestamp_millis());
         let recording = hm.get_audio_file_path(&file_name);
@@ -180,6 +197,7 @@ impl TranscriptionJobManager {
                 return Err(e);
             }
         };
+        before_queue(&entry);
         info!("Queued file transcription for history entry {}", entry.id);
         self.queue(entry.id, false, meeting);
         Ok(entry)
@@ -484,9 +502,9 @@ impl ChunkControl for Control<'_> {
             .unwrap_or_default()
     }
 
-    fn chunk_done(&self, total: usize, chunk: &DoneChunk) {
+    fn chunk_done(&self, total: usize, chunk: &DoneChunk, text: &str) {
         if let Some(checkpoints) = self.manager.checkpoints.get() {
-            checkpoints.save(self.entry_id, total, chunk);
+            checkpoints.save(self.entry_id, total, chunk, text);
         }
     }
 

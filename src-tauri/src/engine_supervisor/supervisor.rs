@@ -1633,6 +1633,40 @@ mod tests {
         clip.repeat((secs * 16_000).div_ceil(clip.len()))
     }
 
+    /// Short dictations after the worker sat idle, fed in real time as the
+    /// microphone would: the wait after the key is released is the
+    /// finalize. `HEED_IDLE_S` sets the idle gap (default 20 s).
+    #[test]
+    #[ignore]
+    fn short_dictation_latency_after_idle() {
+        set_fault(None, false);
+        let idle = std::env::var("HEED_IDLE_S")
+            .ok()
+            .and_then(|s| s.parse().ok())
+            .unwrap_or(20);
+        let engine = EngineSupervisor::new(true);
+        engine.load(spec()).unwrap();
+        let pcm = long_pcm(2);
+        let short = &pcm[..pcm.len().min(22_528)];
+        for round in 0..4 {
+            thread::sleep(Duration::from_secs(idle));
+            let stream = engine
+                .start_stream(RunOptions::default(), StreamOptions::default(), |_| {})
+                .unwrap();
+            for frame in short.chunks(512) {
+                stream.feed(frame.to_vec());
+                thread::sleep(Duration::from_millis(32));
+            }
+            let t = Instant::now();
+            let finalized = stream.finalize(false).unwrap().expect("finalized");
+            println!(
+                "round {round} after {idle} s idle: {} ms after release ({} ms finalize)",
+                t.elapsed().as_millis(),
+                finalized.elapsed.as_millis()
+            );
+        }
+    }
+
     /// Never two workers: a reload or unload has fully stopped the old
     /// worker before anything else happens.
     #[test]

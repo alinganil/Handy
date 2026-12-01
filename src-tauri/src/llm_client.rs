@@ -648,6 +648,166 @@ async fn send_anthropic_message(
     Ok(message.into_text())
 }
 
+/// Why a streamed completion produced no answer.
+#[derive(Debug, PartialEq)]
+pub enum StreamError {
+    /// The endpoint refused the streaming request outright. It may not take
+    /// `stream` or the reasoning fields, so a plain request may still work.
+    Rejected(String),
+    /// The request failed on the way, or the stream broke off.
+    Failed(String),
+}
+
+/// Reads the `data:` lines of an OpenAI-style server-sent event stream and
+/// pulls out the text each one adds.
+#[derive(Default)]
+struct SseDecoder {
+    buffer: Vec<u8>,
+    done: bool,
+    truncated: bool,
+}
+
+impl SseDecoder {
+    /// Takes the next bytes of the stream; returns the text of the lines
+    /// they complete.
+    fn feed(&mut self, bytes: &[u8]) -> Vec<String> {
+        self.buffer.extend_from_slice(bytes);
+        let mut deltas = Vec::new();
+        while let Some(newline) = self.buffer.iter().position(|b| *b == b'\n') {
+            let line: Vec<u8> = self.buffer.drain(..=newline).collect();
+            let line = String::from_utf8_lossy(&line);
+            let Some(data) = line.trim_end().strip_prefix("data:") else {
+                continue;
+            };
+            let data = data.trim();
+            if data == "[DONE]" {
+                self.done = true;
+                continue;
+            }
+            let Ok(event) = serde_json::from_str::<Value>(data) else {
+                continue;
+            };
+            let choice = &event["choices"][0];
+            if choice["finish_reason"].as_str() == Some("length") {
+                self.truncated = true;
+            }
+            if let Some(text) = choice["delta"]["content"].as_str() {
+                if !text.is_empty() {
+                    deltas.push(text.to_string());
+                }
+            }
+        }
+        deltas
+    }
+}
+
+/// Streams a chat completion from an OpenAI-compatible endpoint, handing
+/// each piece of text to `on_delta` as it arrives. Returns the whole reply.
+///
+/// An endpoint that ignores `stream` and answers with one JSON body is read
+/// as such, and `on_delta` gets the whole text at once. A reply cut off at
+/// the output limit is returned as far as it got: it's read, not pasted.
+/// Nothing of the prompt or reply is logged.
+pub async fn stream_chat_completion(
+    provider: &PostProcessProvider,
+    api_key: String,
+    model: &str,
+    system_prompt: String,
+    user_content: String,
+    disable_reasoning: bool,
+    mut on_delta: impl FnMut(&str) + Send,
+) -> Result<String, StreamError> {
+    let url = format!(
+        "{}/chat/completions",
+        provider.base_url.trim_end_matches('/')
+    );
+    debug!(
+        "Streaming chat completion from: {}",
+        sanitized_url_for_log(&url)
+    );
+    let client = create_client(provider, &api_key).map_err(StreamError::Failed)?;
+    let key = endpoint_key(provider, model);
+    let reasoning = if disable_reasoning && !is_known_rejected(&key) {
+        reasoning_disable_params(provider)
+    } else {
+        ReasoningParams::default()
+    };
+    let request_body = ChatCompletionRequest {
+        model: model.to_string(),
+        messages: vec![
+            ChatMessage {
+                role: "system".to_string(),
+                content: system_prompt,
+            },
+            ChatMessage {
+                role: "user".to_string(),
+                content: user_content,
+            },
+        ],
+        stream: true,
+        response_format: None,
+        reasoning,
+    };
+
+    let mut response = client
+        .post(&url)
+        .json(&request_body)
+        .send()
+        .await
+        .map_err(|e| StreamError::Failed(report_reqwest_error("HTTP request failed", &e)))?;
+    let status = response.status();
+    if !status.is_success() {
+        let error_text = response
+            .text()
+            .await
+            .unwrap_or_else(|e| report_reqwest_error("Failed to read API error response", &e));
+        return Err(StreamError::Rejected(format!(
+            "API request failed with status {status}: {error_text}"
+        )));
+    }
+
+    let is_json = response
+        .headers()
+        .get(CONTENT_TYPE)
+        .and_then(|v| v.to_str().ok())
+        .is_some_and(|v| v.contains("application/json"));
+    if is_json {
+        let completion: ChatCompletionResponse = response.json().await.map_err(|e| {
+            StreamError::Failed(report_reqwest_error("Failed to parse API response", &e))
+        })?;
+        let text = completion
+            .choices
+            .into_iter()
+            .next()
+            .and_then(|c| c.message.content)
+            .unwrap_or_default();
+        if !text.is_empty() {
+            on_delta(&text);
+        }
+        return Ok(text);
+    }
+
+    let mut decoder = SseDecoder::default();
+    let mut reply = String::new();
+    while let Some(bytes) = response
+        .chunk()
+        .await
+        .map_err(|e| StreamError::Failed(report_reqwest_error("Stream broke off", &e)))?
+    {
+        for delta in decoder.feed(&bytes) {
+            on_delta(&delta);
+            reply.push_str(&delta);
+        }
+        if decoder.done {
+            break;
+        }
+    }
+    if decoder.truncated {
+        info!("Streamed reply stopped at the provider's output limit");
+    }
+    Ok(reply)
+}
+
 /// Fetch available models from an OpenAI-compatible API
 /// Returns a list of model IDs
 pub async fn fetch_models(
@@ -790,6 +950,103 @@ mod tests {
         });
 
         format!("http://{address}")
+    }
+
+    #[test]
+    fn sse_decoder_reads_split_lines_and_stops_at_done() {
+        let mut decoder = SseDecoder::default();
+        let first = decoder
+            .feed(b"data: {\"choices\":[{\"delta\":{\"content\":\"Hel\"}}]}\n\ndata: {\"choi");
+        assert_eq!(first, vec!["Hel"]);
+        let second = decoder.feed(
+            b"ces\":[{\"delta\":{\"content\":\"lo\"}}]}\r\n\n: keep-alive\n\ndata: {\"choices\":[{\"delta\":{}}]}\n\ndata: [DONE]\n\n",
+        );
+        assert_eq!(second, vec!["lo"]);
+        assert!(decoder.done);
+        assert!(!decoder.truncated);
+    }
+
+    #[test]
+    fn sse_decoder_notices_a_cut_off_reply() {
+        let mut decoder = SseDecoder::default();
+        decoder.feed(b"data: {\"choices\":[{\"delta\":{},\"finish_reason\":\"length\"}]}\n");
+        assert!(decoder.truncated);
+    }
+
+    async fn serve_one_stream(content_type: &str, body: &str) -> String {
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let address = listener.local_addr().unwrap();
+        let response = format!(
+            "HTTP/1.1 200 OK\r\nContent-Type: {content_type}\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}",
+            body.len()
+        );
+        tokio::spawn(async move {
+            let (mut stream, _) = listener.accept().await.unwrap();
+            let mut request = [0_u8; 4096];
+            let _ = stream.read(&mut request).await.unwrap();
+            stream.write_all(response.as_bytes()).await.unwrap();
+        });
+        format!("http://{address}")
+    }
+
+    #[tokio::test]
+    async fn streamed_completion_hands_over_each_piece() {
+        let base_url = serve_one_stream(
+            "text/event-stream",
+            "data: {\"choices\":[{\"delta\":{\"content\":\"Ship \"}}]}\n\ndata: {\"choices\":[{\"delta\":{\"content\":\"on the 14th [1].\"}}]}\n\ndata: [DONE]\n\n",
+        )
+        .await;
+        let mut pieces = Vec::new();
+        let reply = stream_chat_completion(
+            &provider("custom", &base_url),
+            String::new(),
+            "test-model",
+            "system".into(),
+            "user".into(),
+            false,
+            |d| pieces.push(d.to_string()),
+        )
+        .await;
+        assert_eq!(reply, Ok("Ship on the 14th [1].".to_string()));
+        assert_eq!(pieces, vec!["Ship ", "on the 14th [1]."]);
+    }
+
+    #[tokio::test]
+    async fn streamed_completion_reads_a_plain_json_reply() {
+        let base_url = serve_one_stream(
+            "application/json",
+            r#"{"choices":[{"message":{"content":"Whole answer"},"finish_reason":"stop"}]}"#,
+        )
+        .await;
+        let mut pieces = Vec::new();
+        let reply = stream_chat_completion(
+            &provider("custom", &base_url),
+            String::new(),
+            "test-model",
+            "system".into(),
+            "user".into(),
+            false,
+            |d| pieces.push(d.to_string()),
+        )
+        .await;
+        assert_eq!(reply, Ok("Whole answer".to_string()));
+        assert_eq!(pieces, vec!["Whole answer"]);
+    }
+
+    #[tokio::test]
+    async fn streamed_completion_reports_a_refusal_as_rejected() {
+        let base_url = serve_one_response("400 Bad Request", "no streaming here").await;
+        let reply = stream_chat_completion(
+            &provider("custom", &base_url),
+            String::new(),
+            "test-model",
+            "system".into(),
+            "user".into(),
+            false,
+            |_| {},
+        )
+        .await;
+        assert!(matches!(reply, Err(StreamError::Rejected(_))));
     }
 
     #[test]

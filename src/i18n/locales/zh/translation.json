@@ -11,7 +11,9 @@
     "secureInputWarning": "⚠ 快捷键被 Secure Input 阻止",
     "language": "语言",
     "autoLanguage": "自动",
-    "otherLanguages": "其他语言"
+    "otherLanguages": "其他语言",
+    "meetingDetected": "{{app}} 会议中 · 记笔记？",
+    "meetingEnded": "会议已结束 · 停止记笔记？"
   },
   "sidebar": {
     "general": "通用",
@@ -37,7 +39,8 @@
     },
     "snippets": "文本片段",
     "style": "风格",
-    "transforms": "转换"
+    "transforms": "转换",
+    "ask": "问 Heed"
   },
   "onboarding": {
     "customModelDescription": "非官方支持",
@@ -772,6 +775,10 @@
       "pasteWhenFocused": {
         "label": "等待文本框",
         "description": "没有选中文本框时，Heed 会等你点击一个文本框后再粘贴。按 Esc 取消。"
+      },
+      "learnFromCorrections": {
+        "label": "从你的修改中学习",
+        "description": "Heed 粘贴听写内容后，会短暂留意那个文本框。当你改正它听错的名字时，Heed 会把它加入词典，下次按你的写法输入。所有数据都不会离开你的 Mac。"
       }
     },
     "postProcessing": {
@@ -1043,6 +1050,11 @@
           "title": "ggml",
           "description": "OpenAI Whisper 自动语音识别模型的高性能推理",
           "details": "Heed 使用 ggml 进行快速的本地语音转文字处理。感谢 Georgi Gerganov 和贡献者们的出色工作。"
+        },
+        "logoDev": {
+          "title": "Logo.dev",
+          "description": "标志由 Logo.dev 提供",
+          "button": "访问 Logo.dev"
         }
       },
       "versionLine": "Heed v{{version}}"
@@ -1066,6 +1078,42 @@
   },
   "whatsNew": {
     "title": "Heed v{{version}} 新功能"
+  },
+  "modelControl": {
+    "ready": "模型已就绪",
+    "loading": "正在加载模型…",
+    "unloading": "正在卸载…",
+    "offloaded": "模型已卸载",
+    "failed": "模型未能加载",
+    "online": "在线模型",
+    "offload": "卸载",
+    "load": "加载",
+    "offloadHint": "释放模型占用的内存。下次听写时会重新加载。",
+    "loadHint": "现在加载模型，让下次听写立即开始。",
+    "offloadFailed": "Heed 转写时无法卸载",
+    "openPanel": "{{state}}：内存与存储",
+    "panelTitle": "内存与存储",
+    "memory": {
+      "title": "内存",
+      "ofTotal": "/ {{total}}",
+      "model": "模型",
+      "app": "Heed",
+      "notLoaded": "未加载",
+      "estimate": "~{{size}}",
+      "meterLabel": "Heed 正在使用 {{total}} 中的 {{used}} 内存",
+      "unavailable": "此系统无法获取内存使用情况。"
+    },
+    "storage": {
+      "title": "存储",
+      "scanning": "正在扫描…",
+      "freeOf": "{{total}} 中可用 {{free}}",
+      "recordings": "录音",
+      "history": "历史记录",
+      "free": "可用空间",
+      "offloadFirst": "先卸载模型才能删除",
+      "meterLabel": "Heed 占用磁盘 {{used}}，可用 {{free}}",
+      "unavailable": "无法读取磁盘使用情况。"
+    }
   },
   "common": {
     "playbackPosition": "播放位置",
@@ -1096,6 +1144,10 @@
     "recordingFailedTitle": "录音启动失败",
     "modelLoadFailed": "Heed 无法加载此模型。请重试或选择其他模型。",
     "modelLoadFailedTitle": "加载模型失败",
+    "modelFallback": "无法加载你的模型，Heed 已改用另一个已下载的模型。如果文件已损坏，Heed 已将其删除；请在 设置 > 模型 中重新下载。",
+    "modelFallbackTitle": "已切换模型",
+    "notEnoughDiskSpace": "请释放一些空间后再重新下载。",
+    "notEnoughDiskSpaceTitle": "磁盘空间不足",
     "noModelSelected": "请在 设置 > 模型 中下载或选择一个模型。",
     "noModelSelectedTitle": "未选择模型",
     "modelDownloadFailed": "下载失败",
@@ -1126,7 +1178,10 @@
     "transformNothingToEditTitle": "没有可编辑的内容",
     "transformNothingToEdit": "请先选中文本，或说出想写的内容。",
     "transformFailedTitle": "编辑失败",
-    "transformFailed": "AI 服务商没有返回可用的改写，文本保持不变。"
+    "transformFailed": "AI 服务商没有返回可用的改写，文本保持不变。",
+    "meetingPromptFailedTitle": "无法记笔记",
+    "meetingBotFailedTitle": "会议机器人无法加入",
+    "meetingBotFailed": "在 Heed 中打开会议查看原因。"
   },
   "notices": {
     "errorOne": "{{n}} 个错误",
@@ -1216,7 +1271,8 @@
       "tabs": {
         "notes": "Notes",
         "transcript": "Transcript",
-        "tasks": "待办"
+        "tasks": "待办",
+        "live": "实时"
       },
       "progress": {
         "transcribing": "Transcribing the recording…",
@@ -1279,10 +1335,8 @@
     "bot": {
       "linkPlaceholder": "Paste a Teams, Meet or Zoom link",
       "send": "Send bot",
-      "description": "A bot named Heed joins the call and transcribes everyone, with names. Tell people it's there.",
       "needsSetup": "Connect Vexa to send a bot to Teams, Meet or Zoom calls.",
       "settings": "Meeting bot settings",
-      "setupTitle": "Meeting bot, powered by Vexa",
       "privacyHosted": "Hosted Vexa transcribes calls on Vexa's servers. Self-host Vexa to keep calls on your own machines.",
       "privacySelfHosted": "Calls are transcribed on your own Vexa server.",
       "url": "Vexa address",
@@ -1296,6 +1350,51 @@
       "state": {
         "joining": "The bot is joining. It may wait in the lobby until someone lets it in.",
         "recording": "The bot is in the call and transcribing."
+      },
+      "joinsAs": "{{name}} 会加入通话并转写内容。请告知其他人。",
+      "name": "机器人名称",
+      "disclosure": "在聊天中自我介绍",
+      "disclosureHint": "说明它是谁的记录员，以及输入“stop notes”或将其移出即可停止。",
+      "mode": {
+        "label": "机器人运行位置",
+        "local": "在这台 Mac 上",
+        "server": "我的服务器",
+        "vexa": "Vexa 云"
+      },
+      "local": {
+        "found": "在 {{browser}} 后台运行，无需账户。通话期间 Mac 不会睡眠。",
+        "missing": "安装 Google Chrome、Chromium、Microsoft Edge 或 Brave 后才能从这台 Mac 发送机器人。"
+      },
+      "server": {
+        "hint": "你自己的 heed-bot-server。请妥善保管 API 密钥并使用 HTTPS。",
+        "url": "服务器地址",
+        "test": "测试连接",
+        "testing": "正在测试…",
+        "connected": "已连接",
+        "failed": "无法连接机器人服务器",
+        "needsSetup": "添加服务器地址和密钥后即可发送机器人。"
+      },
+      "phase": {
+        "joining": "正在加入",
+        "waiting_room": "等待准许进入",
+        "in_call": "通话中，正在记录",
+        "left": "已离开通话",
+        "failed": "无法加入"
+      },
+      "reason": {
+        "stopped": "你已停止",
+        "stopped_from_chat": "参与者在聊天中停止了它",
+        "removed": "参与者将其移出",
+        "meeting_ended": "会议已结束",
+        "alone": "其他人都已离开",
+        "not_admitted": "没有人准许它进入",
+        "lobby_timeout": "没有人及时准许它进入",
+        "join_timeout": "会议页面未能加载",
+        "guests_blocked": "此会议不允许访客加入",
+        "no_meeting": "链接没有指向任何会议",
+        "cancelled": "进入前已停止",
+        "browser": "浏览器无法启动",
+        "unknown": "出了点问题"
       }
     },
     "count_one": "{{count}} 场会议",
@@ -1313,7 +1412,31 @@
       "noiseSuppression": {
         "label": "降低背景噪音",
         "description": "转写前从麦克风中滤除风扇、打字和房间噪音。"
+      },
+      "detection": {
+        "label": "通话时提示记笔记",
+        "description": "当 Zoom、Teams、Meet 或其他通话应用开始使用麦克风时，Heed 会询问是否记笔记。"
+      },
+      "autoStop": {
+        "label": "通话结束时停止",
+        "description": "在通话释放麦克风一分钟后自动停止记笔记，而不是询问。"
       }
+    },
+    "prompt": {
+      "started": "{{app}} 会议中",
+      "ended": "会议已结束",
+      "takeNotesQuestion": "记笔记？",
+      "stopNotesQuestion": "停止记笔记？",
+      "takeNotes": "记笔记",
+      "sendBot": "派出机器人",
+      "notNow": "暂不",
+      "stopNotes": "停止记笔记",
+      "keepGoing": "继续"
+    },
+    "live": {
+      "title": "实时转录",
+      "listening": "正在聆听",
+      "waiting": "第一行大约半分钟后出现。"
     }
   },
   "home": {
@@ -1413,7 +1536,16 @@
     "chipHint": "每个词后按逗号或回车",
     "addCount": "添加 {{count}} 个",
     "undone_one": "已移除 {{count}} 个词",
-    "undone_other": "已移除 {{count}} 个词"
+    "undone_other": "已移除 {{count}} 个词",
+    "learned": {
+      "title": "从你的修改中学到的",
+      "description": "当你改正 Heed 听错的词后，它此后会按你的写法输入。",
+      "toast": "已学会“{{word}}”",
+      "toastMany_one": "已学会 {{count}} 个词",
+      "toastMany_other": "已学会 {{count}} 个词",
+      "pair": "{{heard}} → {{written}}",
+      "remove": "忘记 {{heard}} → {{written}}"
+    }
   },
   "command": {
     "label": "Go to",
@@ -1424,8 +1556,10 @@
     "groups": {
       "actions": "Actions",
       "pages": "Pages",
-      "meetings": "Meetings"
-    }
+      "meetings": "Meetings",
+      "ask": "问 Heed"
+    },
+    "askAbout": "问 Heed:“{{query}}”"
   },
   "snippets": {
     "title": "文本片段",
@@ -1613,6 +1747,59 @@
     },
     "errors": {
       "generic": "无法更新转换：{{error}}"
+    }
+  },
+  "ask": {
+    "title": "问 Heed",
+    "heading": "询问你的会议",
+    "headingMeeting": "询问这场会议",
+    "description": "答案来自会议笔记和转写稿,并链接到每处内容的出处。",
+    "placeholder": "询问你的会议…",
+    "placeholderMeeting": "询问这场会议…",
+    "send": "提问",
+    "stop": "停止",
+    "newChat": "新对话",
+    "thinking": "正在阅读你的会议…",
+    "cancelled": "已停止。",
+    "notFound": "你的会议中没有匹配的内容。试试换个说法或时间段。",
+    "notFoundLive": "这场会议中暂时没有匹配的内容。",
+    "sources": "来源",
+    "jump": "在 {{time}} 打开 {{title}}",
+    "jumpNoTime": "打开 {{title}}",
+    "scope": {
+      "label": "询问范围",
+      "all": "所有会议",
+      "current": "这场会议",
+      "live": "当前会议"
+    },
+    "suggestions": {
+      "decided": "我们决定了什么?",
+      "actionItems": "我的待办事项有哪些?",
+      "lastTenMinutes": "总结最近 10 分钟",
+      "summary": "总结这场会议",
+      "lastWeek": "我们上周决定了什么?",
+      "yesterday": "昨天发生了什么?"
+    },
+    "provider": {
+      "onDevice": "在这台电脑上",
+      "cloud": "由 {{name}} 回答"
+    },
+    "setup": {
+      "title": "选择用于回答的 AI",
+      "description": "“问 Heed”使用你在后处理中设置的 AI。使用本地模型,会议内容会留在这台电脑上。",
+      "action": "设置 AI"
+    },
+    "consent": {
+      "title": "将会议摘录发送给 {{provider}}?",
+      "body": "为了回答,Heed 会把与你问题相关的会议片段以及本次对话发送给 {{provider}}。在你提问之前不会发送任何内容。",
+      "local": "若想全部留在这台电脑上,请在后处理中选择 Apple Intelligence 或本地模型。",
+      "cancel": "取消",
+      "confirm": "发送给 {{provider}}"
+    },
+    "errors": {
+      "failed": "AI 无法回答。",
+      "apple_unavailable": "Apple Intelligence 当前不可用。",
+      "timed_out": "AI 回答超时。"
     }
   }
 }

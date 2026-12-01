@@ -3,6 +3,8 @@ import { useTranslation } from "react-i18next";
 import { ShowOverlay } from "../ShowOverlay";
 import { ModelUnloadTimeoutSetting } from "../ModelUnloadTimeout";
 import { CustomWords } from "../CustomWords";
+import { LearnFromCorrections } from "../LearnFromCorrections";
+import { useOsType } from "../../../hooks/useOsType";
 import { SettingsGroup } from "../../ui/SettingsGroup";
 import { StartHidden } from "../StartHidden";
 import { AutostartToggle } from "../AutostartToggle";
@@ -33,6 +35,7 @@ export const AdvancedSettings: React.FC = () => {
   const { t } = useTranslation();
   const { getSetting } = useSettings();
   const experimentalEnabled = getSetting("experimental_enabled") || false;
+  const isMacOS = useOsType() === "macos";
 
   return (
     <div className="w-full space-y-8">
@@ -58,6 +61,7 @@ export const AdvancedSettings: React.FC = () => {
         <LongFormChunking descriptionMode="tooltip" grouped={true} />
         <FillerWordRemoval descriptionMode="inline" grouped={true} />
         <CustomWords descriptionMode="tooltip" grouped />
+        {isMacOS && <LearnFromCorrections descriptionMode="tooltip" grouped />}
         <AppendTrailingSpace descriptionMode="inline" grouped={true} />
       </SettingsGroup>
 

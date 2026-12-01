@@ -13,6 +13,7 @@
 
 mod audio;
 mod frontend;
+mod latency;
 mod metrics;
 
 use std::collections::BTreeMap;

@@ -123,6 +123,19 @@ pub struct PostProcessProvider {
     pub api_format: PostProcessApiFormat,
 }
 
+/// Where a meeting bot runs.
+#[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Default, Type)]
+#[serde(rename_all = "snake_case")]
+pub enum MeetingBotMode {
+    /// Heed's bot in a browser on this computer. Needs no account.
+    #[default]
+    Local,
+    /// The user's own heed-bot-server.
+    Server,
+    /// Vexa's hosted bots, or a self-hosted Vexa.
+    Vexa,
+}
+
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Type)]
 #[serde(rename_all = "lowercase")]
 pub enum OverlayPosition {
@@ -147,13 +160,14 @@ pub enum OverlayStyle {
     Live,
 }
 
-#[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Type, Default)]
+/// How long an idle model stays loaded. The default depends on the machine's
+/// memory.
+#[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Type)]
 #[serde(rename_all = "snake_case")]
 pub enum ModelUnloadTimeout {
     Never,
     Immediately,
     Min2,
-    #[default]
     Min5,
     Min10,
     Min15,
@@ -425,6 +439,13 @@ impl From<String> for SecretString {
 /// its `get_default_settings()` value when missing from a stored settings
 /// object, so a partial store can never fail the whole load (#1619).
 /// Field-level defaults below take precedence where present.
+/// A misheard phrase and the way the user wrote it instead.
+#[derive(Serialize, Deserialize, Debug, Clone, PartialEq, Eq, Type)]
+pub struct WordAlias {
+    pub heard: String,
+    pub written: String,
+}
+
 #[derive(Serialize, Deserialize, Debug, Clone, Type)]
 #[serde(default)]
 pub struct AppSettings {
@@ -497,6 +518,14 @@ pub struct AppSettings {
     pub log_level: LogLevel,
     #[serde(default)]
     pub custom_words: Vec<String>,
+    /// Misheard phrases and how the user writes them, learned from their
+    /// fixes to pasted dictations and applied to every transcript.
+    #[serde(default)]
+    pub word_aliases: Vec<WordAlias>,
+    /// Watch the field after a dictation is pasted and learn the names the
+    /// user corrects. macOS only.
+    #[serde(default = "default_true")]
+    pub learn_from_corrections: bool,
     /// Cleanup writes for the app being dictated into (email, chat, code).
     #[serde(default = "default_true")]
     pub app_aware_style: bool,
@@ -511,6 +540,20 @@ pub struct AppSettings {
     pub vexa_url: String,
     #[serde(default)]
     pub vexa_api_key: SecretString,
+    #[serde(default)]
+    pub meeting_bot_mode: MeetingBotMode,
+    /// The name the call shows for the bot. Empty uses "<first name>'s
+    /// Notetaker".
+    #[serde(default)]
+    pub meeting_bot_name: String,
+    /// The bot says in the chat who it is and how to stop it.
+    #[serde(default = "default_true")]
+    pub meeting_bot_disclosure: bool,
+    /// The user's heed-bot-server, for `MeetingBotMode::Server`.
+    #[serde(default)]
+    pub meeting_bot_server_url: String,
+    #[serde(default)]
+    pub meeting_bot_server_key: SecretString,
     /// Mix what the computer plays (the other people on a call) into meeting
     /// recordings. macOS only.
     #[serde(default = "default_meeting_capture_system_audio")]
@@ -518,6 +561,14 @@ pub struct AppSettings {
     /// Run RNNoise on the meeting microphone.
     #[serde(default = "default_true")]
     pub meeting_noise_suppression: bool,
+    /// Watch for a call (another app using the microphone in a meeting app
+    /// or tab) and offer to take notes. macOS only.
+    #[serde(default = "default_meeting_detection_enabled")]
+    pub meeting_detection_enabled: bool,
+    /// Stop a meeting's notes on its own once its call has let go of the
+    /// microphone for a minute, instead of asking.
+    #[serde(default)]
+    pub meeting_auto_stop: bool,
     /// Serve meetings, transcripts and tasks to AI agents over MCP.
     #[serde(default)]
     pub mcp_enabled: bool,
@@ -529,7 +580,7 @@ pub struct AppSettings {
     /// Bearer token MCP clients must send; generated on first enable.
     #[serde(default)]
     pub mcp_token: SecretString,
-    #[serde(default)]
+    #[serde(default = "default_model_unload_timeout")]
     pub model_unload_timeout: ModelUnloadTimeout,
     #[serde(default = "default_word_correction_threshold")]
     pub word_correction_threshold: f64,
@@ -655,6 +706,10 @@ pub struct AppSettings {
     /// Online providers the user agreed to send audio to, by slug.
     #[serde(default)]
     pub cloud_stt_consented: Vec<String>,
+    /// Post-processing providers the user agreed to send meeting excerpts
+    /// to when asking Heed, by provider id.
+    #[serde(default)]
+    pub ask_cloud_consented: Vec<String>,
     /// A custom OpenAI-compatible transcription endpoint (API root).
     #[serde(default)]
     pub cloud_stt_custom_base_url: String,
@@ -676,7 +731,7 @@ fn default_model() -> String {
     "".to_string()
 }
 
-const CURRENT_SETTINGS_SCHEMA_VERSION: u32 = 3;
+const CURRENT_SETTINGS_SCHEMA_VERSION: u32 = 4;
 
 fn default_settings_schema_version() -> u32 {
     CURRENT_SETTINGS_SCHEMA_VERSION
@@ -770,9 +825,38 @@ fn default_word_correction_threshold() -> f64 {
     0.18
 }
 
-fn default_paste_delay_ms() -> u64 {
-    60
+/// Memory at or above which an idle model stays loaded by default: a 16 GB
+/// machine, less what firmware and integrated graphics reserve, which
+/// Windows and Linux leave out of the total.
+const KEEP_MODEL_LOADED_MIN_MEMORY: u64 = 15 * 1024 * 1024 * 1024;
+
+/// The model stays loaded where memory allows: unloading saves its memory
+/// (about 0.7 GB for the default model) but makes the next dictation start
+/// a worker and load the model again, about a second. Smaller machines, and
+/// ones whose memory can't be read, unload after an hour idle.
+pub fn default_model_unload_timeout() -> ModelUnloadTimeout {
+    match crate::utils::total_memory_bytes() {
+        Some(bytes) if bytes >= KEEP_MODEL_LOADED_MIN_MEMORY => ModelUnloadTimeout::Never,
+        _ => ModelUnloadTimeout::Hour1,
+    }
 }
+
+/// The default before schema 4, which upgrading users still on it move off.
+const OLD_DEFAULT_MODEL_UNLOAD_TIMEOUT: ModelUnloadTimeout = ModelUnloadTimeout::Min5;
+
+/// The wait between putting the transcript on the clipboard and sending the
+/// paste keystroke. macOS's pasteboard is updated by the time the write
+/// returns, so a short margin is enough there. Elsewhere a clipboard manager
+/// may hold the clipboard briefly after it changes, so the wait stays longer.
+fn default_paste_delay_ms() -> u64 {
+    #[cfg(target_os = "macos")]
+    return 20;
+    #[cfg(not(target_os = "macos"))]
+    return 60;
+}
+
+/// The default before schema 4 on every platform.
+const OLD_DEFAULT_PASTE_DELAY_MS: u64 = 60;
 
 fn default_paste_delay_after_ms() -> u64 {
     // Linux apps fetch the pasted text from Handy only when they handle the
@@ -950,6 +1034,10 @@ fn default_true() -> bool {
 }
 
 fn default_meeting_capture_system_audio() -> bool {
+    cfg!(target_os = "macos")
+}
+
+fn default_meeting_detection_enabled() -> bool {
     cfg!(target_os = "macos")
 }
 
@@ -1179,18 +1267,27 @@ pub fn get_default_settings() -> AppSettings {
         debug_mode: false,
         log_level: default_log_level(),
         custom_words: Vec::new(),
+        word_aliases: Vec::new(),
+        learn_from_corrections: true,
         app_aware_style: true,
         snippets: Vec::new(),
         writing_styles: WritingStyles::default(),
         vexa_url: default_vexa_url(),
         vexa_api_key: SecretString::default(),
+        meeting_bot_mode: MeetingBotMode::default(),
+        meeting_bot_name: String::new(),
+        meeting_bot_disclosure: true,
+        meeting_bot_server_url: String::new(),
+        meeting_bot_server_key: SecretString::default(),
         meeting_capture_system_audio: default_meeting_capture_system_audio(),
         meeting_noise_suppression: true,
+        meeting_detection_enabled: default_meeting_detection_enabled(),
+        meeting_auto_stop: false,
         mcp_enabled: false,
         mcp_port: default_mcp_port(),
         mcp_bind_all: false,
         mcp_token: SecretString::default(),
-        model_unload_timeout: ModelUnloadTimeout::default(),
+        model_unload_timeout: default_model_unload_timeout(),
         word_correction_threshold: default_word_correction_threshold(),
         history_limit: default_history_limit(),
         recording_retention_period: default_recording_retention_period(),
@@ -1237,6 +1334,7 @@ pub fn get_default_settings() -> AppSettings {
         meetings_use_local_model: true,
         last_local_model: String::new(),
         cloud_stt_consented: Vec::new(),
+        ask_cloud_consented: Vec::new(),
         cloud_stt_custom_base_url: String::new(),
         cloud_stt_custom_model: String::new(),
         transforms_enabled: false,
@@ -1290,6 +1388,7 @@ impl AppSettings {
 /// one-time debug dump of the loaded settings.
 pub fn load_or_create_app_settings(app: &AppHandle) -> AppSettings {
     let settings = get_settings(app);
+    publish_word_aliases(&settings);
     debug!("Loaded settings: {:?}", settings);
     settings
 }
@@ -1471,6 +1570,19 @@ fn apply_settings_migrations(
         updated = true;
     }
 
+    // One-time bot mode migration: people who already send Vexa bots keep
+    // doing so; everyone else gets the bot on this computer.
+    if settings_value.get("meeting_bot_mode").is_none() {
+        let has_vexa_key = settings_value
+            .get("vexa_api_key")
+            .and_then(|v| v.as_str())
+            .is_some_and(|key| !key.trim().is_empty());
+        if has_vexa_key {
+            settings.meeting_bot_mode = MeetingBotMode::Vexa;
+            updated = true;
+        }
+    }
+
     let stored_schema_version = settings_value
         .get("settings_schema_version")
         .and_then(|v| v.as_u64())
@@ -1506,6 +1618,19 @@ fn apply_settings_migrations(
             )
         {
             settings.paste_delay_after_ms = default_paste_delay_after_ms();
+        }
+        settings.settings_schema_version = CURRENT_SETTINGS_SCHEMA_VERSION;
+        updated = true;
+    }
+    if stored_schema_version < 4 {
+        // Dictation got faster to start and to paste: the model stays loaded
+        // longer and the paste waits less. Only people still on the old
+        // defaults move; a value someone chose stays.
+        if settings.model_unload_timeout == OLD_DEFAULT_MODEL_UNLOAD_TIMEOUT {
+            settings.model_unload_timeout = default_model_unload_timeout();
+        }
+        if settings.paste_delay_ms == OLD_DEFAULT_PASTE_DELAY_MS {
+            settings.paste_delay_ms = default_paste_delay_ms();
         }
         settings.settings_schema_version = CURRENT_SETTINGS_SCHEMA_VERSION;
         updated = true;
@@ -1658,7 +1783,19 @@ pub fn update_checks_effectively_enabled(settings: &AppSettings) -> bool {
     settings.update_checks_enabled && !update_checks_forced_disabled()
 }
 
+/// Hands the learned aliases to transcript correction, which can't read
+/// the settings store itself.
+fn publish_word_aliases(settings: &AppSettings) {
+    crate::audio_toolkit::text::set_word_aliases(crate::audio_toolkit::text::WordAliases::new(
+        settings
+            .word_aliases
+            .iter()
+            .map(|alias| (alias.heard.as_str(), alias.written.as_str())),
+    ));
+}
+
 pub fn write_settings(app: &AppHandle, settings: AppSettings) {
+    publish_word_aliases(&settings);
     let store = app
         .store(crate::portable::store_path(SETTINGS_STORE_PATH))
         .expect("Failed to initialize store");
@@ -1742,6 +1879,11 @@ mod tests {
     fn meeting_capture_defaults_match_a_fresh_install() {
         let defaults = get_default_settings();
         assert!(defaults.meeting_noise_suppression);
+        assert_eq!(
+            defaults.meeting_detection_enabled,
+            cfg!(target_os = "macos")
+        );
+        assert!(!defaults.meeting_auto_stop);
         assert_eq!(
             defaults.meeting_capture_system_audio,
             cfg!(target_os = "macos")
@@ -2258,6 +2400,46 @@ mod tests {
             TranscribeAcceleratorSetting::Auto
         );
         assert_eq!(settings.transcribe_gpu_device, None);
+    }
+
+    #[test]
+    fn schema_4_moves_old_latency_defaults_but_keeps_chosen_values() {
+        let raw = serde_json::json!({
+            "settings_schema_version": 3,
+            "model_unload_timeout": "min5",
+            "paste_delay_ms": 60
+        });
+        let mut settings: AppSettings = serde_json::from_value(raw.clone()).unwrap();
+        assert!(apply_settings_migrations(&mut settings, &raw));
+        assert_eq!(
+            settings.model_unload_timeout,
+            default_model_unload_timeout()
+        );
+        assert_eq!(settings.paste_delay_ms, default_paste_delay_ms());
+        assert_eq!(
+            settings.settings_schema_version,
+            CURRENT_SETTINGS_SCHEMA_VERSION
+        );
+
+        let raw = serde_json::json!({
+            "settings_schema_version": 3,
+            "model_unload_timeout": "min15",
+            "paste_delay_ms": 120
+        });
+        let mut settings: AppSettings = serde_json::from_value(raw.clone()).unwrap();
+        apply_settings_migrations(&mut settings, &raw);
+        assert_eq!(settings.model_unload_timeout, ModelUnloadTimeout::Min15);
+        assert_eq!(settings.paste_delay_ms, 120);
+    }
+
+    #[test]
+    fn model_stays_loaded_by_default_with_enough_memory() {
+        let expected = match crate::utils::total_memory_bytes() {
+            Some(bytes) if bytes >= KEEP_MODEL_LOADED_MIN_MEMORY => ModelUnloadTimeout::Never,
+            _ => ModelUnloadTimeout::Hour1,
+        };
+        assert_eq!(get_default_settings().model_unload_timeout, expected);
+        assert!(crate::utils::total_memory_bytes().is_some_and(|b| b > 0));
     }
 
     #[test]

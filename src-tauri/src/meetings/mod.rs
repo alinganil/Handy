@@ -1,7 +1,13 @@
-//! Meeting notes: record a meeting (or send a Vexa bot to it), transcribe
-//! it, then write notes and tasks from the transcript.
+//! Meeting notes: record a meeting (or send a bot to it), transcribe it,
+//! then write notes and tasks from the transcript. A bot runs on this
+//! computer (`local_bot`), or on a server that speaks Vexa's API: Vexa's
+//! own, or the user's heed-bot-server (`vexa`).
 
+pub mod detect;
+mod live;
+mod local_bot;
 mod notes;
+mod prompt;
 mod recorder;
 mod store;
 mod vexa;
@@ -21,13 +27,16 @@ use crate::managers::history::HistoryManager;
 use crate::managers::transcription_jobs::{
     TranscriptionJob, TranscriptionJobManager, TranscriptionJobStatus,
 };
-use crate::settings::{get_settings, write_settings};
+use crate::settings::{get_settings, write_settings, AppSettings, MeetingBotMode};
+use live::{LiveFeed, LiveTranscript};
 use recorder::MeetingRecorder;
 pub(crate) use store::MeetingStore;
 use vexa::{BotMeeting, BotState, Vexa};
 
+pub use local_bot::MeetingBotStatus;
+pub use prompt::MeetingPrompt;
 pub use recorder::MeetingLevel;
-pub use store::{Meeting, MeetingSource, MeetingStatus, MeetingTask};
+pub use store::{Meeting, MeetingSource, MeetingStatus, MeetingTask, MeetingTranscriptChunk};
 pub use vexa::DEFAULT_URL as VEXA_DEFAULT_URL;
 
 /// `notes_error` codes the UI translates. Anything else is a raw error.
@@ -51,11 +60,48 @@ pub struct MeetingsChanged {
     pub meeting_id: Option<i64>,
 }
 
-/// The meeting bot's server, without the key.
+/// How meeting bots are set up, without the keys.
 #[derive(Clone, Debug, Serialize, Deserialize, Type)]
-pub struct VexaConfig {
-    pub url: String,
-    pub has_key: bool,
+pub struct MeetingBotConfig {
+    pub mode: MeetingBotMode,
+    /// The name the user chose; empty for the default.
+    pub name: String,
+    /// The name used when `name` is empty: "<first name>'s Notetaker".
+    pub default_name: String,
+    pub disclosure: bool,
+    /// The browser a bot on this computer would use; `None` if none is
+    /// installed.
+    pub browser: Option<String>,
+    pub server_url: String,
+    pub server_has_key: bool,
+    pub vexa_url: String,
+    pub vexa_has_key: bool,
+    /// The chosen mode has what it needs to send a bot.
+    pub ready: bool,
+}
+
+/// Changes to the bot setup. A `None` key keeps the saved one.
+#[derive(Clone, Debug, Serialize, Deserialize, Type)]
+pub struct MeetingBotConfigUpdate {
+    pub mode: MeetingBotMode,
+    pub name: String,
+    pub disclosure: bool,
+    pub server_url: String,
+    pub server_key: Option<String>,
+    pub vexa_url: String,
+    pub vexa_key: Option<String>,
+}
+
+/// Whether the chosen bot mode has what it needs to send a bot.
+pub fn bot_ready(settings: &AppSettings) -> bool {
+    match settings.meeting_bot_mode {
+        MeetingBotMode::Local => local_bot::browser_name().is_some(),
+        MeetingBotMode::Server => {
+            !settings.meeting_bot_server_url.trim().is_empty()
+                && !settings.meeting_bot_server_key.trim().is_empty()
+        }
+        MeetingBotMode::Vexa => !settings.vexa_api_key.trim().is_empty(),
+    }
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize, Type)]
@@ -68,6 +114,7 @@ pub struct MeetingDetail {
 struct ActiveMeeting {
     id: i64,
     recorder: MeetingRecorder,
+    live: LiveTranscript,
 }
 
 pub struct MeetingManager {
@@ -80,6 +127,8 @@ pub struct MeetingManager {
     stopping: Mutex<HashMap<i64, u32>>,
     /// Failed polls in a row, per bot meeting.
     poll_errors: Mutex<HashMap<i64, u32>>,
+    /// Bots running on this computer.
+    local_bots: local_bot::LocalBots,
 }
 
 impl MeetingManager {
@@ -96,6 +145,7 @@ impl MeetingManager {
             polling: AtomicBool::new(false),
             stopping: Mutex::new(HashMap::new()),
             poll_errors: Mutex::new(HashMap::new()),
+            local_bots: local_bot::LocalBots::default(),
         });
 
         let listener = Arc::clone(&manager);
@@ -117,15 +167,22 @@ impl MeetingManager {
     fn recover(self: &Arc<Self>) {
         let interrupted = |status| self.store.with_status(status).unwrap_or_default();
 
-        // Bots keep going on Vexa's side; pick their transcripts back up.
-        if !self.active_bots().is_empty() {
+        // Bots keep going on the server's side; pick their transcripts back
+        // up. A bot on this computer quit with Heed: keep what it recorded.
+        if !self.remote_bots().is_empty() {
             self.start_polling();
         }
-        let cut_short: Vec<i64> = interrupted(MeetingStatus::Recording)
+        let mut cut_short: Vec<i64> = interrupted(MeetingStatus::Recording)
             .into_iter()
-            .filter(|m| m.source == MeetingSource::Microphone)
+            .filter(|m| m.source == MeetingSource::Microphone || self.is_local_bot(m.id))
             .map(|m| m.id)
             .collect();
+        cut_short.extend(
+            interrupted(MeetingStatus::Joining)
+                .into_iter()
+                .filter(|m| self.is_local_bot(m.id))
+                .map(|m| m.id),
+        );
         if !cut_short.is_empty() {
             let manager = Arc::clone(self);
             // Copying a long recording takes a while; startup doesn't wait.
@@ -156,13 +213,12 @@ impl MeetingManager {
         warn!("Meeting {id} was still recording when Heed quit");
         let queued = self.recording_path(id).and_then(|path| {
             let bytes = recorder::repair_wav_header(&path)?;
-            let entry = self
-                .app
+            self.app
                 .state::<Arc<TranscriptionJobManager>>()
-                .transcribe_meeting_file(path.clone())?;
+                .transcribe_meeting_file(path.clone(), |entry| {
+                    self.link_recording(id, (bytes / 32_000) as i64, bytes / 2, entry.id)
+                })?;
             let _ = std::fs::remove_file(&path);
-            self.store
-                .finish_recording(id, (bytes / 32_000) as i64, entry.id)?;
             Ok(())
         });
         if let Err(e) = queued {
@@ -181,6 +237,16 @@ impl MeetingManager {
                 error!("Couldn't save the meeting on quit: {e}");
             }
         }
+    }
+
+    /// Whether a meeting records on this computer.
+    pub fn is_recording(&self) -> bool {
+        self.active.lock().unwrap().is_some()
+    }
+
+    /// Whether a meeting bot is joining or in a call.
+    pub fn bot_in_call(&self) -> bool {
+        !self.active_bots().is_empty()
     }
 
     pub fn active_meeting(&self) -> Option<Meeting> {
@@ -203,9 +269,11 @@ impl MeetingManager {
         let path = self.recording_path(id)?;
         let microphone = get_settings(&self.app).selected_microphone;
 
-        match MeetingRecorder::start(&self.app, microphone.as_deref(), &path) {
+        let feed = LiveFeed::default();
+        match MeetingRecorder::start(&self.app, microphone.as_deref(), &path, Some(feed.clone())) {
             Ok(recorder) => {
-                *active = Some(ActiveMeeting { id, recorder });
+                let live = LiveTranscript::start(&self.app, self.store.clone(), id, feed);
+                *active = Some(ActiveMeeting { id, recorder, live });
                 crate::tray::set_meeting_recording(&self.app, true);
             }
             Err(e) => {
@@ -225,7 +293,7 @@ impl MeetingManager {
     /// Stops the recording and queues its transcription. Blocks while the
     /// recording is decoded, so call it off the async runtime.
     pub fn stop(&self) -> Result<Meeting> {
-        let ActiveMeeting { id, recorder } = self
+        let ActiveMeeting { id, recorder, live } = self
             .active
             .lock()
             .unwrap()
@@ -233,9 +301,13 @@ impl MeetingManager {
             .ok_or_else(|| anyhow!("No meeting is recording"))?;
         crate::tray::set_meeting_recording(&self.app, false);
 
-        let recording = match recorder.finish() {
+        let recording = recorder.finish();
+        // Waits out the chunk in hand, so none lands after the hand-over.
+        live.stop();
+        let recording = match recording {
             Ok(recording) => recording,
             Err(e) => {
+                let _ = self.store.clear_unqueued_chunks(id);
                 let _ = self
                     .store
                     .set_status(id, MeetingStatus::Failed, Some(&e.to_string()));
@@ -244,13 +316,16 @@ impl MeetingManager {
             }
         };
 
-        // The job manager keeps its own copy in the recordings folder.
+        // The job manager keeps its own copy in the recordings folder. The
+        // meeting links to it before its job starts, so the job resumes
+        // after the chunks already transcribed live.
         let jobs = self.app.state::<Arc<TranscriptionJobManager>>();
-        match jobs.transcribe_meeting_file(recording.path.clone()) {
+        let queued = jobs.transcribe_meeting_file(recording.path.clone(), |entry| {
+            self.link_recording(id, recording.duration_secs, recording.samples, entry.id)
+        });
+        match queued {
             Ok(entry) => {
                 let _ = std::fs::remove_file(&recording.path);
-                self.store
-                    .finish_recording(id, recording.duration_secs, entry.id)?;
                 info!(
                     "Meeting {id} queued for transcription as history entry {}",
                     entry.id
@@ -267,6 +342,25 @@ impl MeetingManager {
             .ok_or_else(|| anyhow!("Meeting not found"))
     }
 
+    /// Links a stopped meeting to the history entry that transcribes its
+    /// recording, and hands that entry the chunks transcribed live.
+    fn link_recording(&self, id: i64, duration_secs: i64, samples: u64, entry_id: i64) {
+        if let Err(e) = self.store.finish_recording(id, duration_secs, entry_id) {
+            error!("Couldn't link meeting {id} to its recording: {e}");
+        }
+        match self.store.adopt_live_chunks(id, entry_id, samples) {
+            Ok(0) => {}
+            Ok(n) => info!("Meeting {id} resumes after {n} chunks transcribed live"),
+            Err(e) => warn!("Meeting {id} will be transcribed whole: {e}"),
+        }
+    }
+
+    /// The meeting's transcript so far, while it records or its bot is in
+    /// the call.
+    pub fn transcript_chunks(&self, id: i64) -> Result<Vec<MeetingTranscriptChunk>> {
+        self.store.transcript_chunks(id)
+    }
+
     fn on_transcription_job(self: &Arc<Self>, job: TranscriptionJob) {
         let meeting = self
             .store
@@ -279,7 +373,12 @@ impl MeetingManager {
         };
 
         match job.status {
-            TranscriptionJobStatus::Finished => self.summarize(meeting.id),
+            TranscriptionJobStatus::Finished => {
+                if self.is_local_bot(meeting.id) {
+                    self.forget_local_bot_audio(job.entry_id);
+                }
+                self.summarize(meeting.id)
+            }
             TranscriptionJobStatus::Failed { error } => {
                 let _ = self
                     .store
@@ -291,7 +390,8 @@ impl MeetingManager {
     }
 
     async fn transcript(&self, meeting: &Meeting) -> Option<String> {
-        if meeting.source == MeetingSource::Bot {
+        // A bot on this computer records; its transcript is in History.
+        if meeting.source == MeetingSource::Bot && meeting.history_entry_id.is_none() {
             return self
                 .store
                 .transcript(meeting.id)
@@ -414,9 +514,26 @@ impl MeetingManager {
         Ok(())
     }
 
+    /// The client for remote bots: the user's heed-bot-server in server
+    /// mode, Vexa otherwise.
     fn vexa(&self) -> Result<Vexa> {
         let settings = get_settings(&self.app);
-        Vexa::new(&settings.vexa_url, &settings.vexa_api_key)
+        let name = local_bot::bot_name(&settings);
+        match settings.meeting_bot_mode {
+            MeetingBotMode::Server => {
+                if settings.meeting_bot_server_url.trim().is_empty() {
+                    return Err(anyhow!("Add your bot server's URL first"));
+                }
+                Vexa::new(
+                    &settings.meeting_bot_server_url,
+                    &settings.meeting_bot_server_key,
+                    &name,
+                )
+            }
+            MeetingBotMode::Local | MeetingBotMode::Vexa => {
+                Vexa::new(&settings.vexa_url, &settings.vexa_api_key, &name)
+            }
+        }
     }
 
     fn is_live_bot(meeting: &Meeting) -> bool {
@@ -436,38 +553,76 @@ impl MeetingManager {
             .collect()
     }
 
-    pub fn vexa_config(&self) -> VexaConfig {
+    /// Live bots whose transcript a server holds, for the poller.
+    fn remote_bots(&self) -> Vec<Meeting> {
+        self.active_bots()
+            .into_iter()
+            .filter(|m| !self.is_local_bot(m.id))
+            .collect()
+    }
+
+    pub fn bot_config(&self) -> MeetingBotConfig {
         let settings = get_settings(&self.app);
-        VexaConfig {
-            url: settings.vexa_url.clone(),
-            has_key: !settings.vexa_api_key.trim().is_empty(),
+        MeetingBotConfig {
+            mode: settings.meeting_bot_mode,
+            name: settings.meeting_bot_name.clone(),
+            default_name: local_bot::default_bot_name(),
+            disclosure: settings.meeting_bot_disclosure,
+            browser: local_bot::browser_name(),
+            server_url: settings.meeting_bot_server_url.clone(),
+            server_has_key: !settings.meeting_bot_server_key.trim().is_empty(),
+            vexa_url: settings.vexa_url.clone(),
+            vexa_has_key: !settings.vexa_api_key.trim().is_empty(),
+            ready: bot_ready(&settings),
         }
     }
 
-    /// Saves the bot server. `None` keeps the saved key.
-    pub fn set_vexa_config(&self, url: String, api_key: Option<String>) {
+    pub fn set_bot_config(&self, update: MeetingBotConfigUpdate) {
         let mut settings = get_settings(&self.app);
-        let url = url.trim().trim_end_matches('/');
-        settings.vexa_url = if url.is_empty() {
+        settings.meeting_bot_mode = update.mode;
+        settings.meeting_bot_name = update.name.trim().chars().take(60).collect();
+        settings.meeting_bot_disclosure = update.disclosure;
+        settings.meeting_bot_server_url =
+            update.server_url.trim().trim_end_matches('/').to_string();
+        if let Some(key) = update.server_key {
+            settings.meeting_bot_server_key = key.trim().to_string().into();
+        }
+        let vexa_url = update.vexa_url.trim().trim_end_matches('/');
+        settings.vexa_url = if vexa_url.is_empty() {
             VEXA_DEFAULT_URL.to_string()
         } else {
-            url.to_string()
+            vexa_url.to_string()
         };
-        if let Some(key) = api_key {
+        if let Some(key) = update.vexa_key {
             settings.vexa_api_key = key.trim().to_string().into();
         }
         write_settings(&self.app, settings);
     }
 
-    /// Sends a bot to the call at `link`.
+    /// Checks a heed-bot-server answers at `url` and takes the key (the
+    /// saved one when `key` is `None`). Returns how many bots it runs.
+    pub async fn test_bot_server(&self, url: &str, key: Option<String>) -> Result<usize> {
+        let settings = get_settings(&self.app);
+        let key = key.unwrap_or_else(|| settings.meeting_bot_server_key.to_string());
+        if url.trim().is_empty() {
+            return Err(anyhow!("Add your bot server's URL first"));
+        }
+        Vexa::new(url, &key, "")?.check().await
+    }
+
+    /// Sends a bot to the call at `link`, from this computer or a server as
+    /// the bot settings say.
     pub async fn send_bot(self: &Arc<Self>, link: &str, title: Option<String>) -> Result<Meeting> {
+        if get_settings(&self.app).meeting_bot_mode == MeetingBotMode::Local {
+            return self.send_local_bot(link, title).await;
+        }
         let target = self.vexa()?.send_bot(link).await?;
         let title = title.map(|t| t.trim().to_string()).unwrap_or_default();
         let started_at = chrono::Utc::now().timestamp();
         let id = self
             .store
             .create_bot(&title, started_at, &target.platform, &target.native_id)?;
-        info!("Sent a Vexa bot to meeting {id} ({})", target.platform);
+        info!("Sent a server bot to meeting {id} ({})", target.platform);
 
         self.changed(Some(id));
         self.start_polling();
@@ -479,6 +634,9 @@ impl MeetingManager {
     /// Takes the bot out of the call. Its notes follow once Vexa has the
     /// final transcript.
     pub async fn stop_bot(&self, id: i64) -> Result<()> {
+        if self.stop_local_bot(id) {
+            return Ok(());
+        }
         let (platform, native_id) = self
             .store
             .bot_target(id)?
@@ -502,12 +660,12 @@ impl MeetingManager {
         let spawned = std::thread::Builder::new()
             .name("meeting-bots".into())
             .spawn(move || loop {
-                let bots = manager.active_bots();
+                let bots = manager.remote_bots();
                 if bots.is_empty() {
                     manager.polling.store(false, Ordering::Release);
                     // A bot sent between the check and the store would be
                     // missed; take the poller back if one appeared.
-                    if manager.active_bots().is_empty()
+                    if manager.remote_bots().is_empty()
                         || manager.polling.swap(true, Ordering::AcqRel)
                     {
                         return;
@@ -556,6 +714,7 @@ impl MeetingManager {
                     give_up
                 };
                 if give_up {
+                    let _ = self.store.clear_unqueued_chunks(id);
                     // Don't leave a bot recording a call nobody follows.
                     if let Ok(vexa) = self.vexa() {
                         let _ = vexa.stop_bot(&target).await;
@@ -579,6 +738,15 @@ impl MeetingManager {
                 return;
             }
         };
+
+        match self.store.sync_bot_chunks(id, &transcript.completed) {
+            Ok(added) => {
+                for chunk in added {
+                    live::emit(&self.app, chunk);
+                }
+            }
+            Err(e) => warn!("Couldn't keep the live transcript of meeting {id}: {e}"),
+        }
 
         let mut changed = false;
         let saved = self.store.transcript(id).ok().flatten().unwrap_or_default();
@@ -608,6 +776,8 @@ impl MeetingManager {
 
         if finished {
             self.stopping.lock().unwrap().remove(&id);
+            // The saved transcript takes over from the live one.
+            let _ = self.store.clear_unqueued_chunks(id);
             let _ = self.store.set_duration(id, elapsed.max(0));
             if transcript.text.trim().is_empty() {
                 let code = if transcript.state == Some(BotState::Failed) {
@@ -712,19 +882,67 @@ pub async fn stop_meeting(meetings: Meetings<'_>) -> Result<Meeting, String> {
 
 #[tauri::command]
 #[specta::specta]
-pub fn get_vexa_config(meetings: Meetings<'_>) -> VexaConfig {
-    meetings.vexa_config()
+pub fn get_meeting_transcript_chunks(
+    meetings: Meetings<'_>,
+    meeting_id: i64,
+) -> Result<Vec<MeetingTranscriptChunk>, String> {
+    meetings.transcript_chunks(meeting_id).map_err(to_string)
 }
 
 #[tauri::command]
 #[specta::specta]
-pub fn set_vexa_config(
+pub fn change_meeting_detection_setting(app: AppHandle, enabled: bool) -> Result<(), String> {
+    let mut settings = get_settings(&app);
+    settings.meeting_detection_enabled = enabled;
+    write_settings(&app, settings);
+    Ok(())
+}
+
+#[tauri::command]
+#[specta::specta]
+pub fn change_meeting_auto_stop_setting(app: AppHandle, enabled: bool) -> Result<(), String> {
+    let mut settings = get_settings(&app);
+    settings.meeting_auto_stop = enabled;
+    write_settings(&app, settings);
+    Ok(())
+}
+
+#[tauri::command]
+#[specta::specta]
+pub fn get_meeting_bot_config(meetings: Meetings<'_>) -> MeetingBotConfig {
+    meetings.bot_config()
+}
+
+#[tauri::command]
+#[specta::specta]
+pub fn set_meeting_bot_config(
+    meetings: Meetings<'_>,
+    update: MeetingBotConfigUpdate,
+) -> Result<(), String> {
+    meetings.set_bot_config(update);
+    Ok(())
+}
+
+/// Calls `GET /bots/status` on a heed-bot-server. Returns its running bots.
+#[tauri::command]
+#[specta::specta]
+pub async fn test_meeting_bot_server(
     meetings: Meetings<'_>,
     url: String,
-    api_key: Option<String>,
-) -> Result<(), String> {
-    meetings.set_vexa_config(url, api_key);
-    Ok(())
+    key: Option<String>,
+) -> Result<u32, String> {
+    meetings
+        .test_bot_server(&url, key)
+        .await
+        .map(|n| n as u32)
+        .map_err(to_string)
+}
+
+/// A bot on this computer's status, while it runs.
+#[tauri::command]
+#[specta::specta]
+pub fn get_meeting_bot_status(meetings: Meetings<'_>, meeting_id: i64) -> Option<MeetingBotStatus> {
+    meetings.local_bots.status(meeting_id)
 }
 
 #[tauri::command]
